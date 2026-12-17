@@ -9,17 +9,22 @@ on:
         description: Existing tag to release
         required: true
         type: string
+  repository_dispatch:
+    types: [publish-tag]
 
 permissions:
   contents: read
 
 concurrency:
-  group: tag-release-${{ inputs.tag || github.ref_name }}
+  group: tag-release-${{ inputs.tag || github.event.client_payload.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   release:
-    if: ${{ !github.event.deleted && (inputs.tag || github.ref_name) != 'nightly' }}
+    if: >-
+      ${{ !github.event.deleted
+      && (github.event_name != 'repository_dispatch' || github.event.client_payload.tag != '')
+      && (inputs.tag || github.event.client_payload.tag || github.ref_name) != 'nightly' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -27,7 +32,7 @@ jobs:
       run:
         shell: bash
     env:
-      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+      RELEASE_TAG: ${{ inputs.tag || github.event.client_payload.tag || github.ref_name }}
 
     steps:
       - name: Check for an existing release
@@ -48,7 +53,7 @@ jobs:
         if: steps.release.outputs.exists == 'false'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
 
       - name: Verify signing secrets
@@ -105,7 +110,7 @@ jobs:
           version-code: ${{ steps.version.outputs.code }}
           version-name: ${{ steps.version.outputs.name }}
           apk-path: ${{ runner.temp }}/femto-car-launcher.apk
-          release-tag: ${{ inputs.tag || github.ref_name }}
+          release-tag: ${{ env.RELEASE_TAG }}
 
       - name: Publish the release and APK
         if: steps.release.outputs.exists == 'false'
