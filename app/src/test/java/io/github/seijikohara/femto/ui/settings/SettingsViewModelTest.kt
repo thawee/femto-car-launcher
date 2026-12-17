@@ -400,6 +400,7 @@ class SettingsViewModelTest {
                     showCalendar = default.showCalendar,
                     showWeather = default.showWeather,
                     showMusic = default.showMusic,
+                    showGoodmiles = default.showGoodmiles,
                     calendarDateOnly = default.calendarDateOnly,
                     musicSpectrum = default.musicSpectrum,
                     musicShowAlbum = default.musicShowAlbum,

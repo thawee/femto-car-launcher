@@ -715,4 +715,12 @@
     <string name="notification_update_channel_desc">يُعلمك عند تثبيت إصدار جديد من المشغّل.</string>
     <string name="notification_update_title">تم التحديث إلى %1$s</string>
     <string name="notification_update_text">انقر للفتح.</string>
+
+    <string name="goodmiles_setting_summary">يعرض حالة OBD ودرجات الحرارة عند تثبيت إصدار متوافق من Goodmiles.</string>
+    <string name="goodmiles_inactive">OBD غير نشط</string>
+    <string name="goodmiles_connecting">جارٍ الاتصال بـ OBD</string>
+    <string name="goodmiles_connected">OBD متصل</string>
+    <string name="goodmiles_lost">انقطع اتصال OBD</string>
+    <string name="goodmiles_coolant">سائل التبريد %1$d%2$s</string>
+    <string name="goodmiles_atf">زيت ناقل الحركة %1$d%2$s</string>
 </resources>

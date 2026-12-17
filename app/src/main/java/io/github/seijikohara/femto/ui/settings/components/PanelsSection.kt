@@ -107,6 +107,15 @@ internal fun PanelsSection(
         }
         item { shapes ->
             SwitchRow(
+                title = stringResource(R.string.goodmiles_name),
+                checked = uiState.display.showGoodmiles,
+                onCheckedChange = { onAction(SettingsAction.SetShowGoodmiles(it)) },
+                shapes = shapes,
+                summary = stringResource(R.string.goodmiles_setting_summary),
+            )
+        }
+        item { shapes ->
+            SwitchRow(
                 title = stringResource(R.string.settings_group_panel_music_spectrum),
                 checked = uiState.display.musicSpectrum,
                 onCheckedChange = { onAction(SettingsAction.SetMusicSpectrum(it)) },

@@ -690,4 +690,12 @@
     <string name="notification_update_channel_desc">啟動器的新版本安裝完成時通知你。</string>
     <string name="notification_update_title">已更新至 %1$s</string>
     <string name="notification_update_text">輕觸即可開啟。</string>
+
+    <string name="goodmiles_setting_summary">安裝相容版本的 Goodmiles 後，顯示即時 OBD 狀態與溫度。</string>
+    <string name="goodmiles_inactive">OBD 未啟用</string>
+    <string name="goodmiles_connecting">正在連接 OBD</string>
+    <string name="goodmiles_connected">OBD 已連接</string>
+    <string name="goodmiles_lost">OBD 連線已中斷</string>
+    <string name="goodmiles_coolant">冷卻液 %1$d%2$s</string>
+    <string name="goodmiles_atf">變速箱油 %1$d%2$s</string>
 </resources>

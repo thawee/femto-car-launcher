@@ -690,4 +690,12 @@
     <string name="notification_update_channel_desc">แจ้งให้ทราบเมื่อติดตั้งตัวเรียกใช้งานเวอร์ชันใหม่แล้ว</string>
     <string name="notification_update_title">อัปเดตเป็น %1$s แล้ว</string>
     <string name="notification_update_text">แตะเพื่อเปิด</string>
+
+    <string name="goodmiles_setting_summary">แสดงสถานะ OBD และอุณหภูมิแบบสดเมื่อติดตั้ง Goodmiles รุ่นที่รองรับ</string>
+    <string name="goodmiles_inactive">OBD ไม่ทำงาน</string>
+    <string name="goodmiles_connecting">กำลังเชื่อมต่อ OBD</string>
+    <string name="goodmiles_connected">เชื่อมต่อ OBD แล้ว</string>
+    <string name="goodmiles_lost">การเชื่อมต่อ OBD หลุด</string>
+    <string name="goodmiles_coolant">น้ำหล่อเย็น %1$d%2$s</string>
+    <string name="goodmiles_atf">น้ำมันเกียร์ %1$d%2$s</string>
 </resources>

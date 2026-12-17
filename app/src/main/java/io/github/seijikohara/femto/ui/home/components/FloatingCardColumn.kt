@@ -25,10 +25,11 @@ internal data class PanelVisibility(
     val calendar: Boolean = true,
     val weather: Boolean = true,
     val music: Boolean = true,
+    val goodmiles: Boolean = false,
 ) {
     // True while at least one info card is shown. When false the floating card
     // overlay is dropped entirely so the map shows uncovered.
-    val anyInfoPanel: Boolean get() = calendar || weather || music
+    val anyInfoPanel: Boolean get() = calendar || weather || music || goodmiles
 }
 
 // The floating info cards, hosted in the landscape right column or the portrait bottom
@@ -108,8 +109,21 @@ internal fun FloatingCardColumn(
     val weatherSample: @Composable () -> Unit = {
         WeatherHeightSample(temperatureUnit = temperatureUnit, speedUnit = speedUnit, is24Hour = is24Hour)
     }
+    val vehicle: @Composable () -> Unit = {
+        uiState.goodmiles?.let { snapshot ->
+            GoodmilesCard(
+                snapshot = snapshot,
+                temperatureUnit = temperatureUnit,
+                onOpen = { onAction(HomeAction.LaunchGoodmiles) },
+                hazeState = hazeState,
+                glassConfig = glassConfig,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
     val stacked: @Composable (Modifier) -> Unit = { columnModifier ->
         Column(modifier = columnModifier, verticalArrangement = Arrangement.spacedBy(cardGap)) {
+            vehicle()
             // Calendar + weather pair side by side so each keeps its designed height
             // instead of stacking three full cards into a column too short for them; a
             // single visible card takes the whole width. The pair is the only weighted
@@ -146,16 +160,19 @@ internal fun FloatingCardColumn(
                     density = LocalDensity.current,
                 )
             if (fitsOneRow) {
-                InfoCardRow(
-                    calendar = calendar.takeIf { panels.calendar },
-                    weather = weather.takeIf { panels.weather },
-                    music = music,
-                    weatherSample = weatherSample,
-                    musicSample = { MusicHeightSample(showAlbum = musicShowAlbum) },
-                    musicWidth = rowMusicWidth,
-                    gap = cardGap,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(cardGap)) {
+                    vehicle()
+                    InfoCardRow(
+                        calendar = calendar.takeIf { panels.calendar },
+                        weather = weather.takeIf { panels.weather },
+                        music = music,
+                        weatherSample = weatherSample,
+                        musicSample = { MusicHeightSample(showAlbum = musicShowAlbum) },
+                        musicWidth = rowMusicWidth,
+                        gap = cardGap,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
             } else {
                 stacked(Modifier)
             }

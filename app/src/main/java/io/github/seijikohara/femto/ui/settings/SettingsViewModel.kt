@@ -471,6 +471,10 @@ internal class SettingsViewModel(
                     displayPreferences.setShowWeather(action.value)
                 }
 
+                is SettingsAction.SetShowGoodmiles -> {
+                    displayPreferences.setShowGoodmiles(action.value)
+                }
+
                 is SettingsAction.SetShowMusic -> {
                     displayPreferences.setShowMusic(action.value)
                 }

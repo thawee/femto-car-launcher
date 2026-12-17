@@ -160,6 +160,13 @@ string/font_picker_selected 57fd7a0c
 string/font_picker_sort_popular 1cbab110
 string/font_picker_system b0459211
 string/font_picker_system_desc 27989070
+string/goodmiles_atf 9912d487
+string/goodmiles_connected 6f3c68e5
+string/goodmiles_connecting 44891719
+string/goodmiles_coolant a2ba71e7
+string/goodmiles_inactive c92d945e
+string/goodmiles_lost 3723fcfb
+string/goodmiles_setting_summary 10c414f8
 string/licenses_fonts_note 4c13e33c
 string/licenses_loading ba3bbbe1
 string/licenses_map_data_note db16ed3e

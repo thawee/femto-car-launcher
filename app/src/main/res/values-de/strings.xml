@@ -695,4 +695,12 @@
     <string name="notification_update_channel_desc">Informiert Sie, wenn eine neue Version des Launchers installiert wurde.</string>
     <string name="notification_update_title">Auf %1$s aktualisiert</string>
     <string name="notification_update_text">Zum Öffnen tippen.</string>
+
+    <string name="goodmiles_setting_summary">Zeigt den aktuellen OBD-Status und die Temperaturen, wenn eine kompatible Version von Goodmiles installiert ist.</string>
+    <string name="goodmiles_inactive">OBD inaktiv</string>
+    <string name="goodmiles_connecting">OBD wird verbunden</string>
+    <string name="goodmiles_connected">OBD verbunden</string>
+    <string name="goodmiles_lost">OBD-Verbindung verloren</string>
+    <string name="goodmiles_coolant">Kühlmittel %1$d%2$s</string>
+    <string name="goodmiles_atf">Getriebeöl %1$d%2$s</string>
 </resources>

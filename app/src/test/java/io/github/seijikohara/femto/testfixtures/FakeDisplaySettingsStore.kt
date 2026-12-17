@@ -124,6 +124,8 @@ internal class FakeDisplaySettingsStore(
 
     override suspend fun setShowWeather(value: Boolean) = state.update { it.copy(showWeather = value) }
 
+    override suspend fun setShowGoodmiles(value: Boolean) = state.update { it.copy(showGoodmiles = value) }
+
     override suspend fun setShowMusic(value: Boolean) = state.update { it.copy(showMusic = value) }
 
     override suspend fun setCalendarDateOnly(value: Boolean) = state.update { it.copy(calendarDateOnly = value) }
@@ -310,6 +312,10 @@ internal class FakeDisplaySettingsStore(
 
             DisplayPreferences.SHOW_WEATHER_KEY -> {
                 copy(showWeather = default.showWeather)
+            }
+
+            DisplayPreferences.SHOW_GOODMILES_KEY -> {
+                copy(showGoodmiles = default.showGoodmiles)
             }
 
             DisplayPreferences.SHOW_MUSIC_KEY -> {

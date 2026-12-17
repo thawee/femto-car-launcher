@@ -78,6 +78,7 @@
         QUERY_ALL_PACKAGES, requires a Play Store justification).
     -->
     <queries>
+        <package android:name="apincer.android.dashboard" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

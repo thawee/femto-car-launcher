@@ -44,6 +44,8 @@ internal sealed interface HomeAction {
 
     data object ConnectMusicPlayer : HomeAction
 
+    data object LaunchGoodmiles : HomeAction
+
     /** Open the app behind the current media session (the music card's source icon). */
     data class LaunchMusicSource(
         val packageName: String,

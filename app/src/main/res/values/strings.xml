@@ -934,4 +934,13 @@
     <!-- %1$s = the installed version name -->
     <string name="notification_update_title">Updated to %1$s</string>
     <string name="notification_update_text">Tap to open.</string>
+
+    <string name="goodmiles_name" translatable="false">Goodmiles</string>
+    <string name="goodmiles_setting_summary">Shows live OBD status and temperatures when a compatible Goodmiles app is installed.</string>
+    <string name="goodmiles_inactive">OBD inactive</string>
+    <string name="goodmiles_connecting">Connecting to OBD</string>
+    <string name="goodmiles_connected">OBD connected</string>
+    <string name="goodmiles_lost">OBD connection lost</string>
+    <string name="goodmiles_coolant">Coolant %1$d%2$s</string>
+    <string name="goodmiles_atf">ATF %1$d%2$s</string>
 </resources>

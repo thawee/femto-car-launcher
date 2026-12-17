@@ -117,6 +117,8 @@ internal interface DisplaySettingsStore {
 
     suspend fun setShowWeather(value: Boolean)
 
+    suspend fun setShowGoodmiles(value: Boolean)
+
     suspend fun setShowMusic(value: Boolean)
 
     suspend fun setCalendarDateOnly(value: Boolean)
@@ -209,6 +211,7 @@ internal class DisplayPreferences(
                     showCalendar = prefs[SHOW_CALENDAR_KEY] ?: d.showCalendar,
                     showWeather = prefs[SHOW_WEATHER_KEY] ?: d.showWeather,
                     showMusic = prefs[SHOW_MUSIC_KEY] ?: d.showMusic,
+                    showGoodmiles = prefs[SHOW_GOODMILES_KEY] ?: d.showGoodmiles,
                     calendarDateOnly = prefs[CALENDAR_DATE_ONLY_KEY] ?: d.calendarDateOnly,
                     musicSpectrum = prefs[MUSIC_SPECTRUM_KEY] ?: d.musicSpectrum,
                     musicShowAlbum = prefs[MUSIC_SHOW_ALBUM_KEY] ?: d.musicShowAlbum,
@@ -378,6 +381,10 @@ internal class DisplayPreferences(
         context.displayDataStore.editOrLog(TAG) { it[SHOW_WEATHER_KEY] = value }
     }
 
+    override suspend fun setShowGoodmiles(value: Boolean) {
+        context.displayDataStore.editOrLog(TAG) { it[SHOW_GOODMILES_KEY] = value }
+    }
+
     override suspend fun setShowMusic(value: Boolean) {
         context.displayDataStore.editOrLog(TAG) { it[SHOW_MUSIC_KEY] = value }
     }
@@ -483,6 +490,7 @@ internal class DisplayPreferences(
         val SHOW_CALENDAR_KEY = booleanPreferencesKey("show_calendar")
         val SHOW_WEATHER_KEY = booleanPreferencesKey("show_weather")
         val SHOW_MUSIC_KEY = booleanPreferencesKey("show_music")
+        val SHOW_GOODMILES_KEY = booleanPreferencesKey("show_goodmiles")
         val CALENDAR_DATE_ONLY_KEY = booleanPreferencesKey("calendar_date_only")
         val MUSIC_SPECTRUM_KEY = booleanPreferencesKey("music_spectrum")
         val MUSIC_SHOW_ALBUM_KEY = booleanPreferencesKey("music_show_album")
@@ -546,6 +554,7 @@ internal class DisplayPreferences(
                 SHOW_CALENDAR_KEY,
                 SHOW_WEATHER_KEY,
                 SHOW_MUSIC_KEY,
+                SHOW_GOODMILES_KEY,
                 CALENDAR_DATE_ONLY_KEY,
                 MUSIC_SPECTRUM_KEY,
                 MUSIC_SHOW_ALBUM_KEY,

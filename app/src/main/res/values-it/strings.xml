@@ -700,4 +700,12 @@
     <string name="notification_update_channel_desc">Ti avvisa quando è stata installata una nuova versione del launcher.</string>
     <string name="notification_update_title">Aggiornato a %1$s</string>
     <string name="notification_update_text">Tocca per aprire.</string>
+
+    <string name="goodmiles_setting_summary">Mostra lo stato OBD e le temperature in tempo reale se è installata una versione compatibile di Goodmiles.</string>
+    <string name="goodmiles_inactive">OBD inattivo</string>
+    <string name="goodmiles_connecting">Connessione a OBD</string>
+    <string name="goodmiles_connected">OBD connesso</string>
+    <string name="goodmiles_lost">Connessione OBD persa</string>
+    <string name="goodmiles_coolant">Liquido di raffreddamento %1$d%2$s</string>
+    <string name="goodmiles_atf">Olio del cambio %1$d%2$s</string>
 </resources>

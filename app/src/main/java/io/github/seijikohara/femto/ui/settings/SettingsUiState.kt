@@ -290,6 +290,10 @@ internal sealed interface SettingsAction {
         val value: Boolean,
     ) : SettingsAction
 
+    data class SetShowGoodmiles(
+        val value: Boolean,
+    ) : SettingsAction
+
     data class SetShowMusic(
         val value: Boolean,
     ) : SettingsAction

@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.home
 
+import android.content.ComponentName
 import android.content.Intent
 import android.location.Location
 import android.os.Build
@@ -32,6 +33,8 @@ import io.github.seijikohara.femto.data.geocoding.PlatformReverseGeocoder
 import io.github.seijikohara.femto.data.geocoding.ReverseGeocoder
 import io.github.seijikohara.femto.data.geocoding.ReverseGeocoderRepository
 import io.github.seijikohara.femto.data.geocoding.ShortAddress
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.location.LocationGraph
 import io.github.seijikohara.femto.data.location.TripState
 import io.github.seijikohara.femto.data.location.VehicleMotion
@@ -67,6 +70,7 @@ import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 import io.github.seijikohara.femto.ui.locale.resolved
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -74,6 +78,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
@@ -121,6 +127,8 @@ internal class HomeViewModel(
     // Where a place another app sent waits for the dashboard.
     private val receivedPlaces: ReceivedPlaceInbox,
     turnVoicePort: TurnVoicePort,
+    goodmilesFlow: Flow<GoodmilesSnapshot?> = emptyFlow(),
+    private val resolveGoodmiles: () -> ComponentName? = { null },
 ) : ViewModel() {
     // The music card's resume of the track that played last (in coreSignals below, and the card's tap).
     private val lastPlayedResume = LastPlayedResume(musicPort.resumeLastPlayed, viewModelScope)
@@ -226,6 +234,14 @@ internal class HomeViewModel(
                 routingAvailable = offered,
             )
         }.stateIn(viewModelScope, WhileUiSubscribed, HomeUiState.Initial)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val goodmiles: StateFlow<GoodmilesSnapshot?> =
+        displayStore.settings
+            .map { it.showGoodmiles }
+            .distinctUntilChanged()
+            .flatMapLatest { enabled -> if (enabled) goodmilesFlow else flowOf(null) }
+            .stateIn(viewModelScope, WhileUiSubscribedFresh, null)
 
     /**
      * Whether the default network has validated internet, for the live map's
@@ -341,6 +357,10 @@ internal class HomeViewModel(
 
             HomeAction.ConnectMusicPlayer -> {
                 mutableEvents.tryEmit(HomeEvent.OpenNotificationListenerSettings)
+            }
+
+            HomeAction.LaunchGoodmiles -> {
+                resolveGoodmiles()?.let { mutableEvents.tryEmit(HomeEvent.LaunchComponent(it)) }
             }
 
             is HomeAction.LaunchMusicSource -> {
@@ -557,6 +577,8 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                 displayStore = displayPreferences,
                 dockStore = DockPreferences(application),
                 onlineFlow = systemStatus.onlineFlow(),
+                goodmilesFlow = GoodmilesRepository(application.contentResolver).snapshots,
+                resolveGoodmiles = { apps.launcherComponentFor(GoodmilesRepository.PACKAGE_NAME) },
                 updatePort =
                     UpdatePort(
                         // The first collection here is what starts the updater and its daily

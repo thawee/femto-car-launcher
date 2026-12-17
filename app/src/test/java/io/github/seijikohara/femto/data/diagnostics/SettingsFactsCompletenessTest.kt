@@ -96,6 +96,7 @@ private val propertyToFactLabel: Map<String, String> =
         "showCalendar" to "Panels (calendar / weather / music)",
         "showWeather" to "Panels (calendar / weather / music)",
         "showMusic" to "Panels (calendar / weather / music)",
+        "showGoodmiles" to "Goodmiles panel",
         "calendarDateOnly" to "Calendar date only",
         "musicSpectrum" to "Music spectrum",
         "musicShowAlbum" to "Music album / art",
