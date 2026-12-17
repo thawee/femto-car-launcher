@@ -1,6 +1,14 @@
 # Releasing
 
-Femto Car Launcher publishes two channels, both built and published by [`ci.yml`](workflows/ci.yml). Nobody runs a release command by hand: continuous integration (CI) computes every version, creates every tag, and signs every Android package (APK) it publishes.
+## Releases from this fork
+
+Set the four [signing secrets](#signing-secrets) in the fork. Push a tag that points to a commit containing [the tag release workflow](workflows/tag-release.yml). For example, create `v1.0.0` with `git tag v1.0.0` and push it with `git push origin v1.0.0`.
+
+The workflow skips tags that already have a release, including draft releases. It reserves the rolling `nightly` tag for the upstream workflow. Each new release includes the signed stable APK and the manifest the in-app updater reads from the fork.
+
+## Upstream release process
+
+Upstream Femto Car Launcher publishes two channels, both built and published by [`ci.yml`](workflows/ci.yml). Nobody runs a release command by hand: continuous integration (CI) computes every version, creates every tag, and signs every Android package (APK) it publishes.
 
 ## Channels
 

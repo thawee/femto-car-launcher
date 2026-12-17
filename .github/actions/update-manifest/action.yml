@@ -48,7 +48,8 @@ runs:
         # serves every release asset under one URL shape, so both come from
         # here rather than from inputs that could drift from the uploaded file.
         name="$(basename "$APK_PATH")"
-        url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/$name"
+        tag_path=$(jq -nr --arg tag "$RELEASE_TAG" '$tag | @uri')
+        url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag_path/$name"
         size="$(stat -c %s "$APK_PATH")"
         sha256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
         manifest="$RUNNER_TEMP/femto-car-launcher-update.json"

@@ -1,0 +1,110 @@
+name: Tag release
+
+on:
+  push:
+    tags-ignore: [nightly]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tag-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+
+    steps:
+      - name: Check for an existing release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq -- "$RELEASE_TAG" <<< "$tags"; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            printf 'Release already exists for %s\n' "$RELEASE_TAG"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout the tagged commit
+        if: steps.release.outputs.exists == 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Verify signing secrets
+        if: steps.release.outputs.exists == 'false'
+        uses: ./.github/actions/check-signing-secrets
+        with:
+          keystore-base64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          key-alias: ${{ secrets.RELEASE_KEY_ALIAS }}
+          key-password: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          channel: stable
+
+      - name: Set up JDK and Gradle
+        if: steps.release.outputs.exists == 'false'
+        uses: ./.github/actions/setup-build
+        with:
+          cache: none
+
+      - name: Decode keystore
+        if: steps.release.outputs.exists == 'false'
+        uses: ./.github/actions/decode-keystore
+        with:
+          keystore-base64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+
+      - name: Set the APK version
+        if: steps.release.outputs.exists == 'false'
+        id: version
+        run: |
+          # Leave room above the upstream date-based version codes. A rerun
+          # keeps the same run number and therefore the same APK version code.
+          echo "code=$((100000000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
+          echo "name=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build the signed APK
+        if: steps.release.outputs.exists == 'false'
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: |
+          printf 'UPDATE_FEED_BASE_URL=%s/%s/releases\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> local.properties
+          ./gradlew :app:assembleStableRelease --stacktrace
+          cp app/build/outputs/apk/stable/release/app-stable-release.apk "$RUNNER_TEMP/femto-car-launcher.apk"
+
+      - name: Write the update manifest
+        if: steps.release.outputs.exists == 'false'
+        id: manifest
+        uses: ./.github/actions/update-manifest
+        with:
+          channel: stable
+          version-code: ${{ steps.version.outputs.code }}
+          version-name: ${{ steps.version.outputs.name }}
+          apk-path: ${{ runner.temp }}/femto-car-launcher.apk
+          release-tag: ${{ github.ref_name }}
+
+      - name: Publish the release and APK
+        if: steps.release.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANIFEST_PATH: ${{ steps.manifest.outputs.path }}
+        run: |
+          # The stable updater reads the latest release, including non-semver tags.
+          gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --title "$RELEASE_TAG" --generate-notes --latest \
+            -- "$RELEASE_TAG" "$RUNNER_TEMP/femto-car-launcher.apk" "$MANIFEST_PATH"
