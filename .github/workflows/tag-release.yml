@@ -72,6 +72,31 @@ jobs:
         with:
           cache: none
 
+      - name: Install the pinned Android NDK
+        if: steps.release.outputs.exists == 'false'
+        timeout-minutes: 12
+        run: |
+          ndk_version=$(sed -n 's/^ndk = "\([^"]*\)".*/\1/p' gradle/libs.versions.toml)
+          ndk_dir="$ANDROID_HOME/ndk/$ndk_version"
+          # Let Gradle install other revisions through the SDK manager.
+          if [[ "$ndk_version" != '27.2.12479018' || -f "$ndk_dir/source.properties" ]]; then
+            exit 0
+          fi
+
+          download_dir=$(mktemp -d "$RUNNER_TEMP/femto-ndk.XXXXXX")
+          archive=android-ndk-r27c-linux.zip
+          # Google lists this archive and checksum in the Android SDK repository index.
+          aria2c --max-tries=5 --retry-wait=5 --timeout=30 --summary-interval=0 \
+            --split=4 --max-connection-per-server=4 --dir="$download_dir" --out="$archive" \
+            --checksum=sha-1=090e8083a715fdb1a3e402d0763c388abb03fb4e \
+            "https://dl.google.com/android/repository/$archive"
+          unzip -q "$download_dir/$archive" -d "$download_dir"
+          grep -Fx "Pkg.Revision = $ndk_version" "$download_dir/android-ndk-r27c/source.properties"
+          mkdir -p "$ANDROID_HOME/ndk"
+          mv -T "$download_dir/android-ndk-r27c" "$ndk_dir"
+          rm "$download_dir/$archive"
+          rmdir "$download_dir"
+
       - name: Decode keystore
         if: steps.release.outputs.exists == 'false'
         uses: ./.github/actions/decode-keystore
