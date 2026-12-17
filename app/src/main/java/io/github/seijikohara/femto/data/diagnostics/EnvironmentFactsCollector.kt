@@ -14,6 +14,7 @@ import android.view.InputDevice
 import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import androidx.core.location.LocationManagerCompat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Calendar
@@ -136,7 +137,7 @@ internal class EnvironmentFactsCollector(
     private fun providersFact(locationManager: LocationManager): DiagnosticFact {
         val gps = locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)
         val network =
-            locationManager.hasProvider(LocationManager.NETWORK_PROVIDER) &&
+            LocationManagerCompat.hasProvider(locationManager, LocationManager.NETWORK_PROVIDER) &&
                 locationManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)
         return DiagnosticFact("Providers", FactValue.Text("gps=$gps, network=$network"))
     }

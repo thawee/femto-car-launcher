@@ -25,7 +25,7 @@ class PackageInstallerApkInstallerTest {
     private val sessions = FakeInstallSessions()
 
     @Test
-    fun `a session names this app, the file's size and the OTHER package source`() =
+    fun `a session names this app and the file's size`() =
         runTest {
             val apk = tempFolder.newFakeApk()
 
@@ -37,7 +37,6 @@ class PackageInstallerApkInstallerTest {
                         mode = PackageInstaller.SessionParams.MODE_FULL_INSTALL,
                         appPackageName = BuildConfig.APPLICATION_ID,
                         sizeBytes = FakeApkBody.size.toLong(),
-                        packageSource = PackageInstaller.PACKAGE_SOURCE_OTHER,
                     ),
                 ),
                 sessions.created,

@@ -6,13 +6,13 @@
 
 **A glanceable Android home launcher for in-car displays.**
 
-[![CI](https://github.com/seijikohara/femto-car-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/seijikohara/femto-car-launcher/actions/workflows/ci.yml) [![Download stable APK](https://img.shields.io/badge/download-stable_APK-3B82F6?logo=android&logoColor=white)](https://github.com/seijikohara/femto-car-launcher/releases/latest) [![Download nightly APK](https://img.shields.io/badge/download-nightly_APK-3BE0AE?logo=android&logoColor=white)](https://github.com/seijikohara/femto-car-launcher/releases/tag/nightly) [![Android 13+](https://img.shields.io/badge/Android-13%2B_(API_33)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/13)
+[![CI](https://github.com/seijikohara/femto-car-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/seijikohara/femto-car-launcher/actions/workflows/ci.yml) [![Download fork APK](https://img.shields.io/badge/download-fork_APK-3B82F6?logo=android&logoColor=white)](https://github.com/thawee/femto-car-launcher/releases/latest) [![Android 10+](https://img.shields.io/badge/Android-10%2B_(API_29)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
 
 </div>
 
 Femto Car Launcher replaces the Android home screen with a single fixed dashboard designed for automotive viewing distances and touch accuracy. The dashboard combines a live map, driving data, weather, calendar, and media control on one screen, so you read the essentials at a glance instead of switching between apps.
 
-Femto Car Launcher targets three hardware classes: aftermarket CarPlay / Android Auto AI boxes that inject Android into a factory display, Android head units (aftermarket units installed in the dashboard), and car-mounted phones. On a phone the launcher also runs as a regular app; making it the default home screen stays optional. The minimum supported platform is Android 13, which is Application Programming Interface (API) level 33. No single market is privileged: language, units, and locale-specific behavior adapt per device.
+Femto Car Launcher targets three hardware classes: aftermarket CarPlay / Android Auto AI boxes that inject Android into a factory display, Android head units (aftermarket units installed in the dashboard), and car-mounted phones. On a phone the launcher also runs as a regular app; making it the default home screen stays optional. This fork supports Android 10 (API 29) and later. The OpenStreetMap backend requires WebGL 2. No single market is privileged: language, units, and locale-specific behavior adapt per device.
 
 <div align="center">
 
@@ -47,16 +47,11 @@ The [project site](https://seijikohara.github.io/femto-car-launcher/) is where t
 
 ## Installation
 
-Femto Car Launcher publishes two channels as release-signed Android packages (APKs), both built from this repository by continuous integration:
-
-- **Stable**: a dated release that changes only when the maintainer promotes a build. Download `femto-car-launcher-v<version>.apk` from the [latest release](https://github.com/seijikohara/femto-car-launcher/releases/latest).
-- **Nightly**: a rolling build that changes often and may break. Download `femto-car-launcher-nightly.apk` from the [`nightly`](https://github.com/seijikohara/femto-car-launcher/releases/tag/nightly) prerelease.
-
-The two channels install side by side. Install either APK by sideloading on the device, or from a computer with Android Debug Bridge: `adb install -r <file>.apk`. Play Store publication is not planned at present; sideloading is the supported installation path. Android 13 or later is required. The app checks for updates itself; the [install guide](https://seijikohara.github.io/femto-car-launcher/install/) describes the rest.
+Download the signed `femto-car-launcher.apk` from the [fork's latest release](https://github.com/thawee/femto-car-launcher/releases/latest). Open the APK on the device or install it from a computer using `adb install -r femto-car-launcher.apk`. The app checks the fork's releases for updates.
 
 ## Building from source
 
-The build needs a Java Development Kit (JDK) 25, the Android software development kit (SDK), and an Android 13+ device or emulator. The Gradle build provisions Node.js and pnpm on demand for the bundled map page.
+The build needs a Java Development Kit (JDK) 25, the Android software development kit (SDK), and an Android 10+ device or emulator. The Gradle build provisions Node.js and pnpm on demand for the bundled map page.
 
 ```bash
 ./gradlew assembleStableDebug   # debug APK at app/build/outputs/apk/stable/debug/

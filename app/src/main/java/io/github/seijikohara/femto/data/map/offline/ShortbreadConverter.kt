@@ -2,6 +2,8 @@ package io.github.seijikohara.femto.data.map.offline
 
 import android.util.Log
 import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
 private const val TAG = "ShortbreadConverter"
@@ -28,7 +30,7 @@ internal object ShortbreadConverter {
         runCatching {
             if (tile.size >= 2 && tile[0] == GZIP_MAGIC_FIRST && tile[1] == GZIP_MAGIC_SECOND) {
                 inflateSizedOrNull(tile)
-                    ?: GZIPInputStream(ByteArrayInputStream(tile)).use { it.readNBytes(MAX_RAW_TILE_BYTES + 1) }
+                    ?: GZIPInputStream(ByteArrayInputStream(tile)).use { readBoundedTile(it) }
             } else {
                 tile
             }
@@ -50,7 +52,19 @@ internal object ShortbreadConverter {
         if (hint < 1 || hint > MAX_RAW_TILE_BYTES || hint > tile.size * DEFLATE_MAX_RATIO) return null
         val out = ByteArray(hint.toInt())
         return GZIPInputStream(ByteArrayInputStream(tile), INFLATE_BUFFER_BYTES).use { stream ->
-            out.takeIf { stream.readNBytes(it, 0, it.size) == it.size && stream.read() == -1 }
+            out.takeIf { stream.readUpTo(it) == it.size && stream.read() == -1 }
+        }
+    }
+
+    private fun readBoundedTile(stream: InputStream): ByteArray? {
+        val output = ByteArrayOutputStream()
+        val buffer = ByteArray(INFLATE_BUFFER_BYTES)
+        while (true) {
+            val remaining = MAX_RAW_TILE_BYTES - output.size()
+            val read = stream.readUpTo(buffer, minOf(buffer.size, remaining + 1))
+            if (read > remaining) return null
+            output.write(buffer, 0, read)
+            if (read < buffer.size) return output.toByteArray()
         }
     }
 

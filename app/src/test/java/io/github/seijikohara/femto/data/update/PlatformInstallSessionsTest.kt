@@ -30,12 +30,12 @@ class PlatformInstallSessionsTest {
     private val sessions = PlatformInstallSessions(app)
 
     @Test
-    fun `a session carries the package name and the package source it was opened with`() {
+    fun `a session carries the package name and the OTHER package source`() {
         val sessionId = sessions.create(PARAMS)
 
         val info = checkNotNull(app.packageManager.packageInstaller.getSessionInfo(sessionId))
         assertEquals(PARAMS.appPackageName, info.appPackageName)
-        assertEquals(PARAMS.packageSource, info.packageSource)
+        assertEquals(PackageInstaller.PACKAGE_SOURCE_OTHER, info.packageSource)
     }
 
     @Test
@@ -82,7 +82,6 @@ class PlatformInstallSessionsTest {
                 mode = PackageInstaller.SessionParams.MODE_FULL_INSTALL,
                 appPackageName = "io.example.app",
                 sizeBytes = FakeApkBody.size.toLong(),
-                packageSource = PackageInstaller.PACKAGE_SOURCE_OTHER,
             )
     }
 }

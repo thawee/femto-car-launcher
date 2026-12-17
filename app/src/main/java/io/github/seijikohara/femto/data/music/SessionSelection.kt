@@ -4,12 +4,25 @@ import android.media.session.MediaController
 import android.media.session.PlaybackState
 
 /**
- * Return `true` when the state is PLAYING or PAUSED. A paused session is
+ * Return `true` when the state is active or PAUSED. A paused session is
  * still resumable and must stay on the card, so the plain [PlaybackState.isActive]
  * check (which excludes STATE_PAUSED) is not enough here.
  */
 internal fun PlaybackState?.isPlayingOrPaused(): Boolean =
-    this != null && (isActive() || state == PlaybackState.STATE_PAUSED)
+    when (this?.state) {
+        PlaybackState.STATE_BUFFERING,
+        PlaybackState.STATE_CONNECTING,
+        PlaybackState.STATE_FAST_FORWARDING,
+        PlaybackState.STATE_PAUSED,
+        PlaybackState.STATE_PLAYING,
+        PlaybackState.STATE_REWINDING,
+        PlaybackState.STATE_SKIPPING_TO_NEXT,
+        PlaybackState.STATE_SKIPPING_TO_PREVIOUS,
+        PlaybackState.STATE_SKIPPING_TO_QUEUE_ITEM,
+        -> true
+
+        else -> false
+    }
 
 /**
  * Return `true` when the state is PLAYING. The other half of the pair the card

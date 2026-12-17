@@ -2,6 +2,7 @@ package io.github.seijikohara.femto
 
 import android.Manifest
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
@@ -94,11 +95,13 @@ internal class BackgroundRangingController(
     // return; turning the setting off, or an ask that never reached the user,
     // re-arms it. A cold start may ask once more while the grant is still missing;
     // after a second denial Android itself answers without the dialog.
-    // POST_NOTIFICATIONS is a runtime grant at the minSdk-33 floor, so no
-    // SDK_INT guard is needed. The latch is claimed last, so an ask that waits
+    // Only Android 13+ needs the runtime grant. The latch is claimed last, so an ask that waits
     // for the dashboard request does not spend it.
     private fun ensurePostNotificationsPermission() {
-        if (!activity.hasPostNotificationsPermission() && !dashboardRequestInFlight() && askLatch.claim()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !activity.hasPostNotificationsPermission() &&
+            !dashboardRequestInFlight() &&
+            askLatch.claim()
+        ) {
             notificationLauncher.launch(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
         }
     }
@@ -141,8 +144,8 @@ internal class NotificationAskLatch {
 }
 
 /**
- * The runtime permissions the dashboard surfaces depend on, which [requestRuntimePermissions] asks for. The minSdk-33
- * floor makes BLUETOOTH_CONNECT and READ_PHONE_STATE unconditional runtime grants.
+ * The runtime permissions the dashboard surfaces depend on, which [requestRuntimePermissions] asks for.
+ * Bluetooth becomes a runtime grant on Android 12.
  */
 internal val DashboardPermissions: List<String> =
     listOf(
@@ -150,14 +153,28 @@ internal val DashboardPermissions: List<String> =
         Manifest.permission.ACCESS_COARSE_LOCATION,
         Manifest.permission.READ_CALENDAR,
         Manifest.permission.READ_PHONE_STATE,
-        Manifest.permission.BLUETOOTH_CONNECT,
-    )
+    ) +
+        if (Build.VERSION.SDK_INT >=
+            Build.VERSION_CODES.S
+        ) {
+            listOf(Manifest.permission.BLUETOOTH_CONNECT)
+        } else {
+            emptyList()
+        }
 
 /**
  * Every runtime permission the launcher asks for: the dashboard's, through its startup request, and the one the trip
  * notification needs, through [BackgroundRangingController]'s own launcher.
  */
-internal val RequestedRuntimePermissions: List<String> = DashboardPermissions + Manifest.permission.POST_NOTIFICATIONS
+internal val RequestedRuntimePermissions: List<String> =
+    DashboardPermissions +
+        if (Build.VERSION.SDK_INT >=
+            Build.VERSION_CODES.TIRAMISU
+        ) {
+            listOf(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            emptyList()
+        }
 
 /**
  * Request the runtime permissions the dashboard surfaces depend on. This is

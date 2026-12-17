@@ -11,10 +11,12 @@ import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.Bundle
 import android.service.media.MediaBrowserService
 import android.util.Log
 import androidx.core.content.getSystemService
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -180,11 +182,14 @@ internal class PlatformResumePort(
     // finds it; the <queries> entry in the manifest makes it visible.
     private fun browserServiceOrNull(packageName: String): ComponentName? =
         runCatching {
-            context.packageManager
-                .queryIntentServices(
-                    Intent(MediaBrowserService.SERVICE_INTERFACE).setPackage(packageName),
-                    PackageManager.ResolveInfoFlags.of(0),
-                ).firstOrNull()
+            val intent = Intent(MediaBrowserService.SERVICE_INTERFACE).setPackage(packageName)
+            (
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    context.packageManager.queryIntentServices(intent, PackageManager.ResolveInfoFlags.of(0))
+                } else {
+                    LegacyAndroidApis.queryServices(context.packageManager, intent, 0)
+                }
+            ).firstOrNull()
                 ?.serviceInfo
                 ?.let { ComponentName(it.packageName, it.name) }
         }.onFailure { Log.w(TAG, "browser service query failed for $packageName: ${it.javaClass.simpleName}") }

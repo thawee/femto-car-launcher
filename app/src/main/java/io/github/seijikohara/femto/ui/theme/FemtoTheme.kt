@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.theme
 
+import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -45,7 +46,7 @@ internal val LocalFemtoDarkTheme =
  * components pick up the Material 3 Expressive defaults.
  *
  * Color: [AccentColor.DYNAMIC] (the default) uses Material You wallpaper-derived
- * color (always available because minSdk = 33); any other [accent] generates the
+ * color on Android 12 and later; any other [accent] generates the
  * Material 3 scheme from a fixed preset seed (2025 color spec). Falls back to a Bold Minimal
  * monochrome scheme inside Compose previews when on the dynamic path. Scheme
  * changes (Light <-> Dark, accent, wallpaper) cross-fade rather than snap.
@@ -85,19 +86,25 @@ fun FemtoTheme(
             // A fixed preset seed generates a full M3 scheme and works without a
             // context (so it also previews), so it takes precedence everywhere.
             // The 2025 spec matches the Expressive color roles the theme now targets.
-            seed != null -> rememberDynamicColorScheme(
-                seedColor = seed,
-                isDark = darkTheme,
-                specVersion = ColorSpec.SpecVersion.SPEC_2025,
-            )
+            seed != null -> {
+                rememberDynamicColorScheme(
+                    seedColor = seed,
+                    isDark = darkTheme,
+                    specVersion = ColorSpec.SpecVersion.SPEC_2025,
+                )
+            }
 
-            inPreview && darkTheme -> DarkFallback
+            !inPreview && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }
 
-            inPreview -> LightFallback
+            darkTheme -> {
+                DarkFallback
+            }
 
-            darkTheme -> dynamicDarkColorScheme(context)
-
-            else -> dynamicLightColorScheme(context)
+            else -> {
+                LightFallback
+            }
         }
     // Scale the whole UI (text, icons, layout) by the user's UI-scale choice through
     // the density: dp and sp both derive from it, so the responsive layout also sees

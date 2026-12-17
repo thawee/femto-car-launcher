@@ -8,6 +8,7 @@
 // dynamically imports the one backend module, which builds the map and
 // replays the buffered pushes. Vite code-splits each backend into its own
 // chunk, so a page only ever fetches the library it renders with.
+import "./legacy-webview";
 import { resolveBackend } from "./backend-name";
 import {
     createReporter,

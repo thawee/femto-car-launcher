@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onStart
 import java.time.Instant
 import java.time.LocalDate
-import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.TextStyle
@@ -318,8 +317,8 @@ internal class CalendarRepository(
                 // derived from the system zone. All-day END is the
                 // next-midnight boundary, not a meaningful clock time, so it
                 // goes the same way.
-                val startTime = if (row.allDay) null else LocalTime.ofInstant(Instant.ofEpochMilli(row.beginMs), zone)
-                val endTime = if (row.allDay) null else LocalTime.ofInstant(Instant.ofEpochMilli(row.endMs), zone)
+                val startTime = if (row.allDay) null else Instant.ofEpochMilli(row.beginMs).atZone(zone).toLocalTime()
+                val endTime = if (row.allDay) null else Instant.ofEpochMilli(row.endMs).atZone(zone).toLocalTime()
                 covered.forEach { date ->
                     byDay.getOrPut(date) { mutableListOf() } +=
                         EventItem(

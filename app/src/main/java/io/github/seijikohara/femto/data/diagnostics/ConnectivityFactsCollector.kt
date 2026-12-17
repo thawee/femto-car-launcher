@@ -9,6 +9,7 @@ import android.net.ConnectivityManager
 import android.net.LinkProperties
 import android.net.NetworkCapabilities
 import android.net.wifi.WifiInfo
+import android.os.Build
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -179,7 +180,8 @@ internal class ConnectivityFactsCollector(
     // Inline, not hasBluetoothConnectPermission(): Lint's MissingPermission only
     // sees a checkSelfPermission in the same function.
     private fun bluetoothFact(): DiagnosticFact {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) !=
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) !=
             PackageManager.PERMISSION_GRANTED
         ) {
             return DiagnosticFact("Bluetooth", FactValue.Text("BLUETOOTH_CONNECT denied"))

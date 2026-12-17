@@ -2,7 +2,9 @@ package io.github.seijikohara.femto.data.geocoding
 
 import android.location.Address
 import android.location.Geocoder
+import android.os.Build
 import android.util.Log
+import androidx.annotation.RequiresApi
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
@@ -22,6 +24,7 @@ internal sealed interface GeocodeAnswer {
  * [PlatformPlaceLocator] bridge it here. An error is logged under [tag] as "[label] error: <message>"; a throw
  * from [start] propagates to the caller, whose catch decides the fallback.
  */
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal suspend fun awaitGeocode(
     tag: String,
     label: String,

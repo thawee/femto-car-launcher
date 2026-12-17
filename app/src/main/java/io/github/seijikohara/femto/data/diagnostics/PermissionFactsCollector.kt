@@ -55,11 +55,7 @@ internal class PermissionFactsCollector(
     suspend fun permissionFacts(): SectionPayload.PermissionTable =
         withContext(Dispatchers.IO) {
             val packageManager = context.packageManager
-            val packageInfo =
-                packageManager.getPackageInfo(
-                    context.packageName,
-                    PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()),
-                )
+            val packageInfo = packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
             val requested = packageInfo.requestedPermissions
             val dangerous = requested.orEmpty().filter { it.isDangerousPermission(packageManager) }.toSet()
 
@@ -105,7 +101,7 @@ internal class PermissionFactsCollector(
             context.packageManager
                 .resolveActivity(
                     Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
-                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
+                    PackageManager.MATCH_DEFAULT_ONLY,
                 )?.activityInfo
                 ?.packageName
         val heldLabel = if (held) "held" else "not held"

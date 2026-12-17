@@ -3,7 +3,9 @@ package io.github.seijikohara.femto.data.geocoding
 import android.content.Context
 import android.location.Address
 import android.location.Geocoder
+import android.os.Build
 import android.util.Log
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.common.runCatchingUnlessCancelled
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -46,8 +48,12 @@ internal class PlatformReverseGeocoder(
             // construction) governs the returned address language.
             val geocoder = Geocoder(appContext, localeProvider())
             runCatchingUnlessCancelled(onFailure = { Log.w(TAG, "reverse geocode failed", it) }) {
-                // The minSdk-33 async listener variant; the legacy blocking
-                // overload is deprecated on API 33+.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                    return@runCatchingUnlessCancelled LegacyAndroidApis
+                        .reverse(geocoder, latitude, longitude)
+                        ?.firstOrNull()
+                        ?.toShortAddressOrNull()
+                }
                 when (
                     val answer =
                         awaitGeocode(TAG, "reverse geocode") { listener ->

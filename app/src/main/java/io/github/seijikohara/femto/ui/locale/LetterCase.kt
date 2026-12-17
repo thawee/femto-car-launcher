@@ -3,12 +3,15 @@ package io.github.seijikohara.femto.ui.locale
 import android.app.LocaleConfig
 import android.content.Context
 import android.icu.util.ULocale
+import android.os.Build
 import android.os.LocaleList
 import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import io.github.seijikohara.femto.R
+import org.xmlpull.v1.XmlPullParser
 import java.util.Locale
 
 /**
@@ -81,6 +84,9 @@ private object ShippedLanguages {
     }
 
     private fun readLanguages(context: Context): List<Locale>? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            return readGeneratedLanguages(context)
+        }
         val config = LocaleConfig(context)
         val locales = config.supportedLocales
         return if (config.status == LocaleConfig.STATUS_SUCCESS && locales != null) {
@@ -93,6 +99,18 @@ private object ShippedLanguages {
             null
         }
     }
+
+    private fun readGeneratedLanguages(context: Context): List<Locale> =
+        buildList {
+            context.resources.getXml(R.xml._generated_res_locale_config).use { parser ->
+                while (parser.next() != XmlPullParser.END_DOCUMENT) {
+                    if (parser.eventType == XmlPullParser.START_TAG && parser.name == "locale") {
+                        parser.getAttributeValue(ANDROID_XML_NAMESPACE, "name")?.let { add(Locale.forLanguageTag(it)) }
+                    }
+                }
+            }
+        }
 }
 
+private const val ANDROID_XML_NAMESPACE = "http://schemas.android.com/apk/res/android"
 private const val TAG = "LetterCase"

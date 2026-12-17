@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.data.apps.DrawerIconSize
 import io.github.seijikohara.femto.data.apps.DrawerLayout
 import io.github.seijikohara.femto.data.music.QueueEntry
@@ -76,7 +77,7 @@ internal class PseudolocaleTextTest(
         rule.setContent { RobolectricHaze { FemtoTheme { surface.Content() } } }
         rule.mainClock.advanceTimeBy(TRANSITION_BOUND_MS)
         val drawn = rule.drawnTexts()
-        val words = UnlocalizedWords(surface.fixtureData)
+        val words = UnlocalizedWords(listOf(surface.fixtureData, BuildConfig.VERSION_NAME))
         val leaks = drawn.associateWith(words::of).filterValues { it.isNotEmpty() }
         if (surface.settles) rule.endIdle()
         check(drawn.any(String::hasPseudolocalizedRun)) { "The $surface drew no $PSEUDOLOCALE text" }

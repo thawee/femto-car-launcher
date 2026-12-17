@@ -4,8 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
 import android.speech.tts.TextToSpeech
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.common.runCatchingExceptionsUnlessCancelled
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -154,15 +156,24 @@ internal class PlatformSpeechEnginePort(
 
     // The same query the platform lists engines with, so this list is the one TextToSpeech would connect to.
     private fun services(): List<SpeechService> =
-        context.packageManager
-            .queryIntentServices(
-                Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE),
-                PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
-            ).map { resolved ->
-                SpeechService(
-                    packageName = resolved.serviceInfo.packageName,
-                    isSystem = resolved.serviceInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0,
-                    priority = resolved.priority,
+        (
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.packageManager.queryIntentServices(
+                    Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE),
+                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
+                )
+            } else {
+                LegacyAndroidApis.queryServices(
+                    context.packageManager,
+                    Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE),
+                    PackageManager.MATCH_DEFAULT_ONLY,
                 )
             }
+        ).map { resolved ->
+            SpeechService(
+                packageName = resolved.serviceInfo.packageName,
+                isSystem = resolved.serviceInfo.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0,
+                priority = resolved.priority,
+            )
+        }
 }

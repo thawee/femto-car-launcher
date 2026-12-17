@@ -5,6 +5,7 @@ import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
@@ -12,6 +13,7 @@ import androidx.core.net.toUri
 import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.MAIN_ACTIVITY_TAG
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.common.survivingActivityStart
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.destinationIntent
@@ -41,8 +43,12 @@ internal class ExternalIntents(
      */
     fun launchSystemAssistant(): Boolean =
         assistantIntent(AssistantOption.ASSISTANT).let { intent ->
-            activity.packageManager.resolveActivity(intent, PackageManager.ResolveInfoFlags.of(0)) != null &&
-                tryStart(intent)
+            val resolved = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                activity.packageManager.resolveActivity(intent, PackageManager.ResolveInfoFlags.of(0))
+            } else {
+                LegacyAndroidApis.resolveActivity(activity.packageManager, intent, 0)
+            }
+            resolved != null && tryStart(intent)
         }
 
     // Fire the intent matching the user's elected assistant option. No package is

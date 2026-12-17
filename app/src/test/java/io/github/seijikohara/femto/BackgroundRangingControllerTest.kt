@@ -18,7 +18,9 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.android.controller.ActivityController
+import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 
 /**
@@ -144,6 +146,18 @@ class BackgroundRangingControllerTest {
         refresh()
 
         assertNull(shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStoppedService)
+    }
+
+    @Test
+    @Config(sdk = [29])
+    fun `Android 10 tracks without requesting newer runtime permissions`() {
+        grantLocation()
+        val activity = startActivity()
+        returnToForeground(activity)
+
+        assertEquals(emptyList(), launcher.requests)
+        assertFalse(Manifest.permission.BLUETOOTH_CONNECT in DashboardPermissions)
+        assertFalse(Manifest.permission.POST_NOTIFICATIONS in RequestedRuntimePermissions)
     }
 
     private fun startActivity(): ActivityController<ComponentActivity> =

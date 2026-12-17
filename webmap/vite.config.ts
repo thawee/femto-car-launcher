@@ -9,14 +9,20 @@ export default defineConfig({
     // https://appassets.androidplatform.net/assets/web/index.html, so absolute
     // "/assets/..." URLs would escape the web/ asset subtree.
     base: "./",
+    worker: {
+        plugins: () => [
+            {
+                name: "maplibre-worker-entry",
+                // This module starts the worker on import. MapLibre's package
+                // marks its distributed JS as side-effect-free.
+                transform: (_source, id) =>
+                    id.endsWith("/maplibre-gl-worker.mjs") ? { moduleSideEffects: true } : null,
+            },
+        ],
+    },
     build: {
-        // The lowest WebView an Android 13 device ships with: AOSP's prebuilt
-        // for the initial Android 13 release is Chromium 101 (later 13 point
-        // releases carry 109), and aftermarket AI boxes build their firmware
-        // from that AOSP branch with the AOSP WebView package, which the Play
-        // Store does not update — so never emit newer syntax. Mirrored by
-        // WEBMAP_CHROMIUM_FLOOR in the diagnostics (WebViewFactsCollector.kt).
-        target: "chrome101",
+        // The stock Android 10 AOSP WebView uses Chromium 74.
+        target: "chrome74",
         // dist/web/ mirrors the assets/web/ layout the Kotlin host expects; the
         // whole dist/ directory is wired into the Android assets source set.
         outDir: "dist/web",

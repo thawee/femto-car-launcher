@@ -3,6 +3,7 @@ package io.github.seijikohara.femto.data.common
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import androidx.core.content.ContextCompat
 
 /**
@@ -35,16 +36,26 @@ internal fun Context.hasReadPhoneStatePermission(): Boolean = isGranted(Manifest
 internal fun Context.hasRecordAudioPermission(): Boolean = isGranted(Manifest.permission.RECORD_AUDIO)
 
 /**
- * `BLUETOOTH_CONNECT` is a runtime grant on Android 12+ (API 31); the app's
- * minSdk is 33, so it is always a runtime grant and never auto-granted.
+ * Android 12 and later require the runtime grant. Older versions use the
+ * normal BLUETOOTH permission granted when the APK is installed.
  */
-internal fun Context.hasBluetoothConnectPermission(): Boolean = isGranted(Manifest.permission.BLUETOOTH_CONNECT)
+internal fun Context.hasBluetoothConnectPermission(): Boolean =
+    isGranted(
+        if (Build.VERSION.SDK_INT >=
+            Build.VERSION_CODES.S
+        ) {
+            Manifest.permission.BLUETOOTH_CONNECT
+        } else {
+            Manifest.permission.BLUETOOTH
+        },
+    )
 
 /**
- * `POST_NOTIFICATIONS` is a runtime grant at the minSdk-33 floor; without it
+ * `POST_NOTIFICATIONS` is a runtime grant on Android 13 and later; without it
  * the platform drops the trip and update notifications.
  */
-internal fun Context.hasPostNotificationsPermission(): Boolean = isGranted(Manifest.permission.POST_NOTIFICATIONS)
+internal fun Context.hasPostNotificationsPermission(): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || isGranted(Manifest.permission.POST_NOTIFICATIONS)
 
 /**
  * Return whether [permission] is granted. Every `has…Permission()` helper,

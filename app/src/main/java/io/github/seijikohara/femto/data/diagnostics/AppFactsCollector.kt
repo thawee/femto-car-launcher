@@ -3,8 +3,11 @@ package io.github.seijikohara.femto.data.diagnostics
 import android.app.ActivityManager
 import android.app.ApplicationExitInfo
 import android.content.Context
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
 import io.github.seijikohara.femto.BuildConfig
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.update.UpdateChannel
 import io.github.seijikohara.femto.data.update.UpdatePreferences
 import io.github.seijikohara.femto.data.update.UpdateRepository
@@ -32,6 +35,7 @@ internal fun formatEpochMillis(epochMillis: Long): String =
 
 // The reasons that indicate the process actually misbehaved, as opposed to a
 // normal lifecycle exit (user swipe-away, OS package churn, and the like).
+@RequiresApi(Build.VERSION_CODES.R)
 private val UNHEALTHY_EXIT_REASONS =
     setOf(
         ApplicationExitInfo.REASON_CRASH,
@@ -145,8 +149,7 @@ internal class AppFactsCollector(
                         DiagnosticFact(
                             "Installer",
                             FactValue.Text(
-                                packageManager.getInstallSourceInfo(context.packageName).installingPackageName
-                                    ?: "sideload/unknown",
+                                installerPackageName() ?: "sideload/unknown",
                             ),
                         ),
                     )
@@ -161,8 +164,20 @@ internal class AppFactsCollector(
             )
         }
 
+    private fun installerPackageName(): String? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
+        } else {
+            LegacyAndroidApis.installerPackageName(context.packageManager, context.packageName)
+        }
+
     suspend fun crashHistory(): SectionPayload.Facts =
         withContext(Dispatchers.IO) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+                return@withContext SectionPayload.Facts(
+                    listOf(DiagnosticFact("Exit history", FactValue.Text("requires Android 11"))),
+                )
+            }
             val exitInfos =
                 context
                     .getSystemService<ActivityManager>()

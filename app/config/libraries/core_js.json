@@ -1,0 +1,12 @@
+{
+  "uniqueId": "npm:core-js",
+  "name": "core-js",
+  "description": "JavaScript compatibility for the map on older Android WebViews.",
+  "website": "https://core-js.io/",
+  "scm": {
+    "url": "https://github.com/zloirock/core-js"
+  },
+  "licenses": [
+    "core_js_mit"
+  ]
+}

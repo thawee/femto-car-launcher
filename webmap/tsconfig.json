@@ -1,8 +1,6 @@
 {
   "compilerOptions": {
-    // ES2022 is within Chromium 101, the floor build.target enforces
-    // (vite.config.ts); that target, not this one, decides the shipped syntax.
-    // This target only governs type-checking.
+    // Vite lowers output syntax to the Android 10 WebView target.
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",

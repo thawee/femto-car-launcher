@@ -128,10 +128,8 @@ spotless {
 android {
     namespace = "io.github.seijikohara.femto"
     // The compile target is the floor the Compose libraries the BOM resolves
-    // declare; a lower one fails the AAR metadata check. minSdk stays 33
-    // (Android 13). targetSdk stays 36: the app is distributed outside the
-    // stores, so no store deadline forces 37, and raising it needs a device
-    // pass against the API 37 behavior changes.
+    // declare. targetSdk stays 36 because raising it needs a device pass
+    // against the API 37 behavior changes.
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
@@ -143,7 +141,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.seijikohara.femto"
-        minSdk = 33
+        minSdk = 29
         targetSdk = 36
         // CI injects versionCode/versionName: .github/actions/app-version
         // computes the date version for both channels, and the nightly and
@@ -184,8 +182,7 @@ android {
 
         externalNativeBuild {
             cmake {
-                // Vulkan 1.1 baseline (guaranteed on every API 33 device that has
-                // a Vulkan driver); the loader lives in the platform.
+                // The native renderer requires Vulkan 1.1. The 2D renderer covers other devices.
                 arguments += "-DANDROID_STL=c++_static"
             }
         }

@@ -2,6 +2,7 @@ package io.github.seijikohara.femto.ui.home
 
 import android.content.Intent
 import android.location.Location
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.lifecycle.ViewModel
@@ -379,10 +380,9 @@ internal class HomeViewModel(
             }
 
             HomeAction.OpenWeather -> {
-                // CATEGORY_APP_WEATHER ships exactly at the minSdk (API 33).
-                // Devices without a weather app declaring the category no-op
-                // gracefully via the host's ExternalIntents#tryStart.
-                mutableEvents.tryEmit(HomeEvent.LaunchAppCategory(Intent.CATEGORY_APP_WEATHER))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    mutableEvents.tryEmit(HomeEvent.LaunchAppCategory(Intent.CATEGORY_APP_WEATHER))
+                }
             }
 
             is HomeAction.AdjustMapZoom -> {

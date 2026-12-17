@@ -1,6 +1,6 @@
 # Femto Car Launcher
 
-Android home launcher for in-car displays across three device classes — aftermarket CarPlay / Android Auto AI boxes, built-in Android head units, and car-mounted smartphones. MVP targets Android 13 (API 33).
+Android home launcher for in-car displays across three device classes — aftermarket CarPlay / Android Auto AI boxes, built-in Android head units, and car-mounted smartphones. This port supports Android 10 (API 29) and later.
 
 It is a regular Play-Store Android app installed on those devices — **not** an OEM-embedded (Android Automotive) system app, and **not** an Android Auto / CarPlay projection app (the "built-in Android head units" are aftermarket Android units, not the car's factory system). In-car visibility and operability are the design priority, but a **safe default the user can override** (e.g. the UI-scale setting), not a hard mandate — see #automotive-overrides.
 
@@ -12,8 +12,8 @@ The launcher is designed for **multi-region distribution**. No single market is 
 ## Tech stack <a id="tech-stack"></a>
 
 - Kotlin (auto-applied by AGP, the Android Gradle Plugin), Jetpack Compose (via the BOM, Bill of Materials), Material 3; JDK 25 toolchain, Java 11 source/target. Versions: `gradle/libs.versions.toml` + `gradle/wrapper/gradle-wrapper.properties` (the JDK toolchain version itself is pinned in `gradle/gradle-daemon-jvm.properties`).
-- `minSdk = 33`, `targetSdk = 36` with `compileSdk { release(37) { minorApiLevel = 1 } }` (compile against API 37.1 as the Compose libraries the BOM resolves require; the supported-device floor stays Android 13 / API 33).
-- Web map page (`webmap/`): TypeScript (native TS 7 compiler) + Vite+ (the `vp` CLI: build / test / oxlint / oxfmt) + `maplibre-gl`, managed with pnpm (pinned via `packageManager`). The Vite `build.target` is `chrome101` — the AOSP WebView the initial Android 13 release shipped (later 13 point releases carry 109, and a head unit in the field runs 101); aftermarket AI boxes build on that branch with the AOSP `com.android.webview` package, which the Play Store does not update, so never raise it without revisiting that floor (phone WebViews stay current, but the strictest device class governs). Rules: `.claude/rules/webmap.md`.
+- `minSdk = 29`, `targetSdk = 36` with `compileSdk { release(37) { minorApiLevel = 1 } }` (compile against API 37.1 as required by the Compose libraries).
+- Web map page (`webmap/`): TypeScript (native TS 7 compiler) + Vite+ (the `vp` CLI: build / test / oxlint / oxfmt) + `maplibre-gl`, managed with pnpm (pinned via `packageManager`). Vite targets `chrome74`, the stock Android 10 AOSP WebView. Runtime polyfills cover newer JavaScript APIs, and the OpenStreetMap backend requires WebGL 2. Rules: `.claude/rules/webmap.md`.
 - Project website (`docs/`): Astro 7 + MDX, Tailwind CSS v4 + shadcn/ui (Base UI) with two React islands (site header, screenshot catalog), Open Sans self-hosted via the Astro Fonts API; published to GitHub Pages by `.github/workflows/docs.yml`; pnpm-managed like the web map. Rules: `.claude/rules/docs.md`.
 
 ## Source layout

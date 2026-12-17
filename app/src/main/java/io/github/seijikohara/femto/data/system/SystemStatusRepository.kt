@@ -10,7 +10,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.location.GnssStatus
 import android.location.Location
 import android.location.LocationManager
 import android.net.ConnectivityManager
@@ -18,14 +17,17 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.os.BatteryManager
+import android.os.Build
 import android.telephony.SignalStrength
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import androidx.core.location.GnssStatusCompat
+import androidx.core.location.LocationManagerCompat
 import io.github.seijikohara.femto.data.common.broadcastFlow
-import io.github.seijikohara.femto.data.common.hasReadPhoneStatePermission
 import io.github.seijikohara.femto.data.location.LocationRepository
 import io.github.seijikohara.femto.data.location.TripRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -274,7 +276,7 @@ internal class SystemStatusRepository(
 
     private fun hasTelephony(): Boolean = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY)
 
-    // NetworkCapabilities.getSignalStrength() (API 30) returns the Wi-Fi RSSI in
+    // NetworkCapabilities.getSignalStrength() returns the Wi-Fi RSSI in
     // dBm reactively via onCapabilitiesChanged, so no RSSI_CHANGED_ACTION poll is
     // needed. The level map is computed locally over the same -100..-55 dBm
     // window the platform's legacy calculateSignalLevel(rssi, numLevels) used:
@@ -310,9 +312,8 @@ internal class SystemStatusRepository(
     /**
      * Graduated cellular signal strength (0..4), or null when the device has no
      * telephony feature, the `READ_PHONE_STATE` grant is withheld, or no reading
-     * has arrived. Uses [TelephonyCallback.SignalStrengthsListener] unconditionally
-     * (minSdk 33), reading [SignalStrength.getLevel] reactively on a background
-     * executor.
+     * has arrived. Android 12 and later report changes through
+     * [TelephonyCallback.SignalStrengthsListener].
      *
      * Re-registers on a late `READ_PHONE_STATE` grant
      * ([SystemPermissionSignals.rerunOnGrant]); without it the level would stay
@@ -323,16 +324,20 @@ internal class SystemStatusRepository(
      * suppressed.
      */
     private fun cellularLevelFlow(): Flow<Int?> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return flowOf(null)
         val tm = telephonyManager
         if (tm == null || !hasTelephony()) return flowOf(null)
         return SystemPermissionSignals.rerunOnGrant { telephonySignalFlow(tm) }
     }
 
+    @RequiresApi(Build.VERSION_CODES.S)
     private fun telephonySignalFlow(tm: TelephonyManager): Flow<Int?> =
         callbackFlow {
             // Without READ_PHONE_STATE the listener cannot be registered, so emit
             // null and stay idle until a later permission grant re-runs this flow.
-            if (!context.hasReadPhoneStatePermission()) {
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
                 trySend(null)
                 awaitClose { }
                 return@callbackFlow
@@ -403,8 +408,8 @@ internal class SystemStatusRepository(
         }
         return callbackFlow {
             trySend(0)
-            val callback = object : GnssStatus.Callback() {
-                override fun onSatelliteStatusChanged(status: GnssStatus) {
+            val callback = object : GnssStatusCompat.Callback() {
+                override fun onSatelliteStatusChanged(status: GnssStatusCompat) {
                     var usedInFix = 0
                     for (i in 0 until status.satelliteCount) {
                         if (status.usedInFix(i)) usedInFix++
@@ -415,10 +420,10 @@ internal class SystemStatusRepository(
             // Registration refusal is reported via the Boolean, not an exception,
             // so no upstream catch ever sees it — the dock would read "searching"
             // forever despite a working fix. Some head-unit GNSS HALs do refuse.
-            if (!lm.registerGnssStatusCallback(context.mainExecutor, callback)) {
+            if (!LocationManagerCompat.registerGnssStatusCallback(lm, context.mainExecutor, callback)) {
                 Log.w(TAG, "GnssStatus callback registration refused; satellite count stays 0")
             }
-            awaitClose { lm.unregisterGnssStatusCallback(callback) }
+            awaitClose { LocationManagerCompat.unregisterGnssStatusCallback(lm, callback) }
         }
     }
 
@@ -456,7 +461,8 @@ internal class SystemStatusRepository(
         // not hasBluetoothConnectPermission(), because Lint's MissingPermission only
         // sees a checkSelfPermission in the same function.
         val connected =
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) !=
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.BLUETOOTH_CONNECT) !=
                 PackageManager.PERMISSION_GRANTED
             ) {
                 true

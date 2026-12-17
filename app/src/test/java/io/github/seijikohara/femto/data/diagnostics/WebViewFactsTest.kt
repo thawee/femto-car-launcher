@@ -8,16 +8,16 @@ class WebViewFactsTest {
     fun `webViewFactsFrom flags a chromium major below the webmap floor as a warning`() {
         val facts =
             webViewFactsFrom(
-                packageLabel = "com.android.webview 100.0.4896.127",
-                versionName = "100.0.4896.127",
+                packageLabel = "com.android.webview 73.0.3683.90",
+                versionName = "73.0.3683.90",
                 userAgent = "Mozilla/5.0",
             )
 
         assertEquals(
             listOf(
-                DiagnosticFact("Package", FactValue.Text("com.android.webview 100.0.4896.127")),
+                DiagnosticFact("Package", FactValue.Text("com.android.webview 73.0.3683.90")),
                 DiagnosticFact("User agent", FactValue.Text("Mozilla/5.0")),
-                DiagnosticFact("Chromium major", FactValue.Status("100 (webmap floor 101)", FactHealth.WARNING)),
+                DiagnosticFact("Chromium major", FactValue.Status("73 (webmap floor 74)", FactHealth.WARNING)),
             ),
             facts,
         )
@@ -27,13 +27,13 @@ class WebViewFactsTest {
     fun `webViewFactsFrom clears a chromium major at or above the webmap floor`() {
         val facts =
             webViewFactsFrom(
-                packageLabel = "com.google.android.webview 122.0.6261.64",
-                versionName = "122.0.6261.64",
+                packageLabel = "com.android.webview 74.0.3729.185",
+                versionName = "74.0.3729.185",
                 userAgent = "Mozilla/5.0",
             )
 
         assertEquals(
-            DiagnosticFact("Chromium major", FactValue.Status("122 (webmap floor 101)", FactHealth.OK)),
+            DiagnosticFact("Chromium major", FactValue.Status("74 (webmap floor 74)", FactHealth.OK)),
             facts.last(),
         )
     }

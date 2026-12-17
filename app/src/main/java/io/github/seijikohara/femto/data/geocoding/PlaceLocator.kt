@@ -3,7 +3,9 @@ package io.github.seijikohara.femto.data.geocoding
 import android.content.Context
 import android.location.Address
 import android.location.Geocoder
+import android.os.Build
 import android.util.Log
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.common.runCatchingUnlessCancelled
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -54,11 +56,17 @@ internal class PlatformPlaceLocator(
         } else {
             withContext(ioDispatcher) {
                 runCatchingUnlessCancelled(onFailure = { error -> Log.w(TAG, "geocode failed", error) }) {
-                    // The minSdk-33 listener form; the blocking overload is deprecated from API 33.
+                    val geocoder = Geocoder(appContext, localeProvider())
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                        return@runCatchingUnlessCancelled LegacyAndroidApis
+                            .locate(geocoder, text)
+                            ?.firstOrNull()
+                            ?.toLookup() ?: PlaceLookup.NotFound
+                    }
                     when (
                         val answer =
                             awaitGeocode(TAG, "geocode") { listener ->
-                                Geocoder(appContext, localeProvider()).getFromLocationName(text, 1, listener)
+                                geocoder.getFromLocationName(text, 1, listener)
                             }
                     ) {
                         is GeocodeAnswer.Addresses -> answer.list.firstOrNull()?.toLookup() ?: PlaceLookup.NotFound

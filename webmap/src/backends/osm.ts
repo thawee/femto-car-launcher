@@ -16,7 +16,6 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // call the build still succeeds and the page still loads — but the worker URL
 // points at a file Vite never emits, so no tile is ever parsed and the map
 // stays blank. Neither tsc nor the lint/test pass can catch it.
-import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { PageReporter, PendingBridgeCalls } from "../bridge";
 import { errorMessage, replayPendingCalls, webglRenderer, webglSupport } from "../bridge";
 import { chevronHandles } from "../chevron";
@@ -31,10 +30,13 @@ import {
     rewriteHost,
     UPSTREAM_TILE_HOST,
 } from "../style";
+import { installLegacyGlyphMetrics } from "./legacy-glyph-metrics";
 import { installLongPress } from "./osm-long-press";
 import { installRoutes } from "./osm-routes";
 import { createStyleFade } from "./osm-style-fade";
+import maplibreWorkerUrl from "./osm-worker?worker&url";
 
+installLegacyGlyphMetrics();
 setWorkerUrl(maplibreWorkerUrl);
 
 // The OSM getters on the femtoBridge (see bridge.ts): the host-supplied

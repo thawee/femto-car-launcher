@@ -7,7 +7,7 @@
 #   - META-INF/version-control-info.textproto, where AGP records the commit
 #     the APK was built from, so it differs on every push by design;
 #   - JAR signature files, since the comparison build is unsigned. CI signs
-#     with the v2+ APK signature schemes only (minSdk 33), whose signature is
+#     with the v2+ APK signature schemes only (minSdk 29), whose signature is
 #     not a zip entry, so these match nothing today; ignoring them keeps a
 #     future v1 signer from turning every build into a change.
 # The version itself is not ignored but reproduced: versionCode and

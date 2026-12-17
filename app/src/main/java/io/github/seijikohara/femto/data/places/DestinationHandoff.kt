@@ -4,8 +4,10 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.util.Log
 import androidx.core.net.toUri
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 
 private const val TAG = "DestinationHandoff"
 
@@ -125,18 +127,29 @@ private class PackageManagerGeoLookup(
     private val packageManager: PackageManager,
     private val intent: Intent,
 ) : GeoHandlerLookup {
-    private val defaultOnly = PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong())
-
     override fun handlers(): List<AppActivity> =
-        packageManager
-            .queryIntentActivities(intent, defaultOnly)
-            .map { AppActivity(it.activityInfo.packageName, it.activityInfo.name) }
+        (
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageManager.queryIntentActivities(
+                    intent,
+                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
+                )
+            } else {
+                LegacyAndroidApis.queryActivities(packageManager, intent, PackageManager.MATCH_DEFAULT_ONLY)
+            }
+        ).map { AppActivity(it.activityInfo.packageName, it.activityInfo.name) }
 
     override fun resolvedOrNull(): AppActivity? =
-        packageManager
-            .resolveActivity(intent, defaultOnly)
-            ?.activityInfo
-            ?.let { AppActivity(it.packageName, it.name) }
+        (
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                packageManager.resolveActivity(
+                    intent,
+                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
+                )
+            } else {
+                LegacyAndroidApis.resolveActivity(packageManager, intent, PackageManager.MATCH_DEFAULT_ONLY)
+            }
+        )?.activityInfo?.let { AppActivity(it.packageName, it.name) }
 }
 
 private fun AppActivity.toComponentName(): ComponentName = ComponentName(packageName, className)

@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.media.MediaMetadata
 import android.media.session.PlaybackState
+import android.os.Build
+import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -96,7 +98,11 @@ internal class PackageManagerMediaApps(
         runCatching {
             context.packageManager.run {
                 getApplicationLabel(
-                    getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(0)),
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(0))
+                    } else {
+                        LegacyAndroidApis.applicationInfo(this, packageName)
+                    },
                 ).toString()
             }
         }.getOrNull()

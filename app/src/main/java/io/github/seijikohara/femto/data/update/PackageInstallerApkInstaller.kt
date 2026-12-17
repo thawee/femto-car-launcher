@@ -2,6 +2,7 @@ package io.github.seijikohara.femto.data.update
 
 import android.content.Context
 import android.content.pm.PackageInstaller
+import android.os.Build
 import android.util.Log
 import io.github.seijikohara.femto.BuildConfig
 import kotlinx.coroutines.CoroutineDispatcher
@@ -20,7 +21,6 @@ internal data class InstallSessionParams(
     val mode: Int,
     val appPackageName: String,
     val sizeBytes: Long,
-    val packageSource: Int,
 )
 
 /**
@@ -84,17 +84,12 @@ internal class PackageInstallerApkInstaller(
 
     override suspend fun abandon(sessionId: Int) = withContext(ioDispatcher) { abandonSession(sessionId) }
 
-    // PACKAGE_SOURCE_OTHER, never LOCAL_FILE or DOWNLOADED_FILE: on Android 13
-    // either of those re-applies the "restricted settings" guard on every
-    // install, updates included, and notification-listener access (the music
-    // card's source) is such a setting. The size lets the platform check for
-    // space before it copies anything.
+    // Give Android the size before it copies the APK so it can check free space.
     private fun paramsFor(file: File) =
         InstallSessionParams(
             mode = PackageInstaller.SessionParams.MODE_FULL_INSTALL,
             appPackageName = appPackageName,
             sizeBytes = file.length(),
-            packageSource = PackageInstaller.PACKAGE_SOURCE_OTHER,
         )
 
     // A session an earlier attempt left open (its confirmation dismissed and
@@ -143,7 +138,11 @@ internal class PlatformInstallSessions(
             PackageInstaller.SessionParams(params.mode).apply {
                 setAppPackageName(params.appPackageName)
                 setSize(params.sizeBytes)
-                setPackageSource(params.packageSource)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    // LOCAL_FILE and DOWNLOADED_FILE reapply Android 13's
+                    // restricted-settings gate to notification listener access.
+                    setPackageSource(PackageInstaller.PACKAGE_SOURCE_OTHER)
+                }
             },
         )
 
