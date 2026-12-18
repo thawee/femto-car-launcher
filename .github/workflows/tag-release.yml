@@ -126,6 +126,19 @@ jobs:
           ./gradlew :app:assembleStableRelease --stacktrace
           cp app/build/outputs/apk/stable/release/app-stable-release.apk "$RUNNER_TEMP/femto-car-launcher.apk"
 
+      - name: Check the sideload APK manifest
+        if: steps.release.outputs.exists == 'false'
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$RUNNER_TEMP/femto-car-launcher.apk" \
+            > "$RUNNER_TEMP/femto-manifest.xml"
+          if grep -F -e android.permission.BIND_NOTIFICATION_LISTENER_SERVICE \
+            -e android.service.notification.NotificationListenerService \
+            -e android.permission.BIND_ACCESSIBILITY_SERVICE \
+            -e android.permission.READ_SMS -e android.permission.RECEIVE_SMS "$RUNNER_TEMP/femto-manifest.xml"; then
+            echo 'The sideload APK declares access flagged by Play Protect.'
+            exit 1
+          fi
+
       - name: Write the update manifest
         if: steps.release.outputs.exists == 'false'
         id: manifest

@@ -569,7 +569,8 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                 locationFlow = locationFlow,
                 addressFlow = geocoder.addressFlow(),
                 weatherFlow = weather.snapshotFlow(),
-                musicStateFlow = music.stateFlow(),
+                musicStateFlow =
+                    if (BuildConfig.MUSIC_CARD_AVAILABLE) music.stateFlow() else flowOf(MusicCardState.NeedsPermission),
                 calendarFlow = calendar.snapshotFlow(),
                 systemStatusFlow = systemStatus.statusFlow(),
                 tripStateFlow = locationGraph.tripState,

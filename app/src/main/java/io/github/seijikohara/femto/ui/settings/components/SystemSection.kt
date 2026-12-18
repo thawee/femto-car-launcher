@@ -3,6 +3,7 @@ package io.github.seijikohara.femto.ui.settings.components
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.ui.settings.SettingsAction
 import io.github.seijikohara.femto.ui.settings.SettingsCategoryId
@@ -24,12 +25,14 @@ internal fun SystemSection(
     onOpenDocument: (SettingsDocument) -> Unit,
     modifier: Modifier = Modifier,
 ) = SettingsGroup(modifier = modifier) {
-    item { shapes ->
-        ActionRow(
-            title = stringResource(R.string.settings_open_notification_access),
-            onClick = onOpenNotificationAccess,
-            shapes = shapes,
-        )
+    if (BuildConfig.MUSIC_CARD_AVAILABLE) {
+        item { shapes ->
+            ActionRow(
+                title = stringResource(R.string.settings_open_notification_access),
+                onClick = onOpenNotificationAccess,
+                shapes = shapes,
+            )
+        }
     }
     item { shapes ->
         ActionRow(

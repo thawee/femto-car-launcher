@@ -1,3 +1,4 @@
+import com.android.build.api.variant.BuildConfigField
 import com.github.gradle.node.pnpm.task.PnpmTask
 import java.util.Properties
 
@@ -171,6 +172,7 @@ android {
         // must never see "update available" — it would find one and then fail the
         // signature check against the downloaded release APK.
         buildConfigField("boolean", "UPDATE_CHECK_ENABLED", "${versionCodeEnv != null}")
+        buildConfigField("boolean", "MUSIC_CARD_AVAILABLE", "true")
 
         // The native renderer ships only where a Vulkan driver realistically
         // exists: 64-bit ARM devices and the x86_64 emulator. Any other ABI
@@ -330,6 +332,11 @@ kotlin {
 }
 
 androidComponents {
+    // The sideloaded stable APK omits the notification listener in src/stableRelease.
+    onVariants(selector().withBuildType("release").withFlavor("channel" to "stable")) {
+        requireNotNull(it.buildConfigFields).put("MUSIC_CARD_AVAILABLE", BuildConfigField("boolean", "false", null))
+    }
+
     // Nightly ships only as a release-signed build; a nightlyDebug variant
     // would be one nobody builds, so it never enters the task graph.
     beforeVariants(selector().withBuildType("debug").withFlavor("channel" to "nightly")) {
