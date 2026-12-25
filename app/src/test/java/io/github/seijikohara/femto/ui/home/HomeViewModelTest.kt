@@ -12,6 +12,7 @@ import io.github.seijikohara.femto.data.music.SPECTRUM_BAND_COUNT
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.ReceivedPlaceInbox
+import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.testfixtures.FAKE_MUSIC_PACKAGE
 import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
 import io.github.seijikohara.femto.testfixtures.assertEvent
@@ -19,6 +20,7 @@ import io.github.seijikohara.femto.testfixtures.fakeAddress
 import io.github.seijikohara.femto.testfixtures.fakeCalendarSnapshot
 import io.github.seijikohara.femto.testfixtures.fakeLocation
 import io.github.seijikohara.femto.testfixtures.fakeNowPlaying
+import io.github.seijikohara.femto.testfixtures.fakeSavedPlace
 import io.github.seijikohara.femto.testfixtures.fakeSystemStatus
 import io.github.seijikohara.femto.testfixtures.fakeTripState
 import io.github.seijikohara.femto.testfixtures.fakeWeatherSnapshot
@@ -27,6 +29,7 @@ import io.github.seijikohara.femto.testfixtures.stubViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -51,6 +54,22 @@ import kotlin.test.assertTrue
 class HomeViewModelTest {
     @get:Rule
     val mainRule = MainDispatcherRule(UnconfinedTestDispatcher())
+
+    @Test
+    fun `dashboard follows pin order and removes unpinned places`() =
+        runTest {
+            val saved = MutableStateFlow(emptyList<SavedPlace>())
+            val viewModel = homeViewModel(savedPlaces = saved)
+            val first = fakeSavedPlace(id = 1L).copy(dashboardOrder = 0L)
+            val second = fakeSavedPlace(id = 2L).copy(dashboardOrder = 1L)
+            viewModel.pinnedPlaces.test {
+                assertEquals(emptyList(), awaitItem())
+                saved.value = listOf(second, fakeSavedPlace(id = 3L), first)
+                assertEquals(listOf(first, second), awaitItem())
+                saved.value = listOf(first.copy(dashboardOrder = null))
+                assertEquals(emptyList(), awaitItem())
+            }
+        }
 
     // The view model follows a route on Dispatchers.Default unless it is given another dispatcher, and a worker thread
     // of that pool races mainRule's reset (see homeViewModel, which passes a test dispatcher). A view model a test

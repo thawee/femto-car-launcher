@@ -171,10 +171,10 @@
     <string name="destination_saved_places">Gespeicherte Orte</string>
     <string name="destination_no_saved_places">Noch keine gespeicherten Orte. Speichern Sie im Stand eine Suche oder Ihren aktuellen Standort.</string>
     <string name="destination_delete_place">%1$s löschen</string>
-    <string name="destination_rename_place">%1$s umbenennen</string>
+    <string name="destination_rename_place">%1$s bearbeiten</string>
     <string name="destination_rename_placeholder">Name für %1$s</string>
-    <string name="destination_rename_save">Namen speichern</string>
-    <string name="destination_rename_cancel">Umbenennen abbrechen</string>
+    <string name="destination_rename_save">Änderungen speichern</string>
+    <string name="destination_rename_cancel">Bearbeitung abbrechen</string>
     <string name="destination_open_place">%1$s in Karten-App öffnen</string>
     <string name="destination_route">Route zeigen</string>
     <string name="destination_route_place">Route zu %1$s zeigen</string>
@@ -703,4 +703,23 @@
     <string name="goodmiles_lost">OBD-Verbindung verloren</string>
     <string name="goodmiles_coolant">Kühlmittel %1$d%2$s</string>
     <string name="goodmiles_atf">Getriebeöl %1$d%2$s</string>
+    <string name="place_category_all">Alle</string>
+    <string name="place_category_uncategorized">Ohne Kategorie</string>
+    <string name="place_category_home">Zuhause</string>
+    <string name="place_category_work">Arbeit</string>
+    <string name="place_category">Kategorie</string>
+    <string name="place_icon">Symbol</string>
+    <string name="place_icon_default">Standard der Kategorie</string>
+    <string name="place_icon_map_pin">Kartenmarkierung</string>
+    <string name="place_icon_briefcase">Aktentasche</string>
+    <string name="place_icon_star">Stern</string>
+    <string name="place_icon_heart">Herz</string>
+    <string name="place_icon_shopping_bag">Einkaufstasche</string>
+    <string name="place_icon_coffee">Kaffee</string>
+    <string name="place_pin_dashboard">Am Dashboard anheften</string>
+    <string name="place_move_pin_first">An erste Stelle verschieben</string>
+    <string name="settings_navigation_app">Navigations-App</string>
+    <string name="settings_navigation_preferred_app">Bevorzugte App</string>
+    <string name="settings_navigation_app_system_default">Systemstandard</string>
+    <string name="settings_navigation_app_unavailable">Gespeicherte App nicht verfügbar. Der Systemstandard wird verwendet.</string>
 </resources>

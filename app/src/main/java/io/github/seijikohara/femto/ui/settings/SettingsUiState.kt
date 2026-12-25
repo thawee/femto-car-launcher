@@ -26,6 +26,7 @@ import io.github.seijikohara.femto.data.location.LocationQualitySetting
 import io.github.seijikohara.femto.data.location.LocationSettings
 import io.github.seijikohara.femto.data.location.TrackRetentionSetting
 import io.github.seijikohara.femto.data.location.TripAutoResetSetting
+import io.github.seijikohara.femto.data.places.NavigationApp
 import io.github.seijikohara.femto.data.routing.NavigationSettings
 import io.github.seijikohara.femto.data.routing.RouteRowTime
 import io.github.seijikohara.femto.data.video.VideoSettings
@@ -120,6 +121,7 @@ internal data class NavigationSettingsUi(
      * that works until then. Without a usable voice the Spoken prompts row is disabled and shows off.
      */
     val speech: SpeechAvailability? = null,
+    val apps: List<NavigationApp> = emptyList(),
 ) {
     companion object {
         val Initial = NavigationSettingsUi(NavigationSettings.Default)
@@ -464,6 +466,10 @@ internal sealed interface SettingsAction {
     /** Speak the turn card's content through the text-to-speech engine, or not. */
     data class SetSpokenPrompts(
         val value: Boolean,
+    ) : SettingsAction
+
+    data class SetPreferredNavigationApp(
+        val packageName: String?,
     ) : SettingsAction
 
     /** Check this channel's release feed now. */

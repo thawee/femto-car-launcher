@@ -157,6 +157,7 @@ internal fun navigationSettingsFacts(navigation: NavigationSettings): List<Diagn
         entry("Turn card next after", "${navigation.turnCardNextAfter}"),
         entry("Turn card straight", "${navigation.turnCardStraight}"),
         entry("Spoken prompts", "${navigation.spokenPrompts}"),
+        entry("Preferred navigation app", if (navigation.preferredAppPackage == null) "system default" else "selected"),
     )
 
 private fun entry(

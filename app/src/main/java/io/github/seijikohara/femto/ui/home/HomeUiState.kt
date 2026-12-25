@@ -7,6 +7,7 @@ import io.github.seijikohara.femto.data.geocoding.ShortAddress
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.location.TripState
 import io.github.seijikohara.femto.data.music.MusicCardState
+import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.routing.OnLinePoint
 import io.github.seijikohara.femto.data.routing.RerouteStatus
 import io.github.seijikohara.femto.data.routing.RoutePoint
@@ -40,6 +41,7 @@ internal data class HomeUiState(
     // Whether this build and map backend offer routing (routingAvailableFlow):
     // a long press on the map then picks a destination.
     val routingAvailable: Boolean = false,
+    val pinnedPlaces: List<SavedPlace> = emptyList(),
     val goodmiles: GoodmilesSnapshot? = null,
 ) {
     /** The fix, or null while the position is not known yet or there is no fix. */

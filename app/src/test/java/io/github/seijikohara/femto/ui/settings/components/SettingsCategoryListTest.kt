@@ -34,9 +34,7 @@ import kotlin.test.assertEquals
  * followed by "Update available". The screenshot goldens cannot tell the dot
  * is announced, or on which entry. The rail items also keep the automotive tap
  * target and stay reachable on a head-unit-height screen, all nine of them
- * where routing is offered. Navigation is listed only there
- * (visibleSettingsCategories), in the rail, the narrow list and the detail
- * pane alike.
+ * including Navigation, whose external app picker works with every map backend.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
@@ -111,53 +109,50 @@ class SettingsCategoryListTest {
     }
 
     @Test
-    fun `Navigation is not listed while routing is not offered`() {
-        val categories = visibleSettingsCategories(SettingsUiState.Initial)
+    fun `Navigation is listed for the external app picker`() {
+        val categories = visibleSettingsCategories()
 
-        assertEquals(SettingsCategoryId.entries - SettingsCategoryId.NAVIGATION, categories)
+        assertEquals(SettingsCategoryId.entries.toList(), categories)
     }
 
     @Test
     fun `Navigation is listed after Map where routing is offered`() {
-        val categories = visibleSettingsCategories(routingOffered)
+        val categories = visibleSettingsCategories()
 
         assertEquals(SettingsCategoryId.entries.toList(), categories)
         assertEquals(SettingsCategoryId.MAP, categories[categories.indexOf(SettingsCategoryId.NAVIGATION) - 1])
     }
 
     @Test
-    fun `the rail leaves Navigation out while routing is not offered`() {
-        setRail(categories = visibleSettingsCategories(SettingsUiState.Initial))
+    fun `the rail always lists Navigation`() {
+        setRail(categories = visibleSettingsCategories())
 
-        rule.onNodeWithContentDescription(selectNavigation).assertDoesNotExist()
+        rule.onNodeWithContentDescription(selectNavigation).performScrollTo().assertExists()
     }
 
     @Test
-    fun `the narrow list leaves Navigation out while routing is not offered`() {
-        setList(categories = visibleSettingsCategories(SettingsUiState.Initial))
+    fun `the narrow list always lists Navigation`() {
+        setList(categories = visibleSettingsCategories())
 
-        rule.onNodeWithContentDescription(selectNavigation).assertDoesNotExist()
+        rule.onNodeWithContentDescription(selectNavigation).performScrollTo().assertExists()
     }
 
     @Test
     fun `the rail shows Navigation where routing is offered`() {
-        setRail(categories = visibleSettingsCategories(routingOffered))
+        setRail(categories = visibleSettingsCategories())
 
         rule.onNodeWithContentDescription(selectNavigation).performScrollTo().assertExists()
     }
 
     @Test
     fun `the narrow list shows Navigation where routing is offered`() {
-        setList(categories = visibleSettingsCategories(routingOffered))
+        setList(categories = visibleSettingsCategories())
 
         rule.onNodeWithContentDescription(selectNavigation).performScrollTo().assertExists()
     }
 
-    // Navigation selected while it is not listed (a restored selection before the routing data summary has arrived,
-    // or a summary that could not be read): the screen shows the first category rather than a detail pane for a
-    // category it does not list.
     @Test
-    fun `a selected Navigation that stops showing gives way to the first category`() {
+    fun `Navigation retains its app picker when built-in routing becomes unavailable`() {
         var uiState by mutableStateOf(routingOffered)
         rule.setContent { SettingsForCapture(initialCategory = SettingsCategoryId.NAVIGATION, uiState = uiState) }
         rule.onNodeWithText("Reroute automatically").assertExists()
@@ -166,8 +161,8 @@ class SettingsCategoryListTest {
         rule.waitForIdle()
 
         rule.onNodeWithText("Reroute automatically").assertDoesNotExist()
-        rule.onNodeWithContentDescription(selectNavigation).assertDoesNotExist()
-        rule.onNodeWithText("Theme").assertExists()
+        rule.onNodeWithContentDescription(selectNavigation).performScrollTo().assertExists()
+        rule.onNodeWithText("Preferred app").assertExists()
     }
 
     private fun setRail(

@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
 import io.github.seijikohara.femto.testfixtures.TokyoStation
+import io.github.seijikohara.femto.testfixtures.fakeSavedPlace
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -28,6 +29,11 @@ class SavedPlacesPreferencesTest {
     }
 
     private suspend fun storedJson(): String? = context.savedPlacesDataStore.data.first()[PlacesKey]
+
+    private suspend fun SavedPlacesPreferences.rename(
+        id: Long,
+        name: String?,
+    ) = updatePreset(id, name, PlaceCategory.UNCATEGORIZED, null, pinned = false)
 
     // Add the first place to an empty store and return the id it was given.
     private suspend fun SavedPlacesPreferences.addOne(
@@ -287,6 +293,112 @@ class SavedPlacesPreferencesTest {
             "1-9-1 Marunouchi",
             SavedPlace(1L, "1-9-1 Marunouchi", PlaceTarget.Point(35.68, 139.76), name = "Home").detail,
         )
+
+    @Test
+    fun legacy_places_keep_their_names_and_targets_and_start_uncategorized_without_pins() =
+        runTest {
+            val store = clearedStore()
+            context.savedPlacesDataStore.edit {
+                it[PlacesKey] =
+                    """[{"id":4,"label":"Office","target":{"type":"query","text":"1st & Pike"},"name":"My office"}]"""
+            }
+
+            val place = store.places.first().single()
+
+            assertEquals("My office", place.title)
+            assertEquals(PlaceTarget.Query("1st & Pike"), place.target)
+            assertEquals(PlaceCategory.UNCATEGORIZED, place.category)
+            assertEquals(PlaceIcon.MAP_PIN, place.displayIcon)
+            assertNull(place.dashboardOrder)
+        }
+
+    @Test
+    fun multiple_homes_and_workplaces_persist_with_custom_icons_and_names() =
+        runTest {
+            val store = clearedStore()
+            repeat(4) { store.add("Place $it", TokyoStation) }
+            val places = store.places.first()
+            places.forEachIndexed { index, place ->
+                store.updatePreset(
+                    place.id,
+                    "Name $index",
+                    if (index < 2) PlaceCategory.HOME else PlaceCategory.WORK,
+                    if (index == 0) PlaceIcon.HEART else null,
+                    pinned = true,
+                )
+            }
+
+            val restored = SavedPlacesPreferences(context).places.first()
+
+            assertEquals(2, restored.count { it.category == PlaceCategory.HOME })
+            assertEquals(2, restored.count { it.category == PlaceCategory.WORK })
+            assertEquals(
+                listOf(
+                    PlaceIcon.HEART,
+                    PlaceIcon.HOME,
+                    PlaceIcon.BRIEFCASE,
+                    PlaceIcon.BRIEFCASE,
+                ),
+                restored.map {
+                    it.displayIcon
+                },
+            )
+            assertEquals(places.map { it.id }, restored.dashboardPins().map { it.id })
+            assertEquals((0..3).map { "Name $it" }, restored.map { it.name })
+        }
+
+    @Test
+    fun reordering_pins_preserves_saved_order_and_repinned_places_append_after_deletion() =
+        runTest {
+            val store = clearedStore()
+            repeat(3) { store.add("Place $it", TokyoStation) }
+            val ids = store.places.first().map { it.id }
+            ids.forEach { store.updatePreset(it, null, PlaceCategory.UNCATEGORIZED, null, pinned = true) }
+
+            store.updatePreset(ids[2], null, PlaceCategory.UNCATEGORIZED, null, pinned = true, moveToFirst = true)
+            assertEquals(
+                listOf(ids[2], ids[0], ids[1]),
+                store.places
+                    .first()
+                    .dashboardPins()
+                    .map { it.id },
+            )
+            assertEquals(ids, store.places.first().map { it.id })
+
+            store.delete(ids[0])
+            store.updatePreset(ids[2], null, PlaceCategory.UNCATEGORIZED, null, pinned = false)
+            store.updatePreset(ids[2], null, PlaceCategory.HOME, null, pinned = true)
+
+            assertEquals(
+                listOf(ids[1], ids[2]),
+                SavedPlacesPreferences(context)
+                    .places
+                    .first()
+                    .dashboardPins()
+                    .map { it.id },
+            )
+        }
+
+    @Test
+    fun updating_or_reordering_a_deleted_place_does_not_recreate_it() =
+        runTest {
+            val store = clearedStore()
+            val id = store.addOne("Place", TokyoStation)
+            store.delete(id)
+
+            store.updatePreset(id, "Home", PlaceCategory.HOME, PlaceIcon.HEART, pinned = true, moveToFirst = true)
+
+            assertEquals(emptyList(), store.places.first())
+        }
+
+    @Test
+    fun category_defaults_follow_category_changes_until_an_explicit_icon_is_chosen() {
+        val place = fakeSavedPlace()
+
+        assertEquals(PlaceIcon.HOME, place.copy(category = PlaceCategory.HOME).displayIcon)
+        assertEquals(PlaceIcon.BRIEFCASE, place.copy(category = PlaceCategory.WORK).displayIcon)
+        assertEquals(PlaceIcon.HEART, place.copy(category = PlaceCategory.WORK, icon = PlaceIcon.HEART).displayIcon)
+    }
 
     private companion object {
         val PlacesKey = stringPreferencesKey("saved_places")

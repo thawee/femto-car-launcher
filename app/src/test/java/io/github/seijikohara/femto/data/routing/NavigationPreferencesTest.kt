@@ -17,6 +17,17 @@ import kotlin.test.assertEquals
 @RunWith(RobolectricTestRunner::class)
 class NavigationPreferencesTest {
     @Test
+    fun `selecting system default removes a saved preferred app`() =
+        runTest {
+            val store = clearedStore()
+            store.setPreferredAppPackage("com.example.navigation")
+
+            store.setPreferredAppPackage(null)
+
+            assertEquals(null, store.settings.first().preferredAppPackage)
+        }
+
+    @Test
     fun `an empty store reads the defaults`() =
         runTest {
             val store = clearedStore()
@@ -76,6 +87,7 @@ class NavigationPreferencesTest {
         setTurnCardNextAfter(false)
         setTurnCardStraight(true)
         setSpokenPrompts(false)
+        setPreferredAppPackage("com.example.navigation")
     }
 
     private companion object {
@@ -90,6 +102,7 @@ class NavigationPreferencesTest {
                 turnCardNextAfter = false,
                 turnCardStraight = true,
                 spokenPrompts = false,
+                preferredAppPackage = "com.example.navigation",
             )
     }
 }

@@ -6,9 +6,12 @@ import io.github.seijikohara.femto.data.location.CurrentFix
 import io.github.seijikohara.femto.data.location.LOCATION_STALE_THRESHOLD_MS
 import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.data.places.MAX_PLACE_NAME_LENGTH
+import io.github.seijikohara.femto.data.places.PlaceCategory
+import io.github.seijikohara.femto.data.places.PlaceIcon
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.SavedPlace
+import io.github.seijikohara.femto.data.places.dashboardPins
 import io.github.seijikohara.femto.data.routing.ActiveRouteStore
 import io.github.seijikohara.femto.data.routing.EngineOutcome
 import io.github.seijikohara.femto.data.routing.REFERENCE_PRUNE_GRACE_MS
@@ -325,6 +328,63 @@ class DestinationViewModelTest {
 
             viewModel.onAction(DestinationAction.StartRename(named.id))
             assertEquals(RenameDraft(named.id, "Home"), viewModel.uiState.value.renaming)
+        }
+
+    @Test
+    fun preset_edits_save_category_custom_icon_name_and_pin_order_together() =
+        runTest {
+            val first = fakeSavedPlace(id = 1L).copy(dashboardOrder = 0L)
+            val second = fakeSavedPlace(id = 2L, label = "Second home")
+            val viewModel = subscribedViewModel(saved = listOf(first, second))
+
+            viewModel.onAction(DestinationAction.StartRename(second.id))
+            viewModel.onAction(DestinationAction.RenameChanged("Family home"))
+            viewModel.onAction(DestinationAction.PlaceCategoryChanged(PlaceCategory.HOME))
+            viewModel.onAction(DestinationAction.PlaceIconChanged(PlaceIcon.HEART))
+            viewModel.onAction(DestinationAction.PlacePinnedChanged(pinned = true))
+            viewModel.onAction(DestinationAction.MovePinToFirst)
+            viewModel.onAction(DestinationAction.SaveRename)
+
+            assertEquals("Family home", store.current[1].name)
+            assertEquals(PlaceCategory.HOME, store.current[1].category)
+            assertEquals(PlaceIcon.HEART, store.current[1].displayIcon)
+            assertEquals(listOf(second.id, first.id), store.current.dashboardPins().map { it.id })
+            assertNull(viewModel.uiState.value.renaming)
+        }
+
+    @Test
+    fun canceling_preset_edits_discards_every_field() =
+        runTest {
+            val place = fakeSavedPlace()
+            val viewModel = subscribedViewModel(saved = listOf(place))
+
+            viewModel.onAction(DestinationAction.StartRename(place.id))
+            viewModel.onAction(DestinationAction.PlaceCategoryChanged(PlaceCategory.WORK))
+            viewModel.onAction(DestinationAction.PlaceIconChanged(PlaceIcon.STAR))
+            viewModel.onAction(DestinationAction.PlacePinnedChanged(pinned = true))
+            viewModel.onAction(DestinationAction.CancelRename)
+            viewModel.onAction(DestinationAction.SaveRename)
+
+            assertEquals(listOf(place), store.current)
+        }
+
+    @Test
+    fun moving_discards_preset_edits_and_rejects_late_category_icon_and_pin_actions() =
+        runTest {
+            val place = fakeSavedPlace()
+            val viewModel = subscribedViewModel(saved = listOf(place))
+            viewModel.onAction(DestinationAction.StartRename(place.id))
+            viewModel.onAction(DestinationAction.PlaceCategoryChanged(PlaceCategory.HOME))
+            viewModel.onAction(DestinationAction.PlacePinnedChanged(pinned = true))
+
+            motion.value = VehicleMotion.MOVING
+            viewModel.onAction(DestinationAction.PlaceCategoryChanged(PlaceCategory.WORK))
+            viewModel.onAction(DestinationAction.PlaceIconChanged(PlaceIcon.STAR))
+            viewModel.onAction(DestinationAction.MovePinToFirst)
+            viewModel.onAction(DestinationAction.SaveRename)
+
+            assertNull(viewModel.uiState.value.renaming)
+            assertEquals(listOf(place), store.current)
         }
 
     // The label is past the name cap: a draft made of it would be saved cut, as a name, by a Save with no edit.

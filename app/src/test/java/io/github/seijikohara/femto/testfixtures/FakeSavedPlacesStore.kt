@@ -1,9 +1,11 @@
 package io.github.seijikohara.femto.testfixtures
 
+import io.github.seijikohara.femto.data.places.PlaceCategory
+import io.github.seijikohara.femto.data.places.PlaceIcon
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
-import io.github.seijikohara.femto.data.places.placeNameOrNull
+import io.github.seijikohara.femto.data.places.withPreset
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -29,12 +31,14 @@ internal class FakeSavedPlacesStore(
 
     override suspend fun delete(id: Long) = state.update { places -> places.filterNot { it.id == id } }
 
-    override suspend fun rename(
+    override suspend fun updatePreset(
         id: Long,
         name: String?,
-    ) = state.update { places ->
-        places.map { if (it.id == id) it.copy(name = placeNameOrNull(name, it.label)) else it }
-    }
+        category: PlaceCategory,
+        icon: PlaceIcon?,
+        pinned: Boolean,
+        moveToFirst: Boolean,
+    ) = state.update { it.withPreset(id, name, category, icon, pinned, moveToFirst) }
 }
 
 /** A saved place with test defaults: a query place labelled after its query. */

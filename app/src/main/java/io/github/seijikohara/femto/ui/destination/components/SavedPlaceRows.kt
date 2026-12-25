@@ -37,7 +37,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.MapPin
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Route
 import com.composables.icons.lucide.Trash2
@@ -46,6 +45,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.places.capPlaceName
 import io.github.seijikohara.femto.ui.common.PanelIconButton
+import io.github.seijikohara.femto.ui.common.imageVector
 import io.github.seijikohara.femto.ui.destination.DESTINATION_RENAME_TEST_TAG
 import io.github.seijikohara.femto.ui.locale.bidiIsolated
 import io.github.seijikohara.femto.ui.locale.contentDirection
@@ -254,7 +254,7 @@ private fun SavedPlaceInfo(
     horizontalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
 ) {
     FemtoIcon(
-        imageVector = Lucide.MapPin,
+        imageVector = place.displayIcon.imageVector,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.primary,
         modifier = Modifier.size(FemtoDimens.InlineIconSize),

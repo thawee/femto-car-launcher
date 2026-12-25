@@ -14,9 +14,9 @@ import androidx.compose.ui.test.performClick
 import io.github.seijikohara.femto.data.routing.NavigationSettings
 import io.github.seijikohara.femto.data.routing.RouteRowTime
 import io.github.seijikohara.femto.data.voice.SpeechAvailability
+import io.github.seijikohara.femto.testfixtures.routingOfferedSettingsState
 import io.github.seijikohara.femto.ui.settings.NavigationSettingsUi
 import io.github.seijikohara.femto.ui.settings.SettingsAction
-import io.github.seijikohara.femto.ui.settings.SettingsUiState
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
 import org.junit.Rule
 import org.junit.Test
@@ -45,7 +45,7 @@ class NavigationSectionTest {
         rule.setContent {
             FemtoTheme {
                 NavigationSection(
-                    uiState = SettingsUiState.Initial.copy(navigation = navigation),
+                    uiState = routingOfferedSettingsState().copy(navigation = navigation),
                     onAction = { actions += it },
                 )
             }

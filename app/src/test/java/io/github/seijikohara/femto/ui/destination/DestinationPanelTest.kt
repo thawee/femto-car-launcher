@@ -10,10 +10,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -27,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.data.places.MAX_PLACE_NAME_LENGTH
+import io.github.seijikohara.femto.data.places.PlaceCategory
+import io.github.seijikohara.femto.data.places.PlaceIcon
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.routing.RouteConditions
@@ -230,7 +234,7 @@ class DestinationPanelTest {
     @Test
     fun stopped_a_saved_place_offers_rename() {
         setPanel(stationary = true)
-        rule.onNodeWithContentDescription("Rename ${place("Office")}").performClick()
+        rule.onNodeWithContentDescription("Edit ${place("Office")}").performClick()
         assertEquals(listOf<DestinationAction>(DestinationAction.StartRename(office.id)), actions)
         rule.waitForIdle()
     }
@@ -238,7 +242,7 @@ class DestinationPanelTest {
     @Test
     fun moving_a_saved_place_offers_no_rename() {
         setPanel(stationary = false)
-        rule.onNodeWithContentDescription("Rename ${place("Office")}").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Edit ${place("Office")}").assertDoesNotExist()
     }
 
     // The title is the name; the line under it is what the place was saved as, and the buttons use the name too.
@@ -246,15 +250,14 @@ class DestinationPanelTest {
     fun a_named_place_shows_its_name_with_what_it_was_saved_as_underneath() {
         setPanel(stationary = true, routeAvailable = true, places = listOf(office.copy(name = "Work")))
 
-        rule.onNodeWithText("Work").assertIsDisplayed()
+        placeNode("Work").assertIsDisplayed()
         rule.onNodeWithText("1st & Pike, Seattle").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Rename ${place("Work")}").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Edit ${place("Work")}").assertIsDisplayed()
         rule.onNodeWithContentDescription("Delete ${place("Work")}").assertIsDisplayed()
         rule.onNodeWithContentDescription("Show route to ${place("Work")}").assertIsDisplayed()
         assertEquals(
             "Open ${place("Work")} in maps app",
-            rule
-                .onNodeWithText("Work")
+            placeNode("Work")
                 .fetchSemanticsNode()
                 .config[SemanticsActions.OnClick]
                 .label,
@@ -276,13 +279,13 @@ class DestinationPanelTest {
         setPanel(stationary = true, renaming = RenameDraft(office.id, "Work"))
 
         rule.onNodeWithTag(DESTINATION_RENAME_TEST_TAG).assertIsDisplayed()
-        rule.onNodeWithText("Work").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Save name").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Cancel renaming").assertIsDisplayed()
-        // The row is the field: no hand-off, rename or delete for that place, while the other row is unchanged.
-        rule.onNodeWithContentDescription("Rename ${place("Office")}").assertDoesNotExist()
+        assertEquals("Work", renameFieldText())
+        rule.onNodeWithContentDescription("Save changes").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Cancel editing").assertIsDisplayed()
+        // The editor gets the full panel body, keeping its controls usable on short landscape displays.
+        rule.onNodeWithContentDescription("Edit ${place("Office")}").assertDoesNotExist()
         rule.onNodeWithContentDescription("Delete ${place("Office")}").assertDoesNotExist()
-        rule.onNodeWithContentDescription("Rename ${place("Home")}").assertIsDisplayed()
+        rule.onNodeWithContentDescription("Edit ${place("Home")}").assertDoesNotExist()
     }
 
     // No floating label (M3 would draw it in bodySmall); the placeholder carries what the place was saved as.
@@ -360,15 +363,15 @@ class DestinationPanelTest {
             }
         }
         rule.onNodeWithTag(DESTINATION_RENAME_TEST_TAG).performTextInput("Work")
-        val besideTop = boundsOfDescription("Save name").top
+        val besideTop = boundsOfDescription("Save changes").top
         val besideFieldBottom = boundsOfTag(DESTINATION_RENAME_TEST_TAG).bottom
         assertTrue(besideTop < besideFieldBottom, "wide: Save is beside the field")
 
-        width = 600.dp
+        width = 300.dp
         rule.waitForIdle()
 
         assertTrue(
-            boundsOfDescription("Save name").top >= boundsOfTag(DESTINATION_RENAME_TEST_TAG).bottom - 1f,
+            boundsOfDescription("Save changes").top >= boundsOfTag(DESTINATION_RENAME_TEST_TAG).bottom - 1f,
             "narrow: Save is under the field",
         )
         assertEquals("Work", renameFieldText())
@@ -395,7 +398,7 @@ class DestinationPanelTest {
 
         val row = boundsOfText("Office")
         val office = place("Office")
-        listOf("Show route to $office", "Rename $office", "Delete $office").forEach { description ->
+        listOf("Show route to $office", "Edit $office", "Delete $office").forEach { description ->
             val button = boundsOfDescription(description)
             assertTrue(button.top < row.bottom, "$description sits under the row: $button vs $row")
             assertTrue(button.left >= row.right - 1f, "$description overlaps the text: $button vs $row")
@@ -410,7 +413,7 @@ class DestinationPanelTest {
 
         val row = boundsOfText("Office")
         val route = boundsOfDescription("Show route to ${place("Office")}")
-        val rename = boundsOfDescription("Rename ${place("Office")}")
+        val rename = boundsOfDescription("Edit ${place("Office")}")
         val delete = boundsOfDescription("Delete ${place("Office")}")
         listOf(route, rename, delete).forEach { assertTrue(it.top >= row.bottom - 1f, "$it is not under $row") }
         assertTrue(route.right <= rename.left + 1f && rename.right <= delete.left + 1f, "order: $route $rename $delete")
@@ -423,7 +426,7 @@ class DestinationPanelTest {
         setPanel(stationary = true, renaming = RenameDraft(office.id, "Work"))
 
         val field = boundsOfTag(DESTINATION_RENAME_TEST_TAG)
-        listOf("Save name", "Cancel renaming").forEach { description ->
+        listOf("Save changes", "Cancel editing").forEach { description ->
             val button = boundsOfDescription(description)
             assertTrue(button.top < field.bottom, "$description sits under the field: $button vs $field")
             assertTrue(button.left >= field.right - 1f, "$description overlaps the field: $button vs $field")
@@ -431,13 +434,13 @@ class DestinationPanelTest {
     }
 
     @Test
-    @Config(qualifiers = "w600dp-h360dp-mdpi")
+    @Config(qualifiers = "w300dp-h480dp-mdpi")
     fun when_the_name_field_would_be_too_narrow_save_and_cancel_move_under_it_end_aligned() {
         setPanel(stationary = true, renaming = RenameDraft(office.id, "Work"))
 
         val field = boundsOfTag(DESTINATION_RENAME_TEST_TAG)
-        val save = boundsOfDescription("Save name")
-        val cancel = boundsOfDescription("Cancel renaming")
+        val save = boundsOfDescription("Save changes")
+        val cancel = boundsOfDescription("Cancel editing")
         listOf(save, cancel).forEach { assertTrue(it.top >= field.bottom - 1f, "$it is not under $field") }
         assertTrue(save.right <= cancel.left + 1f, "order: $save $cancel")
         assertEquals(field.right, cancel.right, 1f)
@@ -488,8 +491,8 @@ class DestinationPanelTest {
     fun the_save_and_cancel_buttons_report_their_actions() {
         setPanel(stationary = true, renaming = RenameDraft(office.id, "Work"))
 
-        rule.onNodeWithContentDescription("Save name").performClick()
-        rule.onNodeWithContentDescription("Cancel renaming").performClick()
+        rule.onNodeWithContentDescription("Save changes").performClick()
+        rule.onNodeWithContentDescription("Cancel editing").performClick()
 
         assertEquals(listOf(DestinationAction.SaveRename, DestinationAction.CancelRename), actions)
         rule.waitForIdle()
@@ -498,7 +501,7 @@ class DestinationPanelTest {
     @Test
     fun moving_a_tap_on_a_saved_place_hands_it_off_with_its_label() {
         setPanel(stationary = false)
-        rule.onNodeWithText("Home").performClick()
+        placeNode("Home").performClick()
         assertEquals(listOf(home.target to "Home"), handoffs)
         rule.waitForIdle()
     }
@@ -579,7 +582,7 @@ class DestinationPanelTest {
                 )
             }
         }
-        rule.onNodeWithText("Home").performClick()
+        placeNode("Home").performClick()
         // The launch can pause the activity before the panel's exit disposes
         // it, so the cancel must come first.
         assertEquals(listOf(DestinationAction.CancelListening.toString(), "navigate Home"), order)
@@ -603,7 +606,7 @@ class DestinationPanelTest {
     @Test
     fun without_an_app_to_take_it_a_saved_place_tap_hands_off_nothing() {
         setPanel(stationary = true, handOffAvailable = false)
-        rule.onNodeWithText("Home").performClick()
+        placeNode("Home").performClick()
         assertEquals(emptyList(), handoffs)
         rule.waitForIdle()
     }
@@ -907,6 +910,47 @@ class DestinationPanelTest {
             visible = visible,
             onAction = { actions += it },
         )
+
+    @Test
+    fun the_home_filter_keeps_multiple_homes_available_while_moving() {
+        val cityHome = fakeSavedPlace(id = 1L, label = "City home").copy(category = PlaceCategory.HOME)
+        val countryHome = fakeSavedPlace(id = 2L, label = "Country home").copy(category = PlaceCategory.HOME)
+        val workplace = fakeSavedPlace(id = 3L, label = "Office").copy(category = PlaceCategory.WORK)
+        setPanel(stationary = false, places = listOf(cityHome, countryHome, workplace))
+
+        rule.onNodeWithText("Uncategorized").assertDoesNotExist()
+        rule.onNodeWithText("Home").performClick()
+
+        rule.onNodeWithText("Office").assertDoesNotExist()
+        rule.onNodeWithText("City home").assertIsDisplayed()
+        rule.onNodeWithText("Country home").performScrollTo().performClick()
+        assertEquals(listOf(countryHome.target to countryHome.title), handoffs)
+        rule.waitForIdle()
+    }
+
+    @Test
+    fun the_preset_editor_reports_category_icon_pin_and_order_actions() {
+        setPanel(stationary = true, renaming = RenameDraft(office.id, "", pinned = true))
+
+        rule.onNodeWithText("Work").performClick()
+        rule.onNodeWithText("Star").performScrollTo().performClick()
+        rule.onNodeWithText("Pin to dashboard").performScrollTo().performClick()
+        rule.onNodeWithText("Move to first").performScrollTo().performClick()
+
+        assertEquals(
+            listOf(
+                DestinationAction.PlaceCategoryChanged(PlaceCategory.WORK),
+                DestinationAction.PlaceIconChanged(PlaceIcon.STAR),
+                DestinationAction.PlacePinnedChanged(pinned = false),
+                DestinationAction.MovePinToFirst,
+            ),
+            actions,
+        )
+        rule.waitForIdle()
+    }
+
+    private fun placeNode(title: String) =
+        rule.onNode(hasText(title) and SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected))
 
     // A place's title as the row's labels name it: isolated, so a right-to-left layout keeps it whole.
     private fun place(title: String): String = title.bidiIsolated()

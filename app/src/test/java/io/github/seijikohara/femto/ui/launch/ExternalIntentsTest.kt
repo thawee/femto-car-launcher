@@ -1,3 +1,5 @@
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
 package io.github.seijikohara.femto.ui.launch
 
 import android.app.Activity
@@ -12,10 +14,14 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.update.UpdateChannel
 import io.github.seijikohara.femto.data.update.releasePageUrl
+import io.github.seijikohara.femto.testfixtures.FakeNavigationSettingsStore
 import io.github.seijikohara.femto.testfixtures.TokyoStation
 import io.github.seijikohara.femto.testfixtures.installGeoMapsApp
 import io.github.seijikohara.femto.ui.assistant.AssistantOption
 import io.github.seijikohara.femto.ui.settings.SettingsDocument
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -34,7 +40,8 @@ import kotlin.test.assertEquals
 @RunWith(RobolectricTestRunner::class)
 class ExternalIntentsTest {
     private val activity: Activity = Robolectric.buildActivity(Activity::class.java).setup().get()
-    private val intents = ExternalIntents(activity)
+    private val navigation = FakeNavigationSettingsStore()
+    private val intents = ExternalIntents(activity, TestScope(UnconfinedTestDispatcher()), navigation)
 
     @Test
     fun `the system assistant starts ACTION_ASSIST in a new task when one resolves`() {
@@ -171,6 +178,33 @@ class ExternalIntentsTest {
     }
 
     @Test
+    fun `positions and destinations both open in the preferred compatible app`() =
+        runTest {
+            activity.installGeoMapsApp()
+            val preferred = activity.installGeoMapsApp("com.example.navigator", "Navigator")
+            navigation.setPreferredAppPackage(preferred.packageName)
+
+            intents.launchGeo(latitude = 35.681236, longitude = 139.767125)
+            intents.launchDestination(TokyoStation, label = "Home")
+
+            assertEquals(
+                listOf(preferred.flattenToString(), preferred.flattenToString()),
+                listOf(nextStarted()?.component, nextStarted()?.component),
+            )
+        }
+
+    @Test
+    fun `an unavailable preference falls back to an installed maps app`() =
+        runTest {
+            val maps = activity.installGeoMapsApp()
+            navigation.setPreferredAppPackage("com.example.uninstalled")
+
+            intents.launchDestination(TokyoStation, label = "Home")
+
+            assertEquals(maps.flattenToString(), nextStarted()?.component)
+        }
+
+    @Test
     fun `a destination opens in the one maps app with its label in a new task`() {
         val maps = activity.installGeoMapsApp()
 
@@ -192,6 +226,7 @@ class ExternalIntentsTest {
         intents.launchDestination(PlaceTarget.Query("Airport"), label = "")
 
         assertEquals(null, nextStarted())
+        assertEquals(activity.getString(R.string.destination_no_handler), ShadowToast.getTextOfLatestToast())
     }
 
     @Test

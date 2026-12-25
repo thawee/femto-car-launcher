@@ -14,12 +14,32 @@ import io.github.seijikohara.femto.ui.settings.SettingsUiState
 // The Navigation category's rows (issue #389): what the route preview does
 // besides the line on the map, which no switch here turns off, and under
 // Guidance what the turn card shows, its two refinements and the spoken prompts
-// only while it is on, and how the map draws the vehicle along the route. Settings lists the
-// category only where routing is offered (visibleSettingsCategories). See
+// only while it is on, and how the map draws the vehicle along the route. External navigation app selection is
+// available on every backend; the built-in route controls need routing to be offered. See
 // AppearanceSection's header comment on why there is no title / reset wiring
 // here.
 @Composable
 internal fun NavigationSection(
+    uiState: SettingsUiState,
+    onAction: (SettingsAction) -> Unit,
+    modifier: Modifier = Modifier,
+) = Column(modifier = modifier) {
+    SettingsGroup(header = stringResource(R.string.settings_navigation_app)) {
+        item { shapes ->
+            NavigationAppPickerRow(
+                navigation = uiState.navigation,
+                onSelect = { onAction(SettingsAction.SetPreferredNavigationApp(it)) },
+                shapes = shapes,
+            )
+        }
+    }
+    if (uiState.routingData != null) {
+        BuiltInNavigationSettings(uiState = uiState, onAction = onAction)
+    }
+}
+
+@Composable
+private fun BuiltInNavigationSettings(
     uiState: SettingsUiState,
     onAction: (SettingsAction) -> Unit,
     modifier: Modifier = Modifier,

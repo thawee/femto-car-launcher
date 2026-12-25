@@ -51,6 +51,9 @@ import io.github.seijikohara.femto.data.music.PlatformResumePort
 import io.github.seijikohara.femto.data.music.ResumeOutcome
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.ReceivedPlaceInbox
+import io.github.seijikohara.femto.data.places.SavedPlace
+import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
+import io.github.seijikohara.femto.data.places.dashboardPins
 import io.github.seijikohara.femto.data.routing.ActiveRouteStore
 import io.github.seijikohara.femto.data.routing.NavigationPreferences
 import io.github.seijikohara.femto.data.routing.Rerouter
@@ -127,6 +130,7 @@ internal class HomeViewModel(
     // Where a place another app sent waits for the dashboard.
     private val receivedPlaces: ReceivedPlaceInbox,
     turnVoicePort: TurnVoicePort,
+    savedPlaces: Flow<List<SavedPlace>>,
     goodmilesFlow: Flow<GoodmilesSnapshot?> = emptyFlow(),
     private val resolveGoodmiles: () -> ComponentName? = { null },
 ) : ViewModel() {
@@ -234,6 +238,13 @@ internal class HomeViewModel(
                 routingAvailable = offered,
             )
         }.stateIn(viewModelScope, WhileUiSubscribed, HomeUiState.Initial)
+
+    // Reading saved destinations must never delay the first map frame or replay an unpinned destination on return.
+    val pinnedPlaces: StateFlow<List<SavedPlace>> =
+        savedPlaces
+            .map { it.dashboardPins() }
+            .catchAsDefault(HOME_VIEW_MODEL_TAG, "dashboard shortcuts", emptyList())
+            .stateIn(viewModelScope, WhileUiSubscribedFresh, emptyList())
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val goodmiles: StateFlow<GoodmilesSnapshot?> =
@@ -631,6 +642,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                             },
                     ),
                 receivedPlaces = ReceivedPlaceInbox.shared,
+                savedPlaces = SavedPlacesPreferences(application).places,
                 turnVoicePort =
                     TurnVoicePort(
                         text = { prompt, unit -> prompt.text(application.resources, unit) },

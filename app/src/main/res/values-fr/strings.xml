@@ -172,10 +172,10 @@
     <string name="destination_saved_places">Lieux enregistrés</string>
     <string name="destination_no_saved_places">Aucun lieu enregistré. À l’arrêt, enregistrez une recherche ou votre position actuelle.</string>
     <string name="destination_delete_place">Supprimer %1$s</string>
-    <string name="destination_rename_place">Renommer %1$s</string>
+    <string name="destination_rename_place">Modifier %1$s</string>
     <string name="destination_rename_placeholder">Nom pour %1$s</string>
-    <string name="destination_rename_save">Enregistrer le nom</string>
-    <string name="destination_rename_cancel">Annuler le renommage</string>
+    <string name="destination_rename_save">Enregistrer les modifications</string>
+    <string name="destination_rename_cancel">Annuler les modifications</string>
     <string name="destination_open_place">Ouvrir %1$s dans l’appli de cartes</string>
     <string name="destination_route">Itinéraire</string>
     <string name="destination_route_place">Afficher l’itinéraire vers %1$s</string>
@@ -708,4 +708,23 @@
     <string name="goodmiles_lost">Connexion OBD perdue</string>
     <string name="goodmiles_coolant">Liquide de refroidissement %1$d%2$s</string>
     <string name="goodmiles_atf">Huile de transmission %1$d%2$s</string>
+    <string name="place_category_all">Tous</string>
+    <string name="place_category_uncategorized">Sans catégorie</string>
+    <string name="place_category_home">Domicile</string>
+    <string name="place_category_work">Travail</string>
+    <string name="place_category">Catégorie</string>
+    <string name="place_icon">Icône</string>
+    <string name="place_icon_default">Par défaut selon la catégorie</string>
+    <string name="place_icon_map_pin">Repère de carte</string>
+    <string name="place_icon_briefcase">Mallette</string>
+    <string name="place_icon_star">Étoile</string>
+    <string name="place_icon_heart">Cœur</string>
+    <string name="place_icon_shopping_bag">Sac de courses</string>
+    <string name="place_icon_coffee">Café</string>
+    <string name="place_pin_dashboard">Épingler au tableau de bord</string>
+    <string name="place_move_pin_first">Placer en premier</string>
+    <string name="settings_navigation_app">Application de navigation</string>
+    <string name="settings_navigation_preferred_app">Application préférée</string>
+    <string name="settings_navigation_app_system_default">Choix du système</string>
+    <string name="settings_navigation_app_unavailable">Application enregistrée indisponible. Le choix du système est utilisé.</string>
 </resources>

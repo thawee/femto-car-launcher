@@ -2,6 +2,8 @@ package io.github.seijikohara.femto.ui.destination
 
 import androidx.annotation.StringRes
 import io.github.seijikohara.femto.data.location.VehicleMotion
+import io.github.seijikohara.femto.data.places.PlaceCategory
+import io.github.seijikohara.femto.data.places.PlaceIcon
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -94,6 +96,10 @@ internal data class DestinationUiState(
 internal data class RenameDraft(
     val id: Long,
     val text: String,
+    val category: PlaceCategory = PlaceCategory.UNCATEGORIZED,
+    val icon: PlaceIcon? = null,
+    val pinned: Boolean = false,
+    val moveToFirst: Boolean = false,
 )
 
 /** The one line the search entry shows under its field; [statusMessageOrNull] picks it. */
@@ -295,6 +301,20 @@ internal sealed interface DestinationAction {
     data class RenameChanged(
         val text: String,
     ) : DestinationAction
+
+    data class PlaceCategoryChanged(
+        val category: PlaceCategory,
+    ) : DestinationAction
+
+    data class PlaceIconChanged(
+        val icon: PlaceIcon?,
+    ) : DestinationAction
+
+    data class PlacePinnedChanged(
+        val pinned: Boolean,
+    ) : DestinationAction
+
+    data object MovePinToFirst : DestinationAction
 
     /**
      * Store the typed name for the open field's place and close the field; not while moving. A blank name, or one

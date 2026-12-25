@@ -171,10 +171,10 @@
     <string name="destination_saved_places">Kayıtlı yerler</string>
     <string name="destination_no_saved_places">Henüz kayıtlı yer yok. Dururken bir aramayı veya mevcut konumunuzu kaydedin.</string>
     <string name="destination_delete_place">%1$s yerini sil</string>
-    <string name="destination_rename_place">%1$s yerini yeniden adlandır</string>
+    <string name="destination_rename_place">%1$s yerini düzenle</string>
     <string name="destination_rename_placeholder">%1$s için ad</string>
-    <string name="destination_rename_save">Adı kaydet</string>
-    <string name="destination_rename_cancel">Yeniden adlandırmayı iptal et</string>
+    <string name="destination_rename_save">Değişiklikleri kaydet</string>
+    <string name="destination_rename_cancel">Düzenlemeyi iptal et</string>
     <string name="destination_open_place">%1$s yerini harita uygulamasında aç</string>
     <string name="destination_route">Rotayı göster</string>
     <string name="destination_route_place">%1$s için rotayı göster</string>
@@ -703,4 +703,23 @@
     <string name="goodmiles_lost">OBD bağlantısı kesildi</string>
     <string name="goodmiles_coolant">Soğutma sıvısı %1$d%2$s</string>
     <string name="goodmiles_atf">Şanzıman yağı %1$d%2$s</string>
+    <string name="place_category_all">Tümü</string>
+    <string name="place_category_uncategorized">Kategorisiz</string>
+    <string name="place_category_home">Ev</string>
+    <string name="place_category_work">İş</string>
+    <string name="place_category">Kategori</string>
+    <string name="place_icon">Simge</string>
+    <string name="place_icon_default">Kategori varsayılanı</string>
+    <string name="place_icon_map_pin">Harita iğnesi</string>
+    <string name="place_icon_briefcase">Evrak çantası</string>
+    <string name="place_icon_star">Yıldız</string>
+    <string name="place_icon_heart">Kalp</string>
+    <string name="place_icon_shopping_bag">Alışveriş çantası</string>
+    <string name="place_icon_coffee">Kahve</string>
+    <string name="place_pin_dashboard">Panoya sabitle</string>
+    <string name="place_move_pin_first">En başa taşı</string>
+    <string name="settings_navigation_app">Navigasyon uygulaması</string>
+    <string name="settings_navigation_preferred_app">Tercih edilen uygulama</string>
+    <string name="settings_navigation_app_system_default">Sistem varsayılanı</string>
+    <string name="settings_navigation_app_unavailable">Kaydedilen uygulama kullanılamıyor. Sistem varsayılanı kullanılıyor.</string>
 </resources>

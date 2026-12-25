@@ -16,8 +16,7 @@ import io.github.seijikohara.femto.data.display.SettingsSectionId
  * detail pane omits the per-category reset icon for it (see
  * `SettingsScreen`'s use of [sectionId] to build that icon's `onClick`).
  *
- * Not every category shows everywhere: [visibleSettingsCategories] is the one
- * rule for which ones Settings lists.
+ * [visibleSettingsCategories] supplies the categories in display order.
  */
 internal enum class SettingsCategoryId(
     @StringRes val titleRes: Int,
@@ -34,13 +33,5 @@ internal enum class SettingsCategoryId(
     SYSTEM(R.string.settings_group_system, null),
 }
 
-/**
- * Return the categories Settings lists for [uiState], in display order: the
- * rail, the narrow list and the detail pane all read this one list. Navigation
- * shows only where routing is offered, which is what a non-null
- * [SettingsUiState.routingData] means (routingDataSummaryFlow); elsewhere its
- * settings would describe features that are not there, as the Map category's
- * Routing data row would.
- */
-internal fun visibleSettingsCategories(uiState: SettingsUiState): List<SettingsCategoryId> =
-    SettingsCategoryId.entries.filter { it != SettingsCategoryId.NAVIGATION || uiState.routingData != null }
+/** The rail, narrow list, detail pane, and reset selector share this category order. */
+internal fun visibleSettingsCategories(): List<SettingsCategoryId> = SettingsCategoryId.entries

@@ -170,10 +170,10 @@
     <string name="destination_saved_places">保存した場所</string>
     <string name="destination_no_saved_places">保存した場所はまだありません。停車中に検索結果か現在地を保存してください。</string>
     <string name="destination_delete_place">%1$s を削除</string>
-    <string name="destination_rename_place">%1$s の名前を変更</string>
+    <string name="destination_rename_place">%1$s を編集</string>
     <string name="destination_rename_placeholder">%1$s の名前</string>
-    <string name="destination_rename_save">名前を保存</string>
-    <string name="destination_rename_cancel">名前の変更をキャンセル</string>
+    <string name="destination_rename_save">変更を保存</string>
+    <string name="destination_rename_cancel">編集をキャンセル</string>
     <string name="destination_open_place">%1$s を地図アプリで開く</string>
     <string name="destination_route">ルート表示</string>
     <string name="destination_route_place">%1$s へのルートを表示</string>
@@ -698,4 +698,23 @@
     <string name="goodmiles_lost">OBD の接続が切れました</string>
     <string name="goodmiles_coolant">冷却水 %1$d%2$s</string>
     <string name="goodmiles_atf">ATF %1$d%2$s</string>
+    <string name="place_category_all">すべて</string>
+    <string name="place_category_uncategorized">未分類</string>
+    <string name="place_category_home">自宅</string>
+    <string name="place_category_work">職場</string>
+    <string name="place_category">カテゴリ</string>
+    <string name="place_icon">アイコン</string>
+    <string name="place_icon_default">カテゴリの既定</string>
+    <string name="place_icon_map_pin">地図ピン</string>
+    <string name="place_icon_briefcase">かばん</string>
+    <string name="place_icon_star">星</string>
+    <string name="place_icon_heart">ハート</string>
+    <string name="place_icon_shopping_bag">買い物袋</string>
+    <string name="place_icon_coffee">コーヒー</string>
+    <string name="place_pin_dashboard">ダッシュボードに固定</string>
+    <string name="place_move_pin_first">先頭に移動</string>
+    <string name="settings_navigation_app">ナビアプリ</string>
+    <string name="settings_navigation_preferred_app">優先するアプリ</string>
+    <string name="settings_navigation_app_system_default">システムの既定</string>
+    <string name="settings_navigation_app_unavailable">保存されたアプリは利用できません。システムの既定を使用します。</string>
 </resources>

@@ -172,10 +172,10 @@
     <string name="destination_saved_places">Luoghi salvati</string>
     <string name="destination_no_saved_places">Nessun luogo salvato. Da fermo, salva una ricerca o la tua posizione attuale.</string>
     <string name="destination_delete_place">Elimina %1$s</string>
-    <string name="destination_rename_place">Rinomina %1$s</string>
+    <string name="destination_rename_place">Modifica %1$s</string>
     <string name="destination_rename_placeholder">Nome per %1$s</string>
-    <string name="destination_rename_save">Salva nome</string>
-    <string name="destination_rename_cancel">Annulla ridenominazione</string>
+    <string name="destination_rename_save">Salva modifiche</string>
+    <string name="destination_rename_cancel">Annulla modifiche</string>
     <string name="destination_open_place">Apri %1$s nell’app di mappe</string>
     <string name="destination_route">Percorso</string>
     <string name="destination_route_place">Mostra percorso per %1$s</string>
@@ -708,4 +708,23 @@
     <string name="goodmiles_lost">Connessione OBD persa</string>
     <string name="goodmiles_coolant">Liquido di raffreddamento %1$d%2$s</string>
     <string name="goodmiles_atf">Olio del cambio %1$d%2$s</string>
+    <string name="place_category_all">Tutti</string>
+    <string name="place_category_uncategorized">Senza categoria</string>
+    <string name="place_category_home">Casa</string>
+    <string name="place_category_work">Lavoro</string>
+    <string name="place_category">Categoria</string>
+    <string name="place_icon">Icona</string>
+    <string name="place_icon_default">Predefinita della categoria</string>
+    <string name="place_icon_map_pin">Segnaposto</string>
+    <string name="place_icon_briefcase">Valigetta</string>
+    <string name="place_icon_star">Stella</string>
+    <string name="place_icon_heart">Cuore</string>
+    <string name="place_icon_shopping_bag">Borsa della spesa</string>
+    <string name="place_icon_coffee">Caffè</string>
+    <string name="place_pin_dashboard">Fissa alla dashboard</string>
+    <string name="place_move_pin_first">Sposta al primo posto</string>
+    <string name="settings_navigation_app">App di navigazione</string>
+    <string name="settings_navigation_preferred_app">App preferita</string>
+    <string name="settings_navigation_app_system_default">Predefinita di sistema</string>
+    <string name="settings_navigation_app_unavailable">App salvata non disponibile. Verrà usata quella predefinita di sistema.</string>
 </resources>

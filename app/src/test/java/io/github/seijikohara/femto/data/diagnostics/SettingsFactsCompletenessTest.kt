@@ -52,6 +52,7 @@ private val navigationPropertyToFactLabel: Map<String, String> =
         "turnCardNextAfter" to "Turn card next after",
         "turnCardStraight" to "Turn card straight",
         "spokenPrompts" to "Spoken prompts",
+        "preferredAppPackage" to "Preferred navigation app",
     )
 
 private val propertyToFactLabel: Map<String, String> =
@@ -191,13 +192,35 @@ class SettingsFactsCompletenessTest {
             ).map { it.value }
 
         assertEquals(
-            listOf("true", "true", "true", "arrival time", "true", "true", "true", "false", "true").map {
+            listOf(
+                "true",
+                "true",
+                "true",
+                "arrival time",
+                "true",
+                "true",
+                "true",
+                "false",
+                "true",
+                "system default",
+            ).map {
                 FactValue.Text(it)
             },
             defaults,
         )
         assertEquals(
-            listOf("false", "false", "false", "time remaining", "false", "false", "false", "true", "false").map {
+            listOf(
+                "false",
+                "false",
+                "false",
+                "time remaining",
+                "false",
+                "false",
+                "false",
+                "true",
+                "false",
+                "system default",
+            ).map {
                 FactValue.Text(it)
             },
             changed,

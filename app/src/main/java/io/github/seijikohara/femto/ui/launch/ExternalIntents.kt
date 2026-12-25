@@ -20,10 +20,15 @@ import io.github.seijikohara.femto.data.places.destinationIntent
 import io.github.seijikohara.femto.data.places.geoCentreUri
 import io.github.seijikohara.femto.data.places.geoLaunchIntentOrNull
 import io.github.seijikohara.femto.data.places.geoViewIntent
+import io.github.seijikohara.femto.data.routing.NavigationPreferences
+import io.github.seijikohara.femto.data.routing.NavigationSettingsStore
 import io.github.seijikohara.femto.data.update.UpdateChannel
 import io.github.seijikohara.femto.data.update.releasePageUrl
 import io.github.seijikohara.femto.ui.assistant.AssistantOption
 import io.github.seijikohara.femto.ui.settings.SettingsDocument
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * Start the other apps, system screens and web pages the launcher hands off
@@ -33,6 +38,8 @@ import io.github.seijikohara.femto.ui.settings.SettingsDocument
  */
 internal class ExternalIntents(
     private val activity: Activity,
+    private val scope: CoroutineScope,
+    private val navigationPreferences: NavigationSettingsStore = NavigationPreferences(activity),
 ) {
     /**
      * Launch the device's default assistant (`ACTION_ASSIST`). Assistants such
@@ -136,15 +143,12 @@ internal class ExternalIntents(
         latitude: Double,
         longitude: Double,
     ) {
-        activity
-            .geoLaunchIntentOrNull(geoViewIntent(geoCentreUri(latitude, longitude, MAPS_ZOOM_LEVEL)))
-            ?.let(::tryStart)
+        launchGeoIntent(geoViewIntent(geoCentreUri(latitude, longitude, MAPS_ZOOM_LEVEL)))
     }
 
     // The destination panel's hand-off: the same package-agnostic geo: start
     // as launchGeo, carrying a query or a labelled point (destinationIntent).
-    // The panel already says so when no app takes it (hasDestinationHandler);
-    // a handler removed between that check and the tap leaves a no-op here.
+    // A toast also covers dashboard pins, which can be tapped without a panel's handler check.
     // tryStart logs only the action and the exception class
     // (launchFailureLogLine), because the platform's exception message embeds
     // the Intent and its destination.
@@ -152,7 +156,27 @@ internal class ExternalIntents(
         target: PlaceTarget,
         label: String,
     ) {
-        activity.geoLaunchIntentOrNull(destinationIntent(target, label))?.let(::tryStart)
+        launchGeoIntent(destinationIntent(target, label), reportNoHandler = true)
+    }
+
+    private fun launchGeoIntent(
+        view: Intent,
+        reportNoHandler: Boolean = false,
+    ) {
+        scope.launch {
+            val preferred = navigationPreferences.settings.first().preferredAppPackage
+            val intent = activity.geoLaunchIntentOrNull(view, preferred)
+            // The selected app can be removed or disabled between resolution and start. Retry through the normal
+            // default/chooser rule, leaving out that stale component so an unavailable app cannot trap the hand-off.
+            val launched = intent?.let(::tryStart) == true ||
+                (
+                    preferred != null && intent?.component?.packageName == preferred &&
+                        activity.geoLaunchIntentOrNull(view, excludedPackage = preferred)?.let(::tryStart) == true
+                )
+            if (!launched && reportNoHandler) {
+                Toast.makeText(activity, R.string.destination_no_handler, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     fun openNotificationListenerSettings() {

@@ -16,11 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.seijikohara.femto.data.display.DockPosition
@@ -32,6 +34,8 @@ import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.ui.home.DashboardSettings
 import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.home.HomeUiState
+import io.github.seijikohara.femto.ui.theme.FemtoDimens
+import io.github.seijikohara.femto.ui.theme.Motion
 import io.github.seijikohara.femto.ui.video.VideoHost
 import kotlinx.coroutines.flow.StateFlow
 import java.time.Clock
@@ -244,6 +248,23 @@ internal fun DashboardScaffold(
         onTakesOverviewChange = overviewHost.onTakesOverviewChange,
     )
 
+    // Give panels and turn guidance the full area again. Keep the map itself at its original size.
+    val dockInset = dockEdgePadding(settings.dockPosition, layout.dockExtent)
+    val shortcuts = uiState.pinnedPlaces.takeIf { it.isNotEmpty() && openPanel == null && uiState.activeRoute == null }
+    Motion.PresenceOf(
+        value = shortcuts,
+        modifier = Modifier.align(Alignment.TopCenter).padding(dockInset).padding(layout.outerPad),
+        fadeOnly = true,
+    ) { places ->
+        DestinationShortcuts(
+            places = places,
+            onAction = overlayAction,
+            hazeState = hazeState,
+            glassConfig = settings.glass,
+            enabled = shortcuts != null,
+        )
+    }
+
     // While a panel is open, the sliver of viewport outside the overlay box —
     // the dock's float margins, over the map — also dismisses on tap, and the
     // map's own tap (OpenMaps) can no longer fire underneath an open panel.
@@ -287,7 +308,11 @@ internal fun DashboardScaffold(
         video = video,
         fullscreen = settings.fullscreen,
         receivedPlace = receivedPlace,
-        modifier = Modifier.fillMaxSize().padding(dockEdgePadding(settings.dockPosition, layout.dockExtent)),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(dockInset)
+                .padding(top = if (shortcuts == null) 0.dp else FemtoDimens.MinTouchTarget + layout.outerPad),
         spectrum = spectrum,
         calendarDateOnly = settings.calendarDateOnly,
         musicShowAlbum = settings.musicShowAlbum,

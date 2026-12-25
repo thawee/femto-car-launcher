@@ -142,11 +142,19 @@ The **Saved map regions** row appears only in nightly builds, and only with the 
 
 The **Routing data** row appears only in nightly builds, and only with the OpenStreetMap provider. Its summary reads "None on this device yet" or the number of areas and their total size. It opens a screen that lists each 5° × 5° area with its size and the date of its last check. Each area has **Delete**, and **Delete all routing data** removes every area. Both ask first. A route that needs a deleted area downloads it again, after asking. [Live map](/features/live-map/) describes how routes use the data.
 
-## Navigation (nightly builds only)
+## Navigation
 
-This category exists only in nightly builds, and only while the map provider is OpenStreetMap. It sets what the route preview does. [Live map](/features/live-map/) describes route preview, the turn card and the spoken prompts.
+### Navigation app
 
-### Route
+| Setting | What it does | Choices | Default |
+| --- | --- | --- | --- |
+| **Preferred app** | Opens [destinations](/features/apps-and-voice/#destinations) and the current position in the app you choose. | System default or a compatible installed maps app | System default |
+
+**System default** uses the device's default app or offers a choice when needed. If the chosen app becomes unavailable, the launcher falls back to **System default** and keeps your preference for when the app returns.
+
+### Route (nightly builds only)
+
+Route and guidance settings appear only with the OpenStreetMap provider in nightly builds. [Live map](/features/live-map/) describes route preview, the turn card and the spoken prompts.
 
 | Setting | What it does | Choices | Default |
 | --- | --- | --- | --- |
@@ -155,7 +163,7 @@ This category exists only in nightly builds, and only while the map provider is 
 | **Bring the route back after a restart** | Keeps the route on the device so it returns when the launcher starts again. Turning it off deletes the kept route. | On or off | On |
 | **Time shown for a route** | Sets which time the route row beside the distance left shows in the speed readout. | Arrival time, Time remaining | Arrival time |
 
-### Guidance
+### Guidance (nightly builds only)
 
 | Setting | What it does | Choices | Default |
 | --- | --- | --- | --- |

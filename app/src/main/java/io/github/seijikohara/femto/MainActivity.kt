@@ -62,7 +62,7 @@ class MainActivity :
     private val displayPreferences by lazy { DisplayPreferences(this) }
     private val dockPreferences by lazy { DockPreferences(this) }
     private val fontRepository by lazy { FontRepository.get(this) }
-    private val intents by lazy { ExternalIntents(this) }
+    private val intents by lazy { ExternalIntents(this, lifecycleScope) }
 
     // Backs the splash keep-on-screen condition: stays false while the settings
     // gate in setContent renders nothing, so the splash covers those empty frames

@@ -12,10 +12,16 @@ import org.robolectric.Shadows.shadowOf
  * The launcher's own `geo:` entrance never counts as a handler, so a hand-off
  * test needs this app for there to be anything to start.
  */
-internal fun Context.installGeoMapsApp(): ComponentName {
-    val maps = ComponentName("com.example.maps", "com.example.maps.MapActivity")
+internal fun Context.installGeoMapsApp(
+    packageName: String = "com.example.maps",
+    label: String = "Maps",
+): ComponentName {
+    val maps = ComponentName(packageName, "$packageName.MapActivity")
     shadowOf(packageManager).run {
-        addActivityIfNotPresent(maps)
+        addActivityIfNotPresent(maps).apply {
+            nonLocalizedLabel = label
+            exported = true
+        }
         addIntentFilterForActivity(
             maps,
             IntentFilter(Intent.ACTION_VIEW).apply {

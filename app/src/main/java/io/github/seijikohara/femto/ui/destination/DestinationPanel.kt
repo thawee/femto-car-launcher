@@ -190,6 +190,8 @@ internal fun DestinationPanel(
     // fade rather than a status with nothing left to say.
     if (uiState.route != RouteStep.Idle && uiState.route != RouteStep.Done) {
         RouteStatus(step = uiState.route, minHeight = maxHeight, onAction = onAction, modifier = Modifier.fillMaxSize())
+    } else if (uiState.renaming != null && uiState.typingAllowed) {
+        places(Modifier.fillMaxSize())
     } else if (portrait) {
         Column(
             modifier = Modifier.fillMaxSize(),

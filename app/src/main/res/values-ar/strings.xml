@@ -175,10 +175,10 @@
     <string name="destination_saved_places">الأماكن المحفوظة</string>
     <string name="destination_no_saved_places">لا توجد أماكن محفوظة بعد. احفظ نتيجة بحث أو موقعك الحالي أثناء التوقف.</string>
     <string name="destination_delete_place">حذف %1$s</string>
-    <string name="destination_rename_place">إعادة تسمية %1$s</string>
+    <string name="destination_rename_place">تعديل %1$s</string>
     <string name="destination_rename_placeholder">اسم لـ %1$s</string>
-    <string name="destination_rename_save">حفظ الاسم</string>
-    <string name="destination_rename_cancel">إلغاء إعادة التسمية</string>
+    <string name="destination_rename_save">حفظ التغييرات</string>
+    <string name="destination_rename_cancel">إلغاء التعديل</string>
     <string name="destination_open_place">فتح %1$s في تطبيق الخرائط</string>
     <string name="destination_route">عرض المسار</string>
     <string name="destination_route_place">عرض المسار إلى %1$s</string>
@@ -723,4 +723,23 @@
     <string name="goodmiles_lost">انقطع اتصال OBD</string>
     <string name="goodmiles_coolant">سائل التبريد %1$d%2$s</string>
     <string name="goodmiles_atf">زيت ناقل الحركة %1$d%2$s</string>
+    <string name="place_category_all">الكل</string>
+    <string name="place_category_uncategorized">بدون فئة</string>
+    <string name="place_category_home">المنزل</string>
+    <string name="place_category_work">العمل</string>
+    <string name="place_category">الفئة</string>
+    <string name="place_icon">الأيقونة</string>
+    <string name="place_icon_default">الافتراضية للفئة</string>
+    <string name="place_icon_map_pin">دبوس خريطة</string>
+    <string name="place_icon_briefcase">حقيبة عمل</string>
+    <string name="place_icon_star">نجمة</string>
+    <string name="place_icon_heart">قلب</string>
+    <string name="place_icon_shopping_bag">حقيبة تسوق</string>
+    <string name="place_icon_coffee">قهوة</string>
+    <string name="place_pin_dashboard">تثبيت على لوحة القيادة</string>
+    <string name="place_move_pin_first">نقل إلى البداية</string>
+    <string name="settings_navigation_app">تطبيق الملاحة</string>
+    <string name="settings_navigation_preferred_app">التطبيق المفضّل</string>
+    <string name="settings_navigation_app_system_default">الخيار الافتراضي للنظام</string>
+    <string name="settings_navigation_app_unavailable">التطبيق المحفوظ غير متاح. يُستخدم الخيار الافتراضي للنظام.</string>
 </resources>

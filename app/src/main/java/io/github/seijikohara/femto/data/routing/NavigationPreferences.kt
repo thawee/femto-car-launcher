@@ -9,6 +9,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import io.github.seijikohara.femto.data.common.catchIoAsDefaults
 import io.github.seijikohara.femto.data.common.editOrLog
 import io.github.seijikohara.femto.data.common.resetOnCorruption
+import io.github.seijikohara.femto.data.common.setOrRemove
 import io.github.seijikohara.femto.data.common.toEnumOr
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -46,6 +47,8 @@ internal data class NavigationSettings(
     val turnCardStraight: Boolean,
     /** Whether the launcher speaks the turn card's content through the text-to-speech engine. */
     val spokenPrompts: Boolean,
+    /** Null delegates external directions and map locations to the system default. */
+    val preferredAppPackage: String? = null,
 ) {
     companion object {
         val Default =
@@ -88,6 +91,8 @@ internal interface NavigationSettingsStore {
 
     suspend fun setSpokenPrompts(value: Boolean)
 
+    suspend fun setPreferredAppPackage(value: String?)
+
     suspend fun resetToDefaults()
 }
 
@@ -120,6 +125,7 @@ internal class NavigationPreferences(
                     turnCardNextAfter = prefs[TURN_CARD_NEXT_AFTER_KEY] ?: NavigationSettings.Default.turnCardNextAfter,
                     turnCardStraight = prefs[TURN_CARD_STRAIGHT_KEY] ?: NavigationSettings.Default.turnCardStraight,
                     spokenPrompts = prefs[SPOKEN_PROMPTS_KEY] ?: NavigationSettings.Default.spokenPrompts,
+                    preferredAppPackage = prefs[PREFERRED_APP_KEY]?.takeIf { it.isNotBlank() },
                 )
             }
 
@@ -159,6 +165,12 @@ internal class NavigationPreferences(
         context.navigationDataStore.editOrLog(TAG) { it[SPOKEN_PROMPTS_KEY] = value }
     }
 
+    override suspend fun setPreferredAppPackage(value: String?) {
+        context.navigationDataStore.editOrLog(TAG) {
+            it.setOrRemove(PREFERRED_APP_KEY, value?.takeIf(String::isNotBlank))
+        }
+    }
+
     // Every key here is a setting, and the read path falls back to NavigationSettings.Default for a missing one, so
     // clearing the file restores the defaults without repeating them.
     override suspend fun resetToDefaults() {
@@ -166,6 +178,7 @@ internal class NavigationPreferences(
     }
 
     private companion object {
+        val PREFERRED_APP_KEY = stringPreferencesKey("preferred_app_package")
         val REROUTE_KEY = booleanPreferencesKey("reroute_automatically")
         val OTHER_ROUTES_KEY = booleanPreferencesKey("suggest_other_routes")
         val RESTORE_KEY = booleanPreferencesKey("restore_route_after_restart")

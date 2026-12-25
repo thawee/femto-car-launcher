@@ -288,11 +288,11 @@
     <!-- %1$s = the saved place's title (its own name, else its label) -->
     <string name="destination_delete_place">Delete %1$s</string>
     <!-- %1$s = the saved place's title (its own name, else its label) -->
-    <string name="destination_rename_place">Rename %1$s</string>
+    <string name="destination_rename_place">Edit %1$s</string>
     <!-- The empty name field of a saved place's row while it is renamed, which a screen reader announces as the field's purpose; %1$s = what the place was saved as (its label) -->
     <string name="destination_rename_placeholder">Name for %1$s</string>
-    <string name="destination_rename_save">Save name</string>
-    <string name="destination_rename_cancel">Cancel renaming</string>
+    <string name="destination_rename_save">Save changes</string>
+    <string name="destination_rename_cancel">Cancel editing</string>
     <!-- What a tap on a saved place does, for screen readers; %1$s = the saved place's title (its own name, else its label) -->
     <string name="destination_open_place">Open %1$s in maps app</string>
     <!-- Route preview (issue #389 phase 3, nightly builds only): a route on the launcher's own map. -->
@@ -943,4 +943,23 @@
     <string name="goodmiles_lost">OBD connection lost</string>
     <string name="goodmiles_coolant">Coolant %1$d%2$s</string>
     <string name="goodmiles_atf">ATF %1$d%2$s</string>
+    <string name="place_category_all">All</string>
+    <string name="place_category_uncategorized">Uncategorized</string>
+    <string name="place_category_home">Home</string>
+    <string name="place_category_work">Work</string>
+    <string name="place_category">Category</string>
+    <string name="place_icon">Icon</string>
+    <string name="place_icon_default">Category default</string>
+    <string name="place_icon_map_pin">Map pin</string>
+    <string name="place_icon_briefcase">Briefcase</string>
+    <string name="place_icon_star">Star</string>
+    <string name="place_icon_heart">Heart</string>
+    <string name="place_icon_shopping_bag">Shopping bag</string>
+    <string name="place_icon_coffee">Coffee</string>
+    <string name="place_pin_dashboard">Pin to dashboard</string>
+    <string name="place_move_pin_first">Move to first</string>
+    <string name="settings_navigation_app">Navigation app</string>
+    <string name="settings_navigation_preferred_app">Preferred app</string>
+    <string name="settings_navigation_app_system_default">System default</string>
+    <string name="settings_navigation_app_unavailable">Saved app unavailable. Using system default.</string>
 </resources>

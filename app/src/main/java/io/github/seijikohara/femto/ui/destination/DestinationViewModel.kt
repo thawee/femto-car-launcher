@@ -228,7 +228,15 @@ internal class DestinationViewModel(
                         .firstOrNull { it.id == action.id }
                         // Empty for an unnamed place, never its label: a label past the cap would be saved cut, as
                         // a name, by a Save with no edit. The panel's placeholder shows the label instead.
-                        ?.let { place -> renaming.value = RenameDraft(place.id, place.name.orEmpty()) }
+                        ?.let { place ->
+                            renaming.value = RenameDraft(
+                                id = place.id,
+                                text = place.name.orEmpty(),
+                                category = place.category,
+                                icon = place.icon,
+                                pinned = place.dashboardOrder != null,
+                            )
+                        }
                 }
             }
 
@@ -236,12 +244,39 @@ internal class DestinationViewModel(
                 if (typingAllowed) renaming.update { draft -> draft?.copy(text = capPlaceName(action.text)) }
             }
 
+            is DestinationAction.PlaceCategoryChanged -> {
+                if (typingAllowed) renaming.update { it?.copy(category = action.category) }
+            }
+
+            is DestinationAction.PlaceIconChanged -> {
+                if (typingAllowed) renaming.update { it?.copy(icon = action.icon) }
+            }
+
+            is DestinationAction.PlacePinnedChanged -> {
+                if (typingAllowed) renaming.update { it?.copy(pinned = action.pinned, moveToFirst = false) }
+            }
+
+            DestinationAction.MovePinToFirst -> {
+                if (typingAllowed) renaming.update { it?.copy(pinned = true, moveToFirst = true) }
+            }
+
             DestinationAction.SaveRename -> {
                 // The store decides what is kept (trim, blank, equal to the label); a place deleted meanwhile stays
                 // gone. viewModelScope outlives a panel collapsed right after the tap, so the write always lands.
                 renaming.value
                     ?.takeIf { typingAllowed }
-                    ?.let { draft -> viewModelScope.launch { placesStore.rename(draft.id, draft.text) } }
+                    ?.let { draft ->
+                        viewModelScope.launch {
+                            placesStore.updatePreset(
+                                draft.id,
+                                draft.text,
+                                draft.category,
+                                draft.icon,
+                                draft.pinned,
+                                draft.moveToFirst,
+                            )
+                        }
+                    }
                 renaming.value = null
             }
 

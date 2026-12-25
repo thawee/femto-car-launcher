@@ -172,10 +172,10 @@
     <string name="destination_saved_places">Lugares guardados</string>
     <string name="destination_no_saved_places">Aún no hay lugares guardados. Guarda una búsqueda o tu ubicación actual con el vehículo detenido.</string>
     <string name="destination_delete_place">Eliminar %1$s</string>
-    <string name="destination_rename_place">Cambiar nombre de %1$s</string>
+    <string name="destination_rename_place">Editar %1$s</string>
     <string name="destination_rename_placeholder">Nombre para %1$s</string>
-    <string name="destination_rename_save">Guardar nombre</string>
-    <string name="destination_rename_cancel">Cancelar cambio de nombre</string>
+    <string name="destination_rename_save">Guardar cambios</string>
+    <string name="destination_rename_cancel">Cancelar edición</string>
     <string name="destination_open_place">Abrir %1$s en app de mapas</string>
     <string name="destination_route">Ver ruta</string>
     <string name="destination_route_place">Ver ruta a %1$s</string>
@@ -708,4 +708,23 @@
     <string name="goodmiles_lost">Conexión OBD perdida</string>
     <string name="goodmiles_coolant">Refrigerante %1$d%2$s</string>
     <string name="goodmiles_atf">Fluido de transmisión %1$d%2$s</string>
+    <string name="place_category_all">Todos</string>
+    <string name="place_category_uncategorized">Sin categoría</string>
+    <string name="place_category_home">Casa</string>
+    <string name="place_category_work">Trabajo</string>
+    <string name="place_category">Categoría</string>
+    <string name="place_icon">Icono</string>
+    <string name="place_icon_default">Predeterminado de la categoría</string>
+    <string name="place_icon_map_pin">Marcador de mapa</string>
+    <string name="place_icon_briefcase">Maletín</string>
+    <string name="place_icon_star">Estrella</string>
+    <string name="place_icon_heart">Corazón</string>
+    <string name="place_icon_shopping_bag">Bolsa de compras</string>
+    <string name="place_icon_coffee">Café</string>
+    <string name="place_pin_dashboard">Fijar al panel</string>
+    <string name="place_move_pin_first">Mover al principio</string>
+    <string name="settings_navigation_app">Aplicación de navegación</string>
+    <string name="settings_navigation_preferred_app">Aplicación preferida</string>
+    <string name="settings_navigation_app_system_default">Predeterminada del sistema</string>
+    <string name="settings_navigation_app_unavailable">La aplicación guardada no está disponible. Se usa la predeterminada del sistema.</string>
 </resources>

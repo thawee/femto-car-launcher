@@ -28,6 +28,8 @@ import io.github.seijikohara.femto.data.location.LocationPreferences
 import io.github.seijikohara.femto.data.location.LocationSettingsStore
 import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.data.location.currentOrUnknown
+import io.github.seijikohara.femto.data.places.NavigationApp
+import io.github.seijikohara.femto.data.places.navigationAppsFlow
 import io.github.seijikohara.femto.data.routing.NavigationPreferences
 import io.github.seijikohara.femto.data.routing.NavigationSettings
 import io.github.seijikohara.femto.data.routing.NavigationSettingsStore
@@ -63,6 +65,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onEach
@@ -137,10 +140,11 @@ internal class SettingsViewModel(
     // The routing data on the device while routing is offered, else null
     // (routingDataSummaryFlow).
     routingData: Flow<RoutingDataSummary?>,
-    // What the device's text-to-speech engines say about English, asked once and only where the Navigation category
+    // What the device's text-to-speech engines say about English, asked once and only where built-in routing
     // is offered; null means not asked, which leaves the Spoken prompts switch working. The factory's engines are
     // started for the question, so it never runs in a build without routing.
     private val speechAvailability: suspend () -> SpeechAvailability?,
+    navigationApps: Flow<List<NavigationApp>> = flowOf(emptyList()),
 ) : ViewModel() {
     // VM-local export progress folded into the derived UiState below; every
     // other UiState field mirrors a persisted store, the updater's state aside.
@@ -284,8 +288,9 @@ internal class SettingsViewModel(
         combine(
             navigationPreferences.settings.catchAsDefault(TAG, "navigation settings", NavigationSettings.Default),
             speech,
-        ) { settings, speechAnswer ->
-            NavigationSettingsUi(settings, speechAnswer)
+            navigationApps,
+        ) { settings, speechAnswer, apps ->
+            NavigationSettingsUi(settings, speechAnswer, apps)
         }.distinctUntilChanged()
 
     // Folded in here rather than into the store combine above, which already holds
@@ -642,6 +647,10 @@ internal class SettingsViewModel(
                     navigationPreferences.setSpokenPrompts(action.value)
                 }
 
+                is SettingsAction.SetPreferredNavigationApp -> {
+                    navigationPreferences.setPreferredAppPackage(action.packageName)
+                }
+
                 SettingsAction.CheckForUpdates -> {
                     updater.checkNow()
                 }
@@ -849,6 +858,7 @@ internal val SettingsViewModelFactory: ViewModelProvider.Factory =
                 videoPreferences = VideoPreferences(application),
                 videoGrants = ContentResolverVideoSourceGrants(application),
                 navigationPreferences = NavigationPreferences(application),
+                navigationApps = application.navigationAppsFlow(),
                 offlineRegionsAvailable = application.resources.getBoolean(R.bool.offline_regions_enabled),
                 routingData =
                     routingDataSummaryFlow(

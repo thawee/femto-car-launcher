@@ -170,10 +170,10 @@
     <string name="destination_saved_places">Tempat tersimpan</string>
     <string name="destination_no_saved_places">Belum ada tempat tersimpan. Simpan penelusuran atau lokasi Anda saat ini ketika berhenti.</string>
     <string name="destination_delete_place">Hapus %1$s</string>
-    <string name="destination_rename_place">Ganti nama %1$s</string>
+    <string name="destination_rename_place">Edit %1$s</string>
     <string name="destination_rename_placeholder">Nama untuk %1$s</string>
-    <string name="destination_rename_save">Simpan nama</string>
-    <string name="destination_rename_cancel">Batalkan ganti nama</string>
+    <string name="destination_rename_save">Simpan perubahan</string>
+    <string name="destination_rename_cancel">Batalkan pengeditan</string>
     <string name="destination_open_place">Buka %1$s di aplikasi peta</string>
     <string name="destination_route">Tampilkan rute</string>
     <string name="destination_route_place">Tampilkan rute ke %1$s</string>
@@ -698,4 +698,23 @@
     <string name="goodmiles_lost">Koneksi OBD terputus</string>
     <string name="goodmiles_coolant">Cairan pendingin %1$d%2$s</string>
     <string name="goodmiles_atf">Oli transmisi %1$d%2$s</string>
+    <string name="place_category_all">Semua</string>
+    <string name="place_category_uncategorized">Tanpa kategori</string>
+    <string name="place_category_home">Rumah</string>
+    <string name="place_category_work">Kantor</string>
+    <string name="place_category">Kategori</string>
+    <string name="place_icon">Ikon</string>
+    <string name="place_icon_default">Bawaan kategori</string>
+    <string name="place_icon_map_pin">Pin peta</string>
+    <string name="place_icon_briefcase">Tas kerja</string>
+    <string name="place_icon_star">Bintang</string>
+    <string name="place_icon_heart">Hati</string>
+    <string name="place_icon_shopping_bag">Tas belanja</string>
+    <string name="place_icon_coffee">Kopi</string>
+    <string name="place_pin_dashboard">Sematkan ke dasbor</string>
+    <string name="place_move_pin_first">Pindahkan ke awal</string>
+    <string name="settings_navigation_app">Aplikasi navigasi</string>
+    <string name="settings_navigation_preferred_app">Aplikasi pilihan</string>
+    <string name="settings_navigation_app_system_default">Default sistem</string>
+    <string name="settings_navigation_app_unavailable">Aplikasi tersimpan tidak tersedia. Menggunakan default sistem.</string>
 </resources>

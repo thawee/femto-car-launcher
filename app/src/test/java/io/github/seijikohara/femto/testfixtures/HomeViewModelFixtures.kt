@@ -15,6 +15,7 @@ import io.github.seijikohara.femto.data.location.TripState
 import io.github.seijikohara.femto.data.music.MusicCardState
 import io.github.seijikohara.femto.data.music.MusicCommand
 import io.github.seijikohara.femto.data.places.ReceivedPlaceInbox
+import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.routing.ActiveRoute
 import io.github.seijikohara.femto.data.routing.NavigationSettings
 import io.github.seijikohara.femto.data.routing.RouteFix
@@ -107,6 +108,7 @@ internal fun homeViewModel(
     routeDispatcher: CoroutineDispatcher = UnconfinedTestDispatcher(),
     onGpsFix: (timeEpochMs: Long) -> Unit = {},
     receivedPlaces: ReceivedPlaceInbox = ReceivedPlaceInbox(),
+    savedPlaces: Flow<List<SavedPlace>> = flowOf(emptyList()),
     navigationSettingsFlow: Flow<NavigationSettings> = flowOf(NavigationSettings.Default),
     speedUnitFlow: Flow<SpeedUnit> = flowOf(SpeedUnit.KILOMETERS_PER_HOUR),
     turnPromptText: (TurnPrompt, SpeedUnit) -> String = { _, _ -> "" },
@@ -161,6 +163,7 @@ internal fun homeViewModel(
             ),
         routeDispatcher = routeDispatcher,
         receivedPlaces = receivedPlaces,
+        savedPlaces = savedPlaces,
         turnVoicePort =
             TurnVoicePort(
                 text = turnPromptText,

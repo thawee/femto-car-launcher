@@ -83,7 +83,7 @@ internal fun SettingsScreen(
     ) {
         ScreenHeader(title = stringResource(R.string.settings_title), onBack = onBack, titleGap = 12.dp)
 
-        val categories = visibleSettingsCategories(uiState)
+        val categories = visibleSettingsCategories()
         val entries =
             settingsCategoryEntries(
                 uiState = uiState,
@@ -95,10 +95,7 @@ internal fun SettingsScreen(
         // navigation state, not a persisted setting. rememberSaveable keeps it
         // across rotation the same way the old per-section expand flags did.
         var selectedId by rememberSaveable { mutableStateOf(initialCategory ?: SettingsCategoryId.entries.first()) }
-        // A selected category that is not listed gives way to the first one.
-        // Navigation is the one that can be missing: it is listed only once the
-        // routing data summary has arrived, which a sheet restored on Navigation
-        // waits for, and not at all when reading that summary failed.
+        // A restored category that is no longer listed gives way to the first one.
         val shownId = selectedId.takeIf { it in categories } ?: categories.first()
         // Narrow list-detail only — whether the detail view covers the list.
         // Meaningless in the wide layout, where the rail and detail pane are

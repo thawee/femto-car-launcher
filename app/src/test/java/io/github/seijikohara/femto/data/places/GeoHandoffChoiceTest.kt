@@ -13,12 +13,50 @@ class GeoHandoffChoiceTest {
     private fun choice(
         handlers: List<AppActivity>,
         resolved: AppActivity?,
+        preferredPackage: String? = null,
+        excludedPackage: String? = null,
     ): GeoHandoffChoice =
         object : GeoHandlerLookup {
             override fun handlers() = handlers
 
             override fun resolvedOrNull() = resolved
-        }.geoHandoffChoice(ownPackage = OWN_PACKAGE)
+        }.geoHandoffChoice(
+            ownPackage = OWN_PACKAGE,
+            preferredPackage = preferredPackage,
+            excludedPackage = excludedPackage,
+        )
+
+    @Test
+    fun `a preferred installed app takes priority over the system default`() {
+        assertEquals(
+            GeoHandoffChoice.Direct(MAPS),
+            choice(listOf(ENTRANCE, MAPS, NAVIGATION), NAVIGATION, preferredPackage = MAPS.packageName),
+        )
+    }
+
+    @Test
+    fun `an unavailable preferred app falls back to the system default`() {
+        assertEquals(
+            GeoHandoffChoice.Direct(NAVIGATION),
+            choice(listOf(ENTRANCE, NAVIGATION), NAVIGATION, preferredPackage = MAPS.packageName),
+        )
+    }
+
+    @Test
+    fun `the launcher cannot be a preferred external app`() {
+        assertEquals(
+            GeoHandoffChoice.Direct(MAPS),
+            choice(listOf(ENTRANCE, MAPS), ENTRANCE, preferredPackage = OWN_PACKAGE),
+        )
+    }
+
+    @Test
+    fun `a preferred app that failed to start is excluded from the fallback`() {
+        assertEquals(
+            GeoHandoffChoice.Direct(NAVIGATION),
+            choice(listOf(ENTRANCE, MAPS, NAVIGATION), MAPS, excludedPackage = MAPS.packageName),
+        )
+    }
 
     @Test
     fun `no handler at all is no hand-off`() {

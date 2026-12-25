@@ -41,6 +41,8 @@ internal class FakeNavigationSettingsStore(
 
     override suspend fun setSpokenPrompts(value: Boolean) = state.update { it.copy(spokenPrompts = value) }
 
+    override suspend fun setPreferredAppPackage(value: String?) = state.update { it.copy(preferredAppPackage = value) }
+
     override suspend fun resetToDefaults() {
         state.value = NavigationSettings.Default
     }

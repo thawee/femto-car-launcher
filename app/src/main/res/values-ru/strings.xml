@@ -183,10 +183,10 @@
     <string name="destination_saved_places">Сохранённые места</string>
     <string name="destination_no_saved_places">Сохранённых мест пока нет. На стоянке сохраните результат поиска или текущее местоположение.</string>
     <string name="destination_delete_place">Удалить «%1$s»</string>
-    <string name="destination_rename_place">Переименовать «%1$s»</string>
+    <string name="destination_rename_place">Изменить «%1$s»</string>
     <string name="destination_rename_placeholder">Название для «%1$s»</string>
-    <string name="destination_rename_save">Сохранить название</string>
-    <string name="destination_rename_cancel">Отменить переименование</string>
+    <string name="destination_rename_save">Сохранить изменения</string>
+    <string name="destination_rename_cancel">Отменить редактирование</string>
     <string name="destination_open_place">Открыть «%1$s» в приложении карт</string>
     <string name="destination_route">Маршрут</string>
     <string name="destination_route_place">Маршрут до «%1$s»</string>
@@ -734,4 +734,23 @@
     <string name="goodmiles_lost">Связь с OBD потеряна</string>
     <string name="goodmiles_coolant">Антифриз %1$d%2$s</string>
     <string name="goodmiles_atf">Масло АКПП %1$d%2$s</string>
+    <string name="place_category_all">Все</string>
+    <string name="place_category_uncategorized">Без категории</string>
+    <string name="place_category_home">Дом</string>
+    <string name="place_category_work">Работа</string>
+    <string name="place_category">Категория</string>
+    <string name="place_icon">Значок</string>
+    <string name="place_icon_default">По категории</string>
+    <string name="place_icon_map_pin">Метка на карте</string>
+    <string name="place_icon_briefcase">Портфель</string>
+    <string name="place_icon_star">Звезда</string>
+    <string name="place_icon_heart">Сердце</string>
+    <string name="place_icon_shopping_bag">Сумка для покупок</string>
+    <string name="place_icon_coffee">Кофе</string>
+    <string name="place_pin_dashboard">Закрепить на панели</string>
+    <string name="place_move_pin_first">Переместить в начало</string>
+    <string name="settings_navigation_app">Приложение навигации</string>
+    <string name="settings_navigation_preferred_app">Предпочтительное приложение</string>
+    <string name="settings_navigation_app_system_default">По умолчанию в системе</string>
+    <string name="settings_navigation_app_unavailable">Сохранённое приложение недоступно. Используется системное приложение по умолчанию.</string>
 </resources>

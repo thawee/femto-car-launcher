@@ -170,10 +170,10 @@
     <string name="destination_saved_places">Địa điểm đã lưu</string>
     <string name="destination_no_saved_places">Chưa có địa điểm đã lưu. Hãy lưu một kết quả tìm kiếm hoặc vị trí hiện tại khi xe dừng.</string>
     <string name="destination_delete_place">Xóa %1$s</string>
-    <string name="destination_rename_place">Đổi tên %1$s</string>
+    <string name="destination_rename_place">Chỉnh sửa %1$s</string>
     <string name="destination_rename_placeholder">Tên cho %1$s</string>
-    <string name="destination_rename_save">Lưu tên</string>
-    <string name="destination_rename_cancel">Hủy đổi tên</string>
+    <string name="destination_rename_save">Lưu thay đổi</string>
+    <string name="destination_rename_cancel">Hủy chỉnh sửa</string>
     <string name="destination_open_place">Mở %1$s trong ứng dụng bản đồ</string>
     <string name="destination_route">Hiện tuyến đường</string>
     <string name="destination_route_place">Hiện tuyến đường đến %1$s</string>
@@ -698,4 +698,23 @@
     <string name="goodmiles_lost">Mất kết nối OBD</string>
     <string name="goodmiles_coolant">Nước làm mát %1$d%2$s</string>
     <string name="goodmiles_atf">Dầu hộp số %1$d%2$s</string>
+    <string name="place_category_all">Tất cả</string>
+    <string name="place_category_uncategorized">Chưa phân loại</string>
+    <string name="place_category_home">Nhà</string>
+    <string name="place_category_work">Nơi làm việc</string>
+    <string name="place_category">Danh mục</string>
+    <string name="place_icon">Biểu tượng</string>
+    <string name="place_icon_default">Mặc định theo danh mục</string>
+    <string name="place_icon_map_pin">Ghim bản đồ</string>
+    <string name="place_icon_briefcase">Cặp tài liệu</string>
+    <string name="place_icon_star">Ngôi sao</string>
+    <string name="place_icon_heart">Trái tim</string>
+    <string name="place_icon_shopping_bag">Túi mua sắm</string>
+    <string name="place_icon_coffee">Cà phê</string>
+    <string name="place_pin_dashboard">Ghim vào bảng điều khiển</string>
+    <string name="place_move_pin_first">Chuyển lên đầu</string>
+    <string name="settings_navigation_app">Ứng dụng điều hướng</string>
+    <string name="settings_navigation_preferred_app">Ứng dụng ưu tiên</string>
+    <string name="settings_navigation_app_system_default">Mặc định hệ thống</string>
+    <string name="settings_navigation_app_unavailable">Ứng dụng đã lưu không khả dụng. Đang dùng mặc định hệ thống.</string>
 </resources>

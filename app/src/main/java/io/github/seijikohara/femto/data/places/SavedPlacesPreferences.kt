@@ -30,7 +30,12 @@ internal data class SavedPlace(
     val label: String,
     val target: PlaceTarget,
     val name: String? = null,
+    val category: PlaceCategory = PlaceCategory.UNCATEGORIZED,
+    val icon: PlaceIcon? = null,
+    val dashboardOrder: Long? = null,
 ) {
+    val displayIcon: PlaceIcon get() = icon ?: category.defaultIcon
+
     /** What the row, the screen-reader labels and a point's pin call the place: the name, else the label. */
     val title: String get() = name ?: label
 
@@ -99,13 +104,14 @@ internal interface SavedPlacesStore {
 
     suspend fun delete(id: Long)
 
-    /**
-     * Give the place [id] the name [name], or take its name away with null; [placeNameOrNull] decides what is
-     * stored. A place that is no longer there stays gone: nothing is added.
-     */
-    suspend fun rename(
+    /** Commit the name, category, icon and dashboard position in a single edit. */
+    suspend fun updatePreset(
         id: Long,
         name: String?,
+        category: PlaceCategory,
+        icon: PlaceIcon?,
+        pinned: Boolean,
+        moveToFirst: Boolean = false,
     )
 }
 
@@ -146,22 +152,19 @@ internal class SavedPlacesPreferences(
         }
     }
 
-    // Maps over the stored list and never inserts, so a rename that lands after the
-    // place was deleted changes nothing instead of bringing it back. Like add and
-    // delete, it leaves an unreadable list alone.
-    override suspend fun rename(
+    override suspend fun updatePreset(
         id: Long,
         name: String?,
+        category: PlaceCategory,
+        icon: PlaceIcon?,
+        pinned: Boolean,
+        moveToFirst: Boolean,
     ) {
         context.savedPlacesDataStore.editOrLog(TAG) { prefs ->
-            prefs
-                .placesOrNull()
-                ?.takeIf { current -> current.any { it.id == id } }
-                ?.let { current ->
-                    prefs[PLACES_KEY] = LenientJson.encodeToString(
-                        current.map { if (it.id == id) it.copy(name = placeNameOrNull(name, it.label)) else it },
-                    )
-                }
+            prefs.placesOrNull()?.let { current ->
+                prefs[PLACES_KEY] =
+                    LenientJson.encodeToString(current.withPreset(id, name, category, icon, pinned, moveToFirst))
+            }
         }
     }
 

@@ -166,6 +166,7 @@ class SettingsViewModelTest {
             navigationStore.setTurnCardNextAfter(false)
             navigationStore.setTurnCardStraight(true)
             navigationStore.setSpokenPrompts(false)
+            navigationStore.setPreferredAppPackage("com.example.navigation")
             val navigation = navigationStore.current
             // A field left at its default would pass whether or not the view model maps it.
             assertEveryFieldOffDefault(display, DisplaySettings.Default)
@@ -663,8 +664,16 @@ class SettingsViewModelTest {
             assertEquals(false, navigationStore.current.spokenPrompts)
         }
 
-    // Each engine is started for the question, a cold one with its whole process: once per view model, and only for a
-    // screen that offers the Navigation category.
+    @Test
+    fun `SetPreferredNavigationApp writes the package to the navigation store`() =
+        runTest(dispatcher) {
+            viewModel().onAction(SettingsAction.SetPreferredNavigationApp("com.example.navigation"))
+            advanceUntilIdle()
+            assertEquals("com.example.navigation", navigationStore.current.preferredAppPackage)
+        }
+
+    // Each engine is started for the question, a cold one with its whole process: once per view model, and only where
+    // built-in routing is offered.
     @Test
     fun `the engines are asked once where the Navigation category is offered and the answer reaches its rows`() =
         runTest(dispatcher) {

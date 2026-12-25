@@ -170,10 +170,10 @@
     <string name="destination_saved_places">已儲存的地點</string>
     <string name="destination_no_saved_places">尚無已儲存的地點。停車時可儲存搜尋結果或目前位置。</string>
     <string name="destination_delete_place">刪除「%1$s」</string>
-    <string name="destination_rename_place">重新命名「%1$s」</string>
+    <string name="destination_rename_place">編輯「%1$s」</string>
     <string name="destination_rename_placeholder">「%1$s」的名稱</string>
-    <string name="destination_rename_save">儲存名稱</string>
-    <string name="destination_rename_cancel">取消重新命名</string>
+    <string name="destination_rename_save">儲存變更</string>
+    <string name="destination_rename_cancel">取消編輯</string>
     <string name="destination_open_place">在地圖應用程式中開啟「%1$s」</string>
     <string name="destination_route">顯示路線</string>
     <string name="destination_route_place">顯示前往「%1$s」的路線</string>
@@ -698,4 +698,23 @@
     <string name="goodmiles_lost">OBD 連線已中斷</string>
     <string name="goodmiles_coolant">冷卻液 %1$d%2$s</string>
     <string name="goodmiles_atf">變速箱油 %1$d%2$s</string>
+    <string name="place_category_all">全部</string>
+    <string name="place_category_uncategorized">未分類</string>
+    <string name="place_category_home">家</string>
+    <string name="place_category_work">工作地點</string>
+    <string name="place_category">類別</string>
+    <string name="place_icon">圖示</string>
+    <string name="place_icon_default">類別預設圖示</string>
+    <string name="place_icon_map_pin">地圖圖釘</string>
+    <string name="place_icon_briefcase">公事包</string>
+    <string name="place_icon_star">星形</string>
+    <string name="place_icon_heart">愛心</string>
+    <string name="place_icon_shopping_bag">購物袋</string>
+    <string name="place_icon_coffee">咖啡</string>
+    <string name="place_pin_dashboard">釘選至儀表板</string>
+    <string name="place_move_pin_first">移至首位</string>
+    <string name="settings_navigation_app">導航應用程式</string>
+    <string name="settings_navigation_preferred_app">偏好的應用程式</string>
+    <string name="settings_navigation_app_system_default">系統預設</string>
+    <string name="settings_navigation_app_unavailable">儲存的應用程式無法使用。將使用系統預設設定。</string>
 </resources>

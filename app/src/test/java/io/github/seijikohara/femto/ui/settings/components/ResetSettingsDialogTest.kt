@@ -68,14 +68,11 @@ class ResetSettingsDialogTest {
 
     private val actions = mutableListOf<SettingsAction>()
 
-    private fun setDialog(
-        uiState: SettingsUiState = SettingsUiState.Initial,
-        onReset: (SettingsAction.ResetSettings) -> Unit = { actions += it },
-    ) {
+    private fun setDialog(onReset: (SettingsAction.ResetSettings) -> Unit = { actions += it }) {
         rule.setContent {
             FemtoTheme {
                 ResetSettingsDialog(
-                    categories = visibleSettingsCategories(uiState),
+                    categories = visibleSettingsCategories(),
                     onReset = onReset,
                     onDismiss = {},
                 )
@@ -94,16 +91,16 @@ class ResetSettingsDialogTest {
     }
 
     @Test
-    fun `the Navigation row shows only where Settings lists the category`() {
+    fun `the Navigation row is offered for the external app preference`() {
         setDialog()
 
-        rule.onNodeWithText(NAVIGATION).assertDoesNotExist()
+        rule.onNodeWithText(NAVIGATION).assertIsOn()
         rule.onNodeWithText(SYSTEM).assertDoesNotExist()
     }
 
     @Test
     fun `the Navigation row is ticked where Settings lists the category`() {
-        setDialog(routingOfferedSettingsState())
+        setDialog()
 
         rule.onNodeWithText(NAVIGATION).assertIsOn()
     }
@@ -119,7 +116,6 @@ class ResetSettingsDialogTest {
         rule.onNodeWithText(RESET).assertIsEnabled()
     }
 
-    // Navigation is not listed here, and is reset all the same.
     @Test
     fun `Reset with every listed category ticked resets every section and keeps the entered values`() {
         setDialog()
@@ -137,7 +133,7 @@ class ResetSettingsDialogTest {
 
     @Test
     fun `Reset with a listed category unticked carries exactly the ticked rows`() {
-        setDialog(routingOfferedSettingsState())
+        setDialog()
 
         rule.onNodeWithText("Map").performClick()
         rule.onNodeWithText("Updates").performClick()
@@ -157,7 +153,7 @@ class ResetSettingsDialogTest {
     }
 
     @Test
-    fun `Reset with a listed category unticked leaves out a category that is not listed`() {
+    fun `Reset with a category unticked keeps the other categories selected`() {
         setDialog()
 
         rule.onNodeWithText("Map").performClick()
@@ -177,7 +173,7 @@ class ResetSettingsDialogTest {
     @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
     fun `on the head unit every row, the note and both buttons show without scrolling`() {
-        setDialog(routingOfferedSettingsState())
+        setDialog()
 
         (CATEGORIES + NAVIGATION).forEach { rule.onNodeWithText(it).assertIsDisplayed() }
         rule.onNodeWithText(ENTERED_VALUES).assertIsDisplayed()
@@ -212,7 +208,7 @@ class ResetSettingsDialogTest {
         }
 
         rule.onNodeWithText(RESET_TO_DEFAULTS).performClick()
-        rule.onNode(hasText(NAVIGATION) and isToggleable()).assertDoesNotExist()
+        rule.onNode(hasText(NAVIGATION) and isToggleable()).assertIsOn()
 
         uiState = routingOfferedSettingsState()
         rule.onNode(hasText(NAVIGATION) and isToggleable()).assertIsOn()
@@ -254,11 +250,11 @@ class ResetSettingsDialogTest {
     }
 
     @Test
-    fun `with Navigation not listed, every category ticked resets the navigation settings too`() {
+    fun `every category ticked resets the navigation settings too`() {
         val stores = StoresAwayFromDefault()
         setDialog(onReset = stores.viewModel::onAction)
 
-        rule.onNodeWithText(NAVIGATION).assertDoesNotExist()
+        rule.onNodeWithText(NAVIGATION).assertIsOn()
         rule.onNodeWithText(RESET).performClick()
         settle()
 
@@ -266,7 +262,7 @@ class ResetSettingsDialogTest {
     }
 
     @Test
-    fun `with a listed category unticked, the navigation settings that are not listed stay`() {
+    fun `with Map unticked the ticked navigation settings still reset`() {
         val stores = StoresAwayFromDefault()
         setDialog(onReset = stores.viewModel::onAction)
 
@@ -274,7 +270,7 @@ class ResetSettingsDialogTest {
         rule.onNodeWithText(RESET).performClick()
         settle()
 
-        assertEquals(false, stores.navigation.current.rerouteAutomatically)
+        assertEquals(NavigationSettings.Default, stores.navigation.current)
         // The ticked categories were reset all the same.
         assertEquals(LocationSettings.Default, runBlocking { stores.location.settings.first() })
     }
@@ -331,13 +327,14 @@ class ResetSettingsDialogTest {
     }
 
     private companion object {
-        val CATEGORIES = listOf("Appearance", "Screen", "Units", "Map", "Location", "Panels", "Updates")
+        val CATEGORIES = listOf("Appearance", "Screen", "Units", "Map", "Navigation", "Location", "Panels", "Updates")
         val LISTED_SECTIONS =
             setOf(
                 SettingsSectionId.APPEARANCE,
                 SettingsSectionId.SCREEN,
                 SettingsSectionId.UNITS,
                 SettingsSectionId.MAP,
+                SettingsSectionId.NAVIGATION,
                 SettingsSectionId.LOCATION,
                 SettingsSectionId.PANELS,
                 SettingsSectionId.UPDATES,

@@ -170,10 +170,10 @@
     <string name="destination_saved_places">已保存的地点</string>
     <string name="destination_no_saved_places">尚无已保存的地点。停车时可保存搜索结果或当前位置。</string>
     <string name="destination_delete_place">删除%1$s</string>
-    <string name="destination_rename_place">重命名%1$s</string>
+    <string name="destination_rename_place">编辑%1$s</string>
     <string name="destination_rename_placeholder">%1$s的名称</string>
-    <string name="destination_rename_save">保存名称</string>
-    <string name="destination_rename_cancel">取消重命名</string>
+    <string name="destination_rename_save">保存更改</string>
+    <string name="destination_rename_cancel">取消编辑</string>
     <string name="destination_open_place">在地图应用中打开%1$s</string>
     <string name="destination_route">显示路线</string>
     <string name="destination_route_place">显示前往%1$s的路线</string>
@@ -698,4 +698,23 @@
     <string name="goodmiles_lost">OBD 连接已断开</string>
     <string name="goodmiles_coolant">冷却液 %1$d%2$s</string>
     <string name="goodmiles_atf">变速箱油 %1$d%2$s</string>
+    <string name="place_category_all">全部</string>
+    <string name="place_category_uncategorized">未分类</string>
+    <string name="place_category_home">家</string>
+    <string name="place_category_work">工作地点</string>
+    <string name="place_category">类别</string>
+    <string name="place_icon">图标</string>
+    <string name="place_icon_default">类别默认图标</string>
+    <string name="place_icon_map_pin">地图图钉</string>
+    <string name="place_icon_briefcase">公文包</string>
+    <string name="place_icon_star">星形</string>
+    <string name="place_icon_heart">爱心</string>
+    <string name="place_icon_shopping_bag">购物袋</string>
+    <string name="place_icon_coffee">咖啡</string>
+    <string name="place_pin_dashboard">固定到仪表板</string>
+    <string name="place_move_pin_first">移至首位</string>
+    <string name="settings_navigation_app">导航应用</string>
+    <string name="settings_navigation_preferred_app">首选应用</string>
+    <string name="settings_navigation_app_system_default">系统默认</string>
+    <string name="settings_navigation_app_unavailable">已保存的应用不可用。正在使用系统默认设置。</string>
 </resources>
