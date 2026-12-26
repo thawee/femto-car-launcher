@@ -546,6 +546,9 @@ internal fun Typography.tileLabel(): TextStyle =
         platformStyle = NoFontPadding,
     )
 
+/** Return [Typography.tileLabel] in [Typography.titleLarge]'s size, on the same line box: the drawer's favorites, read at a glance. */
+internal fun Typography.favoriteLabel(): TextStyle = tileLabel().copy(fontSize = titleLarge.fontSize)
+
 /**
  * Return [Typography.bodyLarge] pinned to the [FemtoDimens.MinBodyTextSize]
  * automotive floor. bodyLarge's own resting size (20sp) already clears the

@@ -5,22 +5,27 @@ import app.cash.turbine.test
 import io.github.seijikohara.femto.data.apps.DrawerIconSize
 import io.github.seijikohara.femto.data.apps.DrawerLayout
 import io.github.seijikohara.femto.data.common.UI_SUBSCRIPTION_GRACE_MS
+import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.testfixtures.FakeAppQuery
 import io.github.seijikohara.femto.testfixtures.FakeDrawerSettingsStore
 import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
 import io.github.seijikohara.femto.testfixtures.appDrawerViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 // Content(emptyList()) is the legitimate "no apps installed" success state, so
 // the transitions are assertable without constructing AppEntry (whose Bitmap
@@ -229,17 +234,32 @@ class AppDrawerViewModelTest {
         }
 
     @Test
-    fun `ToggleLayout stores the layout the panel does not show`() =
+    fun `SelectLayout stores the layout`() =
         runTest {
             val store = FakeDrawerSettingsStore()
             val viewModel = appDrawerViewModel(queryApps = { emptyList() }, drawerSettings = store)
-            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
-            viewModel.onAction(AppDrawerAction.ToggleLayout)
+            viewModel.onAction(AppDrawerAction.SelectLayout(DrawerLayout.LIST))
+            advanceUntilIdle()
             assertEquals(DrawerLayout.LIST, store.layout.first())
+        }
 
-            viewModel.onAction(AppDrawerAction.ToggleLayout)
-            assertEquals(DrawerLayout.GRID, store.layout.first())
+    @Test
+    fun `the panel knows the vehicle moves only from a moving verdict`() =
+        runTest {
+            val motion = MutableStateFlow(VehicleMotion.UNKNOWN)
+            val viewModel =
+                appDrawerViewModel(
+                    queryApps = { emptyList() },
+                    drawerSettings = FakeDrawerSettingsStore(),
+                    motion = motion,
+                )
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+            assertFalse(viewModel.uiState.value.moving)
+
+            motion.value = VehicleMotion.MOVING
+            advanceUntilIdle()
+            assertTrue(viewModel.uiState.value.moving)
         }
 
     @Test

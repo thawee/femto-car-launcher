@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.home
 
+import android.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,9 +10,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.seijikohara.femto.data.apps.DrawerIconSize
 import io.github.seijikohara.femto.data.apps.DrawerLayout
+import io.github.seijikohara.femto.data.apps.key
 import io.github.seijikohara.femto.data.calendar.DayCell
 import io.github.seijikohara.femto.data.calendar.EventItem
 import io.github.seijikohara.femto.data.places.PlaceTarget
@@ -329,6 +332,66 @@ class PanelScreenshotTest {
         )
     }
 
+    // The default layout on the mainstream head unit: the favorites it opens on, the same page while the vehicle
+    // moves, and a page of letters.
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun apps_pages_favorites() = capture("apps-pages-mainstream-1280x720-favorites") { AppsPagesSample(pins = 8) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun apps_pages_moving() =
+        capture("apps-pages-mainstream-1280x720-moving", darkTheme = true) { AppsPagesSample(pins = 8, moving = true) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun apps_pages_letters() = capture("apps-pages-mainstream-1280x720-letters") { AppsPagesSample(pins = 0) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
+    fun apps_pages_head_unit() = capture("apps-pages-head-unit-853x512-favorites") { AppsPagesSample(pins = 8) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.PHONE_PORTRAIT_412X915)
+    fun apps_pages_portrait() = capture("apps-pages-portrait-412x915-favorites") { AppsPagesSample(pins = 8) }
+
+    @Composable
+    private fun AppsPagesSample(
+        pins: Int,
+        moving: Boolean = false,
+    ) {
+        val apps =
+            PagedAppLabels.sorted().mapIndexed { index, label ->
+                fakeAppEntry(packageName = "com.example.app$index", className = ".Main", label = label)
+                    .copy(
+                        icon = createBitmap(
+                            96,
+                            96,
+                        ).apply { eraseColor(Color.HSVToColor(floatArrayOf(index * 47f % 360f, 0.5f, 0.75f))) },
+                    )
+            }
+        AppsPanel(
+            uiState =
+                AppsPanelUiState(
+                    apps = AppDrawerUiState.Content(apps = apps),
+                    options = DrawerOptions.Default.copy(
+                        pinned = apps
+                            .filterIndexed {
+                                index,
+                                _,
+                                ->
+                                index % 5 == 0
+                            }.take(pins)
+                            .map { it.key },
+                    ),
+                    moving = moving,
+                ),
+            onAction = {},
+            onClose = {},
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
     @Composable
     private fun AppsPanelSample() {
         // A 1x1 icon renders as a dot — the goldens verify the panel's LAYOUT
@@ -360,6 +423,49 @@ class PanelScreenshotTest {
     }
 
     private companion object {
+        // Enough apps for several pages, as on a head unit in use.
+        val PagedAppLabels =
+            listOf(
+                "Bluetooth",
+                "Calculator",
+                "Calendar",
+                "Camera",
+                "Chrome",
+                "Clock",
+                "Contacts",
+                "Drive",
+                "Files",
+                "Gallery",
+                "Goodmiles",
+                "Grab",
+                "Keep",
+                "LINE",
+                "Maps",
+                "Messages",
+                "Music",
+                "Netflix",
+                "Notes",
+                "Phone",
+                "Photos",
+                "Play Store",
+                "Podcasts",
+                "Radio",
+                "Recorder",
+                "Settings",
+                "Shazam",
+                "Sound",
+                "Spotify",
+                "Telegram",
+                "Translate",
+                "Video",
+                "VLC",
+                "Waze",
+                "Weather",
+                "YouTube",
+                "YT Music",
+                "Zello",
+            )
+
         // A card wide enough that the titles wrap only where they are long.
         val CALENDAR_CARD_WIDTH = 320.dp
 

@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.testfixtures
 
+import io.github.seijikohara.femto.data.apps.DEFAULT_DRAWER_LAYOUT
 import io.github.seijikohara.femto.data.apps.DrawerIconSize
 import io.github.seijikohara.femto.data.apps.DrawerLayout
 import io.github.seijikohara.femto.data.apps.DrawerSettingsStore
@@ -14,7 +15,7 @@ import kotlinx.coroutines.flow.update
  * (grid, medium icons, nothing pinned or hidden).
  */
 internal class FakeDrawerSettingsStore : DrawerSettingsStore {
-    private val layoutState = MutableStateFlow(DrawerLayout.GRID)
+    private val layoutState = MutableStateFlow(DEFAULT_DRAWER_LAYOUT)
     private val iconSizeState = MutableStateFlow(DrawerIconSize.MEDIUM)
     private val pinnedState = MutableStateFlow<List<String>>(emptyList())
     private val hiddenState = MutableStateFlow<Set<String>>(emptySet())

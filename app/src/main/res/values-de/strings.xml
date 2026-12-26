@@ -241,6 +241,16 @@
     <string name="drawer_retry">Wiederholen</string>
     <string name="drawer_layout_grid">Rasteransicht</string>
     <string name="drawer_layout_list">Listenansicht</string>
+    <string name="drawer_layout_pages">Seitenansicht</string>
+    <string name="drawer_favorites">Favoriten</string>
+    <string name="drawer_page_previous">Vorherige Seite</string>
+    <string name="drawer_page_next">Nächste Seite</string>
+    <string name="dashboard_more_places">Mehr</string>
+    <string name="undo">Rückgängig</string>
+    <string name="undo_reset_trip">Fahrt wird zurückgesetzt</string>
+    <string name="undo_clear_route">Route wird gelöscht</string>
+    <string name="music_back">15 Sekunden zurück</string>
+    <string name="music_forward">15 Sekunden vor</string>
     <string name="drawer_pin">Anheften</string>
     <string name="drawer_unpin">Lösen</string>
     <string name="drawer_remove_pin">Aus Dock entfernen</string>

@@ -135,6 +135,8 @@ internal data class DashboardLayout(
     val rightSafeFraction: Float,
     val bottomCardBand: Dp,
     val markerMiddle: Dp,
+    // The side of the map controls and of the speed readout's buttons.
+    val controlSize: Dp,
 ) {
     // One spacing unit: the inter-card gap equals the outer margin, so every floating
     // panel carries uniform margins on all four sides (gap-to-neighbour == edge-margin).
@@ -165,6 +167,10 @@ private fun cardColumnFootprint(
     floatingCardWidth: Dp,
     cardGap: Dp,
 ): Dp = if (landscapeCards) floatingCardWidth + cardGap else 0.dp
+
+// The smallest screen the full-size map controls and readout buttons fit without crowding the map.
+private val FullControlsMinWidth = 960.dp
+private val FullControlsMinHeight = 480.dp
 
 internal fun dashboardLayout(
     viewport: DpSize,
@@ -243,6 +249,12 @@ internal fun dashboardLayout(
         // highest the Marker position setting can put the marker (see DashboardOverlays).
         markerMiddle =
             viewport.height / 2 - (if (settings.dockPosition == DockPosition.TOP) dockExtent else 0.dp),
+        controlSize =
+            if (viewport.width >= FullControlsMinWidth && viewport.height >= FullControlsMinHeight) {
+                FemtoDimens.MinTouchTarget
+            } else {
+                CompactControlSize
+            },
     )
 }
 
@@ -317,7 +329,7 @@ internal fun mapControlsStretch(
     speedTop: Dp,
 ): ClosedRange<Dp> =
     if (layout.bottomCards) {
-        layout.outerPad + MapCompassSize + layout.cardGap..speedTop - layout.cardGap
+        layout.outerPad + layout.controlSize + layout.cardGap..speedTop - layout.cardGap
     } else {
         0.dp..overlayHeight
     }

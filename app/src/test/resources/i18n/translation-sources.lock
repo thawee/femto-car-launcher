@@ -32,6 +32,7 @@ string/calendar_open_app a1ad37d0
 string/calendar_permission_denied 7256bd3f
 string/calendar_query_failed ba571f81
 string/calendar_title d5d0a30b
+string/dashboard_more_places d47d7cb0
 string/destination_avoid_motorways 423891c8
 string/destination_avoid_tolls 2076842a
 string/destination_delete_place 6f9c7575
@@ -122,6 +123,7 @@ string/dock_move_up c66feb5e
 string/drawer_all_apps 01bed311
 string/drawer_app_info 44cd64f1
 string/drawer_display_options a6150b11
+string/drawer_favorites 7a1f2a83
 string/drawer_hide ac20a57b
 string/drawer_icon_size_extra_large cc16912b
 string/drawer_icon_size_extra_small 5abe4c46
@@ -130,12 +132,15 @@ string/drawer_icon_size_medium 8e588cd1
 string/drawer_icon_size_small 5263293f
 string/drawer_layout_grid ef82d20a
 string/drawer_layout_list 4e16925e
+string/drawer_layout_pages fc7cdce7
 string/drawer_load_error bf0906ea
 string/drawer_move_left 6c94221e
 string/drawer_move_right 8d60decd
 string/drawer_no_apps 343a250b
 string/drawer_no_matches 7b557984
 string/drawer_open_app_menu bddcdf1f
+string/drawer_page_next c08ac736
+string/drawer_page_previous 1208ec01
 string/drawer_pin ff1cee74
 string/drawer_recent_apps 690dbe9d
 string/drawer_remove_pin b27d7746
@@ -200,11 +205,13 @@ string/map_unavailable c8ceec5c
 string/map_waiting_for_fix 2af01623
 string/map_zoom_in_desc 0e47f09a
 string/map_zoom_out_desc bc7b631a
+string/music_back 48d57e9d
 string/music_collapse_player b229034e
 string/music_connect_cta df1ebfde
 string/music_connect_hint bce3aa36
 string/music_expand_player 6b6a8ca7
 string/music_expand_player_header be619ba8
+string/music_forward 19190cce
 string/music_last_played 63abe4ec
 string/music_listener_label 16c5f531
 string/music_nothing_hint dbdec59c
@@ -663,6 +670,9 @@ string/turn_card_then 0597f441
 string/turn_card_u_turn fe8b830b
 string/turn_card_voice_off dc2ed306
 string/turn_card_voice_on d2849bc1
+string/undo a8283ade
+string/undo_clear_route ecff6cd0
+string/undo_reset_trip 9146ec88
 string/update_available ff8b555d
 string/update_prompt_later 73b6e48a
 string/update_prompt_text eddcbe77

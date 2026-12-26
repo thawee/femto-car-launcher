@@ -396,6 +396,20 @@
     <string name="drawer_retry">Retry</string>
     <string name="drawer_layout_grid">Grid layout</string>
     <string name="drawer_layout_list">List layout</string>
+    <string name="drawer_layout_pages">Page layout</string>
+    <!-- Label of the page of pinned apps the apps panel opens on. -->
+    <string name="drawer_favorites">Favorites</string>
+    <string name="drawer_page_previous">Previous page</string>
+    <string name="drawer_page_next">Next page</string>
+    <!-- Button after the pinned places on the dashboard, shown when they do not all fit; it opens the saved places. -->
+    <string name="dashboard_more_places">More</string>
+    <string name="undo">Undo</string>
+    <!-- Shown for a few seconds beside the Undo button, before the trip is reset or the route is cleared. -->
+    <string name="undo_reset_trip">Resetting trip</string>
+    <string name="undo_clear_route">Clearing route</string>
+    <!-- Spoken names of the player's step buttons; 15 seconds is SEEK_STEP_SECONDS in PlaybackSeekBar.kt. -->
+    <string name="music_back">Back 15 seconds</string>
+    <string name="music_forward">Forward 15 seconds</string>
     <string name="drawer_pin">Pin</string>
     <string name="drawer_unpin">Unpin</string>
     <string name="drawer_remove_pin">Remove from dock</string>

@@ -43,6 +43,8 @@ internal data class HomeUiState(
     val routingAvailable: Boolean = false,
     val pinnedPlaces: List<SavedPlace> = emptyList(),
     val goodmiles: GoodmilesSnapshot? = null,
+    // The reset or clear that happens shortly unless the driver takes it back.
+    val pendingUndo: UndoableAction? = null,
 ) {
     /** The fix, or null while the position is not known yet or there is no fix. */
     val location: Location?

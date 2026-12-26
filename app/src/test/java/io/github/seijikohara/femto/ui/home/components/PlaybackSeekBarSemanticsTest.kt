@@ -9,6 +9,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
+import io.github.seijikohara.femto.testfixtures.performClickAndSettle
 import io.github.seijikohara.femto.testfixtures.stringRes
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
 import org.junit.Rule
@@ -109,5 +110,31 @@ class PlaybackSeekBarSemanticsTest {
         rule.waitForIdle()
         assertFalse(handled)
         assertFalse(seekCalled)
+    }
+
+    // The player reports no new position between the two taps, so the second one adds to the first.
+    @Test
+    fun quick_taps_on_the_forward_button_add_up() {
+        val seeks = mutableListOf<Long>()
+        rule.setContent {
+            FemtoTheme {
+                PlaybackSeekBar(
+                    timeline =
+                        PlaybackTimeline(
+                            positionMs = 50_000L,
+                            durationMs = 75_000L,
+                            positionUpdateTimeMs = 0L,
+                            isPlaying = false,
+                            playbackSpeed = 1f,
+                        ),
+                    canSeek = true,
+                    onSeek = { seeks += it },
+                )
+            }
+        }
+        repeat(2) {
+            rule.onNodeWithContentDescription(stringRes(R.string.music_forward)).performClickAndSettle(rule)
+        }
+        assertEquals(listOf(65_000L, 75_000L), seeks)
     }
 }

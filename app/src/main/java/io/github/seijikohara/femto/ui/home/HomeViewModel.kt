@@ -82,6 +82,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
@@ -323,6 +324,22 @@ internal class HomeViewModel(
     private val mutableEvents = MutableSharedFlow<HomeEvent>(extraBufferCapacity = 1)
     val events: SharedFlow<HomeEvent> = mutableEvents.asSharedFlow()
 
+    private val undoWindow = UndoWindow(viewModelScope)
+
+    /** The reset or clear waiting for its undo window, or null. */
+    val pendingUndo: StateFlow<UndoableAction?> = undoWindow.pending
+
+    // Clears the route that was active at the tap, so a route started within the
+    // undo window is not lost with it.
+    private fun clearRouteUnlessUndone() {
+        viewModelScope.launch {
+            val session = routePort.active.first()?.session
+            undoWindow.hold(UndoableAction.CLEAR_ROUTE) {
+                if (routePort.active.first()?.session == session) routePort.clear()
+            }
+        }
+    }
+
     fun onAction(action: HomeAction) {
         when (action) {
             HomeAction.OpenAppDrawer -> {
@@ -448,11 +465,15 @@ internal class HomeViewModel(
             }
 
             HomeAction.ResetTrip -> {
-                resetTrip()
+                undoWindow.hold(UndoableAction.RESET_TRIP) { resetTrip() }
             }
 
             HomeAction.ClearRoute -> {
-                routePort.clear()
+                clearRouteUnlessUndone()
+            }
+
+            HomeAction.Undo -> {
+                undoWindow.undo()
             }
 
             // The opposite of what the card shows now, and nothing where it shows no control.

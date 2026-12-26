@@ -242,6 +242,16 @@
     <string name="drawer_retry">Riprova</string>
     <string name="drawer_layout_grid">Vista a griglia</string>
     <string name="drawer_layout_list">Vista a elenco</string>
+    <string name="drawer_layout_pages">Vista a pagine</string>
+    <string name="drawer_favorites">Preferiti</string>
+    <string name="drawer_page_previous">Pagina precedente</string>
+    <string name="drawer_page_next">Pagina successiva</string>
+    <string name="dashboard_more_places">Altro</string>
+    <string name="undo">Annulla</string>
+    <string name="undo_reset_trip">Reimpostazione viaggio</string>
+    <string name="undo_clear_route">Cancellazione percorso</string>
+    <string name="music_back">Indietro di 15 secondi</string>
+    <string name="music_forward">Avanti di 15 secondi</string>
     <string name="drawer_pin">Fissa</string>
     <string name="drawer_unpin">Sblocca</string>
     <string name="drawer_remove_pin">Rimuovi dal dock</string>

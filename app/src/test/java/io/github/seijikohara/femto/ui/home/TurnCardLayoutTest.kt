@@ -488,7 +488,7 @@ class TurnCardLayoutTest {
                 "floor-800x480" to listOf("full top", "full below", "full below", "compact+then below", "none"),
                 "head-unit-853x512" to listOf("full top", "full top", "full below", "full below", "none"),
                 "budget-1024x600" to listOf("full top", "full top", "full top", "full below", "full below"),
-                "mainstream-1280x720" to listOf("full top", "full top", "full top", "full top", "full top"),
+                "mainstream-1280x720" to listOf("full top", "full top", "full top", "full top", "full below"),
                 "ultrawide-1920x720" to listOf("full top", "full top", "full top", "full top", "full top"),
                 "flagship-1920x1080" to listOf("full top", "full top", "full top", "full top", "full top"),
                 "premium-2000x1200" to listOf("full top", "full top", "full top", "full top", "full top"),

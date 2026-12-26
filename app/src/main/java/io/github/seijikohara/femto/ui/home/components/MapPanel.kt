@@ -199,7 +199,7 @@ private fun exposedRegionBias(
 // Controls strip plus its screen-edge padding and an equal breathing gap
 // before the content (the strip is padded by up to ScreenPadding from the
 // edge — see DashboardScaffold's outerPad).
-private val ExposedContentClearance = MapControlsStripWidth + FemtoDimens.ScreenPadding * 2
+private val ExposedContentClearance = FemtoDimens.MinTouchTarget + FemtoDimens.ScreenPadding * 2
 
 // Widest a centred placeholder / failure notice may grow; keeps hint lines
 // readable on the widest head-unit screens.

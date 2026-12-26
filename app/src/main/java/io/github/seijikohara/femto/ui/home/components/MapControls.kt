@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.LocateFixed
 import com.composables.icons.lucide.Lucide
@@ -34,6 +35,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.ui.common.FemtoHorizontalDivider
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.glassChrome
+import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
 import io.github.seijikohara.femto.ui.theme.Motion
@@ -58,6 +60,8 @@ internal fun MapCompass(
     hazeState: HazeState,
     glassConfig: GlassConfig,
     modifier: Modifier = Modifier,
+    // DashboardLayout.controlSize: the full tap target where the map has room for it.
+    controlSize: Dp = CompactControlSize,
 ) {
     val north = MaterialTheme.colorScheme.primary
     val south = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = SOUTH_NEEDLE_ALPHA)
@@ -65,7 +69,7 @@ internal fun MapCompass(
     Box(
         modifier =
             modifier
-                .size(MapCompassSize)
+                .size(controlSize)
                 .glassChrome(CircleShape, hazeState, glassConfig)
                 .clickable(onClick = onTap)
                 .semantics { contentDescription = description },
@@ -74,7 +78,7 @@ internal fun MapCompass(
         Canvas(
             modifier =
                 Modifier
-                    .size(CONTROL_ICON_SIZE)
+                    .size(controlIconSize(controlSize))
                     .graphicsLayer { rotationZ = -bearingDeg() },
         ) {
             // A two-tone diamond needle: the accent half points at geographic
@@ -114,9 +118,9 @@ internal fun MapCompass(
  * LIVE). The head unit has no multitouch, so the buttons are the only zoom
  * affordance there — never gate them on gesture support.
  *
- * Deliberately compact: the segments sit below the FemtoDimens.MinTouchTarget
- * automotive floor as an explicit owner decision (the full-size discs
- * crowded the map pane).
+ * The segments are [controlSize] square: FemtoDimens.MinTouchTarget on a screen
+ * with room, and [CompactControlSize], below that automotive floor, on a small one,
+ * where full-size discs crowded the map pane (DashboardLayout.controlSize).
  */
 @Composable
 internal fun MapControlColumn(
@@ -128,14 +132,17 @@ internal fun MapControlColumn(
     hazeState: HazeState,
     glassConfig: GlassConfig,
     modifier: Modifier = Modifier,
+    // DashboardLayout.controlSize: the full tap target where the map has room for it.
+    controlSize: Dp = CompactControlSize,
 ) = Column(
     modifier =
         modifier
-            .width(MapControlsStripWidth)
+            .width(controlSize)
             .glassChrome(MaterialTheme.shapes.large, hazeState, glassConfig),
 ) {
     if (showLocate) {
         GroupSegment(
+            controlSize = controlSize,
             onClick = onLocate,
             contentDescription = stringResource(R.string.map_recenter_desc),
         ) {
@@ -147,6 +154,7 @@ internal fun MapControlColumn(
             ) { followingLook ->
                 ControlIcon(
                     imageVector = Lucide.LocateFixed,
+                    controlSize = controlSize,
                     tint =
                         if (followingLook) {
                             MaterialTheme.colorScheme.onSurfaceVariant
@@ -160,17 +168,19 @@ internal fun MapControlColumn(
         GroupDivider()
     }
     GroupSegment(
+        controlSize = controlSize,
         onClick = onZoomIn,
         contentDescription = stringResource(R.string.map_zoom_in_desc),
     ) {
-        ControlIcon(imageVector = Lucide.Plus)
+        ControlIcon(imageVector = Lucide.Plus, controlSize = controlSize)
     }
     GroupDivider()
     GroupSegment(
+        controlSize = controlSize,
         onClick = onZoomOut,
         contentDescription = stringResource(R.string.map_zoom_out_desc),
     ) {
-        ControlIcon(imageVector = Lucide.Minus)
+        ControlIcon(imageVector = Lucide.Minus, controlSize = controlSize)
     }
 }
 
@@ -178,6 +188,7 @@ internal fun MapControlColumn(
 // segment only sizes and centres its glyph.
 @Composable
 private fun GroupSegment(
+    controlSize: Dp,
     onClick: () -> Unit,
     contentDescription: String,
     modifier: Modifier = Modifier,
@@ -186,7 +197,7 @@ private fun GroupSegment(
     modifier =
         modifier
             .fillMaxWidth()
-            .height(SEGMENT_HEIGHT)
+            .height(controlSize)
             .clickable(onClick = onClick)
             .semantics { this.contentDescription = contentDescription },
     contentAlignment = Alignment.Center,
@@ -204,6 +215,7 @@ private fun GroupDivider(modifier: Modifier = Modifier) =
 @Composable
 private fun ControlIcon(
     imageVector: ImageVector,
+    controlSize: Dp,
     modifier: Modifier = Modifier,
     tint: Color = MaterialTheme.colorScheme.onSurface,
 ) = FemtoIcon(
@@ -211,7 +223,7 @@ private fun ControlIcon(
     // The tappable wrapper carries the description.
     contentDescription = null,
     tint = tint,
-    modifier = modifier.size(CONTROL_ICON_SIZE),
+    modifier = modifier.size(controlIconSize(controlSize)),
 )
 
 // The locate glyph's two looks, which carry no semantics of their own: the
@@ -219,20 +231,15 @@ private fun ControlIcon(
 internal const val LOCATE_FOLLOWING_TAG = "locate-following"
 internal const val LOCATE_DETACHED_TAG = "locate-detached"
 
-// Compact control geometry (an explicit owner decision below the automotive
-// touch floor — see the MapControlColumn KDoc): the compass disc, the grouped
-// pill's width / per-segment height, the shared glyph size, and the horizontal
-// inset that keeps the segment dividers off the pill edges. The pill's corner is
-// MaterialTheme.shapes.large, shared with the other glass panels.
-// Internal: the dashboard's video window clears the compass by it.
-internal val MapCompassSize = 48.dp
+// The side of a map control, and of a speed readout row's button, on a screen too
+// small for FemtoDimens.MinTouchTarget ones (DashboardLayout.controlSize).
+internal val CompactControlSize = 48.dp
 
-// Width of the control pill — shared with ExposedMapRegion (MapPanel), whose
-// centred content insets past this strip so text never slides under the
-// locate / zoom controls riding the exposed region's driver-side edge.
-internal val MapControlsStripWidth = 48.dp
-private val SEGMENT_HEIGHT = 48.dp
-private val CONTROL_ICON_SIZE = 22.dp
+private val CompactControlIconSize = 22.dp
+
+private fun controlIconSize(controlSize: Dp): Dp =
+    if (controlSize > CompactControlSize) FemtoDimens.ControlIconSize else CompactControlIconSize
+
 private val GROUP_DIVIDER_INSET = 12.dp
 
 // Compass needle: half-width of the waist as a fraction of the glyph width,

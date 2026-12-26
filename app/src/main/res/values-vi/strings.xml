@@ -240,6 +240,16 @@
     <string name="drawer_retry">Thử lại</string>
     <string name="drawer_layout_grid">Bố cục lưới</string>
     <string name="drawer_layout_list">Bố cục danh sách</string>
+    <string name="drawer_layout_pages">Bố cục trang</string>
+    <string name="drawer_favorites">Yêu thích</string>
+    <string name="drawer_page_previous">Trang trước</string>
+    <string name="drawer_page_next">Trang sau</string>
+    <string name="dashboard_more_places">Thêm</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="undo_reset_trip">Đang đặt lại chuyến đi</string>
+    <string name="undo_clear_route">Đang xóa tuyến đường</string>
+    <string name="music_back">Lùi 15 giây</string>
+    <string name="music_forward">Tiến 15 giây</string>
     <string name="drawer_pin">Ghim</string>
     <string name="drawer_unpin">Bỏ ghim</string>
     <string name="drawer_remove_pin">Xóa khỏi thanh dock</string>

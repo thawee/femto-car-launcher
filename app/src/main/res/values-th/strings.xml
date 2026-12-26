@@ -240,6 +240,16 @@
     <string name="drawer_retry">ลองอีกครั้ง</string>
     <string name="drawer_layout_grid">เลย์เอาต์แบบตาราง</string>
     <string name="drawer_layout_list">เลย์เอาต์แบบรายการ</string>
+    <string name="drawer_layout_pages">เลย์เอาต์แบบหน้า</string>
+    <string name="drawer_favorites">รายการโปรด</string>
+    <string name="drawer_page_previous">หน้าก่อนหน้า</string>
+    <string name="drawer_page_next">หน้าถัดไป</string>
+    <string name="dashboard_more_places">เพิ่มเติม</string>
+    <string name="undo">เลิกทำ</string>
+    <string name="undo_reset_trip">กำลังรีเซ็ตทริป</string>
+    <string name="undo_clear_route">กำลังล้างเส้นทาง</string>
+    <string name="music_back">ย้อนกลับ 15 วินาที</string>
+    <string name="music_forward">ข้ามไป 15 วินาที</string>
     <string name="drawer_pin">ปักหมุด</string>
     <string name="drawer_unpin">เลิกปักหมุด</string>
     <string name="drawer_remove_pin">นำออกจากด็อก</string>

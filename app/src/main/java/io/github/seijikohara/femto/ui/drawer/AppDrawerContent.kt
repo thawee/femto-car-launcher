@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -32,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -56,6 +58,7 @@ import io.github.seijikohara.femto.ui.locale.resourceLocale
 import io.github.seijikohara.femto.ui.theme.FemtoCircularProgressIndicator
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.drawerBody
+import io.github.seijikohara.femto.ui.theme.tileLabel
 import kotlinx.coroutines.launch
 
 // Per-preset drawer dimensions — the one tile-metric SSOT for the grid, the
@@ -113,6 +116,7 @@ internal fun AppDrawerContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     scrollEdges: Boolean = true,
+    moving: Boolean = false,
 ) = when (uiState) {
     is AppDrawerUiState.Content -> {
         ContentState(
@@ -127,6 +131,7 @@ internal fun AppDrawerContent(
             actions = actions,
             onReorderPins = onReorderPins,
             scrollEdges = scrollEdges,
+            moving = moving,
             modifier = modifier,
         )
     }
@@ -159,6 +164,7 @@ private fun ContentState(
     actions: AppItemActions,
     onReorderPins: (List<String>) -> Unit,
     scrollEdges: Boolean,
+    moving: Boolean,
     modifier: Modifier = Modifier,
 ) = Column(modifier = modifier.fillMaxSize()) {
     if (apps.isEmpty()) {
@@ -195,8 +201,15 @@ private fun ContentState(
         remember(matched, isSearching, alphabet) {
             if (isSearching) emptyMap() else sectionStartIndices(matched, alphabet) { it.label }
         }
-    // A single bucket (or none) means nothing to jump between.
-    val showRail = sectionIndex.size > 1
+    // A query forces the list layout so labels stay readable while searching.
+    val effective = effectiveLayout(layout, query)
+    // The dock renders pins in pin order, unaffected by the search query, and is
+    // skipped entirely when nothing is pinned. The pages show the same pins as
+    // their favorites instead.
+    val dockApps = rememberDockApps(apps, pinned)
+    // A single bucket (or none) means nothing to jump between, and the pages
+    // carry their own labels.
+    val showRail = sectionIndex.size > 1 && effective != DrawerLayout.PAGES
     val railInset = if (showRail) IndexRailWidth else 0.dp
     val showRecent = !isSearching && visibleRecent.isNotEmpty()
     // Recent row + "All apps" header no longer sit fixed above the grid — they
@@ -216,8 +229,6 @@ private fun ContentState(
                         letter
                 }
             }
-            // A query forces the list layout so labels stay readable while searching.
-            val effective = effectiveLayout(layout, query)
             val gridState = rememberLazyGridState()
             val listState = rememberLazyListState()
             val scrollState: ScrollableState = if (effective == DrawerLayout.GRID) gridState else listState
@@ -257,6 +268,22 @@ private fun ContentState(
                 edges = scrollEdges,
             ) {
                 when (effective) {
+                    DrawerLayout.PAGES -> {
+                        PagedApps(
+                            apps = matched,
+                            favorites = dockApps,
+                            recent = visibleRecent,
+                            alphabet = alphabet,
+                            pinnedSet = pinnedSet,
+                            hidden = hidden,
+                            dimensions = dimensions,
+                            actions = actions,
+                            onReorderPins = onReorderPins,
+                            moving = moving,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+
                     DrawerLayout.GRID -> {
                         GridApps(
                             matched,
@@ -293,6 +320,7 @@ private fun ContentState(
                         val index = sectionIndex[letter] ?: return@AlphabetIndexRail
                         scope.launch {
                             when (effective) {
+                                DrawerLayout.PAGES -> Unit
                                 DrawerLayout.GRID -> gridState.animateScrollToItem(index + leadingOffset)
                                 DrawerLayout.LIST -> listState.animateScrollToItem(index + leadingOffset)
                             }
@@ -310,10 +338,7 @@ private fun ContentState(
             }
         }
     }
-    // The dock renders pins in pin order, unaffected by the search query, and is
-    // skipped entirely when nothing is pinned.
-    val dockApps = rememberDockApps(apps, pinned)
-    if (dockApps.isNotEmpty()) {
+    if (dockApps.isNotEmpty() && effective != DrawerLayout.PAGES) {
         PinnedDock(
             apps = dockApps,
             iconSize = iconSize,
@@ -458,9 +483,9 @@ private fun InlineLetterMarker(
     modifier = modifier.fillMaxWidth().padding(horizontal = FemtoDimens.ScreenPadding, vertical = 4.dp),
 )
 
-// One app entry (grid tile or list row) wrapping the shared long-press menu.
+// One app entry (grid tile, page tile or list row) wrapping the shared long-press menu.
 @Composable
-private fun DrawerAppItem(
+internal fun DrawerAppItem(
     entry: AppEntry,
     layout: DrawerLayout,
     dimensions: DrawerDimensions,
@@ -468,17 +493,24 @@ private fun DrawerAppItem(
     isHidden: Boolean,
     actions: AppItemActions,
     modifier: Modifier = Modifier,
+    showPinBadge: Boolean = true,
+    tileLabelStyle: TextStyle = MaterialTheme.typography.tileLabel(),
+    // Extra menu items, given the call that closes the menu.
+    leadingItems: (@Composable (onDismiss: () -> Unit) -> Unit)? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     Box(modifier = modifier) {
         when (layout) {
-            DrawerLayout.GRID -> {
+            DrawerLayout.PAGES, DrawerLayout.GRID -> {
                 AppTile(
                     entry = entry,
                     onClick = { actions.launch(entry.componentName) },
                     onLongClick = { menuOpen = true },
                     iconSize = dimensions.gridIconSize,
-                    isPinned = isPinned,
+                    isPinned = isPinned && showPinBadge,
+                    labelStyle = tileLabelStyle,
+                    // A page tile takes its whole cell as the tap target.
+                    modifier = if (layout == DrawerLayout.PAGES) Modifier.fillMaxHeight() else Modifier,
                 )
             }
 
@@ -499,6 +531,7 @@ private fun DrawerAppItem(
             expanded = menuOpen,
             onDismiss = { menuOpen = false },
             actions = actions,
+            leadingItems = leadingItems?.let { items -> { items { menuOpen = false } } },
         )
     }
 }

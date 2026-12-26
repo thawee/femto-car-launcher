@@ -245,6 +245,16 @@
     <string name="drawer_retry">إعادة المحاولة</string>
     <string name="drawer_layout_grid">عرض شبكي</string>
     <string name="drawer_layout_list">عرض قائمة</string>
+    <string name="drawer_layout_pages">عرض صفحات</string>
+    <string name="drawer_favorites">المفضلة</string>
+    <string name="drawer_page_previous">الصفحة السابقة</string>
+    <string name="drawer_page_next">الصفحة التالية</string>
+    <string name="dashboard_more_places">المزيد</string>
+    <string name="undo">تراجع</string>
+    <string name="undo_reset_trip">جارٍ تصفير الرحلة</string>
+    <string name="undo_clear_route">جارٍ مسح المسار</string>
+    <string name="music_back">رجوع 15 ثانية</string>
+    <string name="music_forward">تقديم 15 ثانية</string>
     <string name="drawer_pin">تثبيت</string>
     <string name="drawer_unpin">فك التثبيت</string>
     <string name="drawer_remove_pin">إزالة من الشريط</string>

@@ -9,6 +9,7 @@ import io.github.seijikohara.femto.testfixtures.DashboardGeometries
 import io.github.seijikohara.femto.testfixtures.RobolectricHaze
 import io.github.seijikohara.femto.testfixtures.ScreenshotCompareOptions
 import io.github.seijikohara.femto.testfixtures.fakeLastPlayedState
+import io.github.seijikohara.femto.testfixtures.fakeSavedPlace
 import io.github.seijikohara.femto.testfixtures.goldenPath
 import io.github.seijikohara.femto.ui.home.components.PreviewDashboardSettings
 import org.junit.Test
@@ -249,6 +250,39 @@ class DashboardScreenshotTest {
     @Config(qualifiers = DashboardGeometries.PHONE_LANDSCAPE_915X412)
     fun dashboard_phone_landscape_turn_card() =
         capture("phone-landscape-915x412-turn-card", uiState = DashboardFixtures.routeTurnState)
+
+    // The clear button was tapped: the bar above the readout takes it back.
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_undo() =
+        capture(
+            "mainstream-1280x720-route-undo",
+            uiState = DashboardFixtures.routeState.copy(pendingUndo = UndoableAction.CLEAR_ROUTE),
+        )
+
+    // More pinned places than the row holds: the rest wait behind More.
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_places() =
+        capture(
+            "mainstream-1280x720-places",
+            uiState =
+                DashboardFixtures.state.copy(
+                    pinnedPlaces =
+                        listOf(
+                            "Home",
+                            "Office",
+                            "School",
+                            "Airport",
+                            "Workshop",
+                            "Grandparents",
+                            "Market",
+                            "Beach",
+                            "Hospital",
+                            "Temple",
+                        ).mapIndexed { index, name -> fakeSavedPlace(id = index.toLong(), name = name) },
+                ),
+        )
 
     private fun capture(
         name: String,

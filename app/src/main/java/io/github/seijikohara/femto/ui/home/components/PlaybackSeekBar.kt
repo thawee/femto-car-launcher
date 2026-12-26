@@ -1,6 +1,8 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -106,12 +111,28 @@ internal fun PlaybackSeekBar(
         } else {
             Modifier
         }
+    // Where the last step button sent the playback, until the player reports back: quick taps add up instead of each
+    // starting from the position the player last reported.
+    var steppedTo by remember(timeline) { mutableStateOf<Long?>(null) }
+    val step: (Long) -> Unit = { deltaMs ->
+        val target = ((steppedTo ?: livePosition) + deltaMs).coerceIn(0L, durationMs)
+        steppedTo = target
+        onSeek(target)
+    }
+    val canStep = canSeek && durationMs > 0L
     LtrLayout {
         Row(
             modifier = modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            if (canStep) {
+                SeekStepButton(
+                    label = "\u2212$SEEK_STEP_SECONDS",
+                    descriptionRes = R.string.music_back,
+                    onClick = { step(-SEEK_STEP_MS) },
+                )
+            }
             PlaybackTimeLabel(shownMs)
             // The gesture surface is a full MinTouchTarget tall; the 6 dp visual
             // track centres inside it so the automotive tap floor holds without a
@@ -146,7 +167,46 @@ internal fun PlaybackSeekBar(
                 }
             }
             PlaybackTimeLabel(durationMs)
+            if (canStep) {
+                SeekStepButton(
+                    label = "+$SEEK_STEP_SECONDS",
+                    descriptionRes = R.string.music_forward,
+                    onClick = { step(SEEK_STEP_MS) },
+                )
+            }
         }
+    }
+}
+
+// The strings music_back and music_forward name this number too.
+private const val SEEK_STEP_SECONDS = 15
+private const val SEEK_STEP_MS = SEEK_STEP_SECONDS * 1_000L
+
+@Composable
+private fun SeekStepButton(
+    label: String,
+    @StringRes descriptionRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(descriptionRes)
+    Box(
+        modifier =
+            modifier
+                .size(FemtoDimens.MinTouchTarget)
+                .clip(CircleShape)
+                .clickable(role = Role.Button, onClick = onClick)
+                .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            // The button carries the spoken name.
+            modifier = Modifier.clearAndSetSemantics {},
+        )
     }
 }
 

@@ -241,6 +241,16 @@
     <string name="drawer_retry">Tekrar dene</string>
     <string name="drawer_layout_grid">Izgara düzeni</string>
     <string name="drawer_layout_list">Liste düzeni</string>
+    <string name="drawer_layout_pages">Sayfa düzeni</string>
+    <string name="drawer_favorites">Favoriler</string>
+    <string name="drawer_page_previous">Önceki sayfa</string>
+    <string name="drawer_page_next">Sonraki sayfa</string>
+    <string name="dashboard_more_places">Daha fazla</string>
+    <string name="undo">Geri al</string>
+    <string name="undo_reset_trip">Yolculuk sıfırlanıyor</string>
+    <string name="undo_clear_route">Rota temizleniyor</string>
+    <string name="music_back">15 saniye geri</string>
+    <string name="music_forward">15 saniye ileri</string>
     <string name="drawer_pin">Sabitle</string>
     <string name="drawer_unpin">Sabitlemeyi kaldır</string>
     <string name="drawer_remove_pin">Çubuktan kaldır</string>

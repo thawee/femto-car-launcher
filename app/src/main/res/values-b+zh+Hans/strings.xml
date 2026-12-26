@@ -240,6 +240,16 @@
     <string name="drawer_retry">重试</string>
     <string name="drawer_layout_grid">网格布局</string>
     <string name="drawer_layout_list">列表布局</string>
+    <string name="drawer_layout_pages">分页布局</string>
+    <string name="drawer_favorites">收藏</string>
+    <string name="drawer_page_previous">上一页</string>
+    <string name="drawer_page_next">下一页</string>
+    <string name="dashboard_more_places">更多</string>
+    <string name="undo">撤销</string>
+    <string name="undo_reset_trip">正在重置行程</string>
+    <string name="undo_clear_route">正在清除路线</string>
+    <string name="music_back">后退 15 秒</string>
+    <string name="music_forward">前进 15 秒</string>
     <string name="drawer_pin">固定</string>
     <string name="drawer_unpin">取消固定</string>
     <string name="drawer_remove_pin">从程序坞移除</string>

@@ -74,7 +74,7 @@ class DrawerPreferencesTest {
         runTest {
             val store = clearedStore()
 
-            assertEquals(DrawerLayout.GRID, store.layout.first())
+            assertEquals(DrawerLayout.PAGES, store.layout.first())
             DrawerLayout.entries.forEach { layout ->
                 store.setLayout(layout)
                 assertEquals(layout, store.layout.first())

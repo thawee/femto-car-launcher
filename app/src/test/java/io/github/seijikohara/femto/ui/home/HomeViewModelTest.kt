@@ -36,6 +36,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -333,16 +335,30 @@ class HomeViewModelTest {
         }
 
     @Test
-    fun `onAction ResetTrip invokes resetTrip and emits no event`() =
+    fun `onAction ResetTrip resets the trip once the undo window has passed`() =
         runTest {
             var resetCount = 0
             val viewModel = stubViewModel(resetTrip = { resetCount++ })
-            viewModel.events.test {
-                viewModel.onAction(HomeAction.ResetTrip)
-                expectNoEvents()
-                cancelAndIgnoreRemainingEvents()
-            }
+            viewModel.onAction(HomeAction.ResetTrip)
+            advanceTimeBy(UNDO_WINDOW_MS)
+            assertEquals(0, resetCount)
+            assertEquals(UndoableAction.RESET_TRIP, viewModel.pendingUndo.value)
+            advanceUntilIdle()
             assertEquals(1, resetCount)
+            assertNull(viewModel.pendingUndo.value)
+        }
+
+    @Test
+    fun `onAction Undo keeps the trip`() =
+        runTest {
+            var resetCount = 0
+            val viewModel = stubViewModel(resetTrip = { resetCount++ })
+            viewModel.onAction(HomeAction.ResetTrip)
+            advanceTimeBy(UNDO_WINDOW_MS / 2)
+            viewModel.onAction(HomeAction.Undo)
+            advanceUntilIdle()
+            assertEquals(0, resetCount)
+            assertNull(viewModel.pendingUndo.value)
         }
 
     @Test

@@ -52,6 +52,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -150,15 +151,14 @@ class HomeViewModelRouteTest {
         }
 
     @Test
-    fun `onAction ClearRoute clears the active route and emits no event`() =
+    fun `onAction ClearRoute clears the active route once the undo window has passed`() =
         runTest {
             var clears = 0
             val viewModel = routeViewModel(location = null, available = true, clearRoute = { clears++ })
-            viewModel.events.test {
-                viewModel.onAction(HomeAction.ClearRoute)
-                expectNoEvents()
-                cancelAndIgnoreRemainingEvents()
-            }
+            viewModel.onAction(HomeAction.ClearRoute)
+            advanceTimeBy(UNDO_WINDOW_MS)
+            assertEquals(0, clears)
+            advanceUntilIdle()
             assertEquals(1, clears)
         }
 

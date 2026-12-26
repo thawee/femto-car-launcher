@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 /** App-drawer tile layout. */
-internal enum class DrawerLayout { GRID, LIST }
+internal enum class DrawerLayout { PAGES, GRID, LIST }
 
 /**
  * App-drawer icon size preset, smallest first; MEDIUM matches the pre-preset dimensions. Persisted by name, so
@@ -25,7 +25,7 @@ internal enum class DrawerLayout { GRID, LIST }
 internal enum class DrawerIconSize { EXTRA_SMALL, SMALL, MEDIUM, LARGE, EXTRA_LARGE }
 
 /** What the store reads for the tile layout and the icon size when nothing is persisted. */
-internal val DEFAULT_DRAWER_LAYOUT = DrawerLayout.GRID
+internal val DEFAULT_DRAWER_LAYOUT = DrawerLayout.PAGES
 internal val DEFAULT_DRAWER_ICON_SIZE = DrawerIconSize.MEDIUM
 
 /**

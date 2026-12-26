@@ -240,6 +240,16 @@
     <string name="drawer_retry">再試行</string>
     <string name="drawer_layout_grid">グリッド表示</string>
     <string name="drawer_layout_list">リスト表示</string>
+    <string name="drawer_layout_pages">ページ表示</string>
+    <string name="drawer_favorites">お気に入り</string>
+    <string name="drawer_page_previous">前のページ</string>
+    <string name="drawer_page_next">次のページ</string>
+    <string name="dashboard_more_places">その他</string>
+    <string name="undo">元に戻す</string>
+    <string name="undo_reset_trip">トリップをリセットします</string>
+    <string name="undo_clear_route">ルートを消去します</string>
+    <string name="music_back">15秒戻る</string>
+    <string name="music_forward">15秒進む</string>
     <string name="drawer_pin">固定</string>
     <string name="drawer_unpin">固定を解除</string>
     <string name="drawer_remove_pin">ドックから削除</string>

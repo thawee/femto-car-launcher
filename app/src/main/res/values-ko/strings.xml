@@ -240,6 +240,16 @@
     <string name="drawer_retry">다시 시도</string>
     <string name="drawer_layout_grid">그리드 레이아웃</string>
     <string name="drawer_layout_list">목록 레이아웃</string>
+    <string name="drawer_layout_pages">페이지 레이아웃</string>
+    <string name="drawer_favorites">즐겨찾기</string>
+    <string name="drawer_page_previous">이전 페이지</string>
+    <string name="drawer_page_next">다음 페이지</string>
+    <string name="dashboard_more_places">더보기</string>
+    <string name="undo">실행취소</string>
+    <string name="undo_reset_trip">트립 초기화 중</string>
+    <string name="undo_clear_route">경로 지우는 중</string>
+    <string name="music_back">15초 뒤로</string>
+    <string name="music_forward">15초 앞으로</string>
     <string name="drawer_pin">고정</string>
     <string name="drawer_unpin">고정 해제</string>
     <string name="drawer_remove_pin">독에서 삭제</string>

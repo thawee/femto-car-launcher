@@ -153,6 +153,8 @@ internal fun SpeedOverlay(
     route: ActiveRouteState? = null,
     onClearRoute: () -> Unit = {},
     clock: Clock = Clock.systemDefaultZone(),
+    // The tap target of the reset and the clear button (DashboardLayout.controlSize).
+    buttonSize: Dp = CompactControlSize,
 ) {
     val expandLabel = stringResource(R.string.speed_expand_trip)
     // Source the hero numeral from the trip's effective speed, not
@@ -225,6 +227,7 @@ internal fun SpeedOverlay(
             // adding a row below. Null (no trip yet) hides the cell.
             sinceTimestamp = tripState.startedAtEpochMs?.let { tripStartTimestamp(it, is24Hour) },
             onReset = onReset,
+            buttonSize = buttonSize,
         )
         // Always render the address row (even with no fix / unresolved address) so
         // the overlay keeps a stable height instead of collapsing then growing when
@@ -268,6 +271,7 @@ internal fun SpeedOverlay(
                         clock = clock,
                         time = shown.rowTime,
                         onClear = onClearRoute,
+                        buttonSize = buttonSize,
                     )
                 }
             }
@@ -284,6 +288,7 @@ private fun MetricRow(
     avgSpeed: Int,
     sinceTimestamp: String?,
     onReset: () -> Unit,
+    buttonSize: Dp,
 ) = MetricRowLayout(
     speed = { NowMetric(value = currentSpeed, unit = speedUnitLabel) },
     distance = {
@@ -318,6 +323,7 @@ private fun MetricRow(
             icon = Lucide.RotateCcw,
             description = stringResource(R.string.speed_reset_trip),
             reportedHeight = SeparatorHeight,
+            size = buttonSize,
             onClick = onReset,
         )
     },
@@ -571,13 +577,8 @@ internal fun WidthReserve(
     content()
 }
 
-// The tap target of a row's trailing control (the trip reset, the route
-// clear): 48 dp, a deliberate exception to the 64 dp automotive floor
-// (AGENTS.md#automotive-overrides), decided 2026-11-22. A 64 dp target set the
-// metric row's height and left a band of about 22 dp above and below the
-// speed, three times the address row's; at 48 dp the metric row hugs its
-// numerals like the address row does.
-private val RowButtonTapTarget = 48.dp
+// The route row's height where its clear button is full size.
+private val FullButtonRowHeight = 44.dp
 
 // A trailing control's reported layout width, smaller than its tap target so
 // the control does not claim a metric cell's worth of width at the row's end.
@@ -587,14 +588,16 @@ private val RowButtonTapTarget = 48.dp
 private val RowButtonReportedWidth = 40.dp
 
 // A row's trailing control: the trip reset at the end of the metric row, the
-// route clear at the end of the route row. See [RowButtonTapTarget] for its
-// size and [RowButtonReportedWidth] for why its layout size is smaller;
+// route clear at the end of the route row. Its tap target is [size]:
+// the 64 dp automotive floor where the screen has room, 48 dp on a small one,
+// where a full-size target would set the row's height; see and [RowButtonReportedWidth] for why its layout size is smaller;
 // [reportedHeight] is the height of the row it ends.
 @Composable
 private fun RowEndButton(
     icon: ImageVector,
     description: String,
     reportedHeight: Dp,
+    size: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) = Box(
@@ -610,7 +613,7 @@ private fun RowEndButton(
                         (reportedHeightPx - placeable.height) / 2,
                     )
                 }
-            }.size(RowButtonTapTarget)
+            }.size(size)
             .clip(CircleShape)
             .clickable(onClick = onClick),
     contentAlignment = Alignment.Center,
@@ -623,7 +626,10 @@ private fun RowEndButton(
         // hairline-thin Lucide stroke. Full onSurface still stays secondary to
         // the saturated 40 sp speed numeral by virtue of its much smaller size.
         tint = MaterialTheme.colorScheme.onSurface,
-        modifier = Modifier.size(FemtoDimens.InlineIconSize),
+        modifier =
+            Modifier.size(
+                if (size > CompactControlSize) FemtoDimens.ControlIconSize else FemtoDimens.InlineIconSize,
+            ),
     )
 }
 
@@ -633,7 +639,7 @@ private fun RowEndButton(
  * time left, as [time] picks, and the clear button. It shares the address
  * row's caption style and glyph size, so it carries the same air
  * ([AddressRowAir]) and the card's row spacing holds.
- * Its clear button reports the glyph's height, so the 48 dp target overhangs
+ * Its clear button reports the glyph's height, so a compact target overhangs
  * into the gaps around the row rather than growing it.
  *
  * The arrival time is read from [clock] whenever the progress changes (each
@@ -654,6 +660,7 @@ private fun RouteRow(
     clock: Clock,
     time: RouteRowTime,
     onClear: () -> Unit,
+    buttonSize: Dp,
 ) = Row(
     modifier = Modifier.fillMaxWidth(),
     verticalAlignment = Alignment.CenterVertically,
@@ -727,7 +734,10 @@ private fun RouteRow(
     RowEndButton(
         icon = Lucide.X,
         description = stringResource(R.string.speed_route_clear),
-        reportedHeight = FemtoDimens.WeatherGlyphSmall,
+        // A full-size target would overhang the card's edge, where its glass clips
+        // the taps too, so the row gives it room.
+        reportedHeight = if (buttonSize > CompactControlSize) FullButtonRowHeight else FemtoDimens.WeatherGlyphSmall,
+        size = buttonSize,
         onClick = onClear,
     )
 }

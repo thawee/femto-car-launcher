@@ -240,6 +240,16 @@
     <string name="drawer_retry">Coba lagi</string>
     <string name="drawer_layout_grid">Tata letak petak</string>
     <string name="drawer_layout_list">Tata letak daftar</string>
+    <string name="drawer_layout_pages">Tata letak halaman</string>
+    <string name="drawer_favorites">Favorit</string>
+    <string name="drawer_page_previous">Halaman sebelumnya</string>
+    <string name="drawer_page_next">Halaman berikutnya</string>
+    <string name="dashboard_more_places">Lainnya</string>
+    <string name="undo">Urungkan</string>
+    <string name="undo_reset_trip">Mereset perjalanan</string>
+    <string name="undo_clear_route">Menghapus rute</string>
+    <string name="music_back">Mundur 15 detik</string>
+    <string name="music_forward">Maju 15 detik</string>
     <string name="drawer_pin">Sematkan</string>
     <string name="drawer_unpin">Lepas sematan</string>
     <string name="drawer_remove_pin">Hapus dari dock</string>

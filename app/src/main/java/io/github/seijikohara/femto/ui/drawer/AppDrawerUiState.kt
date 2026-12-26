@@ -12,6 +12,8 @@ import io.github.seijikohara.femto.data.apps.DrawerSettingsStore
 internal data class AppsPanelUiState(
     val apps: AppDrawerUiState,
     val options: DrawerOptions,
+    /** Whether the vehicle moves, which holds the paged layout to its first page. */
+    val moving: Boolean = false,
 )
 
 /** The apps panel's stored display options, as [DrawerSettingsStore] reads them. */
@@ -81,7 +83,7 @@ internal sealed interface AppDrawerUiState {
  * both hand off to system UI (the App-info page, the uninstall confirmation)
  * through the same self-contained seam idiom as [Launch].
  *
- * [TogglePin], [ToggleHide], [ToggleLayout], [SelectIconSize] and
+ * [TogglePin], [ToggleHide], [SelectLayout], [SelectIconSize] and
  * [ReorderPins] write the stored [DrawerOptions]. The ViewModel runs each
  * write on its own scope, so a write made just before the panel closes still
  * lands.
@@ -109,8 +111,9 @@ internal sealed interface AppDrawerAction {
         val componentName: ComponentName,
     ) : AppDrawerAction
 
-    /** Switch to the layout the panel does not show (grid to list, list to grid). */
-    data object ToggleLayout : AppDrawerAction
+    data class SelectLayout(
+        val layout: DrawerLayout,
+    ) : AppDrawerAction
 
     data class SelectIconSize(
         val iconSize: DrawerIconSize,

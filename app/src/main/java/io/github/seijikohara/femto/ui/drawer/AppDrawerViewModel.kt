@@ -9,13 +9,14 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.seijikohara.femto.data.apps.AppEntry
 import io.github.seijikohara.femto.data.apps.AppsRepository
-import io.github.seijikohara.femto.data.apps.DrawerLayout
 import io.github.seijikohara.femto.data.apps.DrawerPreferences
 import io.github.seijikohara.femto.data.apps.DrawerSettingsStore
 import io.github.seijikohara.femto.data.apps.RecentAppsPreferences
 import io.github.seijikohara.femto.data.apps.appKey
 import io.github.seijikohara.femto.data.apps.key
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
+import io.github.seijikohara.femto.data.location.LocationGraph
+import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.ui.common.application
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
@@ -23,6 +24,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -77,6 +81,7 @@ internal class AppDrawerViewModel(
     private val openAppInfo: (ComponentName) -> Unit,
     private val requestUninstall: (ComponentName) -> Unit,
     packageChanges: Flow<Unit>,
+    motion: Flow<VehicleMotion>,
 ) : ViewModel() {
     // Written by refresh() and the query whether or not the panel shows: the
     // Refresh of an open must land even if it arrives before the panel
@@ -139,6 +144,11 @@ internal class AppDrawerViewModel(
                     drawerSettings.hidden,
                     ::DrawerOptions,
                 ),
+                // Starts as not moving, so the apps never wait for the first verdict.
+                motion
+                    .map { it == VehicleMotion.MOVING }
+                    .onStart { emit(false) }
+                    .distinctUntilChanged(),
                 ::AppsPanelUiState,
             ).collect { send(it) }
         }.stateIn(
@@ -155,16 +165,10 @@ internal class AppDrawerViewModel(
             is AppDrawerAction.RequestUninstall -> requestUninstall(action.componentName)
             is AppDrawerAction.TogglePin -> writeSettings { togglePinned(action.componentName.appKey) }
             is AppDrawerAction.ToggleHide -> writeSettings { toggleHidden(action.componentName.appKey) }
-            AppDrawerAction.ToggleLayout -> toggleLayout()
+            is AppDrawerAction.SelectLayout -> writeSettings { setLayout(action.layout) }
             is AppDrawerAction.SelectIconSize -> writeSettings { setIconSize(action.iconSize) }
             is AppDrawerAction.ReorderPins -> writeSettings { setPinnedOrder(action.order) }
         }
-
-    // The flip starts from the layout the panel shows: the menu item offers the
-    // other one.
-    private fun toggleLayout() =
-        (if (uiState.value.options.layout == DrawerLayout.GRID) DrawerLayout.LIST else DrawerLayout.GRID)
-            .let { next -> writeSettings { setLayout(next) } }
 
     // viewModelScope outlives the panel, so a write made just before it closes
     // still lands. The store catches and logs its own failures.
@@ -253,6 +257,7 @@ internal val AppDrawerViewModelFactory: ViewModelProvider.Factory =
                 openAppInfo = appsRepository::openAppDetails,
                 requestUninstall = appsRepository::requestUninstall,
                 packageChanges = appsRepository.packageChanges,
+                motion = LocationGraph.get(application).vehicleMotion(),
             )
         }
     }

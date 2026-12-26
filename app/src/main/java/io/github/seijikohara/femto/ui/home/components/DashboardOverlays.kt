@@ -146,6 +146,7 @@ internal fun DashboardOverlays(
                 hazeState = hazeState,
                 glassConfig = glassConfig,
                 modifier = Modifier.testTag(DashboardTags.COMPASS),
+                controlSize = layout.controlSize,
             )
         }
         // The speed readout's top edge, which bounds the control column below and the
@@ -177,6 +178,7 @@ internal fun DashboardOverlays(
                 hazeState = hazeState,
                 glassConfig = glassConfig,
                 modifier = Modifier.testTag(DashboardTags.MAP_CONTROLS),
+                controlSize = layout.controlSize,
             )
         }
 
@@ -250,12 +252,28 @@ internal fun DashboardOverlays(
                 route = uiState.activeRoute,
                 onClearRoute = { onAction(HomeAction.ClearRoute) },
                 clock = clock,
+                buttonSize = layout.controlSize,
                 modifier =
                     Modifier
                         .onSizeChanged { onSpeedHeightChange(it.height) }
                         .routeOverviewPart(overviewBounds, RouteOverviewPart.SPEED)
                         .testTag(DashboardTags.SPEED),
             )
+            Motion.PresenceOf(
+                value = uiState.pendingUndo,
+                modifier =
+                    Modifier.padding(
+                        bottom = with(LocalDensity.current) { speedHeightPx.toDp() } + layout.cardGap,
+                    ),
+                fadeOnly = true,
+            ) { pending ->
+                UndoBar(
+                    action = pending,
+                    onUndo = { onAction(HomeAction.Undo) },
+                    hazeState = hazeState,
+                    glassConfig = glassConfig,
+                )
+            }
         }
 
         // The info cards step aside for the route overview (infoCardsAside)
@@ -341,6 +359,7 @@ internal fun DashboardOverlays(
                     gap = layout.cardGap,
                     clockInset = layout.clockInset,
                     clockSize = DpSize(clockSize.width.toDp(), clockSize.height.toDp()),
+                    controlSize = layout.controlSize,
                 )
             }
 

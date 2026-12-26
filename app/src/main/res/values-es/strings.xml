@@ -242,6 +242,16 @@
     <string name="drawer_retry">Reintentar</string>
     <string name="drawer_layout_grid">Vista de cuadrícula</string>
     <string name="drawer_layout_list">Vista de lista</string>
+    <string name="drawer_layout_pages">Vista de páginas</string>
+    <string name="drawer_favorites">Favoritos</string>
+    <string name="drawer_page_previous">Página anterior</string>
+    <string name="drawer_page_next">Página siguiente</string>
+    <string name="dashboard_more_places">Más</string>
+    <string name="undo">Deshacer</string>
+    <string name="undo_reset_trip">Reiniciando viaje</string>
+    <string name="undo_clear_route">Borrando ruta</string>
+    <string name="music_back">Retroceder 15 segundos</string>
+    <string name="music_forward">Avanzar 15 segundos</string>
     <string name="drawer_pin">Fijar</string>
     <string name="drawer_unpin">Dejar de fijar</string>
     <string name="drawer_remove_pin">Quitar de la barra</string>

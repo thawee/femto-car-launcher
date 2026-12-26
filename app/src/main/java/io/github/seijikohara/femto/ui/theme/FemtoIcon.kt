@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.VectorGroup
 import androidx.compose.ui.graphics.vector.VectorPath
 import com.composables.icons.lucide.ArrowLeft
+import com.composables.icons.lucide.ChevronLeft
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.ExternalLink
 import com.composables.icons.lucide.LayoutList
@@ -51,6 +52,9 @@ internal object MirroredIcons {
 
     /** Forward: the chevron on a row that opens a screen deeper in. */
     val Forward: ImageVector = Lucide.ChevronRight.autoMirrored()
+
+    /** The page before this one: [Forward]'s opposite. */
+    val Previous: ImageVector = Lucide.ChevronLeft.autoMirrored()
 
     /** Open elsewhere: the arrow out of a box on an action that opens another app or page. */
     val OpenExternal: ImageVector = Lucide.ExternalLink.autoMirrored()

@@ -3,6 +3,7 @@ package io.github.seijikohara.femto.testfixtures
 import android.content.ComponentName
 import io.github.seijikohara.femto.data.apps.AppEntry
 import io.github.seijikohara.femto.data.apps.DrawerSettingsStore
+import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.ui.drawer.AppDrawerViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -21,6 +22,7 @@ internal fun appDrawerViewModel(
     openAppInfo: (ComponentName) -> Unit = {},
     requestUninstall: (ComponentName) -> Unit = {},
     packageChanges: Flow<Unit> = emptyFlow(),
+    motion: Flow<VehicleMotion> = emptyFlow(),
 ): AppDrawerViewModel =
     AppDrawerViewModel(
         queryApps = queryApps,
@@ -31,4 +33,5 @@ internal fun appDrawerViewModel(
         openAppInfo = openAppInfo,
         requestUninstall = requestUninstall,
         packageChanges = packageChanges,
+        motion = motion,
     )

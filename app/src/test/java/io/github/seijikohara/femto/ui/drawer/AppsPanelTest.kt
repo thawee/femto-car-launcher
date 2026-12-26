@@ -1,5 +1,7 @@
 package io.github.seijikohara.femto.ui.drawer
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -19,6 +21,7 @@ import androidx.compose.ui.test.performTouchInput
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.apps.DrawerIconSize
 import io.github.seijikohara.femto.data.apps.DrawerLayout
+import io.github.seijikohara.femto.data.apps.key
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
 import io.github.seijikohara.femto.testfixtures.MainLooperDrainRule
 import io.github.seijikohara.femto.testfixtures.RequestedWindowSizeRule
@@ -67,6 +70,7 @@ class AppsPanelTest {
         uiState: AppDrawerUiState,
         layout: DrawerLayout = DrawerLayout.GRID,
         pinned: List<String> = emptyList(),
+        moving: Boolean = false,
         onClose: () -> Unit = {},
     ) = rule.setContent {
         FemtoTheme {
@@ -75,6 +79,7 @@ class AppsPanelTest {
                     AppsPanelUiState(
                         apps = uiState,
                         options = DrawerOptions.Default.copy(layout = layout, pinned = pinned),
+                        moving = moving,
                     ),
                 onAction = { actions += it },
                 onClose = onClose,
@@ -136,10 +141,9 @@ class AppsPanelTest {
     fun layout_toggle_in_the_display_menu_dispatches() {
         setPanel(uiState = AppDrawerUiState.Content(listOf(maps)))
         openDisplayOptions()
-        // In grid layout the menu offers the list layout.
         rule.onNodeWithText(stringRes(R.string.drawer_layout_list)).performClick()
         rule.waitForIdle()
-        assertEquals(listOf(AppDrawerAction.ToggleLayout), actions)
+        assertEquals(listOf(AppDrawerAction.SelectLayout(DrawerLayout.LIST)), actions)
     }
 
     @Test
@@ -229,5 +233,59 @@ class AppsPanelTest {
             up()
         }
         rule.onNodeWithText("Z-app").assertIsDisplayed()
+    }
+
+    // One app per letter, more than one page holds, with two of them pinned.
+    private val alphabetApps =
+        ('A'..'Z').map { fakeAppEntry(packageName = "com.app$it", className = ".Main", label = "$it-app") }
+    private val twoPins = listOf(alphabetApps[25], alphabetApps[0]).map { it.key }
+
+    private fun setPages(moving: Boolean = false) =
+        setPanel(
+            uiState = AppDrawerUiState.Content(alphabetApps, recentApps = listOf(alphabetApps[2])),
+            layout = DrawerLayout.PAGES,
+            pinned = twoPins,
+            moving = moving,
+        )
+
+    @Test
+    fun pages_open_on_the_favorites() {
+        setPages()
+        rule.onNodeWithText("Z-app").assertIsDisplayed()
+        rule.onNodeWithText("B-app").assertDoesNotExist()
+    }
+
+    @Test
+    fun the_next_arrow_opens_the_next_page() {
+        setPages()
+        rule.onNodeWithContentDescription(stringRes(R.string.drawer_page_next)).performClickAndSettle(rule)
+        rule.onNodeWithText("C-app").assertIsDisplayed()
+    }
+
+    @Test
+    fun a_page_label_opens_its_page() {
+        setPages()
+        rule
+            .onAllNodes(
+                SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab),
+            ).onLast()
+            .performClickAndSettle(rule)
+        rule.onNodeWithText("Y-app").assertIsDisplayed()
+    }
+
+    @Test
+    fun moving_holds_the_pages_to_the_favorites_until_all_apps_is_tapped() {
+        setPages(moving = true)
+        rule.onNodeWithContentDescription(stringRes(R.string.drawer_page_next)).assertDoesNotExist()
+        rule.onNodeWithText(stringRes(R.string.drawer_all_apps)).performClickAndSettle(rule)
+        rule.onNodeWithText("B-app").assertIsDisplayed()
+    }
+
+    @Test
+    fun a_favorite_moves_from_its_menu() {
+        setPages()
+        rule.onNodeWithText("Z-app").performTouchInput { longClick() }
+        rule.onNodeWithText(stringRes(R.string.drawer_move_right)).performClickAndSettle(rule)
+        assertEquals(listOf<AppDrawerAction>(AppDrawerAction.ReorderPins(twoPins.reversed())), actions)
     }
 }

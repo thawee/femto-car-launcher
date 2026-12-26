@@ -16,7 +16,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -44,7 +43,6 @@ import androidx.core.graphics.createBitmap
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.EllipsisVertical
-import com.composables.icons.lucide.LayoutGrid
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Search
 import dev.chrisbanes.haze.HazeState
@@ -62,7 +60,6 @@ import io.github.seijikohara.femto.ui.locale.uppercaseInResourceLanguage
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
-import io.github.seijikohara.femto.ui.theme.MirroredIcons
 import io.github.seijikohara.femto.ui.theme.PreviewLightDark
 import io.github.seijikohara.femto.ui.theme.drawerBody
 import io.github.seijikohara.femto.ui.theme.eyebrow
@@ -85,7 +82,7 @@ internal const val APP_DRAWER_ICON_SIZE_TEST_TAG = "app-drawer-icon-size"
  * Unlike the shared [io.github.seijikohara.femto.ui.home.components.MaximizePanel],
  * whose top bar ends in one "open external app" button, this panel's bar is
  * app-native: collapse, the APPS eyebrow, a search button, and a display-options
- * overflow (grid/list layout + icon size). The search button opens the shared
+ * overflow (layout + icon size). The search button opens the shared
  * [ExpandedSearch], whose full-screen view shows the drawer content filtered by
  * the query; the panel underneath stays unfiltered. The system back gesture
  * collapses the panel via [onClose].
@@ -160,7 +157,7 @@ internal fun AppsPanel(
                 searchActive = searchActive,
                 onOpenSearch = { searchActive = true },
                 layout = layout,
-                onToggleLayout = { onAction(AppDrawerAction.ToggleLayout) },
+                onSelectLayout = { onAction(AppDrawerAction.SelectLayout(it)) },
                 iconSize = iconSize,
                 onSelectIconSize = { onAction(AppDrawerAction.SelectIconSize(it)) },
                 showHidden = showHidden,
@@ -213,6 +210,7 @@ internal fun AppsPanel(
                 actions = actions,
                 onReorderPins = onReorderPins,
                 onRetry = onRetry,
+                moving = uiState.moving,
                 modifier = Modifier.fillMaxWidth().weight(1f),
             )
         }
@@ -227,7 +225,7 @@ private fun AppsTopBar(
     searchActive: Boolean,
     onOpenSearch: () -> Unit,
     layout: DrawerLayout,
-    onToggleLayout: () -> Unit,
+    onSelectLayout: (DrawerLayout) -> Unit,
     iconSize: DrawerIconSize,
     onSelectIconSize: (DrawerIconSize) -> Unit,
     showHidden: Boolean,
@@ -262,7 +260,7 @@ private fun AppsTopBar(
         )
         DisplayOptionsButton(
             layout = layout,
-            onToggleLayout = onToggleLayout,
+            onSelectLayout = onSelectLayout,
             iconSize = iconSize,
             onSelectIconSize = onSelectIconSize,
             showHidden = showHidden,
@@ -271,13 +269,13 @@ private fun AppsTopBar(
     }
 }
 
-// The display-options overflow: the grid/list layout toggle plus the icon size
+// The display-options overflow: the layout choice plus the icon size
 // presets, gathered behind one bar button so the top bar stays to three
 // controls in portrait.
 @Composable
 private fun DisplayOptionsButton(
     layout: DrawerLayout,
-    onToggleLayout: () -> Unit,
+    onSelectLayout: (DrawerLayout) -> Unit,
     iconSize: DrawerIconSize,
     onSelectIconSize: (DrawerIconSize) -> Unit,
     showHidden: Boolean,
@@ -299,35 +297,22 @@ private fun DisplayOptionsButton(
         modifier = Modifier.verticalScroll(rememberScrollState()),
     ) {
         DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 0, count = DISPLAY_OPTION_GROUPS)) {
-            DropdownMenuItem(
-                onClick = {
-                    onToggleLayout()
-                    menuOpen = false
-                },
-                // The icon and label show the layout the tap switches TO.
-                text = {
-                    Text(
-                        stringResource(
-                            if (layout ==
-                                DrawerLayout.GRID
-                            ) {
-                                R.string.drawer_layout_list
-                            } else {
-                                R.string.drawer_layout_grid
-                            },
-                        ),
-                    )
-                },
-                shape = MenuDefaults.itemShape(index = 0, count = 1).shape,
-                // M3's default menu-item height sits below the automotive floor.
-                modifier = Modifier.sizeIn(minHeight = FemtoDimens.MinTouchTarget),
-                leadingIcon = {
-                    FemtoIcon(
-                        imageVector = if (layout == DrawerLayout.GRID) MirroredIcons.ListLayout else Lucide.LayoutGrid,
-                        contentDescription = null,
-                    )
-                },
-            )
+            LayoutOptions.forEachIndexed { index, (option, labelRes) ->
+                SelectableDropdownMenuItem(
+                    selected = option == layout,
+                    onClick = {
+                        onSelectLayout(option)
+                        menuOpen = false
+                    },
+                    text = { Text(stringResource(labelRes)) },
+                    shapes = MenuDefaults.itemShape(index = index, count = LayoutOptions.size),
+                    // M3's default menu-item height sits below the automotive floor.
+                    modifier = Modifier.sizeIn(minHeight = FemtoDimens.MinTouchTarget),
+                    trailingContent = {
+                        if (option == layout) FemtoIcon(imageVector = Lucide.Check, contentDescription = null)
+                    },
+                )
+            }
         }
         Spacer(Modifier.height(MenuDefaults.GroupSpacing))
         DropdownMenuGroup(shapes = MenuDefaults.groupShape(index = 1, count = DISPLAY_OPTION_GROUPS)) {
@@ -371,6 +356,16 @@ private fun DisplayOptionsButton(
 
 // Layout, icon size, show hidden.
 private const val DISPLAY_OPTION_GROUPS = 3
+
+private val LayoutOptions =
+    DrawerLayout.entries.map { layout ->
+        layout to
+            when (layout) {
+                DrawerLayout.PAGES -> R.string.drawer_layout_pages
+                DrawerLayout.GRID -> R.string.drawer_layout_grid
+                DrawerLayout.LIST -> R.string.drawer_layout_list
+            }
+    }
 
 private val IconSizeOptions =
     DrawerIconSize.entries.map { size ->

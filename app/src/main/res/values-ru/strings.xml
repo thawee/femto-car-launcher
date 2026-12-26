@@ -256,6 +256,16 @@
     <string name="drawer_retry">Повторить</string>
     <string name="drawer_layout_grid">Сетка</string>
     <string name="drawer_layout_list">Список</string>
+    <string name="drawer_layout_pages">Страницы</string>
+    <string name="drawer_favorites">Избранное</string>
+    <string name="drawer_page_previous">Предыдущая страница</string>
+    <string name="drawer_page_next">Следующая страница</string>
+    <string name="dashboard_more_places">Ещё</string>
+    <string name="undo">Отменить</string>
+    <string name="undo_reset_trip">Сброс поездки</string>
+    <string name="undo_clear_route">Удаление маршрута</string>
+    <string name="music_back">Назад на 15 с</string>
+    <string name="music_forward">Вперёд на 15 с</string>
     <string name="drawer_pin">Закрепить</string>
     <string name="drawer_unpin">Открепить</string>
     <string name="drawer_remove_pin">Убрать из дока</string>

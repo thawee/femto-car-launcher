@@ -115,9 +115,13 @@ internal sealed interface HomeAction {
 
     data object OpenAssistant : HomeAction
 
+    /** Reset the trip once [UNDO_WINDOW_MS] has passed without [Undo]. */
     data object ResetTrip : HomeAction
 
-    /** The speed readout's clear button on the route row: the active route goes, from the map too. */
+    /** Drop the reset or the clear that waits. */
+    data object Undo : HomeAction
+
+    /** The speed readout's clear button on the route row: the active route goes, from the map too, unless [Undo] comes first. */
     data object ClearRoute : HomeAction
 
     /**

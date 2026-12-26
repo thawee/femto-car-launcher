@@ -30,13 +30,14 @@ internal fun mapCornerRow(
     gap: Dp,
     clockInset: Dp,
     clockSize: DpSize,
+    controlSize: Dp,
 ): MapCornerRow {
-    val start = mapControlsClearance(outerPad, gap)
+    val start = mapControlsClearance(outerPad, gap, controlSize)
     return MapCornerRow(
         start = start,
         topRowRoom = overlayWidth - clockInset - clockSize.width - gap - start,
         topRowTop = outerPad,
-        belowClockTop = outerPad + maxOf(clockSize.height, MapCompassSize) + gap,
+        belowClockTop = outerPad + maxOf(clockSize.height, controlSize) + gap,
         belowClockRoom = mapAreaWidth - start - outerPad,
         mapAreaWidth = mapAreaWidth,
     )
@@ -93,7 +94,8 @@ private val VideoWindowMaxWidth: Dp = 480.dp
 private fun mapControlsClearance(
     outerPad: Dp,
     gap: Dp,
-): Dp = outerPad + maxOf(MapCompassSize, MapControlsStripWidth) + gap
+    controlSize: Dp,
+): Dp = outerPad + controlSize + gap
 
 // Where a route card (the route choice card, the turn card) sits, as insets
 // from the top corner on the side opposite the cards, how wide it is, and how

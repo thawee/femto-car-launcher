@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -50,6 +51,7 @@ internal fun AppTile(
     onLongClick: (() -> Unit)? = null,
     iconSize: Dp = DefaultIconSize,
     isPinned: Boolean = false,
+    labelStyle: TextStyle = MaterialTheme.typography.tileLabel(),
 ) = Column(
     // fillMaxWidth claims the whole grid cell: a wrap-content tile measures to
     // its label, so label width would shift each icon's centre and break the
@@ -76,7 +78,7 @@ internal fun AppTile(
     // the drawer grid stays a regular lattice across scripts and fallbacks.
     Text(
         text = entry.label,
-        style = MaterialTheme.typography.tileLabel(),
+        style = labelStyle,
         color = MaterialTheme.colorScheme.onBackground,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
