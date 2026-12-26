@@ -10,6 +10,10 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.seijikohara.femto.data.camp.CampLink
+import io.github.seijikohara.femto.data.camp.CampMap
+import io.github.seijikohara.femto.data.camp.CampMapPlace
+import io.github.seijikohara.femto.data.camp.CampMapProblem
+import io.github.seijikohara.femto.data.camp.CampMapStatus
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
@@ -45,6 +49,10 @@ class CampPanelScreenshotTest {
     @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
     fun mainstream_editing_dark() =
         capture("camp-panel-mainstream-1280x720-editing-dark", darkTheme = true) { Panel(Sample.copy(editing = true)) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun mainstream_linked_maps() = capture("camp-panel-mainstream-1280x720-linked-maps") { Panel(LinkedMaps) }
 
     @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
@@ -116,3 +124,34 @@ private val Sample =
             },
         ticked = setOf("Roof closed", "Gas off"),
     )
+
+private fun mapLink(
+    id: Long,
+    name: String,
+    mapId: String,
+) = CampLink(id, name, "https://www.google.com/maps/d/viewer?mid=$mapId")
+
+private val LinkedMaps =
+    Sample.copy(
+        links =
+            listOf(
+                mapLink(id = 1, name = "", mapId = "van-camps-map"),
+                mapLink(id = 2, name = "Free parking", mapId = "free-parking-map"),
+                mapLink(id = 3, name = "Old map", mapId = "private-map"),
+                CampLink(id = 4, name = "", url = "https://example.com/list"),
+            ),
+        maps =
+            mapOf(
+                "van-camps-map" to
+                    CampMapStatus(CampMap("Van camps", samplePlaces("Lakeside", "Pine hill", "Waterfall"), 0)),
+                "free-parking-map" to
+                    CampMapStatus(CampMap("Parking", samplePlaces("Rest area", "Market square"), 0)),
+                "private-map" to CampMapStatus(problem = CampMapProblem.NOT_PUBLIC),
+            ),
+        spots = Sample.spots.take(3),
+    )
+
+private fun samplePlaces(vararg names: String): List<CampMapPlace> =
+    names.mapIndexed { index, name ->
+        CampMapPlace(name, TokyoStation.latitude, TokyoStation.longitude + 0.05 * (index + 1) + 0.001 * name.length)
+    }

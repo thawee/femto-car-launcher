@@ -773,7 +773,7 @@
     <string name="camp_near_me_query">campeggio</string>
     <string name="camp_add_link">Aggiungi link</string>
     <string name="camp_edit_link">Modifica link</string>
-    <string name="camp_link_hint">Copia il link di un elenco Google Maps condiviso o di una pagina web, poi tocca Incolla.</string>
+    <string name="camp_link_hint">Copia il link di un elenco Google Maps condiviso, di una mappa Google My Maps o di una pagina web, poi tocca Incolla. Campeggio mostra anche i luoghi di una mappa My Maps pubblica.</string>
     <string name="camp_link_name">Nome</string>
     <string name="camp_link_address">Link</string>
     <string name="camp_paste">Incolla</string>
@@ -795,4 +795,19 @@
     <string name="camp_night_close">Tocca per chiudere</string>
     <string name="camp_save">Salva</string>
     <string name="camp_delete">Elimina</string>
+    <string name="camp_shared_label">Aggiungi a Campeggio</string>
+    <string name="camp_shared_added">Aggiunto a Campeggio</string>
+    <string name="camp_shared_already">Già in Campeggio</string>
+    <string name="camp_shared_no_link">Nessun link nel contenuto condiviso</string>
+    <string name="camp_shared_full">Campeggio non può contenere altri link</string>
+    <string name="camp_link_unnamed">Elenco condiviso</string>
+    <string name="camp_map_reading">Lettura della mappa…</string>
+    <string name="camp_map_not_public">La mappa non è pubblica</string>
+    <string name="camp_map_unreachable">Impossibile leggere la mappa</string>
+    <string name="camp_map_spots">Dalle mie mappe</string>
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d luogo</item>
+        <item quantity="many">%1$d di luoghi</item>
+        <item quantity="other">%1$d luoghi</item>
+    </plurals>
 </resources>

@@ -763,7 +763,7 @@
     <string name="camp_near_me_query">キャンプ場</string>
     <string name="camp_add_link">リンクを追加</string>
     <string name="camp_edit_link">リンクを編集</string>
-    <string name="camp_link_hint">共有された Google マップのリストやウェブページのリンクをコピーして、「貼り付け」をタップします。</string>
+    <string name="camp_link_hint">共有された Google マップのリスト、Google マイマップ、またはウェブページのリンクをコピーして、「貼り付け」をタップします。公開されているマイマップの場所はキャンプにも表示されます。</string>
     <string name="camp_link_name">名前</string>
     <string name="camp_link_address">リンク</string>
     <string name="camp_paste">貼り付け</string>
@@ -785,4 +785,17 @@
     <string name="camp_night_close">タップして閉じる</string>
     <string name="camp_save">保存</string>
     <string name="camp_delete">削除</string>
+    <string name="camp_shared_label">キャンプに追加</string>
+    <string name="camp_shared_added">キャンプに追加しました</string>
+    <string name="camp_shared_already">すでにキャンプにあります</string>
+    <string name="camp_shared_no_link">共有された内容にリンクがありません</string>
+    <string name="camp_shared_full">これ以上リンクを追加できません</string>
+    <string name="camp_link_unnamed">共有リスト</string>
+    <string name="camp_map_reading">地図を読み込み中…</string>
+    <string name="camp_map_not_public">地図が公開されていません</string>
+    <string name="camp_map_unreachable">地図を読み込めませんでした</string>
+    <string name="camp_map_spots">マイマップの場所</string>
+    <plurals name="camp_map_count">
+        <item quantity="other">%1$d か所</item>
+    </plurals>
 </resources>

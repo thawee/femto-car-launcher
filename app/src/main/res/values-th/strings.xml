@@ -763,7 +763,7 @@
     <string name="camp_near_me_query">ลานกางเต็นท์</string>
     <string name="camp_add_link">เพิ่มลิงก์</string>
     <string name="camp_edit_link">แก้ไขลิงก์</string>
-    <string name="camp_link_hint">คัดลอกลิงก์ของรายการ Google Maps ที่แชร์หรือหน้าเว็บ แล้วแตะวาง</string>
+    <string name="camp_link_hint">คัดลอกลิงก์ของรายการ Google Maps ที่แชร์ แผนที่ Google My Maps หรือหน้าเว็บ แล้วแตะวาง แคมป์จะแสดงสถานที่ในแผนที่ My Maps ที่เป็นสาธารณะด้วย</string>
     <string name="camp_link_name">ชื่อ</string>
     <string name="camp_link_address">ลิงก์</string>
     <string name="camp_paste">วาง</string>
@@ -785,4 +785,17 @@
     <string name="camp_night_close">แตะเพื่อปิด</string>
     <string name="camp_save">บันทึก</string>
     <string name="camp_delete">ลบ</string>
+    <string name="camp_shared_label">เพิ่มลงในแคมป์</string>
+    <string name="camp_shared_added">เพิ่มลงในแคมป์แล้ว</string>
+    <string name="camp_shared_already">มีอยู่ในแคมป์แล้ว</string>
+    <string name="camp_shared_no_link">ไม่พบลิงก์ในสิ่งที่แชร์</string>
+    <string name="camp_shared_full">แคมป์เก็บลิงก์เพิ่มไม่ได้แล้ว</string>
+    <string name="camp_link_unnamed">รายการที่แชร์</string>
+    <string name="camp_map_reading">กำลังอ่านแผนที่…</string>
+    <string name="camp_map_not_public">แผนที่ไม่ได้เปิดเป็นสาธารณะ</string>
+    <string name="camp_map_unreachable">อ่านแผนที่ไม่ได้</string>
+    <string name="camp_map_spots">จากแผนที่ของฉัน</string>
+    <plurals name="camp_map_count">
+        <item quantity="other">%1$d สถานที่</item>
+    </plurals>
 </resources>

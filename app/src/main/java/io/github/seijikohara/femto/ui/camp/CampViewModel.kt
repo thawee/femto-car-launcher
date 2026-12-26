@@ -4,6 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.seijikohara.femto.data.camp.CAMP_MAP_DAILY
+import io.github.seijikohara.femto.data.camp.CAMP_MAP_ON_OPEN
+import io.github.seijikohara.femto.data.camp.CampMapSource
+import io.github.seijikohara.femto.data.camp.CampMaps
 import io.github.seijikohara.femto.data.camp.CampPreferences
 import io.github.seijikohara.femto.data.camp.CampStore
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
@@ -30,20 +34,22 @@ private const val SAME_SPOT_METERS = 200.0
 internal class CampViewModel(
     private val store: CampStore,
     placesStore: SavedPlacesStore,
+    private val maps: CampMapSource,
 ) : ViewModel() {
     private val ticks = MutableStateFlow(Ticks())
     private val editing = MutableStateFlow(false)
 
     val uiState: StateFlow<CampUiState> =
         combine(
-            store.links,
+            combine(store.links, maps.maps, ::Pair),
             store.checklist,
             placesStore.places,
             ticks,
             editing,
-        ) { links, checklist, places, ticks, edit ->
+        ) { (links, maps), checklist, places, ticks, edit ->
             CampUiState(
                 links = links,
+                maps = maps,
                 spots = places.campSpots(),
                 checklist = checklist,
                 ticked = ticks.items,
@@ -55,6 +61,7 @@ internal class CampViewModel(
         when (action) {
             is CampAction.Opened -> {
                 editing.value = false
+                maps.refresh(CAMP_MAP_ON_OPEN)
                 ticks.update { if (it.madeAwayFrom(action.here)) Ticks() else it }
             }
 
@@ -76,11 +83,17 @@ internal class CampViewModel(
             }
 
             is CampAction.SaveLink -> {
-                viewModelScope.launch { store.saveLink(action.id, action.name, action.url) }
+                viewModelScope.launch {
+                    store.saveLink(action.id, action.name, action.url)
+                    maps.refresh(CAMP_MAP_DAILY)
+                }
             }
 
             is CampAction.DeleteLink -> {
-                viewModelScope.launch { store.deleteLink(action.id) }
+                viewModelScope.launch {
+                    store.deleteLink(action.id)
+                    maps.refresh(CAMP_MAP_DAILY)
+                }
             }
 
             is CampAction.SetChecklist -> {
@@ -106,6 +119,10 @@ internal val CampViewModelFactory =
     viewModelFactory {
         initializer {
             val application = application()
-            CampViewModel(store = CampPreferences(application), placesStore = SavedPlacesPreferences(application))
+            CampViewModel(
+                store = CampPreferences(application),
+                placesStore = SavedPlacesPreferences(application),
+                maps = CampMaps.shared.get(application),
+            )
         }
     }

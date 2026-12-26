@@ -1018,7 +1018,7 @@
     <string name="camp_near_me_query">campsite</string>
     <string name="camp_add_link">Add a link</string>
     <string name="camp_edit_link">Edit link</string>
-    <string name="camp_link_hint">Copy the link of a shared Google Maps list or a web page, then tap Paste.</string>
+    <string name="camp_link_hint">Copy the link of a shared Google Maps list, a Google My Maps map or a web page, then tap Paste. Camp also shows the places of a public My Maps map.</string>
     <string name="camp_link_name">Name</string>
     <string name="camp_link_address">Link</string>
     <string name="camp_paste">Paste</string>
@@ -1041,4 +1041,22 @@
     <string name="camp_night_close">Tap to close</string>
     <string name="camp_save">Save</string>
     <string name="camp_delete">Delete</string>
+    <!-- The launcher's entry in another app's share sheet that adds a link to the camp panel. -->
+    <string name="camp_shared_label">Add to Camp</string>
+    <string name="camp_shared_added">Added to Camp</string>
+    <string name="camp_shared_already">Already in Camp</string>
+    <string name="camp_shared_no_link">There is no link in what was shared</string>
+    <string name="camp_shared_full">Camp has no room for more links</string>
+    <!-- Names a link that was shared without a name. -->
+    <string name="camp_link_unnamed">Shared list</string>
+    <string name="camp_map_reading">Reading the map…</string>
+    <string name="camp_map_not_public">Map is not public</string>
+    <string name="camp_map_unreachable">Could not read the map</string>
+    <!-- Heading over the places of the Google My Maps maps the user linked. -->
+    <string name="camp_map_spots">From my maps</string>
+    <!-- Under the button of a linked map: how many places it holds. -->
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d place</item>
+        <item quantity="other">%1$d places</item>
+    </plurals>
 </resources>

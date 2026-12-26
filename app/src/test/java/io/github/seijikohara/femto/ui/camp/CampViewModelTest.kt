@@ -1,7 +1,11 @@
 package io.github.seijikohara.femto.ui.camp
 
+import io.github.seijikohara.femto.data.camp.CampMap
+import io.github.seijikohara.femto.data.camp.CampMapPlace
+import io.github.seijikohara.femto.data.camp.CampMapStatus
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
+import io.github.seijikohara.femto.testfixtures.FakeCampMapSource
 import io.github.seijikohara.femto.testfixtures.FakeCampStore
 import io.github.seijikohara.femto.testfixtures.FakeSavedPlacesStore
 import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
@@ -19,6 +23,9 @@ import org.robolectric.RobolectricTestRunner
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
+private const val MAP_ID = "1jyj0dAarOk0NwmbD5wc"
+private const val MAP_LINK = "https://www.google.com/maps/d/viewer?mid=$MAP_ID"
+
 private val Drift = PlaceTarget.Point(TokyoStation.latitude + 0.0005, TokyoStation.longitude)
 private val NextCamp = PlaceTarget.Point(TokyoStation.latitude + 0.01, TokyoStation.longitude)
 
@@ -29,9 +36,10 @@ class CampViewModelTest {
     val mainRule = MainDispatcherRule(UnconfinedTestDispatcher())
 
     private val store = FakeCampStore()
+    private val maps = FakeCampMapSource()
 
     private fun TestScope.subscribed(places: FakeSavedPlacesStore = FakeSavedPlacesStore()): CampViewModel =
-        CampViewModel(store, places).also { viewModel ->
+        CampViewModel(store, places, maps).also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         }
 
@@ -49,6 +57,32 @@ class CampViewModelTest {
 
             viewModel.onAction(CampAction.Opened(NextCamp))
             assertEquals(emptySet(), viewModel.uiState.value.ticked)
+        }
+
+    @Test
+    fun `opening the panel and changing the links look for newer maps`() =
+        runTest {
+            val viewModel = subscribed()
+            viewModel.onAction(CampAction.Opened(TokyoStation))
+            viewModel.onAction(CampAction.SaveLink(null, "", MAP_LINK))
+            viewModel.onAction(CampAction.DeleteLink(1))
+            assertEquals(3, maps.refreshes)
+        }
+
+    @Test
+    fun `the linked maps' places come nearest first, and in the map's order without a position`() =
+        runTest {
+            val viewModel = subscribed()
+            viewModel.onAction(CampAction.SaveLink(null, "", MAP_LINK))
+            val far = CampMapPlace("Far", NextCamp.latitude, NextCamp.longitude)
+            val near = CampMapPlace("Near", Drift.latitude, Drift.longitude)
+            maps.maps.value = mapOf(MAP_ID to CampMapStatus(CampMap("Camps", listOf(far, near), readAtMs = 0)))
+
+            val state = viewModel.uiState.value
+            val nearest = state.nearestMapPlaces(TokyoStation, count = 5)
+
+            assertEquals(listOf("Near" to "Camps", "Far" to "Camps"), nearest.map { it.place.name to it.mapName })
+            assertEquals(listOf(far), state.nearestMapPlaces(here = null, count = 1).map { it.place })
         }
 
     @Test

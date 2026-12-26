@@ -768,7 +768,7 @@
     <string name="camp_near_me_query">Campingplatz</string>
     <string name="camp_add_link">Link hinzufügen</string>
     <string name="camp_edit_link">Link bearbeiten</string>
-    <string name="camp_link_hint">Kopiere den Link einer geteilten Google-Maps-Liste oder einer Webseite und tippe dann auf „Einfügen“.</string>
+    <string name="camp_link_hint">Kopiere den Link einer geteilten Google-Maps-Liste, einer Google-My-Maps-Karte oder einer Webseite und tippe auf „Einfügen“. Camp zeigt auch die Orte einer öffentlichen My-Maps-Karte.</string>
     <string name="camp_link_name">Name</string>
     <string name="camp_link_address">Link</string>
     <string name="camp_paste">Einfügen</string>
@@ -790,4 +790,18 @@
     <string name="camp_night_close">Zum Schließen tippen</string>
     <string name="camp_save">Speichern</string>
     <string name="camp_delete">Löschen</string>
+    <string name="camp_shared_label">Zu Camp hinzufügen</string>
+    <string name="camp_shared_added">Zu Camp hinzugefügt</string>
+    <string name="camp_shared_already">Schon in Camp</string>
+    <string name="camp_shared_no_link">Im geteilten Inhalt ist kein Link</string>
+    <string name="camp_shared_full">In Camp ist kein Platz für weitere Links</string>
+    <string name="camp_link_unnamed">Geteilte Liste</string>
+    <string name="camp_map_reading">Karte wird gelesen…</string>
+    <string name="camp_map_not_public">Karte ist nicht öffentlich</string>
+    <string name="camp_map_unreachable">Karte nicht lesbar</string>
+    <string name="camp_map_spots">Aus meinen Karten</string>
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d Ort</item>
+        <item quantity="other">%1$d Orte</item>
+    </plurals>
 </resources>

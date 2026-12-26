@@ -763,7 +763,7 @@
     <string name="camp_near_me_query">露營地</string>
     <string name="camp_add_link">新增連結</string>
     <string name="camp_edit_link">編輯連結</string>
-    <string name="camp_link_hint">複製共用的 Google 地圖清單或網頁的連結，然後輕觸「貼上」。</string>
+    <string name="camp_link_hint">複製共用的 Google 地圖清單、Google 我的地圖或網頁的連結，然後輕觸「貼上」。公開的「我的地圖」中的地點也會顯示在露營中。</string>
     <string name="camp_link_name">名稱</string>
     <string name="camp_link_address">連結</string>
     <string name="camp_paste">貼上</string>
@@ -785,4 +785,17 @@
     <string name="camp_night_close">輕觸即可關閉</string>
     <string name="camp_save">儲存</string>
     <string name="camp_delete">刪除</string>
+    <string name="camp_shared_label">新增至露營</string>
+    <string name="camp_shared_added">已新增至露營</string>
+    <string name="camp_shared_already">露營中已有此連結</string>
+    <string name="camp_shared_no_link">分享的內容中沒有連結</string>
+    <string name="camp_shared_full">無法再新增更多連結</string>
+    <string name="camp_link_unnamed">共用清單</string>
+    <string name="camp_map_reading">正在讀取地圖…</string>
+    <string name="camp_map_not_public">地圖未公開</string>
+    <string name="camp_map_unreachable">無法讀取地圖</string>
+    <string name="camp_map_spots">來自我的地圖</string>
+    <plurals name="camp_map_count">
+        <item quantity="other">%1$d 個地點</item>
+    </plurals>
 </resources>

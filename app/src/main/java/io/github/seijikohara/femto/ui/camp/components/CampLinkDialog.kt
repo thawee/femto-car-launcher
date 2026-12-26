@@ -24,6 +24,7 @@ import com.composables.icons.lucide.Lucide
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.camp.CampLink
 import io.github.seijikohara.femto.data.camp.campLinkUrlOrNull
+import io.github.seijikohara.femto.data.camp.campMapIdOrNull
 import io.github.seijikohara.femto.data.places.capPlaceName
 import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
@@ -32,7 +33,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Edit [link], or name and paste a new one. Pasting what a maps app shares fills the name too, from the words before
- * the address. [onDelete] is null for a new link.
+ * the address; a My Maps map brings its own name, so that one may stay empty. [onDelete] is null for a new link.
  */
 @Composable
 internal fun CampLinkDialog(
@@ -99,7 +100,7 @@ internal fun CampLinkDialog(
         confirmButton = {
             DialogButton(
                 label = stringResource(R.string.camp_save),
-                enabled = url != null && name.isNotBlank(),
+                enabled = url != null && (name.isNotBlank() || campMapIdOrNull(url) != null),
                 onClick = {
                     url?.let { onSave(name.trim(), it) }
                     onDismiss()

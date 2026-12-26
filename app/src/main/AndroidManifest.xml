@@ -203,6 +203,29 @@
             </intent-filter>
         </activity>
 
+        <!--
+          "Add to Camp" in the share sheet: a link shared from a maps app or a
+          browser joins the camp panel's links (AddCampLinkActivity). Like the
+          entrance above it shows no window and stays out of the launcher's
+          task, but it leaves the other app in front.
+        -->
+        <activity
+            android:name=".ui.camp.AddCampLinkActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/camp_shared_label"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".data.music.MusicSessionListenerService"
             android:label="@string/music_listener_label"

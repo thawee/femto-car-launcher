@@ -13,6 +13,7 @@ import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.ReceivedPlaceInbox
 import io.github.seijikohara.femto.data.routing.ActiveRouteStore
+import io.github.seijikohara.femto.ui.camp.AddCampLinkActivity
 import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,6 +34,7 @@ import kotlin.test.assertTrue
 class ReceiveDestinationActivityTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val entrance = ComponentName(context, ReceiveDestinationActivity::class.java)
+    private val addToCamp = ComponentName(context, AddCampLinkActivity::class.java)
     private val inbox = ReceivedPlaceInbox.shared
 
     // The inbox is the process's; a place left in it would reach the next test.
@@ -52,10 +54,10 @@ class ReceiveDestinationActivityTest {
             .map { ComponentName(it.activityInfo.packageName, it.activityInfo.name) }
 
     @Test
-    fun `a shared plain text reaches the entrance`() {
+    fun `a shared plain text can go to the entrance or to the camp links`() {
         val share = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Airport")
 
-        assertEquals(listOf(entrance), resolvers(share))
+        assertEquals(setOf(entrance, addToCamp), resolvers(share).toSet())
     }
 
     @Test

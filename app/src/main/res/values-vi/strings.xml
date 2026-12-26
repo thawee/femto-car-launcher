@@ -763,7 +763,7 @@
     <string name="camp_near_me_query">khu cắm trại</string>
     <string name="camp_add_link">Thêm đường liên kết</string>
     <string name="camp_edit_link">Sửa đường liên kết</string>
-    <string name="camp_link_hint">Sao chép đường liên kết của danh sách Google Maps được chia sẻ hoặc trang web, rồi nhấn vào Dán.</string>
+    <string name="camp_link_hint">Sao chép đường liên kết của danh sách Google Maps được chia sẻ, bản đồ Google My Maps hoặc trang web, rồi nhấn Dán. Cắm trại cũng hiển thị các địa điểm trên bản đồ My Maps công khai.</string>
     <string name="camp_link_name">Tên</string>
     <string name="camp_link_address">Đường liên kết</string>
     <string name="camp_paste">Dán</string>
@@ -785,4 +785,17 @@
     <string name="camp_night_close">Nhấn để đóng</string>
     <string name="camp_save">Lưu</string>
     <string name="camp_delete">Xóa</string>
+    <string name="camp_shared_label">Thêm vào Cắm trại</string>
+    <string name="camp_shared_added">Đã thêm vào Cắm trại</string>
+    <string name="camp_shared_already">Đã có trong Cắm trại</string>
+    <string name="camp_shared_no_link">Không có đường liên kết trong nội dung chia sẻ</string>
+    <string name="camp_shared_full">Cắm trại không còn chỗ cho đường liên kết</string>
+    <string name="camp_link_unnamed">Danh sách được chia sẻ</string>
+    <string name="camp_map_reading">Đang đọc bản đồ…</string>
+    <string name="camp_map_not_public">Bản đồ không công khai</string>
+    <string name="camp_map_unreachable">Không đọc được bản đồ</string>
+    <string name="camp_map_spots">Từ bản đồ của tôi</string>
+    <plurals name="camp_map_count">
+        <item quantity="other">%1$d địa điểm</item>
+    </plurals>
 </resources>

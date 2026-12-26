@@ -773,7 +773,7 @@
     <string name="camp_near_me_query">camping</string>
     <string name="camp_add_link">Añadir enlace</string>
     <string name="camp_edit_link">Editar enlace</string>
-    <string name="camp_link_hint">Copia el enlace de una lista compartida de Google Maps o de una página web y toca Pegar.</string>
+    <string name="camp_link_hint">Copia el enlace de una lista compartida de Google Maps, de un mapa de Google My Maps o de una página web y toca Pegar. Acampada también muestra los lugares de un mapa público de My Maps.</string>
     <string name="camp_link_name">Nombre</string>
     <string name="camp_link_address">Enlace</string>
     <string name="camp_paste">Pegar</string>
@@ -795,4 +795,19 @@
     <string name="camp_night_close">Toca para cerrar</string>
     <string name="camp_save">Guardar</string>
     <string name="camp_delete">Eliminar</string>
+    <string name="camp_shared_label">Añadir a Acampada</string>
+    <string name="camp_shared_added">Añadido a Acampada</string>
+    <string name="camp_shared_already">Ya está en Acampada</string>
+    <string name="camp_shared_no_link">No hay ningún enlace en lo compartido</string>
+    <string name="camp_shared_full">No caben más enlaces en Acampada</string>
+    <string name="camp_link_unnamed">Lista compartida</string>
+    <string name="camp_map_reading">Leyendo el mapa…</string>
+    <string name="camp_map_not_public">El mapa no es público</string>
+    <string name="camp_map_unreachable">No se pudo leer el mapa</string>
+    <string name="camp_map_spots">De mis mapas</string>
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d lugar</item>
+        <item quantity="many">%1$d de lugares</item>
+        <item quantity="other">%1$d lugares</item>
+    </plurals>
 </resources>

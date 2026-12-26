@@ -3,6 +3,9 @@ package io.github.seijikohara.femto.ui.camp
 import android.location.Location
 import androidx.compose.runtime.Immutable
 import io.github.seijikohara.femto.data.camp.CampLink
+import io.github.seijikohara.femto.data.camp.CampMapPlace
+import io.github.seijikohara.femto.data.camp.CampMapStatus
+import io.github.seijikohara.femto.data.camp.campMapIdOrNull
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -11,6 +14,8 @@ import io.github.seijikohara.femto.data.places.SavedPlace
 @Immutable
 internal data class CampUiState(
     val links: List<CampLink> = emptyList(),
+    // By map id, for the links that open a My Maps map.
+    val maps: Map<String, CampMapStatus> = emptyMap(),
     val spots: List<SavedPlace> = emptyList(),
     // Null while the user has not changed the built-in checklist, which the panel words in the app's language.
     val checklist: List<String>? = null,
@@ -76,6 +81,38 @@ internal fun List<SavedPlace>.nearestFirst(here: PlaceTarget.Point?): List<Nearb
         val point = place.target as? PlaceTarget.Point
         NearbySpot(place, if (here == null || point == null) null else here.distanceTo(point))
     }.sortedBy { it.distanceMeters ?: Double.MAX_VALUE }
+
+/** The state of the My Maps map this link opens, or null for any other link. */
+internal fun CampUiState.mapOf(link: CampLink): CampMapStatus? =
+    campMapIdOrNull(link.url)?.let { maps[it] ?: CampMapStatus() }
+
+/** A place on one of the linked maps; [mapName] says which. */
+internal data class NearbyMapPlace(
+    val place: CampMapPlace,
+    val mapName: String,
+    val distanceMeters: Double?,
+) {
+    val target: PlaceTarget.Point get() = PlaceTarget.Point(place.latitude, place.longitude)
+}
+
+/** The [count] places of the linked maps nearest [here], or the maps' first places while the position is unknown. */
+internal fun CampUiState.nearestMapPlaces(
+    here: PlaceTarget.Point?,
+    count: Int,
+): List<NearbyMapPlace> =
+    links
+        .mapNotNull { link -> mapOf(link)?.map?.let { map -> link.name.ifBlank { map.name } to map } }
+        .distinctBy { (_, map) -> map }
+        .flatMap { (name, map) ->
+            map.places.map { place ->
+                NearbyMapPlace(
+                    place = place,
+                    mapName = name,
+                    distanceMeters = here?.distanceTo(PlaceTarget.Point(place.latitude, place.longitude)),
+                )
+            }
+        }.sortedBy { it.distanceMeters ?: Double.MAX_VALUE }
+        .take(count)
 
 internal fun PlaceTarget.Point.distanceTo(other: PlaceTarget.Point): Double =
     FloatArray(1)

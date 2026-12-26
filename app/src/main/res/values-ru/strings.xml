@@ -799,7 +799,7 @@
     <string name="camp_near_me_query">кемпинг</string>
     <string name="camp_add_link">Добавить ссылку</string>
     <string name="camp_edit_link">Изменить ссылку</string>
-    <string name="camp_link_hint">Скопируйте ссылку на общий список Google Карт или веб-страницу и нажмите «Вставить».</string>
+    <string name="camp_link_hint">Скопируйте ссылку на общий список Google Карт, карту Google «Мои карты» или веб-страницу и нажмите «Вставить». «Кемпинг» также показывает места с общедоступной карты «Мои карты».</string>
     <string name="camp_link_name">Название</string>
     <string name="camp_link_address">Ссылка</string>
     <string name="camp_paste">Вставить</string>
@@ -821,4 +821,20 @@
     <string name="camp_night_close">Нажмите, чтобы закрыть</string>
     <string name="camp_save">Сохранить</string>
     <string name="camp_delete">Удалить</string>
+    <string name="camp_shared_label">Добавить в «Кемпинг»</string>
+    <string name="camp_shared_added">Добавлено в «Кемпинг»</string>
+    <string name="camp_shared_already">Уже есть в «Кемпинге»</string>
+    <string name="camp_shared_no_link">В отправленном нет ссылки</string>
+    <string name="camp_shared_full">В «Кемпинге» нет места для новых ссылок</string>
+    <string name="camp_link_unnamed">Общий список</string>
+    <string name="camp_map_reading">Чтение карты…</string>
+    <string name="camp_map_not_public">Карта не общедоступна</string>
+    <string name="camp_map_unreachable">Не удалось прочитать карту</string>
+    <string name="camp_map_spots">Из моих карт</string>
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d место</item>
+        <item quantity="few">%1$d места</item>
+        <item quantity="many">%1$d мест</item>
+        <item quantity="other">%1$d места</item>
+    </plurals>
 </resources>

@@ -773,7 +773,7 @@
     <string name="camp_near_me_query">camping</string>
     <string name="camp_add_link">Ajouter un lien</string>
     <string name="camp_edit_link">Modifier le lien</string>
-    <string name="camp_link_hint">Copiez le lien d\'une liste Google Maps partagée ou d\'une page web, puis touchez Coller.</string>
+    <string name="camp_link_hint">Copiez le lien d\'une liste Google Maps partagée, d\'une carte Google My Maps ou d\'une page web, puis touchez Coller. Camping affiche aussi les lieux d\'une carte My Maps publique.</string>
     <string name="camp_link_name">Nom</string>
     <string name="camp_link_address">Lien</string>
     <string name="camp_paste">Coller</string>
@@ -795,4 +795,19 @@
     <string name="camp_night_close">Touchez pour fermer</string>
     <string name="camp_save">Enregistrer</string>
     <string name="camp_delete">Supprimer</string>
+    <string name="camp_shared_label">Ajouter à Camping</string>
+    <string name="camp_shared_added">Ajouté à Camping</string>
+    <string name="camp_shared_already">Déjà dans Camping</string>
+    <string name="camp_shared_no_link">Aucun lien dans le contenu partagé</string>
+    <string name="camp_shared_full">Camping ne peut plus recevoir de liens</string>
+    <string name="camp_link_unnamed">Liste partagée</string>
+    <string name="camp_map_reading">Lecture de la carte…</string>
+    <string name="camp_map_not_public">La carte n\'est pas publique</string>
+    <string name="camp_map_unreachable">Impossible de lire la carte</string>
+    <string name="camp_map_spots">De mes cartes</string>
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d lieu</item>
+        <item quantity="many">%1$d de lieux</item>
+        <item quantity="other">%1$d lieux</item>
+    </plurals>
 </resources>

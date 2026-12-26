@@ -768,7 +768,7 @@
     <string name="camp_near_me_query">kamp alanı</string>
     <string name="camp_add_link">Bağlantı ekle</string>
     <string name="camp_edit_link">Bağlantıyı düzenle</string>
-    <string name="camp_link_hint">Paylaşılan bir Google Haritalar listesinin veya web sayfasının bağlantısını kopyalayın, ardından Yapıştır\'a dokunun.</string>
+    <string name="camp_link_hint">Paylaşılan bir Google Haritalar listesinin, Google Haritalarım haritasının veya bir web sayfasının bağlantısını kopyalayıp Yapıştır\'a dokunun. Kamp, herkese açık bir Haritalarım haritasındaki yerleri de gösterir.</string>
     <string name="camp_link_name">Ad</string>
     <string name="camp_link_address">Bağlantı</string>
     <string name="camp_paste">Yapıştır</string>
@@ -790,4 +790,18 @@
     <string name="camp_night_close">Kapatmak için dokunun</string>
     <string name="camp_save">Kaydet</string>
     <string name="camp_delete">Sil</string>
+    <string name="camp_shared_label">Kamp\'a ekle</string>
+    <string name="camp_shared_added">Kamp\'a eklendi</string>
+    <string name="camp_shared_already">Zaten Kamp\'ta</string>
+    <string name="camp_shared_no_link">Paylaşılan içerikte bağlantı yok</string>
+    <string name="camp_shared_full">Kamp\'ta daha fazla bağlantıya yer yok</string>
+    <string name="camp_link_unnamed">Paylaşılan liste</string>
+    <string name="camp_map_reading">Harita okunuyor…</string>
+    <string name="camp_map_not_public">Harita herkese açık değil</string>
+    <string name="camp_map_unreachable">Harita okunamadı</string>
+    <string name="camp_map_spots">Haritalarımdan</string>
+    <plurals name="camp_map_count">
+        <item quantity="one">%1$d yer</item>
+        <item quantity="other">%1$d yer</item>
+    </plurals>
 </resources>

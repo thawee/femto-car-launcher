@@ -17,6 +17,8 @@ import io.github.seijikohara.femto.data.apps.AppsRepository
 import io.github.seijikohara.femto.data.calendar.CalendarPreferences
 import io.github.seijikohara.femto.data.calendar.CalendarRepository
 import io.github.seijikohara.femto.data.calendar.CalendarSnapshot
+import io.github.seijikohara.femto.data.camp.CAMP_MAP_DAILY
+import io.github.seijikohara.femto.data.camp.CampMaps
 import io.github.seijikohara.femto.data.clock.ClockRepository
 import io.github.seijikohara.femto.data.common.HttpClients
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
@@ -135,6 +137,8 @@ internal class HomeViewModel(
     savedPlaces: Flow<List<SavedPlace>>,
     goodmilesFlow: Flow<GoodmilesSnapshot?> = emptyFlow(),
     private val resolveGoodmiles: () -> ComponentName? = { null },
+    // Told each time the network comes to have internet, for what the launcher keeps up to date by itself.
+    private val whenOnline: () -> Unit = {},
 ) : ViewModel() {
     // The music card's resume of the track that played last (in coreSignals below, and the card's tap).
     private val lastPlayedResume = LastPlayedResume(musicPort.resumeLastPlayed, viewModelScope)
@@ -275,6 +279,7 @@ internal class HomeViewModel(
      */
     val online: StateFlow<Boolean> =
         onlineFlow
+            .onEach { if (it) whenOnline() }
             .catchAsDefault(HOME_VIEW_MODEL_TAG, "connectivity", ASSUMED_ONLINE)
             .stateIn(viewModelScope, WhileUiSubscribed, ASSUMED_ONLINE)
 
@@ -684,6 +689,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                             },
                     ),
                 receivedPlaces = ReceivedPlaceInbox.shared,
+                whenOnline = { CampMaps.shared.get(application).refresh(CAMP_MAP_DAILY) },
                 savedPlaces = SavedPlacesPreferences(application).places,
                 turnVoicePort =
                     TurnVoicePort(

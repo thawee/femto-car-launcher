@@ -788,7 +788,7 @@
     <string name="camp_near_me_query">موقع تخييم</string>
     <string name="camp_add_link">إضافة رابط</string>
     <string name="camp_edit_link">تعديل الرابط</string>
-    <string name="camp_link_hint">انسخ رابط قائمة مشتركة على خرائط Google أو صفحة ويب، ثم انقر على \"لصق\".</string>
+    <string name="camp_link_hint">انسخ رابط قائمة مشتركة على خرائط Google أو خريطة على Google My Maps أو صفحة ويب، ثم انقر على \"لصق\". يعرض التخييم أيضًا أماكن خريطة My Maps العامة.</string>
     <string name="camp_link_name">الاسم</string>
     <string name="camp_link_address">الرابط</string>
     <string name="camp_paste">لصق</string>
@@ -810,4 +810,22 @@
     <string name="camp_night_close">انقر للإغلاق</string>
     <string name="camp_save">حفظ</string>
     <string name="camp_delete">حذف</string>
+    <string name="camp_shared_label">إضافة إلى التخييم</string>
+    <string name="camp_shared_added">تمت الإضافة إلى التخييم</string>
+    <string name="camp_shared_already">موجود بالفعل في التخييم</string>
+    <string name="camp_shared_no_link">لا يوجد رابط في المحتوى الذي تمت مشاركته</string>
+    <string name="camp_shared_full">لا يتسع التخييم لمزيد من الروابط</string>
+    <string name="camp_link_unnamed">قائمة مشتركة</string>
+    <string name="camp_map_reading">جارٍ قراءة الخريطة…</string>
+    <string name="camp_map_not_public">الخريطة ليست عامة</string>
+    <string name="camp_map_unreachable">تعذّرت قراءة الخريطة</string>
+    <string name="camp_map_spots">من خرائطي</string>
+    <plurals name="camp_map_count">
+        <item quantity="zero">%1$d مكان</item>
+        <item quantity="one">%1$d مكان</item>
+        <item quantity="two">%1$d مكان</item>
+        <item quantity="few">%1$d أماكن</item>
+        <item quantity="many">%1$d مكانًا</item>
+        <item quantity="other">%1$d مكان</item>
+    </plurals>
 </resources>
