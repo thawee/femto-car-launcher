@@ -12,8 +12,8 @@ description: Get the latest build onto an Android head unit, an AI box or a car-
 
 Femto Car Launcher publishes two channels as release-signed Android packages (APKs), both built from the repository by continuous integration. There is no app-store listing at present, and sideloading is the supported installation path for both.
 
-- **Stable**: a dated release that changes only when the maintainer promotes a build, published as a [GitHub release](https://github.com/seijikohara/femto-car-launcher/releases/latest). Download `femto-car-launcher-v<version>.apk`.
-- **Nightly**: a nightly build that changes often and may break, published as a rolling [`nightly`](https://github.com/seijikohara/femto-car-launcher/releases/tag/nightly) prerelease that replaces itself on every push that changes the APK. Download `femto-car-launcher-nightly.apk`. Its launcher icon carries an "N" badge and its app name reads "Femto Nightly", so the two channels are distinguishable on the device.
+- **Stable**: a numbered release that changes only when the maintainer pushes a version tag, published as a [GitHub release](https://github.com/thawee/femto-car-launcher/releases/latest). Download `femto-car-launcher.apk`. This build leaves out the music card, because some devices block a sideloaded app that asks for notification access.
+- **Nightly**: a nightly build that changes often and may break, published as a rolling [`nightly`](https://github.com/thawee/femto-car-launcher/releases/tag/nightly) prerelease that replaces itself on every push that changes the APK. Download `femto-car-launcher-nightly.apk`. Its launcher icon carries an "N" badge and its app name reads "Femto Nightly", so the two channels are distinguishable on the device.
 
 The two channels use different application IDs and install side by side, so a nightly build installs without removing the stable build.
 
