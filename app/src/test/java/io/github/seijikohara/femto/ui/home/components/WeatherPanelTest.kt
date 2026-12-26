@@ -28,7 +28,7 @@ class WeatherPanelTest {
     val rule = createComposeRule()
 
     private fun setPanel(
-        onOpenExternal: () -> Unit = {},
+        onOpenExternal: (() -> Unit)? = {},
         onClose: () -> Unit = {},
     ) = rule.setContent {
         FemtoTheme {
@@ -66,5 +66,11 @@ class WeatherPanelTest {
         setPanel(onOpenExternal = { opened = true })
         rule.onNodeWithContentDescription(stringRes(R.string.weather_open_app)).performClickAndSettle(rule)
         assertTrue(opened)
+    }
+
+    @Test
+    fun open_external_button_is_hidden_without_a_callback() {
+        setPanel(onOpenExternal = null)
+        rule.onNodeWithContentDescription(stringRes(R.string.weather_open_app)).assertDoesNotExist()
     }
 }

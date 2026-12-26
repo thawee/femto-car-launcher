@@ -4,7 +4,7 @@
 
 Set the four [signing secrets](#signing-secrets) in the fork. Push the branch containing [the tag release workflow](workflows/tag-release.yml), then push a tag that points to a commit containing the workflow. For example, create `v1.0.0` with `git tag v1.0.0` and push it with `git push origin v1.0.0`. If the tag already exists and GitHub did not start a run, use **Run workflow** under **Tag release** in Actions and enter the tag.
 
-The workflow skips tags that already have a release, including draft releases. It reserves the rolling `nightly` tag for the upstream workflow. Each new release includes the signed stable APK and the manifest the in-app updater reads from the fork.
+The workflow skips tags that already have a release, including draft releases. It reserves the rolling `nightly` tag for the upstream workflow. It runs the format check, lint and the unit tests first, and publishes nothing when one fails. Each new release includes the signed stable APK and the manifest the in-app updater reads from the fork.
 
 ## Upstream release process
 

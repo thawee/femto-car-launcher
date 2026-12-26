@@ -93,7 +93,8 @@ internal fun WeatherPanel(
     temperatureUnit: TemperatureUnit,
     speedUnit: SpeedUnit,
     is24Hour: Boolean,
-    onOpenExternal: () -> Unit,
+    // Null hides the button, where Android has no way to name the weather app.
+    onOpenExternal: (() -> Unit)?,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     // A tap on the data credit; opens the licences and credits screen.
@@ -104,11 +105,13 @@ internal fun WeatherPanel(
     title = stringResource(R.string.weather_title),
     onClose = onClose,
     actions = {
-        PanelIconButton(
-            icon = MirroredIcons.OpenExternal,
-            description = stringResource(R.string.weather_open_app),
-            onClick = onOpenExternal,
-        )
+        onOpenExternal?.let { open ->
+            PanelIconButton(
+                icon = MirroredIcons.OpenExternal,
+                description = stringResource(R.string.weather_open_app),
+                onClick = open,
+            )
+        }
     },
     modifier = modifier,
     hazeState = hazeState,

@@ -97,6 +97,11 @@ jobs:
           rm "$download_dir/$archive"
           rmdir "$download_dir"
 
+      # Before the keystore exists on disk, so a failing check never reaches signing.
+      - name: Check the tagged commit
+        if: steps.release.outputs.exists == 'false'
+        run: ./gradlew spotlessCheck lint test --stacktrace
+
       - name: Decode keystore
         if: steps.release.outputs.exists == 'false'
         uses: ./.github/actions/decode-keystore

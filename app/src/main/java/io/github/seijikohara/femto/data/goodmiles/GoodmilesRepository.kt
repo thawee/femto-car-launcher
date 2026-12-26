@@ -19,6 +19,7 @@ internal data class GoodmilesSnapshot(
 
 internal class GoodmilesRepository(
     private val resolver: ContentResolver,
+    private val isInstalled: () -> Boolean,
 ) {
     // Goodmiles checks its readings against the boot clock on each query, including when the ECU stops updating.
     val snapshots: Flow<GoodmilesSnapshot?> =
@@ -31,7 +32,10 @@ internal class GoodmilesRepository(
 
     private fun readSnapshot(): GoodmilesSnapshot? =
         try {
-            resolver.query(SNAPSHOT_URI, null, null, null, null)?.use { cursor ->
+            // No cursor means Android could not start Goodmiles in the background, as some head units forbid. The
+            // card then stays, because a tap on it is what starts the app.
+            val answer = resolver.query(SNAPSHOT_URI, null, null, null, null) ?: return notRunningOrNull()
+            answer.use { cursor ->
                 if (!cursor.moveToFirst()) return null
                 val connection =
                     when (cursor.getString(cursor.getColumnIndexOrThrow("connection"))) {
@@ -56,6 +60,9 @@ internal class GoodmilesRepository(
         } catch (_: SecurityException) {
             null
         }
+
+    private fun notRunningOrNull(): GoodmilesSnapshot? =
+        GoodmilesSnapshot(GoodmilesConnection.INACTIVE, coolantC = null, atfC = null).takeIf { isInstalled() }
 
     companion object {
         const val PACKAGE_NAME = "apincer.android.dashboard"

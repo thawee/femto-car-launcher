@@ -4,9 +4,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.TriangleAlert
 import dev.chrisbanes.haze.HazeState
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
@@ -25,6 +29,7 @@ import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.displayDegrees
 import io.github.seijikohara.femto.ui.locale.label
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
+import io.github.seijikohara.femto.ui.theme.FemtoIcon
 
 @Composable
 internal fun GoodmilesCard(
@@ -53,7 +58,18 @@ internal fun GoodmilesCard(
             verticalArrangement = Arrangement.spacedBy(2.dp, alignment = Alignment.CenterVertically),
         ) {
             Text(text = stringResource(R.string.goodmiles_name), style = MaterialTheme.typography.titleSmall)
-            Text(text = stringResource(status), style = MaterialTheme.typography.bodySmall)
+            if (snapshot.connection == GoodmilesConnection.LOST) {
+                LostStatus(text = stringResource(status))
+            } else {
+                Text(text = stringResource(status), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (snapshot.connection == GoodmilesConnection.INACTIVE) {
+                Text(
+                    text = stringResource(R.string.notification_update_text),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
             if (snapshot.coolantC != null || snapshot.atfC != null) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     snapshot.coolantC?.let { celsius ->
@@ -66,6 +82,25 @@ internal fun GoodmilesCard(
             }
         }
     }
+}
+
+// The icon carries the warning as well as the colour, for a driver who cannot tell the colours apart.
+@Composable
+private fun LostStatus(
+    text: String,
+    modifier: Modifier = Modifier,
+) = Row(
+    modifier = modifier,
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    FemtoIcon(
+        imageVector = Lucide.TriangleAlert,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.error,
+        modifier = Modifier.size(FemtoDimens.InlineIconSize),
+    )
+    Text(text = text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
 }
 
 @Composable

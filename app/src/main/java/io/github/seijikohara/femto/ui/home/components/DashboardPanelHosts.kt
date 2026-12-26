@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import android.os.Build
 import androidx.compose.animation.EnterExitState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -131,7 +132,10 @@ internal fun DashboardPanelHosts(
                 temperatureUnit = temperatureUnit,
                 speedUnit = speedUnit,
                 is24Hour = is24Hour,
-                onOpenExternal = { onAction(HomeAction.OpenWeather) },
+                // Android names a weather app category only from Android 13.
+                onOpenExternal =
+                    { onAction(HomeAction.OpenWeather) }
+                        .takeIf { Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU },
                 onClose = onCloseWeather,
                 onOpenLicenses = { onAction(HomeAction.OpenLicenses) },
                 hazeState = hazeState,

@@ -317,10 +317,11 @@ android {
         ignoreTestSources = true
         warningsAsErrors = true
         // Reported, never failing: the named exceptions in AGENTS.md#no-suppress.
-        // NewerVersionAvailable runs although nothing enables it, looking up every
-        // catalog library online; failing on it would turn every PR red on any
-        // upstream release, and keeping versions current is the dependency updates' job.
-        informational += setOf("OldTargetApi", "AndroidGradlePluginVersion", "NewerVersionAvailable")
+        // GradleDependency and NewerVersionAvailable look up the catalog's libraries;
+        // failing on them would turn every PR and tag release red on any upstream
+        // release, and keeping versions current is the dependency updates' job.
+        informational +=
+            setOf("OldTargetApi", "AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     }
 }
 

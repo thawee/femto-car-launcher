@@ -1,0 +1,106 @@
+package io.github.seijikohara.femto.data.goodmiles
+
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.database.Cursor
+import android.database.MatrixCursor
+import android.net.Uri
+import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+/** What the card learns from Goodmiles, and from Goodmiles not answering. */
+@RunWith(RobolectricTestRunner::class)
+class GoodmilesRepositoryTest {
+    private fun answer(
+        connection: String,
+        coolantC: Int?,
+    ) {
+        FakeTelemetryProvider.row = arrayOf(connection, coolantC, null)
+        Robolectric.buildContentProvider(FakeTelemetryProvider::class.java).create(AUTHORITY)
+    }
+
+    private suspend fun firstSnapshot(installed: Boolean = true): GoodmilesSnapshot? =
+        GoodmilesRepository(
+            resolver = ApplicationProvider.getApplicationContext<android.app.Application>().contentResolver,
+            isInstalled = { installed },
+        ).snapshots.first()
+
+    @Test
+    fun `a connected answer carries its temperature`() =
+        runTest {
+            answer("connected", coolantC = 88)
+            assertEquals(GoodmilesSnapshot(GoodmilesConnection.CONNECTED, coolantC = 88, atfC = null), firstSnapshot())
+        }
+
+    @Test
+    fun `a lost connection drops the last temperature`() =
+        runTest {
+            answer("lost", coolantC = 88)
+            assertEquals(GoodmilesSnapshot(GoodmilesConnection.LOST, coolantC = null, atfC = null), firstSnapshot())
+        }
+
+    @Test
+    fun `an unknown connection word gives no card`() =
+        runTest {
+            answer("asleep", coolantC = null)
+            assertNull(firstSnapshot())
+        }
+
+    @Test
+    fun `an installed Goodmiles that gives no answer reads as inactive`() =
+        runTest {
+            assertEquals(GoodmilesSnapshot(GoodmilesConnection.INACTIVE, coolantC = null, atfC = null), firstSnapshot())
+        }
+
+    @Test
+    fun `no Goodmiles gives no card`() =
+        runTest {
+            assertNull(firstSnapshot(installed = false))
+        }
+}
+
+private const val AUTHORITY = "apincer.android.dashboard.telemetry"
+
+/** Goodmiles names its own columns, whatever the caller asks for, so MatrixContentProvider does not fit. */
+class FakeTelemetryProvider : ContentProvider() {
+    override fun onCreate(): Boolean = true
+
+    override fun query(
+        uri: Uri,
+        projection: Array<out String>?,
+        selection: String?,
+        selectionArgs: Array<out String>?,
+        sortOrder: String?,
+    ): Cursor = MatrixCursor(arrayOf("connection", "coolant_c", "atf_c")).apply { addRow(row) }
+
+    override fun getType(uri: Uri): String? = null
+
+    override fun insert(
+        uri: Uri,
+        values: ContentValues?,
+    ): Uri? = null
+
+    override fun delete(
+        uri: Uri,
+        selection: String?,
+        selectionArgs: Array<out String>?,
+    ): Int = 0
+
+    override fun update(
+        uri: Uri,
+        values: ContentValues?,
+        selection: String?,
+        selectionArgs: Array<out String>?,
+    ): Int = 0
+
+    companion object {
+        var row: Array<Any?> = emptyArray()
+    }
+}

@@ -589,7 +589,11 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                 displayStore = displayPreferences,
                 dockStore = DockPreferences(application),
                 onlineFlow = systemStatus.onlineFlow(),
-                goodmilesFlow = GoodmilesRepository(application.contentResolver).snapshots,
+                goodmilesFlow =
+                    GoodmilesRepository(
+                        resolver = application.contentResolver,
+                        isInstalled = { apps.launcherComponentFor(GoodmilesRepository.PACKAGE_NAME) != null },
+                    ).snapshots,
                 resolveGoodmiles = { apps.launcherComponentFor(GoodmilesRepository.PACKAGE_NAME) },
                 updatePort =
                     UpdatePort(
