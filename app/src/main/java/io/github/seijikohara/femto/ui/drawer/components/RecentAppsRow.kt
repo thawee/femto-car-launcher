@@ -130,7 +130,15 @@ private fun RecentTile(
                     .combinedClickable(
                         role = Role.Button,
                         onLongClickLabel = stringResource(R.string.drawer_open_app_menu),
-                        onClick = { actions.launch(entry.componentName) },
+                        onClick = {
+                            if (actions.tapOpensMenu) {
+                                menuOpen = true
+                            } else {
+                                actions.launch(
+                                    entry.componentName,
+                                )
+                            }
+                        },
                         onLongClick = { menuOpen = true },
                     ),
         )
@@ -167,6 +175,7 @@ private fun RecentAppsRowPreview() {
                     toggleHide = {},
                     openAppInfo = {},
                     requestUninstall = {},
+                    tapOpensMenu = false,
                 ),
         )
     }

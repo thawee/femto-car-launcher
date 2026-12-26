@@ -68,6 +68,7 @@ import io.github.seijikohara.femto.data.voice.TurnSpeaker
 import io.github.seijikohara.femto.data.weather.MetNorwayApi
 import io.github.seijikohara.femto.data.weather.WeatherRepository
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
+import io.github.seijikohara.femto.ui.common.UndoWindow
 import io.github.seijikohara.femto.ui.common.application
 import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 import io.github.seijikohara.femto.ui.locale.resolved
@@ -324,7 +325,7 @@ internal class HomeViewModel(
     private val mutableEvents = MutableSharedFlow<HomeEvent>(extraBufferCapacity = 1)
     val events: SharedFlow<HomeEvent> = mutableEvents.asSharedFlow()
 
-    private val undoWindow = UndoWindow(viewModelScope)
+    private val undoWindow = UndoWindow<UndoableAction>(viewModelScope)
 
     /** The reset or clear waiting for its undo window, or null. */
     val pendingUndo: StateFlow<UndoableAction?> = undoWindow.pending

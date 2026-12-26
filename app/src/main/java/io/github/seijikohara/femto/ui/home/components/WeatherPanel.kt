@@ -44,6 +44,7 @@ import io.github.seijikohara.femto.data.weather.WeatherCode
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.MaximizePanel
+import io.github.seijikohara.femto.ui.common.PageButtonsFrame
 import io.github.seijikohara.femto.ui.common.PanelIconButton
 import io.github.seijikohara.femto.ui.common.ScrollEdgeFrame
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
@@ -121,78 +122,80 @@ internal fun WeatherPanel(
     // portrait (the phone-mount case, 412x915) stacks the two lower sections.
     val portrait = maxHeight > maxWidth
     val scroll = rememberScrollState()
-    ScrollEdgeFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(scroll),
-            verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
-        ) {
-            // Each region dissolves on a data refresh — keyed on the whole snapshot,
-            // so a genuinely new fetch (not a per-frame value) drives the fade. Keyed
-            // on the data, they sit inside the scrolling Column rather than around
-            // it, which they would otherwise recreate on every refresh, losing the
-            // user's scroll position (see Motion.ContentCrossfade).
-            Motion.ContentCrossfade(targetState = snapshot, label = "weatherPanelHero") {
-                Hero(snapshot = it, temperatureUnit = temperatureUnit, is24Hour = is24Hour)
-            }
-            if (snapshot.hourly.size >= 2) {
-                // Keyed on the hourly DATA (not the snapshot, whose fetchedAt changes
-                // every refresh): a periodic refetch with identical hours must not
-                // dissolve the settled curve and replay its draw-on.
-                Motion.ContentCrossfade(targetState = snapshot.hourly, label = "weatherPanelCurve") {
-                    WeatherTempCurve(
-                        hourly = it,
-                        sunrise = snapshot.sunrise,
-                        sunset = snapshot.sunset,
-                        temperatureUnit = temperatureUnit,
-                        is24Hour = is24Hour,
-                        modifier = Modifier.fillMaxWidth(),
+    PageButtonsFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
+        ScrollEdgeFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
+            Column(
+                modifier = Modifier.fillMaxSize().verticalScroll(scroll),
+                verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
+            ) {
+                // Each region dissolves on a data refresh — keyed on the whole snapshot,
+                // so a genuinely new fetch (not a per-frame value) drives the fade. Keyed
+                // on the data, they sit inside the scrolling Column rather than around
+                // it, which they would otherwise recreate on every refresh, losing the
+                // user's scroll position (see Motion.ContentCrossfade).
+                Motion.ContentCrossfade(targetState = snapshot, label = "weatherPanelHero") {
+                    Hero(snapshot = it, temperatureUnit = temperatureUnit, is24Hour = is24Hour)
+                }
+                if (snapshot.hourly.size >= 2) {
+                    // Keyed on the hourly DATA (not the snapshot, whose fetchedAt changes
+                    // every refresh): a periodic refetch with identical hours must not
+                    // dissolve the settled curve and replay its draw-on.
+                    Motion.ContentCrossfade(targetState = snapshot.hourly, label = "weatherPanelCurve") {
+                        WeatherTempCurve(
+                            hourly = it,
+                            sunrise = snapshot.sunrise,
+                            sunset = snapshot.sunset,
+                            temperatureUnit = temperatureUnit,
+                            is24Hour = is24Hour,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+                Motion.ContentCrossfade(targetState = snapshot, label = "weatherPanelDetails") {
+                    if (portrait) {
+                        Column(verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap)) {
+                            if (it.daily.isNotEmpty()) DailyRangeList(it, temperatureUnit)
+                            WeatherTileGrid(it, speedUnit, is24Hour)
+                        }
+                    } else {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
+                        ) {
+                            if (it.daily.isNotEmpty()) {
+                                DailyRangeList(it, temperatureUnit, modifier = Modifier.weight(1f))
+                            }
+                            WeatherTileGrid(it, speedUnit, is24Hour, modifier = Modifier.weight(1f))
+                        }
+                    }
+                }
+                // CC BY 4.0 credit for the forecast data — MET's terms require visible
+                // attribution, a link to the licence, and an indication that the data
+                // was adapted (the curve, nowcast and range bars are derived renderings).
+                // The text names the adaptation; the tap opens the licences screen,
+                // which carries the licence link. Static legal text, not glance content,
+                // so attributionCredit's sub-floor size applies (see Type.kt) — the tap
+                // target, not the text, grows to the automotive floor, sized to the text
+                // and without a ripple, the same treatment as the map credit.
+                Box(
+                    modifier =
+                        Modifier
+                            .heightIn(min = FemtoDimens.MinTouchTarget)
+                            .clickable(
+                                interactionSource = null,
+                                indication = null,
+                                onClickLabel = stringResource(R.string.attribution_open_licenses),
+                                role = Role.Button,
+                                onClick = onOpenLicenses,
+                            ),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    Text(
+                        text = stringResource(R.string.weather_attribution),
+                        style = MaterialTheme.typography.attributionCredit(),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-            }
-            Motion.ContentCrossfade(targetState = snapshot, label = "weatherPanelDetails") {
-                if (portrait) {
-                    Column(verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap)) {
-                        if (it.daily.isNotEmpty()) DailyRangeList(it, temperatureUnit)
-                        WeatherTileGrid(it, speedUnit, is24Hour)
-                    }
-                } else {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
-                    ) {
-                        if (it.daily.isNotEmpty()) {
-                            DailyRangeList(it, temperatureUnit, modifier = Modifier.weight(1f))
-                        }
-                        WeatherTileGrid(it, speedUnit, is24Hour, modifier = Modifier.weight(1f))
-                    }
-                }
-            }
-            // CC BY 4.0 credit for the forecast data — MET's terms require visible
-            // attribution, a link to the licence, and an indication that the data
-            // was adapted (the curve, nowcast and range bars are derived renderings).
-            // The text names the adaptation; the tap opens the licences screen,
-            // which carries the licence link. Static legal text, not glance content,
-            // so attributionCredit's sub-floor size applies (see Type.kt) — the tap
-            // target, not the text, grows to the automotive floor, sized to the text
-            // and without a ripple, the same treatment as the map credit.
-            Box(
-                modifier =
-                    Modifier
-                        .heightIn(min = FemtoDimens.MinTouchTarget)
-                        .clickable(
-                            interactionSource = null,
-                            indication = null,
-                            onClickLabel = stringResource(R.string.attribution_open_licenses),
-                            role = Role.Button,
-                            onClick = onOpenLicenses,
-                        ),
-                contentAlignment = Alignment.CenterStart,
-            ) {
-                Text(
-                    text = stringResource(R.string.weather_attribution),
-                    style = MaterialTheme.typography.attributionCredit(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }

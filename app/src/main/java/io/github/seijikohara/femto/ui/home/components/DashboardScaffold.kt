@@ -330,6 +330,7 @@ internal fun DashboardScaffold(
         glassConfig = settings.glass,
         dockConfig = settings.dock,
         updateBadge = uiState.updateBadge,
+        edit = panelsState.dockEdit,
         modifier =
             when (settings.dockPosition) {
                 DockPosition.BOTTOM, DockPosition.TOP -> {

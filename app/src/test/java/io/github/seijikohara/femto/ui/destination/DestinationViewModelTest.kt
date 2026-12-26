@@ -33,6 +33,7 @@ import io.github.seijikohara.femto.testfixtures.TokyoStation
 import io.github.seijikohara.femto.testfixtures.fakeEngineTrack
 import io.github.seijikohara.femto.testfixtures.fakeRoute
 import io.github.seijikohara.femto.testfixtures.fakeSavedPlace
+import io.github.seijikohara.femto.ui.common.UNDO_WINDOW_MS
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -44,6 +45,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -185,6 +187,7 @@ class DestinationViewModelTest {
             viewModel.onAction(DestinationAction.QueryChanged("Airport"))
             viewModel.onAction(DestinationAction.SaveQuery)
             viewModel.onAction(DestinationAction.DeletePlace(place.id))
+            advanceTimeBy(UNDO_WINDOW_MS + 1)
             assertEquals(listOf("Airport"), store.current.map { it.label })
         }
 
@@ -304,6 +307,37 @@ class DestinationViewModelTest {
             val viewModel = subscribedViewModel(saved = listOf(kept, dropped))
             viewModel.onAction(DestinationAction.DeletePlace(dropped.id))
             assertEquals(listOf(kept), viewModel.uiState.value.places)
+            assertEquals(dropped, viewModel.uiState.value.deleting)
+            advanceTimeBy(UNDO_WINDOW_MS + 1)
+            assertEquals(listOf(kept), store.current)
+            assertEquals(null, viewModel.uiState.value.deleting)
+        }
+
+    @Test
+    fun an_undone_delete_keeps_the_place() =
+        runTest {
+            val place = fakeSavedPlace(id = 1L, label = "Office")
+            val viewModel = subscribedViewModel(saved = listOf(place))
+            viewModel.onAction(DestinationAction.DeletePlace(place.id))
+            viewModel.onAction(DestinationAction.UndoDelete)
+            advanceTimeBy(UNDO_WINDOW_MS + 1)
+            assertEquals(listOf(place), store.current)
+            assertEquals(listOf(place), viewModel.uiState.value.places)
+        }
+
+    @Test
+    fun saving_the_current_location_asks_for_its_type_at_once() =
+        runTest {
+            val viewModel = subscribedViewModel()
+            viewModel.onAction(DestinationAction.SaveCurrentLocation(TokyoStation, address = "Camp"))
+            assertEquals(
+                store.current.single().id,
+                viewModel.uiState.value.renaming
+                    ?.id,
+            )
+            viewModel.onAction(DestinationAction.PlaceCategoryChanged(PlaceCategory.CAMPSITE))
+            viewModel.onAction(DestinationAction.SaveRename)
+            assertEquals(PlaceCategory.CAMPSITE, store.current.single().category)
         }
 
     @Test
@@ -546,6 +580,7 @@ class DestinationViewModelTest {
             assertNull(viewModel.uiState.value.renaming)
 
             viewModel.onAction(DestinationAction.SaveRename)
+            advanceTimeBy(UNDO_WINDOW_MS + 1)
 
             assertEquals(emptyList(), store.current)
         }

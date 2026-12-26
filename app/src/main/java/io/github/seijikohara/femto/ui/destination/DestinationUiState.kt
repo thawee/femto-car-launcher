@@ -59,6 +59,7 @@ internal data class DestinationUiState(
     val receivedUnreadable: Boolean = false,
     val conditions: RouteConditions = RouteConditions(),
     val renaming: RenameDraft? = null,
+    val deleting: SavedPlace? = null,
 ) {
     /**
      * Whether [target] can be routed to: a point always, text only through a
@@ -283,10 +284,13 @@ internal sealed interface DestinationAction {
         val address: String,
     ) : DestinationAction
 
-    /** Remove a saved place; not while moving. */
+    /** Remove a saved place once its undo window has passed; not while moving. */
     data class DeletePlace(
         val id: Long,
     ) : DestinationAction
+
+    /** Keep the place the last [DeletePlace] took away. */
+    data object UndoDelete : DestinationAction
 
     /**
      * Turn the row of the saved place [id] into a name field; not while moving, and ignored for a place that is not

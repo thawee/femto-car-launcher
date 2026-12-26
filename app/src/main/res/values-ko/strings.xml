@@ -727,4 +727,26 @@
     <string name="settings_navigation_preferred_app">선호하는 앱</string>
     <string name="settings_navigation_app_system_default">시스템 기본값</string>
     <string name="settings_navigation_app_unavailable">저장된 앱을 사용할 수 없습니다. 시스템 기본값을 사용합니다.</string>
+    <string name="destination_place_deleted">“%1$s” 삭제됨</string>
+    <string name="place_category_campsite">캠핑장</string>
+    <string name="place_category_free_overnight">무료 숙박</string>
+    <string name="place_category_water">물</string>
+    <string name="place_category_toilet">화장실</string>
+    <string name="place_category_dump_point">오수 처리장</string>
+    <string name="place_category_cooking_gas">취사용 가스</string>
+    <string name="place_category_laundry">세탁</string>
+    <string name="place_icon_tent">텐트</string>
+    <string name="place_icon_moon">달</string>
+    <string name="place_icon_person">사람</string>
+    <string name="place_icon_recycle">재활용</string>
+    <string name="place_icon_flame">불꽃</string>
+    <string name="place_icon_washing_machine">세탁기</string>
+    <string name="page_up">한 페이지 위로</string>
+    <string name="page_down">한 페이지 아래로</string>
+    <string name="settings_slider_decrease">%1$s 줄이기</string>
+    <string name="settings_slider_increase">%1$s 늘리기</string>
+    <string name="trip_viz_previous">이전 주행</string>
+    <string name="trip_viz_next">다음 주행</string>
+    <string name="drawer_edit">앱 편집</string>
+    <string name="drawer_edit_hint">앱을 탭하여 고정하거나 숨기거나 제거하세요.</string>
 </resources>

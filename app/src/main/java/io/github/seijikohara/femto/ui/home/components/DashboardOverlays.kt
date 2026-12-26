@@ -566,6 +566,7 @@ internal fun DashboardOverlays(
             onCloseVideo = { panelsState.close(DashboardPanel.VIDEO) },
             appsExpanded = panelsState.isOpen(DashboardPanel.APPS),
             onCloseApps = { panelsState.close(DashboardPanel.APPS) },
+            onEditDock = panelsState::editDock,
             destinationExpanded = panelsState.isOpen(DashboardPanel.DESTINATION),
             onCloseDestination = { panelsState.close(DashboardPanel.DESTINATION) },
             mapPick = panelsState.mapPick,

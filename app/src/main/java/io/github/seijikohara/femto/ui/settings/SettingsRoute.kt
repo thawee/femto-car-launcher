@@ -1,7 +1,6 @@
 package io.github.seijikohara.femto.ui.settings
 
 import android.Manifest
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -33,9 +32,6 @@ internal fun SettingsRoute(
     val context = LocalContext.current
     val viewModel: SettingsViewModel = viewModel(factory = SettingsViewModelFactory)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    // One back closes settings. Left to the sheet, the first back from its expanded rest only lowers it to the
-    // partly expanded one. The price is the preview of the gesture the other sheets give.
-    BackHandler(onBack = onBack)
     // The spectrum's Visualizer sits behind the RECORD_AUDIO runtime grant.
     // Prompt when the toggle turns on without it, and persist the setting in
     // the RESULT callback rather than alongside the launch: Settings is a

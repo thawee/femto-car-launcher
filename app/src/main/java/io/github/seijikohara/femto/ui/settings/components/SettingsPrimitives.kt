@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -66,6 +67,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Minus
+import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RotateCcw
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.ui.common.BackButton
@@ -73,6 +76,8 @@ import io.github.seijikohara.femto.ui.common.ChoiceDialog
 import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
 import io.github.seijikohara.femto.ui.common.MessageDialog
+import io.github.seijikohara.femto.ui.common.PageButtonsFrame
+import io.github.seijikohara.femto.ui.common.PanelIconButton
 import io.github.seijikohara.femto.ui.common.SettingsSubheader
 import io.github.seijikohara.femto.ui.common.TrailingIcon
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
@@ -151,8 +156,9 @@ internal fun SettingsCategoryDetail(
         }
         // No card behind the rows any more: each group's segments carry their
         // own container, so the pane is just the scroll.
-        Box(modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
-            content()
+        val scroll = rememberScrollState()
+        PageButtonsFrame(scroll = scroll, modifier = Modifier.fillMaxWidth().weight(1f)) {
+            Box(modifier = Modifier.fillMaxSize().verticalScroll(scroll)) { content() }
         }
     }
     if (onReset != null && resetDialogOpen) {
@@ -673,11 +679,35 @@ internal fun SliderRow(
             SliderState(value = sliderValue, trackRange = range.first.toFloat()..range.last.toFloat())
         }
     sliderState.value = sliderValue
-    Slider(
-        state = sliderState,
-        onValueChange = { onValueChange(it.roundToInt().coerceIn(range.first, range.last)) },
-    )
+    // A step is a twentieth of the range, so either end is at most twenty taps from the other.
+    val step = ((range.last - range.first) / SLIDER_TAP_STEPS).coerceAtLeast(1)
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(SliderButtonGap),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PanelIconButton(
+            icon = Lucide.Minus,
+            description = stringResource(R.string.settings_slider_decrease, title),
+            onClick = { onValueChange((value - step).coerceIn(range.first, range.last)) },
+        )
+        Slider(
+            state = sliderState,
+            onValueChange = { onValueChange(it.roundToInt().coerceIn(range.first, range.last)) },
+            modifier = Modifier.weight(1f),
+        )
+        PanelIconButton(
+            icon = Lucide.Plus,
+            description = stringResource(R.string.settings_slider_increase, title),
+            onClick = { onValueChange((value + step).coerceIn(range.first, range.last)) },
+        )
+    }
 }
+
+private const val SLIDER_TAP_STEPS = 20
+
+// The slider draws and takes touches 10 dp past its own bounds, which must not reach the buttons.
+private val SliderButtonGap = 12.dp
 
 // A navigation row: links out to a system screen, marked with an external glyph.
 // A row whose action stays in the app (checking for or downloading an update)

@@ -7,6 +7,13 @@ internal enum class PlaceCategory {
     UNCATEGORIZED,
     HOME,
     WORK,
+    CAMPSITE,
+    FREE_OVERNIGHT,
+    WATER,
+    TOILET,
+    DUMP_POINT,
+    COOKING_GAS,
+    LAUNDRY,
     ;
 
     val defaultIcon: PlaceIcon
@@ -14,6 +21,13 @@ internal enum class PlaceCategory {
             UNCATEGORIZED -> PlaceIcon.MAP_PIN
             HOME -> PlaceIcon.HOME
             WORK -> PlaceIcon.BRIEFCASE
+            CAMPSITE -> PlaceIcon.TENT
+            FREE_OVERNIGHT -> PlaceIcon.MOON
+            WATER -> PlaceIcon.DROPLETS
+            TOILET -> PlaceIcon.PERSON
+            DUMP_POINT -> PlaceIcon.RECYCLE
+            COOKING_GAS -> PlaceIcon.FLAME
+            LAUNDRY -> PlaceIcon.WASHING_MACHINE
         }
 }
 
@@ -26,6 +40,13 @@ internal enum class PlaceIcon {
     HEART,
     SHOPPING_BAG,
     COFFEE,
+    TENT,
+    MOON,
+    DROPLETS,
+    PERSON,
+    RECYCLE,
+    FLAME,
+    WASHING_MACHINE,
 }
 
 internal fun List<SavedPlace>.dashboardPins(): List<SavedPlace> =

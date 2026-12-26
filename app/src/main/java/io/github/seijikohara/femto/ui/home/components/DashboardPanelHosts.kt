@@ -55,6 +55,7 @@ internal fun DashboardPanelHosts(
     onCloseVideo: () -> Unit,
     appsExpanded: Boolean,
     onCloseApps: () -> Unit,
+    onEditDock: () -> Unit,
     destinationExpanded: Boolean,
     onCloseDestination: () -> Unit,
     mapPick: PlaceTarget.Point?,
@@ -190,6 +191,7 @@ internal fun DashboardPanelHosts(
     ) {
         AppsPanelRoute(
             onClose = onCloseApps,
+            onEditDock = onEditDock,
             hazeState = hazeState,
             glassConfig = glassConfig,
             fullscreen = fullscreen,

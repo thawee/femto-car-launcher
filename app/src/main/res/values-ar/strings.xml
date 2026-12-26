@@ -752,4 +752,26 @@
     <string name="settings_navigation_preferred_app">التطبيق المفضّل</string>
     <string name="settings_navigation_app_system_default">الخيار الافتراضي للنظام</string>
     <string name="settings_navigation_app_unavailable">التطبيق المحفوظ غير متاح. يُستخدم الخيار الافتراضي للنظام.</string>
+    <string name="destination_place_deleted">تم حذف “%1$s”</string>
+    <string name="place_category_campsite">موقع تخييم</string>
+    <string name="place_category_free_overnight">مبيت مجاني</string>
+    <string name="place_category_water">ماء</string>
+    <string name="place_category_toilet">دورة مياه</string>
+    <string name="place_category_dump_point">نقطة تفريغ</string>
+    <string name="place_category_cooking_gas">غاز الطهي</string>
+    <string name="place_category_laundry">غسيل الملابس</string>
+    <string name="place_icon_tent">خيمة</string>
+    <string name="place_icon_moon">قمر</string>
+    <string name="place_icon_person">شخص</string>
+    <string name="place_icon_recycle">إعادة التدوير</string>
+    <string name="place_icon_flame">لهب</string>
+    <string name="place_icon_washing_machine">غسالة</string>
+    <string name="page_up">صفحة لأعلى</string>
+    <string name="page_down">صفحة لأسفل</string>
+    <string name="settings_slider_decrease">تقليل %1$s</string>
+    <string name="settings_slider_increase">زيادة %1$s</string>
+    <string name="trip_viz_previous">الرحلة السابقة</string>
+    <string name="trip_viz_next">الرحلة التالية</string>
+    <string name="drawer_edit">تعديل التطبيقات</string>
+    <string name="drawer_edit_hint">انقر على تطبيق لتثبيته أو إخفائه أو إلغاء تثبيته.</string>
 </resources>

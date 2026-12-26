@@ -727,4 +727,26 @@
     <string name="settings_navigation_preferred_app">Aplikasi pilihan</string>
     <string name="settings_navigation_app_system_default">Default sistem</string>
     <string name="settings_navigation_app_unavailable">Aplikasi tersimpan tidak tersedia. Menggunakan default sistem.</string>
+    <string name="destination_place_deleted">“%1$s” dihapus</string>
+    <string name="place_category_campsite">Tempat berkemah</string>
+    <string name="place_category_free_overnight">Menginap gratis</string>
+    <string name="place_category_water">Air</string>
+    <string name="place_category_toilet">Toilet</string>
+    <string name="place_category_dump_point">Tempat pembuangan</string>
+    <string name="place_category_cooking_gas">Gas memasak</string>
+    <string name="place_category_laundry">Binatu</string>
+    <string name="place_icon_tent">Tenda</string>
+    <string name="place_icon_moon">Bulan</string>
+    <string name="place_icon_person">Orang</string>
+    <string name="place_icon_recycle">Daur ulang</string>
+    <string name="place_icon_flame">Api</string>
+    <string name="place_icon_washing_machine">Mesin cuci</string>
+    <string name="page_up">Halaman ke atas</string>
+    <string name="page_down">Halaman ke bawah</string>
+    <string name="settings_slider_decrease">Kurangi %1$s</string>
+    <string name="settings_slider_increase">Tambah %1$s</string>
+    <string name="trip_viz_previous">Perjalanan sebelumnya</string>
+    <string name="trip_viz_next">Perjalanan berikutnya</string>
+    <string name="drawer_edit">Edit aplikasi</string>
+    <string name="drawer_edit_hint">Ketuk aplikasi untuk menyematkan, menyembunyikan, atau mencopotnya.</string>
 </resources>

@@ -737,4 +737,26 @@
     <string name="settings_navigation_preferred_app">App preferita</string>
     <string name="settings_navigation_app_system_default">Predefinita di sistema</string>
     <string name="settings_navigation_app_unavailable">App salvata non disponibile. Verrà usata quella predefinita di sistema.</string>
+    <string name="destination_place_deleted">“%1$s” eliminato</string>
+    <string name="place_category_campsite">Campeggio</string>
+    <string name="place_category_free_overnight">Sosta notturna gratuita</string>
+    <string name="place_category_water">Acqua</string>
+    <string name="place_category_toilet">Bagno</string>
+    <string name="place_category_dump_point">Punto di scarico</string>
+    <string name="place_category_cooking_gas">Gas da cucina</string>
+    <string name="place_category_laundry">Lavanderia</string>
+    <string name="place_icon_tent">Tenda</string>
+    <string name="place_icon_moon">Luna</string>
+    <string name="place_icon_person">Persona</string>
+    <string name="place_icon_recycle">Riciclo</string>
+    <string name="place_icon_flame">Fiamma</string>
+    <string name="place_icon_washing_machine">Lavatrice</string>
+    <string name="page_up">Pagina su</string>
+    <string name="page_down">Pagina giù</string>
+    <string name="settings_slider_decrease">Riduci %1$s</string>
+    <string name="settings_slider_increase">Aumenta %1$s</string>
+    <string name="trip_viz_previous">Viaggio precedente</string>
+    <string name="trip_viz_next">Viaggio successivo</string>
+    <string name="drawer_edit">Modifica app</string>
+    <string name="drawer_edit_hint">Tocca un’app per fissarla, nasconderla o disinstallarla.</string>
 </resources>

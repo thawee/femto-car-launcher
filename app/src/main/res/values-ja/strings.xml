@@ -727,4 +727,26 @@
     <string name="settings_navigation_preferred_app">優先するアプリ</string>
     <string name="settings_navigation_app_system_default">システムの既定</string>
     <string name="settings_navigation_app_unavailable">保存されたアプリは利用できません。システムの既定を使用します。</string>
+    <string name="destination_place_deleted">「%1$s」を削除しました</string>
+    <string name="place_category_campsite">キャンプ場</string>
+    <string name="place_category_free_overnight">無料の車中泊</string>
+    <string name="place_category_water">水</string>
+    <string name="place_category_toilet">トイレ</string>
+    <string name="place_category_dump_point">排水処理場</string>
+    <string name="place_category_cooking_gas">調理用ガス</string>
+    <string name="place_category_laundry">洗濯</string>
+    <string name="place_icon_tent">テント</string>
+    <string name="place_icon_moon">月</string>
+    <string name="place_icon_person">人</string>
+    <string name="place_icon_recycle">リサイクル</string>
+    <string name="place_icon_flame">炎</string>
+    <string name="place_icon_washing_machine">洗濯機</string>
+    <string name="page_up">1ページ上へ</string>
+    <string name="page_down">1ページ下へ</string>
+    <string name="settings_slider_decrease">%1$sを下げる</string>
+    <string name="settings_slider_increase">%1$sを上げる</string>
+    <string name="trip_viz_previous">前の走行</string>
+    <string name="trip_viz_next">次の走行</string>
+    <string name="drawer_edit">アプリを編集</string>
+    <string name="drawer_edit_hint">アプリをタップすると、固定、非表示、アンインストールができます。</string>
 </resources>

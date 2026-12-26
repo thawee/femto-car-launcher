@@ -97,10 +97,11 @@ internal val Context.savedPlacesDataStore: DataStore<Preferences> by
 internal interface SavedPlacesStore {
     val places: Flow<List<SavedPlace>>
 
+    /** Append a place and return its id, or null when it could not be written. */
     suspend fun add(
         label: String,
         target: PlaceTarget,
-    )
+    ): Long?
 
     suspend fun delete(id: Long)
 
@@ -134,14 +135,17 @@ internal class SavedPlacesPreferences(
     override suspend fun add(
         label: String,
         target: PlaceTarget,
-    ) {
-        context.savedPlacesDataStore.editOrLog(TAG) { prefs ->
+    ): Long? {
+        var added: Long? = null
+        val written = context.savedPlacesDataStore.editOrLog(TAG) { prefs ->
             prefs.placesOrNull()?.let { current ->
                 val id = maxOf(prefs[NEXT_ID_KEY] ?: 1L, (current.maxOfOrNull { it.id } ?: 0L) + 1)
                 prefs[PLACES_KEY] = LenientJson.encodeToString(current + SavedPlace(id, label, target))
                 prefs[NEXT_ID_KEY] = id + 1
+                added = id
             }
         }
+        return added.takeIf { written }
     }
 
     override suspend fun delete(id: Long) {

@@ -8,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
@@ -44,7 +43,6 @@ import kotlin.test.assertTrue
 /**
  * Pins that a back gesture reaches the Material sheet itself, which shrinks under the finger and then closes. A
  * `BackHandler` in the sheet's content takes the gesture first, and the sheet then stands still until it disappears.
- * The settings sheet keeps one on purpose: it has a partly expanded rest, where the first back would otherwise stop.
  */
 @RunWith(RobolectricTestRunner::class)
 class SheetBackGestureTest {
@@ -93,28 +91,11 @@ class SheetBackGestureTest {
     }
 
     @Test
-    fun `one back closes the settings from their expanded rest`() {
+    fun `the settings follow the gesture and close`() {
         hold { fakeSettingsViewModel() }
-        rule.setContent {
-            FemtoTheme {
-                SettingsSheet(
-                    destinations = SettingsDestinations.None,
-                    onDismiss = { dismissals++ },
-                    fullscreen = false,
-                )
-            }
+        assertFollowsTheGestureAndCloses { onDismiss ->
+            SettingsSheet(destinations = SettingsDestinations.None, onDismiss = onDismiss, fullscreen = false)
         }
-        rule
-            .onNode(
-                SemanticsMatcher.keyIsDefined(SemanticsActions.Expand),
-            ).performSemanticsAction(SemanticsActions.Expand)
-        rule.waitForIdle()
-        // Only the expanded sheet offers to collapse.
-        rule.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.Collapse)).assertExists()
-
-        rule.runOnIdle { sheetBack.onBackPressed() }
-        rule.waitForIdle()
-        assertEquals(1, dismissals)
     }
 
     // Give the activity the view model the sheet's route then finds, so the route builds none over the real stores.

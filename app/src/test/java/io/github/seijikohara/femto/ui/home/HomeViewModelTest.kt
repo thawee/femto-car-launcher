@@ -26,6 +26,7 @@ import io.github.seijikohara.femto.testfixtures.fakeTripState
 import io.github.seijikohara.femto.testfixtures.fakeWeatherSnapshot
 import io.github.seijikohara.femto.testfixtures.homeViewModel
 import io.github.seijikohara.femto.testfixtures.stubViewModel
+import io.github.seijikohara.femto.ui.common.UNDO_WINDOW_MS
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow

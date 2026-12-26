@@ -763,4 +763,26 @@
     <string name="settings_navigation_preferred_app">Предпочтительное приложение</string>
     <string name="settings_navigation_app_system_default">По умолчанию в системе</string>
     <string name="settings_navigation_app_unavailable">Сохранённое приложение недоступно. Используется системное приложение по умолчанию.</string>
+    <string name="destination_place_deleted">«%1$s» удалено</string>
+    <string name="place_category_campsite">Кемпинг</string>
+    <string name="place_category_free_overnight">Бесплатная ночёвка</string>
+    <string name="place_category_water">Вода</string>
+    <string name="place_category_toilet">Туалет</string>
+    <string name="place_category_dump_point">Слив стоков</string>
+    <string name="place_category_cooking_gas">Газ для готовки</string>
+    <string name="place_category_laundry">Прачечная</string>
+    <string name="place_icon_tent">Палатка</string>
+    <string name="place_icon_moon">Луна</string>
+    <string name="place_icon_person">Человек</string>
+    <string name="place_icon_recycle">Переработка</string>
+    <string name="place_icon_flame">Пламя</string>
+    <string name="place_icon_washing_machine">Стиральная машина</string>
+    <string name="page_up">Страница вверх</string>
+    <string name="page_down">Страница вниз</string>
+    <string name="settings_slider_decrease">Уменьшить: %1$s</string>
+    <string name="settings_slider_increase">Увеличить: %1$s</string>
+    <string name="trip_viz_previous">Предыдущая поездка</string>
+    <string name="trip_viz_next">Следующая поездка</string>
+    <string name="drawer_edit">Изменить приложения</string>
+    <string name="drawer_edit_hint">Нажмите на приложение, чтобы закрепить, скрыть или удалить его.</string>
 </resources>

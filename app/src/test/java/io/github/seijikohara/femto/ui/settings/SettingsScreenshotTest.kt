@@ -96,6 +96,12 @@ class SettingsScreenshotTest {
     fun settings_appearance_portrait() =
         capture("settings-appearance-portrait-412x915", initialCategory = SettingsCategoryId.APPEARANCE)
 
+    // Wide enough for the page buttons beside a category longer than the screen.
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun settings_appearance_mainstream() =
+        capture("settings-appearance-mainstream-1280x720", initialCategory = SettingsCategoryId.APPEARANCE)
+
     private fun captureHeadUnit(
         category: SettingsCategoryId,
         darkTheme: Boolean = false,

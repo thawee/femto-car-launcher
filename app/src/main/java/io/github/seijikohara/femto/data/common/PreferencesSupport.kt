@@ -78,14 +78,14 @@ internal fun <T> MutablePreferences.setOrRemove(
 // Preference writes are launched fire-and-forget, so an IOException thrown by
 // edit() would otherwise escape the launching coroutine and kill the HOME
 // process. Losing one write is acceptable; crashing the launcher is not.
-// Cancellation is rethrown to keep structured concurrency intact.
+// Cancellation is rethrown to keep structured concurrency intact. Returns whether
+// the write landed.
 internal suspend fun DataStore<Preferences>.editOrLog(
     tag: String,
     transform: suspend (MutablePreferences) -> Unit,
-) {
+): Boolean =
     runCatching { edit(transform) }
         .onFailure { e ->
             if (e is CancellationException) throw e
             Log.e(tag, "preferences write failed", e)
-        }
-}
+        }.isSuccess

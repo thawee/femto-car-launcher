@@ -25,6 +25,7 @@ import io.github.seijikohara.femto.ui.common.GlassConfig
 @Composable
 internal fun AppsPanelRoute(
     onClose: () -> Unit,
+    onEditDock: () -> Unit,
     modifier: Modifier = Modifier,
     hazeState: HazeState = rememberHazeState(),
     glassConfig: GlassConfig = GlassConfig(),
@@ -45,5 +46,6 @@ internal fun AppsPanelRoute(
         hazeState = hazeState,
         glassConfig = glassConfig,
         fullscreen = fullscreen,
+        onEditDock = onEditDock,
     )
 }

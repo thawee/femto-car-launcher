@@ -28,14 +28,12 @@ internal fun SettingsSheet(
     onDismiss: () -> Unit,
     fullscreen: Boolean,
     modifier: Modifier = Modifier,
-    // Opened by the dashboard's update prompt: the sheet opens fully expanded
-    // (see SettingsSheetFrame) and SettingsRoute starts the update.
+    // Opened by the dashboard's update prompt: SettingsRoute starts the update.
     startUpdate: Boolean = false,
 ) = SettingsSheetFrame(
     onDismiss = onDismiss,
     fullscreen = fullscreen,
     modifier = modifier,
-    openExpanded = startUpdate,
 ) {
     SettingsRoute(
         onBack = onDismiss,
@@ -48,25 +46,20 @@ internal fun SettingsSheet(
  * The sheet [SettingsSheet] shows [content] in: full width, and as tall as
  * [FemtoDimens.SettingsSheetHeightFraction] of the window.
  *
- * [openExpanded] skips the partly expanded state the sheet otherwise opens
- * to. Partly expanded, the sheet shows only its top half on a landscape head
- * unit, so when the dashboard's update prompt opens the sheet to start an
- * update, the "Update to" row the user just triggered, and its progress,
- * would sit below the fold.
+ * It opens fully: half open, a landscape head unit would show two rows and leave the rest, the page buttons
+ * included, below the fold, a swipe away.
  */
 @Composable
 internal fun SettingsSheetFrame(
     onDismiss: () -> Unit,
     fullscreen: Boolean,
     modifier: Modifier = Modifier,
-    openExpanded: Boolean = false,
     content: @Composable () -> Unit,
 ) = FemtoModalSheet(
     onDismiss = onDismiss,
     fullscreen = fullscreen,
     heightFraction = FemtoDimens.SettingsSheetHeightFraction,
     modifier = modifier,
-    skipPartiallyExpanded = openExpanded,
     // Fill the head unit's full width. Material 3 caps a bottom sheet at 640dp
     // by default, which on a wide head unit would keep the settings content
     // below the master-detail breakpoint and render single-pane — defeating the

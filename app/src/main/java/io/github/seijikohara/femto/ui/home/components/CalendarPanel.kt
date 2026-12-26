@@ -27,6 +27,7 @@ import io.github.seijikohara.femto.data.calendar.EventItem
 import io.github.seijikohara.femto.ui.common.FemtoHorizontalDivider
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.MaximizePanel
+import io.github.seijikohara.femto.ui.common.PageButtonsFrame
 import io.github.seijikohara.femto.ui.common.PanelIconButton
 import io.github.seijikohara.femto.ui.common.ScrollEdgeFrame
 import io.github.seijikohara.femto.ui.locale.contentDirection
@@ -104,44 +105,46 @@ internal fun CalendarPanel(
     // day list is bounded by the snapshot window and short enough to compose
     // whole, and the landscape spread needs both columns inside one scrollable.
     val scroll = rememberScrollState()
-    ScrollEdgeFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.fillMaxSize().verticalScroll(scroll)) {
-            // Landscape reads wider than tall (the reference head unit is 853x512);
-            // portrait (the phone-mount case, 412x915) keeps a single full-width
-            // column instead of splitting an already-narrow column in two. A lone day
-            // takes the single column too — splitAgendaColumns always sends the last
-            // day right, which on a one-day agenda would leave the left half blank.
-            if (portrait || panelDays.size < 2) {
-                AgendaColumn(
-                    days = panelDays,
-                    today = snapshot.today,
-                    locale = snapshot.locale,
-                    is24Hour = is24Hour,
-                    showColorBars = snapshot.multipleCalendarsVisible,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            } else {
-                val (left, right) = remember(panelDays) { panelDays.splitAgendaColumns() }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
-                ) {
+    PageButtonsFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
+        ScrollEdgeFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
+            Column(modifier = Modifier.fillMaxSize().verticalScroll(scroll)) {
+                // Landscape reads wider than tall (the reference head unit is 853x512);
+                // portrait (the phone-mount case, 412x915) keeps a single full-width
+                // column instead of splitting an already-narrow column in two. A lone day
+                // takes the single column too — splitAgendaColumns always sends the last
+                // day right, which on a one-day agenda would leave the left half blank.
+                if (portrait || panelDays.size < 2) {
                     AgendaColumn(
-                        days = left,
+                        days = panelDays,
                         today = snapshot.today,
                         locale = snapshot.locale,
                         is24Hour = is24Hour,
                         showColorBars = snapshot.multipleCalendarsVisible,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.fillMaxWidth(),
                     )
-                    AgendaColumn(
-                        days = right,
-                        today = snapshot.today,
-                        locale = snapshot.locale,
-                        is24Hour = is24Hour,
-                        showColorBars = snapshot.multipleCalendarsVisible,
-                        modifier = Modifier.weight(1f),
-                    )
+                } else {
+                    val (left, right) = remember(panelDays) { panelDays.splitAgendaColumns() }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
+                    ) {
+                        AgendaColumn(
+                            days = left,
+                            today = snapshot.today,
+                            locale = snapshot.locale,
+                            is24Hour = is24Hour,
+                            showColorBars = snapshot.multipleCalendarsVisible,
+                            modifier = Modifier.weight(1f),
+                        )
+                        AgendaColumn(
+                            days = right,
+                            today = snapshot.today,
+                            locale = snapshot.locale,
+                            is24Hour = is24Hour,
+                            showColorBars = snapshot.multipleCalendarsVisible,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             }
         }

@@ -46,6 +46,14 @@ internal class DashboardPanelsState(
         if (open == panel) open = null
     }
 
+    val dockEdit = DockEditState()
+
+    /** Edit the dock in place of the open panel, which its editor would grow over. */
+    fun editDock() {
+        open = null
+        dockEdit.editing = true
+    }
+
     // Not saved: the destination panel's ViewModel takes the point and keeps it
     // from then on, across a rotation too (see DestinationRoute).
     var mapPick: PlaceTarget.Point? by mutableStateOf(null)

@@ -976,4 +976,26 @@
     <string name="settings_navigation_preferred_app">Preferred app</string>
     <string name="settings_navigation_app_system_default">System default</string>
     <string name="settings_navigation_app_unavailable">Saved app unavailable. Using system default.</string>
+    <string name="destination_place_deleted">Deleted “%1$s”</string>
+    <string name="place_category_campsite">Campsite</string>
+    <string name="place_category_free_overnight">Free overnight</string>
+    <string name="place_category_water">Water</string>
+    <string name="place_category_toilet">Toilet</string>
+    <string name="place_category_dump_point">Dump point</string>
+    <string name="place_category_cooking_gas">Cooking gas</string>
+    <string name="place_category_laundry">Laundry</string>
+    <string name="place_icon_tent">Tent</string>
+    <string name="place_icon_moon">Moon</string>
+    <string name="place_icon_person">Person</string>
+    <string name="place_icon_recycle">Recycling</string>
+    <string name="place_icon_flame">Flame</string>
+    <string name="place_icon_washing_machine">Washing machine</string>
+    <string name="page_up">Page up</string>
+    <string name="page_down">Page down</string>
+    <string name="settings_slider_decrease">Decrease %1$s</string>
+    <string name="settings_slider_increase">Increase %1$s</string>
+    <string name="trip_viz_previous">Previous trip</string>
+    <string name="trip_viz_next">Next trip</string>
+    <string name="drawer_edit">Edit apps</string>
+    <string name="drawer_edit_hint">Tap an app to pin, hide or uninstall it.</string>
 </resources>

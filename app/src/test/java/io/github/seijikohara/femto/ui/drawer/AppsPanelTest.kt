@@ -121,6 +121,21 @@ class AppsPanelTest {
     }
 
     @Test
+    fun a_tap_while_editing_opens_the_menu_and_launches_nothing() {
+        setPanel(uiState = AppDrawerUiState.Content(listOf(maps)))
+        rule.onNodeWithContentDescription(stringRes(R.string.drawer_edit)).performClickAndSettle(rule)
+        rule.onNodeWithText(maps.label).performClickAndSettle(rule)
+        rule.onNodeWithText(stringRes(R.string.drawer_hide)).assertIsDisplayed()
+        assertEquals(emptyList<AppDrawerAction>(), actions)
+    }
+
+    @Test
+    fun editing_is_not_offered_while_moving() {
+        setPanel(uiState = AppDrawerUiState.Content(listOf(maps)), moving = true)
+        rule.onNodeWithContentDescription(stringRes(R.string.drawer_edit)).assertDoesNotExist()
+    }
+
+    @Test
     fun content_renders_tiles_and_dispatches_component_name_on_tap() {
         setPanel(uiState = AppDrawerUiState.Content(listOf(maps)))
         rule.onNodeWithText(maps.label).assertIsDisplayed().performClick()

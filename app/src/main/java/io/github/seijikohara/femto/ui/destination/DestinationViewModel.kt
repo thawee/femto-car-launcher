@@ -16,6 +16,7 @@ import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.data.location.hasLocationPermission
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
+import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
 import io.github.seijikohara.femto.data.places.capPlaceName
@@ -33,6 +34,7 @@ import io.github.seijikohara.femto.data.routing.routingAvailableFlow
 import io.github.seijikohara.femto.data.voice.SpeechInput
 import io.github.seijikohara.femto.data.voice.VoiceRecognizer
 import io.github.seijikohara.femto.data.voice.VoiceState
+import io.github.seijikohara.femto.ui.common.UndoWindow
 import io.github.seijikohara.femto.ui.common.application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -103,6 +105,10 @@ internal class DestinationViewModel(
     // rotation does not lose it.
     private val renaming = MutableStateFlow<RenameDraft?>(null)
 
+    // The place a delete tap took away, until its undo window has passed. Lost with the ViewModel, which keeps the
+    // place: the safe way round for a tap that may be a slip.
+    private val deleteWindow = UndoWindow<SavedPlace>(viewModelScope)
+
     private val entryState: Flow<DestinationUiState> =
         combine(
             query,
@@ -154,7 +160,9 @@ internal class DestinationViewModel(
             // when the panel closes while the chain is idle.
             .onEach { (state, draft) -> if (draft != null && !state.typingAllowed) renaming.value = null }
             .map { (state, draft) -> state.copy(renaming = draft.takeIf { state.typingAllowed }) }
-            .stateIn(viewModelScope, WhileUiSubscribed, DestinationUiState.Initial)
+            .combine(deleteWindow.pending) { state, deleting ->
+                state.copy(places = state.places.filterNot { it.id == deleting?.id }, deleting = deleting)
+            }.stateIn(viewModelScope, WhileUiSubscribed, DestinationUiState.Initial)
 
     init {
         // A final transcript becomes the query, and the recognizer goes back to
@@ -211,15 +219,26 @@ internal class DestinationViewModel(
             is DestinationAction.SaveCurrentLocation -> {
                 if (typingAllowed) {
                     val label = action.address.trim().ifEmpty { action.point.coordinateLabel() }
-                    save(label = label, target = action.point)
+                    // A spot worth saving is worth telling apart, so its type is asked for at once.
+                    viewModelScope.launch {
+                        placesStore.add(label, action.point)?.let { id ->
+                            if (uiState.value.typingAllowed) renaming.value = RenameDraft(id = id, text = "")
+                        }
+                    }
                 }
             }
 
             is DestinationAction.DeletePlace -> {
                 if (typingAllowed) {
                     if (renaming.value?.id == action.id) renaming.value = null
-                    viewModelScope.launch { placesStore.delete(action.id) }
+                    state.places
+                        .firstOrNull { it.id == action.id }
+                        ?.let { place -> deleteWindow.hold(place) { placesStore.delete(place.id) } }
                 }
+            }
+
+            DestinationAction.UndoDelete -> {
+                deleteWindow.undo()
             }
 
             is DestinationAction.StartRename -> {

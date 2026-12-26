@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.music.MusicCommand
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
+import io.github.seijikohara.femto.ui.common.UNDO_WINDOW_MS
 import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 
 internal sealed interface HomeAction {
@@ -169,3 +170,6 @@ internal sealed interface HomeAction {
      */
     data object ResetDock : HomeAction
 }
+
+/** A dashboard tap that discards something, and so waits out [UNDO_WINDOW_MS] first. */
+internal enum class UndoableAction { RESET_TRIP, CLEAR_ROUTE }

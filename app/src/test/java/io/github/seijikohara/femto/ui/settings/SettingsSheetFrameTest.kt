@@ -8,7 +8,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
@@ -22,11 +21,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * How far the Settings sheet opens on the head-unit geometry. Opened by the
- * dashboard's update prompt, the sheet shows its bottom edge, where the
- * Updates pane's "Update to" row and its progress sit; opened from the dock,
- * the sheet keeps its partly expanded start. Two rows stand in for the
- * content: one at its top and one at its bottom.
+ * The Settings sheet opens fully on the head-unit geometry: its first row and its last are both in reach without a
+ * swipe, among them the page buttons and the "Update to" row of the dashboard's update prompt.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -36,24 +32,17 @@ class SettingsSheetFrameTest {
     val rule = createComposeRule()
 
     @Test
-    fun `an opening to start an update shows the bottom of the sheet`() {
-        setSheet(openExpanded = true)
+    fun `the sheet opens with its top and its bottom in sight`() {
+        setSheet()
 
+        rule.onNodeWithTag(TOP_ROW).assertIsDisplayed()
         rule.onNodeWithTag(BOTTOM_ROW).assertIsDisplayed()
     }
 
-    @Test
-    fun `the dock's opening shows the top of the sheet and keeps its bottom below the fold`() {
-        setSheet(openExpanded = false)
-
-        rule.onNodeWithTag(TOP_ROW).assertIsDisplayed()
-        rule.onNodeWithTag(BOTTOM_ROW).assertIsNotDisplayed()
-    }
-
-    private fun setSheet(openExpanded: Boolean) =
+    private fun setSheet() =
         rule.setContent {
             FemtoTheme {
-                SettingsSheetFrame(onDismiss = {}, fullscreen = false, openExpanded = openExpanded) {
+                SettingsSheetFrame(onDismiss = {}, fullscreen = false) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         Box(modifier = Modifier.align(Alignment.TopCenter).row(TOP_ROW))
                         Box(modifier = Modifier.align(Alignment.BottomCenter).row(BOTTOM_ROW))

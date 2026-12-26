@@ -43,6 +43,7 @@ import io.github.seijikohara.femto.testfixtures.fakeTripState
 import io.github.seijikohara.femto.testfixtures.homeViewModel
 import io.github.seijikohara.femto.testfixtures.liveGpsFix
 import io.github.seijikohara.femto.testfixtures.movingFix
+import io.github.seijikohara.femto.ui.common.UNDO_WINDOW_MS
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow

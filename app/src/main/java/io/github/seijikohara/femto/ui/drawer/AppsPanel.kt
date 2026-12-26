@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.rememberScrollState
@@ -17,6 +18,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SearchBarDefaults
@@ -44,6 +46,7 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.EllipsisVertical
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Search
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.rememberHazeState
@@ -51,6 +54,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.apps.AppEntry
 import io.github.seijikohara.femto.data.apps.DrawerIconSize
 import io.github.seijikohara.femto.data.apps.DrawerLayout
+import io.github.seijikohara.femto.ui.common.EditDoneButton
 import io.github.seijikohara.femto.ui.common.ExpandedSearch
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.GlassPanelSurface
@@ -100,16 +104,22 @@ internal fun AppsPanel(
     glassConfig: GlassConfig = GlassConfig(),
     // The launcher's fullscreen choice, re-applied to the search view's window.
     fullscreen: Boolean = false,
+    // Closes the panel and edits the dock instead.
+    onEditDock: () -> Unit = {},
 ) {
     val (layout, iconSize, pinned, hidden) = uiState.options
+    // Arranging apps is for a stopped vehicle, so moving ends it rather than pausing it.
+    var editing by remember { mutableStateOf(false) }
+    LaunchedEffect(uiState.moving) { if (uiState.moving) editing = false }
     val actions =
-        remember(onAction) {
+        remember(onAction, editing) {
             AppItemActions(
                 launch = { onAction(AppDrawerAction.Launch(it)) },
                 togglePin = { onAction(AppDrawerAction.TogglePin(it)) },
                 toggleHide = { onAction(AppDrawerAction.ToggleHide(it)) },
                 openAppInfo = { onAction(AppDrawerAction.OpenAppInfo(it)) },
                 requestUninstall = { onAction(AppDrawerAction.RequestUninstall(it)) },
+                tapOpensMenu = editing,
             )
         }
     val onReorderPins: (List<String>) -> Unit = { onAction(AppDrawerAction.ReorderPins(it)) }
@@ -162,6 +172,7 @@ internal fun AppsPanel(
                 onSelectIconSize = { onAction(AppDrawerAction.SelectIconSize(it)) },
                 showHidden = showHidden,
                 onShowHiddenChange = { showHidden = it },
+                onEdit = { editing = true }.takeUnless { editing || uiState.moving },
                 onClose = onClose,
                 searchField = { fieldModifier ->
                     ExpandedSearch(
@@ -199,6 +210,7 @@ internal fun AppsPanel(
                     }
                 },
             )
+            if (editing) AppsEditBar(onEditDock = onEditDock, onDone = { editing = false })
             AppDrawerContent(
                 uiState = uiState.apps,
                 layout = layout,
@@ -217,6 +229,29 @@ internal fun AppsPanel(
     }
 }
 
+// Says what a tap does while editing, with the way on to the dock and the way out.
+@Composable
+private fun AppsEditBar(
+    onEditDock: () -> Unit,
+    onDone: () -> Unit,
+    modifier: Modifier = Modifier,
+) = Row(
+    modifier = modifier.fillMaxWidth(),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
+) {
+    Text(
+        text = stringResource(R.string.drawer_edit_hint),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.weight(1f),
+    )
+    FilledTonalButton(onClick = onEditDock, modifier = Modifier.heightIn(min = FemtoDimens.MinTouchTarget)) {
+        Text(text = stringResource(R.string.dock_edit))
+    }
+    EditDoneButton(onClick = onDone)
+}
+
 // Collapse | (APPS eyebrow + search button + display options) OR the collapsed
 // search bar. The bar shows only while a search runs, as the anchor the
 // full-screen search view grows out of and shrinks back into.
@@ -230,6 +265,8 @@ private fun AppsTopBar(
     onSelectIconSize: (DrawerIconSize) -> Unit,
     showHidden: Boolean,
     onShowHiddenChange: (Boolean) -> Unit,
+    // Null while there is nothing to start: already editing, or moving.
+    onEdit: (() -> Unit)?,
     onClose: () -> Unit,
     searchField: @Composable (Modifier) -> Unit,
     modifier: Modifier = Modifier,
@@ -253,6 +290,9 @@ private fun AppsTopBar(
             maxLines = 1,
             modifier = Modifier.weight(1f),
         )
+        onEdit?.let { edit ->
+            PanelIconButton(icon = Lucide.Pencil, description = stringResource(R.string.drawer_edit), onClick = edit)
+        }
         PanelIconButton(
             icon = Lucide.Search,
             description = stringResource(R.string.drawer_search),

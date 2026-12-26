@@ -1,4 +1,4 @@
-package io.github.seijikohara.femto.ui.home
+package io.github.seijikohara.femto.ui.common
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -8,17 +8,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/** How long the dashboard offers Undo before a reset or a clear happens. */
+/** How long Undo is offered before a reset, a clear or a delete happens. */
 internal const val UNDO_WINDOW_MS = 5_000L
 
-/** A dashboard tap that discards something, and so waits out [UNDO_WINDOW_MS] first. */
-internal enum class UndoableAction { RESET_TRIP, CLEAR_ROUTE }
-
 /**
- * Holds one [UndoableAction] back for [UNDO_WINDOW_MS]. Waiting before the change, rather than restoring after it,
- * leaves the trip log and the route untouched by a tap that is undone. Used on the main thread alone.
+ * Holds one discarding action, named by a [T], back for [UNDO_WINDOW_MS]. Waiting before the change, rather than restoring after it,
+ * leaves the data untouched by a tap that is undone. Used on the main thread alone.
  */
-internal class UndoWindow(
+internal class UndoWindow<T : Any>(
     private val scope: CoroutineScope,
 ) {
     private class Held(
@@ -27,12 +24,12 @@ internal class UndoWindow(
     )
 
     private var held: Held? = null
-    private val mutablePending = MutableStateFlow<UndoableAction?>(null)
-    val pending: StateFlow<UndoableAction?> = mutablePending.asStateFlow()
+    private val mutablePending = MutableStateFlow<T?>(null)
+    val pending: StateFlow<T?> = mutablePending.asStateFlow()
 
     /** Hold [commit] back. One already held for another action runs at once; a repeated tap changes nothing. */
     fun hold(
-        action: UndoableAction,
+        action: T,
         commit: suspend () -> Unit,
     ) {
         if (mutablePending.value == action) return

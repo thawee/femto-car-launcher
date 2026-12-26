@@ -727,4 +727,26 @@
     <string name="settings_navigation_preferred_app">首选应用</string>
     <string name="settings_navigation_app_system_default">系统默认</string>
     <string name="settings_navigation_app_unavailable">已保存的应用不可用。正在使用系统默认设置。</string>
+    <string name="destination_place_deleted">已删除“%1$s”</string>
+    <string name="place_category_campsite">露营地</string>
+    <string name="place_category_free_overnight">免费过夜</string>
+    <string name="place_category_water">水</string>
+    <string name="place_category_toilet">卫生间</string>
+    <string name="place_category_dump_point">排污点</string>
+    <string name="place_category_cooking_gas">炊用燃气</string>
+    <string name="place_category_laundry">洗衣</string>
+    <string name="place_icon_tent">帐篷</string>
+    <string name="place_icon_moon">月亮</string>
+    <string name="place_icon_person">人</string>
+    <string name="place_icon_recycle">回收</string>
+    <string name="place_icon_flame">火焰</string>
+    <string name="place_icon_washing_machine">洗衣机</string>
+    <string name="page_up">向上翻页</string>
+    <string name="page_down">向下翻页</string>
+    <string name="settings_slider_decrease">减小%1$s</string>
+    <string name="settings_slider_increase">增大%1$s</string>
+    <string name="trip_viz_previous">上一段行程</string>
+    <string name="trip_viz_next">下一段行程</string>
+    <string name="drawer_edit">编辑应用</string>
+    <string name="drawer_edit_hint">点按应用即可固定、隐藏或卸载。</string>
 </resources>

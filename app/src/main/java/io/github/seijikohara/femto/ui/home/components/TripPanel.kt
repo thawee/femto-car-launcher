@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilterChip
@@ -75,6 +76,7 @@ import io.github.seijikohara.femto.ui.locale.odometerText
 import io.github.seijikohara.femto.ui.locale.speedValue
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
+import io.github.seijikohara.femto.ui.theme.MirroredIcons
 import io.github.seijikohara.femto.ui.theme.eyebrow
 import io.github.seijikohara.femto.ui.theme.glanceCaption
 import io.github.seijikohara.femto.ui.theme.panelMetric
@@ -319,14 +321,55 @@ private fun TripSelectorRow(
     selectedTripId: Long?,
     onSelect: (Long) -> Unit,
     modifier: Modifier = Modifier,
-) = LazyRow(
-    modifier = modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
 ) {
-    items(trips, key = { it.tripId }) { trip ->
-        TripChip(trip = trip, selected = trip.tripId == selectedTripId, onClick = { onSelect(trip.tripId) })
+    // Newest first, so the start-side button steps forward in time.
+    val selected = trips.indexOfFirst { it.tripId == selectedTripId }
+    val listState = rememberLazyListState()
+    LaunchedEffect(selected) { if (selected >= 0) listState.animateScrollToItem(selected) }
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        TripStepButton(
+            icon = MirroredIcons.Previous,
+            description = stringResource(R.string.trip_viz_next),
+            trip = trips.getOrNull(selected - 1),
+            onSelect = onSelect,
+        )
+        LazyRow(
+            state = listState,
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            items(trips, key = { it.tripId }) { trip ->
+                TripChip(trip = trip, selected = trip.tripId == selectedTripId, onClick = { onSelect(trip.tripId) })
+            }
+        }
+        TripStepButton(
+            icon = MirroredIcons.Forward,
+            description = stringResource(R.string.trip_viz_previous),
+            trip = trips.getOrNull(selected + 1).takeIf { selected >= 0 },
+            onSelect = onSelect,
+        )
     }
 }
+
+// Steps to [trip], the neighbour of the selected one; dimmed and inert at either end of the list.
+@Composable
+private fun TripStepButton(
+    icon: ImageVector,
+    description: String,
+    trip: TripListItem?,
+    onSelect: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+) = GlassCircleButton(
+    icon = icon,
+    description = description,
+    onClick = { trip?.let { onSelect(it.tripId) } },
+    enabled = trip != null,
+    modifier = modifier,
+)
 
 @Composable
 private fun TripChip(
@@ -555,26 +598,28 @@ private fun GlassCircleButton(
     description: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) = Box(
     modifier =
         modifier
             .size(FemtoDimens.MinTouchTarget)
             .clip(CircleShape)
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = HUD_FILL_ALPHA))
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
     contentAlignment = Alignment.Center,
 ) {
     FemtoIcon(
         imageVector = icon,
         contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurface,
+        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
         modifier = Modifier.size(GlassCircleIconSize),
     )
 }
 
 private val GlassCircleIconSize = 26.dp
 private const val HUD_FILL_ALPHA = 0.10f
+private const val DISABLED_ALPHA = 0.38f
 
 /**
  * Flyover play / pause as an icon toggle: [GlassCircleButton]'s translucent

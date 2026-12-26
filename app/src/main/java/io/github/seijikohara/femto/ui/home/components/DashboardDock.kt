@@ -229,6 +229,11 @@ internal fun navSpecFor(id: DockNavId): NavSpec =
         DockNavId.SETTINGS -> NavSpec(Lucide.Settings, R.string.nav_settings, HomeAction.OpenSettings)
     }
 
+/** Whether the dock is being edited: entered by a long press on it, or from the apps panel. */
+internal class DockEditState {
+    var editing: Boolean by mutableStateOf(false)
+}
+
 /**
  * Dashboard dock. Originally derived from the `.footer` of the retired
  * dashboard-v2 design mockup, since evolved from on-device feedback (shorter
@@ -266,6 +271,7 @@ internal fun DashboardDock(
     glassConfig: GlassConfig = GlassConfig(),
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
+    edit: DockEditState = remember { DockEditState() },
 ) = when (position) {
     DockPosition.BOTTOM, DockPosition.TOP -> {
         HorizontalDock(
@@ -278,6 +284,7 @@ internal fun DashboardDock(
             dockWidth = dockWidth,
             dockConfig = dockConfig,
             updateBadge = updateBadge,
+            edit = edit,
         )
     }
 
@@ -291,6 +298,7 @@ internal fun DashboardDock(
             modifier = modifier,
             dockConfig = dockConfig,
             updateBadge = updateBadge,
+            edit = edit,
         )
     }
 }
@@ -306,6 +314,7 @@ private fun HorizontalDock(
     modifier: Modifier = Modifier,
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
+    edit: DockEditState = remember { DockEditState() },
 ) {
     val visibleNav = dockConfig.visibleNav
     // Read the available width before committing to a layout. The fixed-margin
@@ -330,8 +339,7 @@ private fun HorizontalDock(
         // take the nav's place and Reset dock / Done the status cluster's. Where
         // one row cannot hold them the bar grows toward the map while editing.
         // Done or the back gesture exits.
-        var editing by remember { mutableStateOf(false) }
-        BackHandler(enabled = editing) { editing = false }
+        BackHandler(enabled = edit.editing) { edit.editing = false }
 
         Surface(
             // Floating rounded glass bar: transparent + glassChrome (rounded clip +
@@ -360,7 +368,7 @@ private fun HorizontalDock(
             // Both layers hold to the hosting edge, the one a grown bar grows from,
             // so the normal row fades where it rests.
             Motion.ContentCrossfade(
-                targetState = editing,
+                targetState = edit.editing,
                 label = "dockEdit",
                 contentAlignment = dockAlignment(position),
             ) { editBar ->
@@ -374,7 +382,7 @@ private fun HorizontalDock(
                                 FemtoDimens.DockButtonMargin * 2,
                         fill = !usesPill,
                         onAction = onAction,
-                        onDone = { editing = false },
+                        onDone = { edit.editing = false },
                     )
                 } else if (usesPill) {
                     // Fixed-margin pill: each button reserves a DockButtonMargin on both
@@ -391,7 +399,7 @@ private fun HorizontalDock(
                                 EditableNavButton(
                                     id = id,
                                     onAction = onAction,
-                                    onEnterEdit = { editing = true },
+                                    onEnterEdit = { edit.editing = true },
                                     modifier = Modifier.padding(horizontal = FemtoDimens.DockButtonMargin),
                                     updateBadge = updateBadge,
                                 )
@@ -448,7 +456,7 @@ private fun HorizontalDock(
                                         EditableNavButton(
                                             id = id,
                                             onAction = onAction,
-                                            onEnterEdit = { editing = true },
+                                            onEnterEdit = { edit.editing = true },
                                             modifier = Modifier.weight(1f),
                                             updateBadge = updateBadge,
                                         )
@@ -485,6 +493,7 @@ private fun VerticalDock(
     modifier: Modifier = Modifier,
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
+    edit: DockEditState = remember { DockEditState() },
 ) {
     val visibleNav = dockConfig.visibleNav
     // Long-pressing a nav button flips the rail into edit mode (see
@@ -492,8 +501,7 @@ private fun VerticalDock(
     // the nav's place and Reset dock / Done the status cluster's. Where one column
     // cannot hold them the rail grows toward the map while editing. Done or the
     // back gesture exits.
-    var editing by remember { mutableStateOf(false) }
-    BackHandler(enabled = editing) { editing = false }
+    BackHandler(enabled = edit.editing) { edit.editing = false }
     Surface(
         // Floating rounded glass rail, mirroring HorizontalDock on the width; on the
         // Live backend the blur falls back to the tint.
@@ -517,7 +525,7 @@ private fun VerticalDock(
             // Both layers hold to the hosting edge, the one a grown rail grows from,
             // so the normal column fades where it rests.
             Motion.ContentCrossfade(
-                targetState = editing,
+                targetState = edit.editing,
                 label = "dockEdit",
                 contentAlignment = dockAlignment(position),
             ) { editRail ->
@@ -526,7 +534,7 @@ private fun VerticalDock(
                         dockConfig = dockConfig,
                         height = maxHeight,
                         onAction = onAction,
-                        onDone = { editing = false },
+                        onDone = { edit.editing = false },
                         modifier = Modifier.fillMaxHeight(),
                     )
                 } else {
@@ -559,7 +567,7 @@ private fun VerticalDock(
                                         EditableNavButton(
                                             id = id,
                                             onAction = onAction,
-                                            onEnterEdit = { editing = true },
+                                            onEnterEdit = { edit.editing = true },
                                             modifier = Modifier.weight(1f),
                                             updateBadge = updateBadge,
                                         )

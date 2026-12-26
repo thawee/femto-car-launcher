@@ -1,9 +1,8 @@
 package io.github.seijikohara.femto.ui.destination.components
 
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
@@ -93,8 +92,9 @@ private fun PlaceIconChoices(
     draft: RenameDraft,
     onAction: (DestinationAction) -> Unit,
     modifier: Modifier = Modifier,
-) = Row(
-    modifier = modifier.horizontalScroll(rememberScrollState()),
+) = FlowRow(
+    modifier = modifier,
+    verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
     horizontalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap),
 ) {
     (listOf(null) + PlaceIcon.entries).forEach { icon ->
@@ -123,6 +123,13 @@ private val PlaceIcon?.labelResource: Int
         PlaceIcon.HEART -> R.string.place_icon_heart
         PlaceIcon.SHOPPING_BAG -> R.string.place_icon_shopping_bag
         PlaceIcon.COFFEE -> R.string.place_icon_coffee
+        PlaceIcon.TENT -> R.string.place_icon_tent
+        PlaceIcon.MOON -> R.string.place_icon_moon
+        PlaceIcon.DROPLETS -> R.string.place_category_water
+        PlaceIcon.PERSON -> R.string.place_icon_person
+        PlaceIcon.RECYCLE -> R.string.place_icon_recycle
+        PlaceIcon.FLAME -> R.string.place_icon_flame
+        PlaceIcon.WASHING_MACHINE -> R.string.place_icon_washing_machine
     }
 
 @PreviewLightDark

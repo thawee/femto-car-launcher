@@ -35,6 +35,7 @@ internal fun destinationState(
     receivedUnreadable: Boolean = Initial.receivedUnreadable,
     conditions: RouteConditions = Initial.conditions,
     renaming: RenameDraft? = Initial.renaming,
+    deleting: SavedPlace? = Initial.deleting,
 ): DestinationUiState =
     Initial.copy(
         query = query,
@@ -50,6 +51,7 @@ internal fun destinationState(
         receivedUnreadable = receivedUnreadable,
         conditions = conditions,
         renaming = renaming,
+        deleting = deleting,
     )
 
 /** Compose the destination panel with every callback a test does not watch left as a no-op; the caller sets the theme. */

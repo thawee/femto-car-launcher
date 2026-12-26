@@ -17,4 +17,6 @@ internal data class AppItemActions(
     val toggleHide: (ComponentName) -> Unit,
     val openAppInfo: (ComponentName) -> Unit,
     val requestUninstall: (ComponentName) -> Unit,
+    /** While the panel is being edited a tap opens the menu, which otherwise takes a long press. */
+    val tapOpensMenu: Boolean,
 )

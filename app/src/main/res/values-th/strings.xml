@@ -727,4 +727,26 @@
     <string name="settings_navigation_preferred_app">แอปที่ต้องการ</string>
     <string name="settings_navigation_app_system_default">ค่าเริ่มต้นของระบบ</string>
     <string name="settings_navigation_app_unavailable">แอปที่บันทึกไว้ไม่พร้อมใช้งาน กำลังใช้ค่าเริ่มต้นของระบบ</string>
+    <string name="destination_place_deleted">ลบ “%1$s” แล้ว</string>
+    <string name="place_category_campsite">ลานกางเต็นท์</string>
+    <string name="place_category_free_overnight">จอดนอนฟรี</string>
+    <string name="place_category_water">น้ำ</string>
+    <string name="place_category_toilet">ห้องน้ำ</string>
+    <string name="place_category_dump_point">จุดทิ้งน้ำเสีย</string>
+    <string name="place_category_cooking_gas">แก๊สหุงต้ม</string>
+    <string name="place_category_laundry">ซักผ้า</string>
+    <string name="place_icon_tent">เต็นท์</string>
+    <string name="place_icon_moon">ดวงจันทร์</string>
+    <string name="place_icon_person">คน</string>
+    <string name="place_icon_recycle">รีไซเคิล</string>
+    <string name="place_icon_flame">เปลวไฟ</string>
+    <string name="place_icon_washing_machine">เครื่องซักผ้า</string>
+    <string name="page_up">เลื่อนขึ้นหนึ่งหน้า</string>
+    <string name="page_down">เลื่อนลงหนึ่งหน้า</string>
+    <string name="settings_slider_decrease">ลด%1$s</string>
+    <string name="settings_slider_increase">เพิ่ม%1$s</string>
+    <string name="trip_viz_previous">ทริปก่อนหน้า</string>
+    <string name="trip_viz_next">ทริปถัดไป</string>
+    <string name="drawer_edit">แก้ไขแอป</string>
+    <string name="drawer_edit_hint">แตะแอปเพื่อปักหมุด ซ่อน หรือถอนการติดตั้ง</string>
 </resources>

@@ -732,4 +732,26 @@
     <string name="settings_navigation_preferred_app">Tercih edilen uygulama</string>
     <string name="settings_navigation_app_system_default">Sistem varsayılanı</string>
     <string name="settings_navigation_app_unavailable">Kaydedilen uygulama kullanılamıyor. Sistem varsayılanı kullanılıyor.</string>
+    <string name="destination_place_deleted">“%1$s” silindi</string>
+    <string name="place_category_campsite">Kamp alanı</string>
+    <string name="place_category_free_overnight">Ücretsiz geceleme</string>
+    <string name="place_category_water">Su</string>
+    <string name="place_category_toilet">Tuvalet</string>
+    <string name="place_category_dump_point">Atık boşaltma noktası</string>
+    <string name="place_category_cooking_gas">Mutfak gazı</string>
+    <string name="place_category_laundry">Çamaşırhane</string>
+    <string name="place_icon_tent">Çadır</string>
+    <string name="place_icon_moon">Ay</string>
+    <string name="place_icon_person">Kişi</string>
+    <string name="place_icon_recycle">Geri dönüşüm</string>
+    <string name="place_icon_flame">Alev</string>
+    <string name="place_icon_washing_machine">Çamaşır makinesi</string>
+    <string name="page_up">Bir sayfa yukarı</string>
+    <string name="page_down">Bir sayfa aşağı</string>
+    <string name="settings_slider_decrease">%1$s değerini azalt</string>
+    <string name="settings_slider_increase">%1$s değerini artır</string>
+    <string name="trip_viz_previous">Önceki yolculuk</string>
+    <string name="trip_viz_next">Sonraki yolculuk</string>
+    <string name="drawer_edit">Uygulamaları düzenle</string>
+    <string name="drawer_edit_hint">Sabitlemek, gizlemek veya kaldırmak için bir uygulamaya dokunun.</string>
 </resources>

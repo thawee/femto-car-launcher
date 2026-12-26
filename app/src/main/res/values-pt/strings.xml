@@ -737,4 +737,26 @@
     <string name="settings_navigation_preferred_app">Aplicativo preferido</string>
     <string name="settings_navigation_app_system_default">Padrão do sistema</string>
     <string name="settings_navigation_app_unavailable">Aplicativo salvo indisponível. Usando o padrão do sistema.</string>
+    <string name="destination_place_deleted">“%1$s” excluído</string>
+    <string name="place_category_campsite">Camping</string>
+    <string name="place_category_free_overnight">Pernoite grátis</string>
+    <string name="place_category_water">Água</string>
+    <string name="place_category_toilet">Banheiro</string>
+    <string name="place_category_dump_point">Ponto de descarte</string>
+    <string name="place_category_cooking_gas">Gás de cozinha</string>
+    <string name="place_category_laundry">Lavanderia</string>
+    <string name="place_icon_tent">Barraca</string>
+    <string name="place_icon_moon">Lua</string>
+    <string name="place_icon_person">Pessoa</string>
+    <string name="place_icon_recycle">Reciclagem</string>
+    <string name="place_icon_flame">Chama</string>
+    <string name="place_icon_washing_machine">Máquina de lavar</string>
+    <string name="page_up">Página acima</string>
+    <string name="page_down">Página abaixo</string>
+    <string name="settings_slider_decrease">Diminuir %1$s</string>
+    <string name="settings_slider_increase">Aumentar %1$s</string>
+    <string name="trip_viz_previous">Viagem anterior</string>
+    <string name="trip_viz_next">Próxima viagem</string>
+    <string name="drawer_edit">Editar apps</string>
+    <string name="drawer_edit_hint">Toque em um app para fixar, ocultar ou desinstalar.</string>
 </resources>

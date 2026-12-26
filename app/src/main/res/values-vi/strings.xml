@@ -727,4 +727,26 @@
     <string name="settings_navigation_preferred_app">Ứng dụng ưu tiên</string>
     <string name="settings_navigation_app_system_default">Mặc định hệ thống</string>
     <string name="settings_navigation_app_unavailable">Ứng dụng đã lưu không khả dụng. Đang dùng mặc định hệ thống.</string>
+    <string name="destination_place_deleted">Đã xóa “%1$s”</string>
+    <string name="place_category_campsite">Khu cắm trại</string>
+    <string name="place_category_free_overnight">Ngủ đêm miễn phí</string>
+    <string name="place_category_water">Nước</string>
+    <string name="place_category_toilet">Nhà vệ sinh</string>
+    <string name="place_category_dump_point">Điểm xả thải</string>
+    <string name="place_category_cooking_gas">Gas nấu ăn</string>
+    <string name="place_category_laundry">Giặt ủi</string>
+    <string name="place_icon_tent">Lều</string>
+    <string name="place_icon_moon">Mặt trăng</string>
+    <string name="place_icon_person">Người</string>
+    <string name="place_icon_recycle">Tái chế</string>
+    <string name="place_icon_flame">Ngọn lửa</string>
+    <string name="place_icon_washing_machine">Máy giặt</string>
+    <string name="page_up">Lên một trang</string>
+    <string name="page_down">Xuống một trang</string>
+    <string name="settings_slider_decrease">Giảm %1$s</string>
+    <string name="settings_slider_increase">Tăng %1$s</string>
+    <string name="trip_viz_previous">Chuyến trước</string>
+    <string name="trip_viz_next">Chuyến tiếp theo</string>
+    <string name="drawer_edit">Chỉnh sửa ứng dụng</string>
+    <string name="drawer_edit_hint">Chạm vào một ứng dụng để ghim, ẩn hoặc gỡ cài đặt.</string>
 </resources>

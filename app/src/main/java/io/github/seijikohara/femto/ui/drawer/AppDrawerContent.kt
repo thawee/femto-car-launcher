@@ -499,12 +499,13 @@ internal fun DrawerAppItem(
     leadingItems: (@Composable (onDismiss: () -> Unit) -> Unit)? = null,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
+    val onTap = { if (actions.tapOpensMenu) menuOpen = true else actions.launch(entry.componentName) }
     Box(modifier = modifier) {
         when (layout) {
             DrawerLayout.PAGES, DrawerLayout.GRID -> {
                 AppTile(
                     entry = entry,
-                    onClick = { actions.launch(entry.componentName) },
+                    onClick = onTap,
                     onLongClick = { menuOpen = true },
                     iconSize = dimensions.gridIconSize,
                     isPinned = isPinned && showPinBadge,
@@ -517,7 +518,7 @@ internal fun DrawerAppItem(
             DrawerLayout.LIST -> {
                 AppListRow(
                     entry = entry,
-                    onClick = { actions.launch(entry.componentName) },
+                    onClick = onTap,
                     onLongClick = { menuOpen = true },
                     iconSize = dimensions.listIconSize,
                     isPinned = isPinned,

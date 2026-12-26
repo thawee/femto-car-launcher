@@ -27,7 +27,7 @@ internal class FakeSavedPlacesStore(
     override suspend fun add(
         label: String,
         target: PlaceTarget,
-    ) = state.update { it + SavedPlace(nextId++, label, target) }
+    ): Long = nextId++.also { id -> state.update { it + SavedPlace(id, label, target) } }
 
     override suspend fun delete(id: Long) = state.update { places -> places.filterNot { it.id == id } }
 

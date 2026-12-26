@@ -177,6 +177,7 @@ internal fun DestinationPanel(
         SavedPlaces(
             places = uiState.places,
             renaming = uiState.renaming,
+            deleting = uiState.deleting,
             typingAllowed = uiState.typingAllowed,
             handOffAvailable = uiState.handOffAvailable,
             canRoute = uiState::canRoute,
