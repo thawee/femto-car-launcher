@@ -268,6 +268,7 @@ class ResolveDockOrderTest {
                 DockNavId.APPS,
                 DockNavId.MUSIC,
                 DockNavId.NAVIGATION,
+                DockNavId.CAMP,
                 DockNavId.BROWSER,
                 DockNavId.ASSISTANT,
             ),

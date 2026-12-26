@@ -8,7 +8,7 @@ The launcher replaces the home screen, so it also launches the other installed a
 
 ## Dock
 
-An application dock holds seven buttons: **Phone**, **Apps**, **Music**, **Navigation**, **Browser**, **Assistant** and **Settings**. **Phone** opens the device's phone app at its dial pad, or the contacts app on a device that has no phone app. **Music** and **Browser** open the device's default music app and browser. The sections below describe the other buttons.
+An application dock holds eight buttons: **Phone**, **Apps**, **Music**, **Navigation**, **Camp**, **Browser**, **Assistant** and **Settings**. **Phone** opens the device's phone app at its dial pad, or the contacts app on a device that has no phone app. **Music** and **Browser** open the device's default music app and browser. The sections below describe the other buttons.
 
 **Settings → Screen → Dock position** attaches the dock to the bottom, top, left or right edge. At the bottom or top, **Dock width** chooses a compact or an extended bar; at the left or right, the dock is a rail of fixed width. A long-press edits the dock, as does **Edit dock** in the Apps panel while you edit there: buttons and status icons reorder or hide individually. **Reset dock**, in the edit menu or under **Settings → Screen**, restores the default layout.
 
@@ -16,11 +16,22 @@ An application dock holds seven buttons: **Phone**, **Apps**, **Music**, **Navig
 
 Open the destination panel from the dock. Type or speak a place or address, then tap **Open in maps app**. The link in the header opens the map at your current position. Choose a [preferred navigation app](/settings/#navigation) to use for these actions and your saved places. If no installed app can open a destination, the panel asks you to install one.
 
-**Save current location** saves a point and opens it at once, so you can choose its type. While parked, tap the pencil next to any saved place to give it a name, choose an icon and set its category. The categories are **Home**, **Work** and, for travelling, **Campsite**, **Free overnight**, **Water**, **Toilet**, **Dump point**, **Cooking gas** and **Laundry**. You can have several places in each. For example, name two homes “City” and “Coast”, then tap **Home** to see both and choose one. **All** brings back the full list, including earlier places that have no category. After you delete a place, **Undo** brings it back for five seconds. On a large screen, buttons beside a long list move it one page up or down.
+Saving a place, whether your current location, a search or a place another app shared, opens it at once, so you can choose its type. While parked, tap the pencil next to any saved place to give it a name, choose an icon and set its category. The categories are **Home**, **Work** and, for travelling, **Campsite**, **Free overnight**, **Water**, **Toilet**, **Dump point**, **Cooking gas** and **Laundry**. You can have several places in each. For example, name two homes “City” and “Coast”, then tap **Home** to see both and choose one. **All** brings back the full list, including earlier places that have no category. After you delete a place, **Undo** brings it back for five seconds. On a large screen, buttons beside a long list move it one page up or down.
 
 Turn on **Pin to dashboard** for each place you want to reach in one tap. Pins that do not fit the row are behind its **More** button, which opens the destination panel. Use **Move to first** to put a favorite at the front. Turning off the pin keeps the place in the list. Tapping a pin or a saved place sends the selected point or search text to the maps app, which controls when guidance begins.
 
 Typing, saving, editing and deleting pause while the Global Positioning System (GPS) reads the vehicle as moving. Voice and a tap on a saved destination remain available. Nightly builds also offer **Show route** and a long press on the map to select a point. See [Live map](/features/live-map/).
+
+## Camp
+
+The dock's **Camp** button opens a panel for an overnight stop. It opens only while the vehicle stands, and driving off closes it. If you do not camp, hide the button by editing the dock.
+
+- **Tonight** shows the night's lowest temperature, its rain and when it starts, the strongest wind, sunset and sunrise. A tap opens the weather panel.
+- **Find a place** searches your maps app for campsites with **Campsites near me**, and holds a button for each link you add, such as a shared Google Maps list. The link opens in the app that handles it; the launcher reads nothing from it.
+- **My camp spots** lists the nearest places you saved with a camp type, with the distance in a straight line. A tap hands the place to your maps app.
+- **Before leaving** is a checklist. The ticks clear when you open the panel at another spot.
+
+The pencil turns on editing: tap a link or a checklist item to change or delete it, or add a new one. For a link, copy it first, then tap **Paste**. The moon opens a dim night clock that keeps the screen on; a tap closes it.
 
 Another app can hand the launcher a destination too. Share a place from a maps app, or open a map link, and pick **Set as destination**: the destination panel opens with the place filled in, a position as a point ready for **Open in maps app** or **Save point** (and **Show route** in nightly builds), and a name or an address in the search field. Nothing starts by itself, and the panel opens while the vehicle moves as well, since the choice was made in the other app. The launcher never opens a shared link, so a link that carries no position and no place name gets a short message instead. Because the launcher also takes map links, Android asks which app should open a map link until you pick one with **Always**, also on a device where a single maps app used to open such links directly.
 

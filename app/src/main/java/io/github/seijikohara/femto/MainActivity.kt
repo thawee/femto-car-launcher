@@ -2,6 +2,7 @@ package io.github.seijikohara.femto
 
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -294,6 +295,14 @@ class MainActivity :
 
             HomeEvent.LaunchDialer -> {
                 intents.launchDialer()
+            }
+
+            is HomeEvent.OpenUrl -> {
+                intents.openUrl(event.url)
+            }
+
+            HomeEvent.CampNeedsParking -> {
+                Toast.makeText(this, R.string.camp_moving, Toast.LENGTH_SHORT).show()
             }
 
             is HomeEvent.LaunchGeo -> {

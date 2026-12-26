@@ -219,12 +219,7 @@ internal class DestinationViewModel(
             is DestinationAction.SaveCurrentLocation -> {
                 if (typingAllowed) {
                     val label = action.address.trim().ifEmpty { action.point.coordinateLabel() }
-                    // A spot worth saving is worth telling apart, so its type is asked for at once.
-                    viewModelScope.launch {
-                        placesStore.add(label, action.point)?.let { id ->
-                            if (uiState.value.typingAllowed) renaming.value = RenameDraft(id = id, text = "")
-                        }
-                    }
+                    save(label = label, target = action.point)
                 }
             }
 
@@ -399,13 +394,18 @@ internal class DestinationViewModel(
         }
     }
 
-    // viewModelScope outlives a panel collapsed right after the tap, so the
-    // write always lands.
+    // A place worth saving is worth telling apart, so its type is asked for at
+    // once. viewModelScope outlives a panel collapsed right after the tap, so
+    // the write always lands.
     private fun save(
         label: String,
         target: PlaceTarget,
     ) {
-        viewModelScope.launch { placesStore.add(label, target) }
+        viewModelScope.launch {
+            placesStore.add(label, target)?.let { id ->
+                if (uiState.value.typingAllowed) renaming.value = RenameDraft(id = id, text = "")
+            }
+        }
     }
 
     // Each chip changes its own condition on the stored value, not on what the

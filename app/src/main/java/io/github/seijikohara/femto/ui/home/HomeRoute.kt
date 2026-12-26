@@ -29,6 +29,7 @@ internal fun HomeRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val online by viewModel.online.collectAsStateWithLifecycle()
     val pinnedPlaces by viewModel.pinnedPlaces.collectAsStateWithLifecycle()
+    val moving by viewModel.moving.collectAsStateWithLifecycle()
     val pendingUndo by viewModel.pendingUndo.collectAsStateWithLifecycle()
     val goodmiles by viewModel.goodmiles.collectAsStateWithLifecycle()
     val updatePrompt by viewModel.updatePrompt.collectAsStateWithLifecycle()
@@ -58,7 +59,12 @@ internal fun HomeRoute(
             { surfaceModifier -> VideoSurface(host = videoViewModel.surfaceHost, modifier = surfaceModifier) }
         }
     HomeScreen(
-        uiState = uiState.copy(goodmiles = goodmiles, pinnedPlaces = pinnedPlaces, pendingUndo = pendingUndo),
+        uiState = uiState.copy(
+            goodmiles = goodmiles,
+            pinnedPlaces = pinnedPlaces,
+            pendingUndo = pendingUndo,
+            moving = moving,
+        ),
         settings = settings.copy(panels = settings.panels.copy(goodmiles = goodmiles != null)),
         onAction = viewModel::onAction,
         modifier = modifier,

@@ -92,6 +92,7 @@ internal fun hourlySlice(
                 code = WeatherCode.fromMetSymbol(hour?.summary?.symbolCode),
                 precipitationMm = hour?.details?.precipitationAmount,
                 precipitationProbabilityPercent = entry.data.oneHourProbability(),
+                windMs = entry.data.instant.details.windSpeed,
             )
             // take AFTER the mapping, so an entry dropped for a missing
             // temperature or unparseable time doesn't silently shorten the

@@ -56,6 +56,7 @@ import com.composables.icons.lucide.Navigation
 import com.composables.icons.lucide.Phone
 import com.composables.icons.lucide.RotateCcw
 import com.composables.icons.lucide.Settings
+import com.composables.icons.lucide.Tent
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.seijikohara.femto.R
@@ -125,7 +126,7 @@ internal data class DockConfig(
 private val CompactDockExtentBase: Dp = 700.dp
 
 // The visible nav-button count CompactDockExtentBase above was tuned for
-// (today's full seven-button dock, nothing hidden).
+// (the dock before its eighth button, Camp).
 private const val TUNED_VISIBLE_NAV_COUNT = 7
 
 private fun compactDockExtent(visibleNavCount: Int): Dp =
@@ -224,6 +225,7 @@ internal fun navSpecFor(id: DockNavId): NavSpec =
         DockNavId.APPS -> NavSpec(Lucide.LayoutGrid, R.string.nav_apps, HomeAction.OpenAppDrawer)
         DockNavId.MUSIC -> NavSpec(Lucide.Music, R.string.nav_music, HomeAction.Shortcut(AppsBarShortcut.Music))
         DockNavId.NAVIGATION -> NavSpec(Lucide.Navigation, R.string.nav_navigation, HomeAction.OpenDestinations)
+        DockNavId.CAMP -> NavSpec(Lucide.Tent, R.string.nav_camp, HomeAction.OpenCamp)
         DockNavId.BROWSER -> NavSpec(Lucide.Globe, R.string.nav_browser, HomeAction.OpenBrowser)
         DockNavId.ASSISTANT -> NavSpec(Lucide.Mic, R.string.nav_assistant, HomeAction.OpenAssistant)
         DockNavId.SETTINGS -> NavSpec(Lucide.Settings, R.string.nav_settings, HomeAction.OpenSettings)
@@ -247,7 +249,7 @@ internal class DockEditState {
  * overlays to clear it).
  *
  *  - Equal-weight nav buttons — [DockConfig.visibleNav] (today's factory order:
- *    Phone / Apps / Music / Navigation / Browser / Assistant / Settings, nothing
+ *    Phone / Apps / Music / Navigation / Camp / Browser / Assistant / Settings, nothing
  *    hidden).
  *  - A 1 dp divider separates the actionable nav from a read-only status
  *    cluster — [DockConfig.visibleStatus] (today's factory order: cellular,
@@ -1071,7 +1073,7 @@ private fun DashboardDockPreview() {
     }
 }
 
-// The reference 853 dp 5:3 head unit: the fixed pill would overflow (the seven
+// The reference 853 dp 5:3 head unit: the fixed pill would overflow (the eight
 // buttons + status cluster exceed the width — the regression that clipped the
 // battery indicator), so the bar falls back to the weight-shared layout and keeps
 // every button and the whole status cluster visible.
@@ -1128,7 +1130,7 @@ private fun DashboardDockNarrowPreview() {
 }
 
 // Portrait phone mount (~400 dp): the tightest fallback — the status cluster drops
-// and the seven nav buttons share the width, shrinking to keep every button visible
+// and the eight nav buttons share the width, shrinking to keep every button visible
 // (they cross below MinTouchTarget here, the sanctioned narrow-width trade-off over
 // clipping — AGENTS.md#launcher-behavior).
 @PreviewLightDark

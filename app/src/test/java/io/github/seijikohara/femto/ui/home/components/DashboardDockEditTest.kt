@@ -9,6 +9,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getBoundsInRoot
@@ -18,7 +19,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.DpRect
@@ -84,6 +84,13 @@ class DashboardDockEditTest {
     // Every action the dock dispatched, in order.
     private val actions = mutableListOf<HomeAction>()
 
+    // Labelled where the bar has the room, else an icon that names itself.
+    private val resetDock = labelledOrIcon(R.string.settings_reset_dock)
+    private val editDone = labelledOrIcon(R.string.edit_done)
+
+    private fun labelledOrIcon(label: Int): SemanticsMatcher =
+        context.getString(label).let { hasText(it) or hasContentDescription(it) }
+
     private fun setDock(
         position: DockPosition = DockPosition.BOTTOM,
         layoutDirection: LayoutDirection = LayoutDirection.Ltr,
@@ -142,8 +149,8 @@ class DashboardDockEditTest {
         enterEditMode()
 
         rule.onAllNodesWithContentDescription(hideLabel).assertCountEquals(DockNavId.entries.size)
-        rule.onNodeWithText(context.getString(R.string.settings_reset_dock)).assertExists()
-        rule.onNodeWithText(context.getString(R.string.edit_done)).assertExists()
+        rule.onNode(resetDock).assertExists()
+        rule.onNode(editDone).assertExists()
     }
 
     @Test
@@ -211,7 +218,7 @@ class DashboardDockEditTest {
         setDock()
         enterEditMode()
 
-        rule.onNodeWithText(context.getString(R.string.settings_reset_dock)).performClickAndSettle(rule)
+        rule.onNode(resetDock).performClickAndSettle(rule)
 
         assertEquals(listOf<HomeAction>(HomeAction.ResetDock), actions)
     }
@@ -229,11 +236,10 @@ class DashboardDockEditTest {
     private fun assertStatusClusterReturns(position: DockPosition) {
         setDock(position)
         val wifi = hasContentDescription(context.getString(R.string.status_wifi_connected))
-        val done = context.getString(R.string.edit_done)
 
         enterEditMode()
         val editing = rule.countOf(wifi)
-        rule.onNode((hasText(done) or hasContentDescription(done)) and hasClickAction()).performClickAndSettle(rule)
+        rule.onNode(editDone and hasClickAction()).performClickAndSettle(rule)
         val after = rule.countOf(wifi)
 
         assertEquals(0 to 1, editing to after)
@@ -312,7 +318,7 @@ class DashboardDockEditTest {
         val badge = { rule.onAllNodesWithContentDescription(hideLabel)[DockNavId.entries.lastIndex].getBoundsInRoot() }
         val reset =
             rule
-                .onNode(hasText(context.getString(R.string.settings_reset_dock)) and hasClickAction())
+                .onNode(resetDock and hasClickAction())
                 .getBoundsInRoot()
         val restColour = discColour(badge())
         val start = stripIcon(last)

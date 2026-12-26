@@ -95,20 +95,23 @@ internal class ExternalIntents(
         tryStart(intent)
     }
 
-    fun openDocument(document: SettingsDocument) {
-        val url =
+    fun openDocument(document: SettingsDocument) =
+        openUrl(
             when (document) {
                 SettingsDocument.PRIVACY_POLICY -> PRIVACY_POLICY_URL
                 SettingsDocument.TERMS -> TERMS_URL
                 SettingsDocument.GOOGLE_MAPS_PLATFORM_TERMS -> GOOGLE_MAPS_PLATFORM_TERMS_URL
                 SettingsDocument.RELEASE_PAGE -> ReleasePageUrl
-            }
+            },
+        )
+
+    fun openUrl(url: String) {
         val intent =
             Intent(Intent.ACTION_VIEW, url.toUri())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        // A tap on a link row that starts nothing must say so: a head unit
-        // without a browser otherwise gave no sign at all. Settings has no
-        // message surface of its own, so the message is a toast.
+        // A tap on a link that starts nothing must say so: a head unit
+        // without a browser otherwise gave no sign at all. Neither Settings nor
+        // the camp panel has a message surface of its own, hence the toast.
         if (!tryStart(intent)) {
             Toast.makeText(activity, R.string.open_link_no_app, Toast.LENGTH_SHORT).show()
         }

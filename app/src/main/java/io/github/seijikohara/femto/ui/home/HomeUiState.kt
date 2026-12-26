@@ -42,6 +42,7 @@ internal data class HomeUiState(
     // a long press on the map then picks a destination.
     val routingAvailable: Boolean = false,
     val pinnedPlaces: List<SavedPlace> = emptyList(),
+    val moving: Boolean = false,
     val goodmiles: GoodmilesSnapshot? = null,
     // The reset or clear that happens shortly unless the driver takes it back.
     val pendingUndo: UndoableAction? = null,

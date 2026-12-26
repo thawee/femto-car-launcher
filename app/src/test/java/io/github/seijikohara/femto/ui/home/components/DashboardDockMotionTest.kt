@@ -191,6 +191,6 @@ class DashboardDockMotionTest {
     private companion object {
         // A rail that shows the status cluster and holds the edit tiles in one column, tall enough that a hide badge
         // of the leaving tiles lies over a gap of the arriving rail (uncoveredHideBadge finds it).
-        val GAPPED_RAIL_HEIGHT = 800.dp
+        val GAPPED_RAIL_HEIGHT = 880.dp
     }
 }

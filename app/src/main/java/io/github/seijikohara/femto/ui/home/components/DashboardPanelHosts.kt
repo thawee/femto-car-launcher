@@ -12,6 +12,9 @@ import dev.chrisbanes.haze.HazeState
 import io.github.seijikohara.femto.data.music.MusicCardState
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
+import io.github.seijikohara.femto.ui.camp.CampFormats
+import io.github.seijikohara.femto.ui.camp.CampLinks
+import io.github.seijikohara.femto.ui.camp.CampRoute
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.destination.DestinationRoute
 import io.github.seijikohara.femto.ui.destination.LastFix
@@ -25,7 +28,7 @@ import io.github.seijikohara.femto.ui.video.VideoHost
 import io.github.seijikohara.femto.ui.video.VideoUiState
 import kotlinx.coroutines.flow.StateFlow
 
-// The dashboard's seven maximize panels, each filling the overlay box inside
+// The dashboard's eight maximize panels, each filling the overlay box inside
 // outerPad. DashboardOverlays calls this after its inner outside-tap catcher,
 // so the panels draw over the catcher and every other overlay.
 @Composable
@@ -61,6 +64,9 @@ internal fun DashboardPanelHosts(
     mapPick: PlaceTarget.Point?,
     onConsumeMapPick: () -> Unit,
     receivedPlace: ReceivedPlace?,
+    campExpanded: Boolean,
+    onCloseCamp: () -> Unit,
+    onOpenWeather: () -> Unit,
     spectrum: StateFlow<FloatArray?>?,
     musicShowAlbum: Boolean,
     musicShowArt: Boolean,
@@ -195,6 +201,31 @@ internal fun DashboardPanelHosts(
             hazeState = hazeState,
             glassConfig = glassConfig,
             fullscreen = fullscreen,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
+    val here = uiState.location?.let { PlaceTarget.Point(it.latitude, it.longitude) }
+    // The camp panel, opened by the dock's CAMP button. It needs no "has data"
+    // gate: each part says for itself what is missing.
+    Motion.Presence(
+        visible = campExpanded,
+        modifier = Modifier.fillMaxSize().padding(outerPad),
+    ) {
+        CampRoute(
+            weather = uiState.weather,
+            here = here,
+            formats = CampFormats(is24Hour = is24Hour, speedUnit = speedUnit, temperatureUnit = temperatureUnit),
+            links =
+                CampLinks(
+                    onNavigate = { target, label -> onAction(HomeAction.Navigate(target, label)) },
+                    onOpenUrl = { onAction(HomeAction.OpenUrl(it)) },
+                    onOpenPlaces = { onAction(HomeAction.OpenDestinations) },
+                    onOpenWeather = onOpenWeather,
+                ),
+            onClose = onCloseCamp,
+            hazeState = hazeState,
+            glassConfig = glassConfig,
             modifier = Modifier.fillMaxSize(),
         )
     }

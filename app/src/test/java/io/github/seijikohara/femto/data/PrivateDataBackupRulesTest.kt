@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.data
 
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.camp.CAMP_STORE_NAME
 import io.github.seijikohara.femto.data.location.LOCATION_STORE_NAME
 import io.github.seijikohara.femto.data.location.TRACK_LOG_DB_NAME
 import io.github.seijikohara.femto.data.music.LAST_PLAYED_STORE_NAME
@@ -48,6 +49,8 @@ class PrivateDataBackupRulesTest(
                 arrayOf("file", datastorePath(UPDATE_STORE_NAME)),
                 // Saved places are location data.
                 arrayOf("file", datastorePath(SAVED_PLACES_STORE_NAME)),
+                // The camp links say where the user goes.
+                arrayOf("file", datastorePath(CAMP_STORE_NAME)),
                 // The video store holds the picked file's reference, whose read grant belongs to
                 // this install, and the picture gate a new install starts on.
                 arrayOf("file", datastorePath(VIDEO_STORE_NAME)),

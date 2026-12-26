@@ -153,16 +153,21 @@ internal fun DashboardScaffold(
     LaunchedEffect(video.state.windowEnabled) {
         if (!video.state.windowEnabled) panelsState.close(DashboardPanel.VIDEO)
     }
+    // The camp panel is for a standing vehicle: driving off closes it.
+    LaunchedEffect(uiState.moving) {
+        if (uiState.moving) panelsState.close(DashboardPanel.CAMP)
+    }
     // A tap outside an open panel's body dismisses it, matching the modal
     // sheets' scrim-tap behavior. One definition shared by both catchers: the
     // open panel, which also keys their gesture detectors.
     val openPanel = panelsState.open
     val overlayAction =
-        remember(onAction) {
+        remember(onAction, uiState.moving) {
             { action: HomeAction ->
                 when (action) {
                     HomeAction.OpenAppDrawer -> panelsState.open(DashboardPanel.APPS)
                     HomeAction.OpenDestinations -> panelsState.open(DashboardPanel.DESTINATION)
+                    HomeAction.OpenCamp if !uiState.moving -> panelsState.open(DashboardPanel.CAMP)
                     else -> onAction(action)
                 }
             }

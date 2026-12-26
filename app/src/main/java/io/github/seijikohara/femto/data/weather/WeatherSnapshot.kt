@@ -56,6 +56,7 @@ internal data class HourlyForecast(
     // regional) — consumers degrade quietly rather than showing zeros.
     val precipitationMm: Double? = null,
     val precipitationProbabilityPercent: Int? = null,
+    val windMs: Double? = null,
 )
 
 internal data class DailyForecast(

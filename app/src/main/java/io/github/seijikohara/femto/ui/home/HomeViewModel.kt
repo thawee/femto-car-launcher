@@ -241,6 +241,13 @@ internal class HomeViewModel(
             )
         }.stateIn(viewModelScope, WhileUiSubscribed, HomeUiState.Initial)
 
+    /** Whether the vehicle moves, for the camp panel; no reading counts as standing, as at a camp without a fix. */
+    val moving: StateFlow<Boolean> =
+        vehicleMotion
+            .map { it == VehicleMotion.MOVING }
+            .catchAsDefault(HOME_VIEW_MODEL_TAG, "motion", false)
+            .stateIn(viewModelScope, WhileUiSubscribedFresh, false)
+
     // Reading saved destinations must never delay the first map frame or replay an unpinned destination on return.
     val pinnedPlaces: StateFlow<List<SavedPlace>> =
         savedPlaces
@@ -365,6 +372,15 @@ internal class HomeViewModel(
                 // Opens the destination panel at the dashboard overlay layer
                 // (DashboardScaffold intercepts it, like OpenAppDrawer); a no-op
                 // if it ever reaches the ViewModel.
+            }
+
+            HomeAction.OpenCamp -> {
+                // The dashboard opens the panel itself and lets the action through only while the vehicle moves.
+                mutableEvents.tryEmit(HomeEvent.CampNeedsParking)
+            }
+
+            is HomeAction.OpenUrl -> {
+                mutableEvents.tryEmit(HomeEvent.OpenUrl(action.url))
             }
 
             is HomeAction.Navigate -> {

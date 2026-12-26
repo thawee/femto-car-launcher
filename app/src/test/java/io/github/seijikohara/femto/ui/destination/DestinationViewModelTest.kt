@@ -1785,6 +1785,21 @@ class DestinationViewModelTest {
         }
 
     @Test
+    fun saving_a_place_another_app_shared_asks_for_its_type() =
+        runTest {
+            val viewModel = subscribedViewModel()
+            viewModel.onAction(DestinationAction.Receive(ReceivedPlace.Found(DESTINATION, "River camp")))
+
+            viewModel.onAction(DestinationAction.SavePickedPoint)
+
+            assertEquals(
+                store.current.single().id,
+                viewModel.uiState.value.renaming
+                    ?.id,
+            )
+        }
+
+    @Test
     fun saving_the_picked_point_is_ignored_while_moving() =
         runTest {
             motion.value = VehicleMotion.MOVING

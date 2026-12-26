@@ -233,7 +233,7 @@ private const val SAMPLE_FIRST_HOUR = 10
  * loop stops until a new snapshot.
  */
 @Composable
-private fun rememberWeatherFresh(snapshot: WeatherSnapshot): Boolean =
+internal fun rememberWeatherFresh(snapshot: WeatherSnapshot): Boolean =
     produceState(initialValue = !snapshot.isStale(Instant.now()), snapshot) {
         while (value) {
             delay(STALE_RECHECK_INTERVAL_MS)
@@ -289,7 +289,7 @@ internal fun precipReading(
 // The stale data's caption, "as of" the fetch time: one home for the card and its
 // height sample, so the sample measures the caption the card draws.
 @Composable
-private fun asOfCaption(
+internal fun asOfCaption(
     fetchedAt: Instant,
     is24Hour: Boolean,
 ): String =

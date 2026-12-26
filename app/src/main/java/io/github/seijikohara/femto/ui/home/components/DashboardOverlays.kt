@@ -39,7 +39,7 @@ import kotlinx.coroutines.flow.StateFlow
 import java.time.Clock
 
 // The dashboard's glass overlay tree that floats over the map — map controls, the
-// clock and speed overlays, and the floating info cards; the seven maximize
+// clock and speed overlays, and the floating info cards; the eight maximize
 // panels are hosted beside it (DashboardPanelHosts). The caller keeps the map
 // (the blur source), the dock, and every
 // panel's expanded state composed one level up, outside this tree, and supplies
@@ -567,6 +567,9 @@ internal fun DashboardOverlays(
             appsExpanded = panelsState.isOpen(DashboardPanel.APPS),
             onCloseApps = { panelsState.close(DashboardPanel.APPS) },
             onEditDock = panelsState::editDock,
+            campExpanded = panelsState.isOpen(DashboardPanel.CAMP),
+            onCloseCamp = { panelsState.close(DashboardPanel.CAMP) },
+            onOpenWeather = { panelsState.open(DashboardPanel.WEATHER) },
             destinationExpanded = panelsState.isOpen(DashboardPanel.DESTINATION),
             onCloseDestination = { panelsState.close(DashboardPanel.DESTINATION) },
             mapPick = panelsState.mapPick,

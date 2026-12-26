@@ -35,6 +35,14 @@ internal sealed interface HomeEvent {
      */
     data object LaunchDialer : HomeEvent
 
+    /** Open a web page the user keeps as a link, in whichever app handles it. */
+    data class OpenUrl(
+        val url: String,
+    ) : HomeEvent
+
+    /** Say that the camp panel opens only when parked. */
+    data object CampNeedsParking : HomeEvent
+
     /**
      * Open whichever maps app handles a `geo:` URI, centred on the given
      * coordinates. The event carries only the position; the host builds the

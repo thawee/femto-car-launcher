@@ -52,7 +52,7 @@ internal fun WindowInsetsControllerCompat.applyFullscreen(fullscreen: Boolean) {
 
 // Walk up to the modal-sheet / dialog window host, which exposes its Window
 // through DialogWindowProvider.
-private fun View.dialogWindowOrNull(): Window? {
+internal fun View.dialogWindowOrNull(): Window? {
     var ancestor = parent
     while (ancestor != null) {
         if (ancestor is DialogWindowProvider) return ancestor.window

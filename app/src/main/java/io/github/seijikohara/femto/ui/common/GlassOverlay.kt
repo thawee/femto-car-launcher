@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.common
 
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.preferKeepClear
@@ -169,6 +170,9 @@ internal fun GlassSurface(
  * A maximize panel's [GlassSurface], closed by the system back gesture through
  * [onBack]. The handler is composed before the content, so a handler the content
  * composes (an open search view) still takes the gesture first.
+ *
+ * Android before 12 cannot blur, so the cards a panel covers would show through
+ * its text sharp: there the panel is solid, whatever opacity the user set.
  */
 @Composable
 internal fun GlassPanelSurface(
@@ -179,7 +183,8 @@ internal fun GlassPanelSurface(
     content: @Composable () -> Unit,
 ) {
     BackHandler(onBack = onBack)
-    GlassSurface(hazeState = hazeState, glassConfig = glassConfig, modifier = modifier, content = content)
+    val config = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) glassConfig.copy(tintScale = 100) else glassConfig
+    GlassSurface(hazeState = hazeState, glassConfig = config, modifier = modifier, content = content)
 }
 
 /**

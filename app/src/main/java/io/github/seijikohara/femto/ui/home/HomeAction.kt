@@ -24,6 +24,14 @@ internal sealed interface HomeAction {
      */
     data object OpenDestinations : HomeAction
 
+    /** Open the camp panel, which shows only while the vehicle stands. */
+    data object OpenCamp : HomeAction
+
+    /** Open a web page the user keeps as a link. */
+    data class OpenUrl(
+        val url: String,
+    ) : HomeAction
+
     /**
      * Hand [target] to the user's navigation app: the destination panel's
      * Open in maps app (a typed or dictated query) or a tap on a saved place. [label]
