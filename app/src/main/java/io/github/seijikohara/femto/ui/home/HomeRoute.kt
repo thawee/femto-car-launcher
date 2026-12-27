@@ -32,6 +32,7 @@ internal fun HomeRoute(
     val moving by viewModel.moving.collectAsStateWithLifecycle()
     val pendingUndo by viewModel.pendingUndo.collectAsStateWithLifecycle()
     val goodmiles by viewModel.goodmiles.collectAsStateWithLifecycle()
+    val volume by viewModel.volume.collectAsStateWithLifecycle()
     val updatePrompt by viewModel.updatePrompt.collectAsStateWithLifecycle()
     val receivedPlace by viewModel.receivedPlace.collectAsStateWithLifecycle()
     val currentOnReceivePlace by rememberUpdatedState(onReceivePlace)
@@ -61,6 +62,7 @@ internal fun HomeRoute(
     HomeScreen(
         uiState = uiState.copy(
             goodmiles = goodmiles,
+            volume = volume,
             pinnedPlaces = pinnedPlaces,
             pendingUndo = pendingUndo,
             moving = moving,

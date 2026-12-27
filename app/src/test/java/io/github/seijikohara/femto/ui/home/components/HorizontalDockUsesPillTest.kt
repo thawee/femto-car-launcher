@@ -19,9 +19,8 @@ import kotlin.test.assertTrue
  * viewport is wider by the dock's float margins, which is what
  * [MapCreditClearsDockTest] converts. The counts come from the enums, so adding
  * a dock button or a status indicator re-derives them; the widths do NOT
- * follow, and are picked to straddle the two thresholds today's seven buttons
- * put at 672 dp and 912 dp. An eighth button moves both, and the 690 dp case
- * below would have to be re-picked with them.
+ * follow, and are picked to straddle the two thresholds today's nine buttons
+ * put at 864 dp and 1104 dp.
  */
 class HorizontalDockUsesPillTest {
     private val navCount = DockNavId.entries.size
@@ -49,7 +48,7 @@ class HorizontalDockUsesPillTest {
     // would stay lifted to clear a bar that is no longer full-width.
     @Test
     fun `hiding the whole status cluster frees the width it reserved`() =
-        assertTrue(horizontalDockUsesPill(DockWidth.COMPACT, 853.dp, navCount, statusCount = 0))
+        assertTrue(horizontalDockUsesPill(DockWidth.COMPACT, 900.dp, navCount, statusCount = 0))
 
     // Two stages yield to a narrowing bar, and the cluster yields first: below
     // the status threshold the reserve is already gone, so the pill fits again.

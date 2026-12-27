@@ -67,6 +67,8 @@ import io.github.seijikohara.femto.data.update.UpdateManifest
 import io.github.seijikohara.femto.data.update.UpdatePreferences
 import io.github.seijikohara.femto.data.update.UpdateRepository
 import io.github.seijikohara.femto.data.voice.TurnSpeaker
+import io.github.seijikohara.femto.data.volume.MediaVolume
+import io.github.seijikohara.femto.data.volume.MediaVolumeRepository
 import io.github.seijikohara.femto.data.weather.MetNorwayApi
 import io.github.seijikohara.femto.data.weather.WeatherRepository
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
@@ -134,6 +136,7 @@ internal class HomeViewModel(
     // Where a place another app sent waits for the dashboard.
     private val receivedPlaces: ReceivedPlaceInbox,
     turnVoicePort: TurnVoicePort,
+    private val volumePort: VolumePort,
     savedPlaces: Flow<List<SavedPlace>>,
     goodmilesFlow: Flow<GoodmilesSnapshot?> = emptyFlow(),
     private val resolveGoodmiles: () -> ComponentName? = { null },
@@ -258,6 +261,12 @@ internal class HomeViewModel(
             .map { it.dashboardPins() }
             .catchAsDefault(HOME_VIEW_MODEL_TAG, "dashboard shortcuts", emptyList())
             .stateIn(viewModelScope, WhileUiSubscribedFresh, emptyList())
+
+    val volume: StateFlow<MediaVolume?> =
+        volumePort.volume
+            .map<MediaVolume, MediaVolume?> { it }
+            .catchAsDefault(HOME_VIEW_MODEL_TAG, "volume", null)
+            .stateIn(viewModelScope, WhileUiSubscribedFresh, null)
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val goodmiles: StateFlow<GoodmilesSnapshot?> =
@@ -528,6 +537,10 @@ internal class HomeViewModel(
                 viewModelScope.launch { dockStore.toggleNavHidden(action.id) }
             }
 
+            is HomeAction.StepVolume -> {
+                volumePort.step(action.step)
+            }
+
             is HomeAction.MoveDockStatus -> {
                 viewModelScope.launch { dockStore.moveStatus(action.id, action.direction) }
             }
@@ -608,6 +621,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
             val calendarPreferences = CalendarPreferences(application)
             val calendar = CalendarRepository(application, clockFlow, calendarPreferences.hiddenCalendarIds)
             val systemStatus = SystemStatusRepository(application, locationFlow)
+            val mediaVolume = MediaVolumeRepository(application)
             val apps = AppsRepository(application)
             val displayPreferences = DisplayPreferences(application)
             val updatePreferences = UpdatePreferences(application)
@@ -691,6 +705,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                 receivedPlaces = ReceivedPlaceInbox.shared,
                 whenOnline = { CampMaps.shared.get(application).refresh(CAMP_MAP_DAILY) },
                 savedPlaces = SavedPlacesPreferences(application).places,
+                volumePort = VolumePort(volume = mediaVolume.volume, step = mediaVolume::step),
                 turnVoicePort =
                     TurnVoicePort(
                         text = { prompt, unit -> prompt.text(application.resources, unit) },

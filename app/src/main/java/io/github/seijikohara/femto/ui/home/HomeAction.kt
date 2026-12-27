@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.music.MusicCommand
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
+import io.github.seijikohara.femto.data.volume.VolumeStep
 import io.github.seijikohara.femto.ui.common.UNDO_WINDOW_MS
 import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 
@@ -159,6 +160,11 @@ internal sealed interface HomeAction {
     /** The dock edit mode's × on a nav button: drop the button from the visible order. */
     data class HideDockNav(
         val id: DockNavId,
+    ) : HomeAction
+
+    /** A press in the dock's volume panel. */
+    data class StepVolume(
+        val step: VolumeStep,
     ) : HomeAction
 
     /** The status cluster's long-press menu: swap an indicator one step within the visible order. */

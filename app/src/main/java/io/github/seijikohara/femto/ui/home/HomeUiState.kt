@@ -14,6 +14,7 @@ import io.github.seijikohara.femto.data.routing.RoutePoint
 import io.github.seijikohara.femto.data.routing.RouteProgress
 import io.github.seijikohara.femto.data.routing.RouteRowTime
 import io.github.seijikohara.femto.data.system.SystemStatus
+import io.github.seijikohara.femto.data.volume.MediaVolume
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 
 // @Immutable despite android.location.Location being a mutable Java type:
@@ -44,6 +45,8 @@ internal data class HomeUiState(
     val pinnedPlaces: List<SavedPlace> = emptyList(),
     val moving: Boolean = false,
     val goodmiles: GoodmilesSnapshot? = null,
+    // The media volume for the dock's volume panel, or null until it is read.
+    val volume: MediaVolume? = null,
     // The reset or clear that happens shortly unless the driver takes it back.
     val pendingUndo: UndoableAction? = null,
 ) {

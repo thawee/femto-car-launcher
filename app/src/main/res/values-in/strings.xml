@@ -814,4 +814,12 @@
     <string name="camp_battery_hot">Panas</string>
     <string name="camp_battery_fault">Gangguan baterai</string>
     <string name="camp_battery_open">Buka Goodmiles</string>
+
+    <string name="nav_volume">Volume</string>
+    <string name="volume_up">Naikkan volume</string>
+    <string name="volume_down">Turunkan volume</string>
+    <string name="volume_mute">Bisukan</string>
+    <string name="volume_unmute">Bunyikan</string>
+    <string name="volume_muted">Dibisukan</string>
+    <string name="volume_fixed">Head unit ini mengatur volumenya sendiri. Gunakan kontrol volumenya.</string>
 </resources>

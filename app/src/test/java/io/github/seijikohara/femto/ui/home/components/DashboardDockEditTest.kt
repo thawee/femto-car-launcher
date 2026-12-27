@@ -202,12 +202,12 @@ class DashboardDockEditTest {
         val stepPx = stripPitchPx()
         rule.pressAndDrag(stripApps, Offset(stepPx, 0f))
         rule.lift(stripApps)
-        val navigationLeft = { stripIcon(DockNavId.NAVIGATION).left }
-        val before = navigationLeft()
+        val volumeLeft = { stripIcon(DockNavId.VOLUME).left }
+        val before = volumeLeft()
 
-        // Apps now sits just before Navigation: crossing half a slot swaps the two while the finger is down.
+        // Apps now sits just before Volume: crossing half a slot swaps the two while the finger is down.
         rule.pressAndDrag(stripApps, Offset(stepPx * 0.75f, 0f))
-        val moved = before - navigationLeft()
+        val moved = before - volumeLeft()
         rule.lift(stripApps)
 
         assertEquals(with(rule.density) { stepPx.toDp() }, moved)
@@ -245,7 +245,7 @@ class DashboardDockEditTest {
         assertEquals(0 to 1, editing to after)
     }
 
-    // The head unit's rail has no room for the seven tiles in one column, so they wrap into a second.
+    // The head unit's rail has no room for the nine tiles in one column, so they wrap into a second.
     @Test
     fun on_a_rail_dragging_a_tile_across_a_column_moves_it_to_the_slot_beside() =
         assertRailDragAcrossColumns(LayoutDirection.Ltr)
@@ -265,7 +265,7 @@ class DashboardDockEditTest {
         assertDragOnto(first, beside)
     }
 
-    // A phone in portrait has no room for the seven tiles in one row, so they wrap.
+    // A phone in portrait has no room for the nine tiles in one row, so they wrap.
     @Test
     @Config(qualifiers = DashboardGeometries.PHONE_PORTRAIT_412X915)
     fun dragging_a_tile_down_a_row_moves_it_to_the_slot_below() {

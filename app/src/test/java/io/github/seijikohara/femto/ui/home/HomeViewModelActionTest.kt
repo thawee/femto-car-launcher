@@ -8,11 +8,13 @@ import io.github.seijikohara.femto.data.dock.DockNavId
 import io.github.seijikohara.femto.data.dock.DockSettingsStore
 import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.places.PlaceTarget
+import io.github.seijikohara.femto.data.volume.VolumeStep
 import io.github.seijikohara.femto.testfixtures.FakeDisplaySettingsStore
 import io.github.seijikohara.femto.testfixtures.FakeDockSettingsStore
 import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
 import io.github.seijikohara.femto.testfixtures.TokyoStation
 import io.github.seijikohara.femto.testfixtures.assertEvent
+import io.github.seijikohara.femto.testfixtures.homeViewModel
 import io.github.seijikohara.femto.testfixtures.stubViewModel
 import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 import io.github.seijikohara.femto.ui.home.components.DockConfig
@@ -24,6 +26,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.RobolectricTestRunner
 import kotlin.test.assertEquals
 
 /** Each action that only asks the activity for something emits the one event that asks it. */
@@ -192,6 +195,20 @@ internal class HomeViewModelStoreWriteTest(
                     },
                 ),
             ).map { arrayOf<Any>(it) }
+    }
+}
+
+/** A press in the volume panel reaches the audio side, which reports the new volume back by itself. */
+@RunWith(RobolectricTestRunner::class)
+internal class HomeViewModelVolumeTest {
+    @get:Rule
+    val mainRule = MainDispatcherRule(UnconfinedTestDispatcher())
+
+    @Test
+    fun `onAction StepVolume passes the step on`() {
+        val steps = mutableListOf<VolumeStep>()
+        homeViewModel(stepVolume = { steps += it }).onAction(HomeAction.StepVolume(VolumeStep.UP))
+        assertEquals(listOf(VolumeStep.UP), steps)
     }
 }
 

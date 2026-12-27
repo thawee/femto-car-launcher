@@ -30,7 +30,7 @@ class DockMetricsTest {
 
     @Test
     fun `a rail too short for its named buttons draws the standard dock`() {
-        // 8 × 72 = 576 dp of buttons in 720 − 48 − 48 = 624 dp, or in 640 − 96 = 544 dp.
+        // 9 × 68 = 612 dp of buttons in 720 − 48 − 48 = 624 dp, or in 640 − 96 = 544 dp.
         assertEquals(DockMetrics.Large, metrics(position = DockPosition.LEFT))
         assertEquals(
             DockMetrics.Standard,
@@ -52,7 +52,7 @@ class DockMetricsTest {
     ): DockMetrics = dockMetrics(size, position, viewport, dockMargin = 24.dp, navCount = NAV)
 
     private companion object {
-        const val NAV = 8
+        const val NAV = 9
         const val STATUS = 5
     }
 }

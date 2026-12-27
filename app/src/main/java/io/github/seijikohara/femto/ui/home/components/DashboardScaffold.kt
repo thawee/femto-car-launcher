@@ -336,6 +336,7 @@ internal fun DashboardScaffold(
         glassConfig = settings.glass,
         dockConfig = settings.dock,
         updateBadge = uiState.updateBadge,
+        volume = uiState.volume,
         edit = panelsState.dockEdit,
         modifier =
             when (settings.dockPosition) {

@@ -820,4 +820,12 @@
     <string name="camp_battery_hot">Heiß</string>
     <string name="camp_battery_fault">Batteriefehler</string>
     <string name="camp_battery_open">Goodmiles öffnen</string>
+
+    <string name="nav_volume">Lautstärke</string>
+    <string name="volume_up">Lauter</string>
+    <string name="volume_down">Leiser</string>
+    <string name="volume_mute">Stummschalten</string>
+    <string name="volume_unmute">Ton einschalten</string>
+    <string name="volume_muted">Stumm</string>
+    <string name="volume_fixed">Dieses Gerät regelt die Lautstärke selbst. Nutzen Sie dessen eigenen Regler.</string>
 </resources>

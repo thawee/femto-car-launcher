@@ -55,8 +55,9 @@ internal data class DockMetrics(
         val Large =
             DockMetrics(
                 thickness = 88.dp,
-                // Wide enough for "Navigation" or "Einstellungen" under the icon.
-                buttonSize = 104.dp,
+                // Wide enough for "Navigation" or "Einstellungen" under the icon, and nine of them leave the status
+                // icons their room on a 1280 dp dashboard.
+                buttonSize = 100.dp,
                 buttonMargin = 0.dp,
                 edgePadding = 12.dp,
                 glyphSize = 40.dp,
@@ -76,7 +77,7 @@ internal data class DockMetrics(
 private val LargeDockMinViewport = DpSize(1000.dp, 640.dp)
 
 // The least height a rail's button needs for its icon and its name.
-private val LargeRailButtonMinHeight: Dp = 72.dp
+private val LargeRailButtonMinHeight: Dp = 68.dp
 
 /** Whether a [viewport] has the room for [DockSize.LARGE] at all: Settings offers the choice only there. */
 internal fun largeDockHasRoom(viewport: DpSize): Boolean =

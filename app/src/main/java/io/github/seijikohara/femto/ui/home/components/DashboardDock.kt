@@ -72,6 +72,7 @@ import io.github.seijikohara.femto.data.dock.DockNavId
 import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.dock.mergeVisibleOrder
 import io.github.seijikohara.femto.data.system.SystemStatus
+import io.github.seijikohara.femto.data.volume.MediaVolume
 import io.github.seijikohara.femto.ui.common.EditChip
 import io.github.seijikohara.femto.ui.common.EditDoneButton
 import io.github.seijikohara.femto.ui.common.EditIconChipWidth
@@ -93,6 +94,7 @@ import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
+import io.github.seijikohara.femto.ui.theme.MirroredIcons
 import io.github.seijikohara.femto.ui.theme.Motion
 import io.github.seijikohara.femto.ui.theme.PreviewLightDark
 
@@ -208,7 +210,8 @@ internal fun horizontalDockUsesPill(
 internal data class NavSpec(
     val icon: ImageVector,
     val labelRes: Int,
-    val action: HomeAction,
+    /** Null for the button that opens its own panel beside it, the volume's. */
+    val action: HomeAction?,
 )
 
 internal fun navSpecFor(id: DockNavId): NavSpec =
@@ -216,6 +219,7 @@ internal fun navSpecFor(id: DockNavId): NavSpec =
         DockNavId.PHONE -> NavSpec(Lucide.Phone, R.string.nav_phone, HomeAction.Shortcut(AppsBarShortcut.Phone))
         DockNavId.APPS -> NavSpec(Lucide.LayoutGrid, R.string.nav_apps, HomeAction.OpenAppDrawer)
         DockNavId.MUSIC -> NavSpec(Lucide.Music, R.string.nav_music, HomeAction.Shortcut(AppsBarShortcut.Music))
+        DockNavId.VOLUME -> NavSpec(MirroredIcons.SoundOn, R.string.nav_volume, action = null)
         DockNavId.NAVIGATION -> NavSpec(Lucide.Navigation, R.string.nav_navigation, HomeAction.OpenDestinations)
         DockNavId.CAMP -> NavSpec(Lucide.Tent, R.string.nav_camp, HomeAction.OpenCamp)
         DockNavId.BROWSER -> NavSpec(Lucide.Globe, R.string.nav_browser, HomeAction.OpenBrowser)
@@ -241,8 +245,8 @@ internal class DockEditState {
  * overlays to clear it).
  *
  *  - Equal-weight nav buttons — [DockConfig.visibleNav] (today's factory order:
- *    Phone / Apps / Music / Navigation / Camp / Browser / Assistant / Settings, nothing
- *    hidden).
+ *    Phone / Apps / Music / Volume / Navigation / Camp / Browser / Assistant / Settings,
+ *    nothing hidden).
  *  - A 1 dp divider separates the actionable nav from a read-only status
  *    cluster — [DockConfig.visibleStatus] (today's factory order: cellular,
  *    hidden on telephony-less units; Wi-Fi; Bluetooth; GPS reception; and a
@@ -267,6 +271,7 @@ internal fun DashboardDock(
     glassConfig: GlassConfig = GlassConfig(),
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
+    volume: MediaVolume? = null,
     edit: DockEditState = remember { DockEditState() },
     metrics: DockMetrics = DockMetrics.Standard,
 ) = when (position) {
@@ -281,6 +286,7 @@ internal fun DashboardDock(
             dockWidth = dockWidth,
             dockConfig = dockConfig,
             updateBadge = updateBadge,
+            volume = volume,
             edit = edit,
             metrics = metrics,
         )
@@ -296,6 +302,7 @@ internal fun DashboardDock(
             modifier = modifier,
             dockConfig = dockConfig,
             updateBadge = updateBadge,
+            volume = volume,
             edit = edit,
             metrics = metrics,
         )
@@ -313,6 +320,7 @@ private fun HorizontalDock(
     modifier: Modifier = Modifier,
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
+    volume: MediaVolume? = null,
     edit: DockEditState = remember { DockEditState() },
     metrics: DockMetrics = DockMetrics.Standard,
 ) {
@@ -416,6 +424,7 @@ private fun HorizontalDock(
                                             horizontal = metrics.buttonMargin,
                                         ).width(metrics.buttonSize),
                                     updateBadge = updateBadge,
+                                    volume = volume,
                                     metrics = metrics,
                                 )
                             }
@@ -475,6 +484,7 @@ private fun HorizontalDock(
                                             onEnterEdit = { edit.editing = true },
                                             modifier = Modifier.weight(1f),
                                             updateBadge = updateBadge,
+                                            volume = volume,
                                             metrics = metrics,
                                         )
                                     }
@@ -511,6 +521,7 @@ private fun VerticalDock(
     modifier: Modifier = Modifier,
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
+    volume: MediaVolume? = null,
     edit: DockEditState = remember { DockEditState() },
     metrics: DockMetrics = DockMetrics.Standard,
 ) {
@@ -593,6 +604,7 @@ private fun VerticalDock(
                                             onEnterEdit = { edit.editing = true },
                                             modifier = Modifier.weight(1f),
                                             updateBadge = updateBadge,
+                                            volume = volume,
                                             metrics = metrics,
                                         )
                                     }
@@ -662,7 +674,7 @@ private fun NavButton(
     // accessibility services.
     label: String? = null,
     metrics: DockMetrics = DockMetrics.Standard,
-    // A long-press-triggered popup (the dock's edit menu) anchored to this same Box.
+    // A popup anchored to this same Box, such as the volume panel.
     menu: @Composable () -> Unit = {},
 ) = Box(
     // The minimum floor keeps every tap target legal in both orientations; the
@@ -732,14 +744,17 @@ private fun EditableNavButton(
     onEnterEdit: () -> Unit,
     modifier: Modifier = Modifier,
     updateBadge: Boolean = false,
+    volume: MediaVolume? = null,
     metrics: DockMetrics = DockMetrics.Standard,
 ) {
     val spec = navSpecFor(id)
     val name = stringResource(spec.labelRes)
+    val volumePopup = remember { VolumePopupState() }
     NavButton(
-        icon = spec.icon,
+        // The button shows a mute without opening the panel.
+        icon = if (id == DockNavId.VOLUME && volume?.muted == true) MirroredIcons.SoundOff else spec.icon,
         description = name,
-        onClick = { onAction(spec.action) },
+        onClick = { spec.action?.let(onAction) ?: volumePopup.toggle() },
         modifier = modifier,
         onLongClickLabel = stringResource(R.string.dock_edit),
         onLongClick = onEnterEdit,
@@ -748,7 +763,16 @@ private fun EditableNavButton(
         updateBadge = updateBadge.takeIf { id == DockNavId.SETTINGS },
         label = name.takeIf { metrics.prominent },
         metrics = metrics,
-    )
+    ) {
+        if (id == DockNavId.VOLUME && volume != null) {
+            VolumePopup(
+                expanded = volumePopup.expanded,
+                volume = volume,
+                onStep = { onAction(HomeAction.StepVolume(it)) },
+                onDismiss = volumePopup::close,
+            )
+        }
+    }
 }
 
 /**
@@ -1182,7 +1206,7 @@ private fun DashboardDockNarrowPreview() {
 }
 
 // Portrait phone mount (~400 dp): the tightest fallback — the status cluster drops
-// and the eight nav buttons share the width, shrinking to keep every button visible
+// and the nine nav buttons share the width, shrinking to keep every button visible
 // (they cross below MinTouchTarget here, the sanctioned narrow-width trade-off over
 // clipping — AGENTS.md#launcher-behavior).
 @PreviewLightDark

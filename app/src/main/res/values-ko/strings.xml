@@ -814,4 +814,12 @@
     <string name="camp_battery_hot">고온</string>
     <string name="camp_battery_fault">배터리 이상</string>
     <string name="camp_battery_open">Goodmiles 열기</string>
+
+    <string name="nav_volume">음량</string>
+    <string name="volume_up">음량 높이기</string>
+    <string name="volume_down">음량 낮추기</string>
+    <string name="volume_mute">음소거</string>
+    <string name="volume_unmute">음소거 해제</string>
+    <string name="volume_muted">음소거됨</string>
+    <string name="volume_fixed">이 차량용 기기는 음량을 자체적으로 조절합니다. 기기의 음량 조절을 사용하세요.</string>
 </resources>

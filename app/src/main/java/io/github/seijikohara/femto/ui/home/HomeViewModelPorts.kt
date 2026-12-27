@@ -7,6 +7,8 @@ import io.github.seijikohara.femto.data.routing.NavigationSettings
 import io.github.seijikohara.femto.data.routing.RouteFix
 import io.github.seijikohara.femto.data.update.UpdateSettings
 import io.github.seijikohara.femto.data.update.UpdateState
+import io.github.seijikohara.femto.data.volume.MediaVolume
+import io.github.seijikohara.femto.data.volume.VolumeStep
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import kotlinx.coroutines.flow.Flow
 
@@ -37,6 +39,12 @@ internal class MusicPort(
     val resolveSource: (String) -> ComponentName?,
     val spectrumEnabled: Flow<Boolean>,
     val spectrumBandsFor: (Flow<Boolean>) -> Flow<FloatArray?>,
+)
+
+/** What the dock's volume panel shows and presses. */
+internal class VolumePort(
+    val volume: Flow<MediaVolume>,
+    val step: (VolumeStep) -> Unit,
 )
 
 /** What the route follow (DashboardRouteFollow) and the route's actions read and call. */

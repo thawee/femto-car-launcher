@@ -72,8 +72,12 @@ class DockEditModeLayoutTest {
         assertEditMode(keepsSize = true, uiScale = UiScale.SMALL)
 
     @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun `on a wide head unit the dock holds the edit mode in one row`() = assertEditMode(keepsSize = true)
+
+    @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
-    fun `on the head unit the dock holds the edit mode in one row`() = assertEditMode(keepsSize = true)
+    fun `on the head unit the dock grows to hold the edit mode`() = assertEditMode(keepsSize = false)
 
     @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)

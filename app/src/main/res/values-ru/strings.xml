@@ -853,4 +853,12 @@
     <string name="camp_battery_hot">Перегрев</string>
     <string name="camp_battery_fault">Неисправность аккумулятора</string>
     <string name="camp_battery_open">Открыть Goodmiles</string>
+
+    <string name="nav_volume">Громкость</string>
+    <string name="volume_up">Громче</string>
+    <string name="volume_down">Тише</string>
+    <string name="volume_mute">Выключить звук</string>
+    <string name="volume_unmute">Включить звук</string>
+    <string name="volume_muted">Без звука</string>
+    <string name="volume_fixed">Это устройство само управляет громкостью. Используйте его регулятор.</string>
 </resources>

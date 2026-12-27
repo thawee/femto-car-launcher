@@ -820,4 +820,12 @@
     <string name="camp_battery_hot">Sıcak</string>
     <string name="camp_battery_fault">Akü arızası</string>
     <string name="camp_battery_open">Goodmiles\'ı aç</string>
+
+    <string name="nav_volume">Ses</string>
+    <string name="volume_up">Sesi artır</string>
+    <string name="volume_down">Sesi azalt</string>
+    <string name="volume_mute">Sesi kapat</string>
+    <string name="volume_unmute">Sesi aç</string>
+    <string name="volume_muted">Sessiz</string>
+    <string name="volume_fixed">Bu ünite sesi kendisi ayarlar. Kendi ses kontrolünü kullanın.</string>
 </resources>

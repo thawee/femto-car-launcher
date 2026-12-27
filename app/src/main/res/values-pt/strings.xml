@@ -826,4 +826,12 @@
     <string name="camp_battery_hot">Quente</string>
     <string name="camp_battery_fault">Falha na bateria</string>
     <string name="camp_battery_open">Abrir o Goodmiles</string>
+
+    <string name="nav_volume">Volume</string>
+    <string name="volume_up">Aumentar volume</string>
+    <string name="volume_down">Diminuir volume</string>
+    <string name="volume_mute">Silenciar</string>
+    <string name="volume_unmute">Ativar som</string>
+    <string name="volume_muted">Sem som</string>
+    <string name="volume_fixed">Esta central controla o volume por conta própria. Use o controle dela.</string>
 </resources>

@@ -844,4 +844,12 @@
     <string name="camp_battery_hot">ساخنة</string>
     <string name="camp_battery_fault">عطل في البطارية</string>
     <string name="camp_battery_open">فتح Goodmiles</string>
+
+    <string name="nav_volume">الصوت</string>
+    <string name="volume_up">رفع الصوت</string>
+    <string name="volume_down">خفض الصوت</string>
+    <string name="volume_mute">كتم الصوت</string>
+    <string name="volume_unmute">إلغاء الكتم</string>
+    <string name="volume_muted">مكتوم</string>
+    <string name="volume_fixed">تضبط وحدة السيارة مستوى الصوت بنفسها. استخدم عنصر التحكم الخاص بها.</string>
 </resources>

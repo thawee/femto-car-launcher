@@ -814,4 +814,12 @@
     <string name="camp_battery_hot">Nóng</string>
     <string name="camp_battery_fault">Lỗi ắc quy</string>
     <string name="camp_battery_open">Mở Goodmiles</string>
+
+    <string name="nav_volume">Âm lượng</string>
+    <string name="volume_up">Tăng âm lượng</string>
+    <string name="volume_down">Giảm âm lượng</string>
+    <string name="volume_mute">Tắt tiếng</string>
+    <string name="volume_unmute">Bật tiếng</string>
+    <string name="volume_muted">Đã tắt tiếng</string>
+    <string name="volume_fixed">Đầu xe này tự chỉnh âm lượng. Hãy dùng nút âm lượng của đầu xe.</string>
 </resources>

@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.testfixtures
 
 import io.github.seijikohara.femto.data.music.MusicCardState
+import io.github.seijikohara.femto.data.volume.MediaVolume
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.home.HomeUiState
 import io.github.seijikohara.femto.ui.home.LocationReading
@@ -25,4 +26,5 @@ internal fun fakeHomeUiState(weather: WeatherSnapshot? = fakeWeatherSnapshot()):
         musicState = MusicCardState.Playing(fakeNowPlaying()),
         systemStatus = fakeSystemStatus(),
         tripState = fakeTripState(),
+        volume = MediaVolume(percent = 40, muted = false),
     )

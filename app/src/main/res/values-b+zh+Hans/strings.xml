@@ -814,4 +814,12 @@
     <string name="camp_battery_hot">过热</string>
     <string name="camp_battery_fault">电池故障</string>
     <string name="camp_battery_open">打开 Goodmiles</string>
+
+    <string name="nav_volume">音量</string>
+    <string name="volume_up">调高音量</string>
+    <string name="volume_down">调低音量</string>
+    <string name="volume_mute">静音</string>
+    <string name="volume_unmute">取消静音</string>
+    <string name="volume_muted">已静音</string>
+    <string name="volume_fixed">此车机自行控制音量，请使用车机自带的音量控制。</string>
 </resources>

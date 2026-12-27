@@ -814,4 +814,12 @@
     <string name="camp_battery_hot">ร้อน</string>
     <string name="camp_battery_fault">แบตเตอรี่ผิดปกติ</string>
     <string name="camp_battery_open">เปิด Goodmiles</string>
+
+    <string name="nav_volume">เสียง</string>
+    <string name="volume_up">เพิ่มเสียง</string>
+    <string name="volume_down">ลดเสียง</string>
+    <string name="volume_mute">ปิดเสียง</string>
+    <string name="volume_unmute">เปิดเสียง</string>
+    <string name="volume_muted">ปิดเสียงอยู่</string>
+    <string name="volume_fixed">จอรถเครื่องนี้ควบคุมระดับเสียงเอง ใช้ปุ่มปรับเสียงของตัวเครื่อง</string>
 </resources>

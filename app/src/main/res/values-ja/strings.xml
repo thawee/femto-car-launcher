@@ -814,4 +814,12 @@
     <string name="camp_battery_hot">高温</string>
     <string name="camp_battery_fault">バッテリー異常</string>
     <string name="camp_battery_open">Goodmiles を開く</string>
+
+    <string name="nav_volume">音量</string>
+    <string name="volume_up">音量を上げる</string>
+    <string name="volume_down">音量を下げる</string>
+    <string name="volume_mute">ミュート</string>
+    <string name="volume_unmute">ミュート解除</string>
+    <string name="volume_muted">ミュート中</string>
+    <string name="volume_fixed">この車載機は音量を本体で調整します。本体の音量操作を使ってください。</string>
 </resources>

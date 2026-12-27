@@ -22,6 +22,8 @@ import io.github.seijikohara.femto.data.routing.RouteFix
 import io.github.seijikohara.femto.data.system.SystemStatus
 import io.github.seijikohara.femto.data.update.UpdateSettings
 import io.github.seijikohara.femto.data.update.UpdateState
+import io.github.seijikohara.femto.data.volume.MediaVolume
+import io.github.seijikohara.femto.data.volume.VolumeStep
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.home.HomeEvent
@@ -32,6 +34,7 @@ import io.github.seijikohara.femto.ui.home.RoutePort
 import io.github.seijikohara.femto.ui.home.TurnPrompt
 import io.github.seijikohara.femto.ui.home.TurnVoicePort
 import io.github.seijikohara.femto.ui.home.UpdatePort
+import io.github.seijikohara.femto.ui.home.VolumePort
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -117,8 +120,11 @@ internal fun homeViewModel(
     closeTurnVoice: () -> Unit = {},
     voiceUnavailableFlow: Flow<Boolean> = flowOf(false),
     setSpokenPrompts: suspend (Boolean) -> Unit = {},
+    volumeFlow: Flow<MediaVolume> = flowOf(MediaVolume(percent = 40, muted = false)),
+    stepVolume: (VolumeStep) -> Unit = {},
 ): HomeViewModel =
     HomeViewModel(
+        volumePort = VolumePort(volume = volumeFlow, step = stepVolume),
         locationFlow = locationFlow,
         addressFlow = addressFlow,
         weatherFlow = weatherFlow,

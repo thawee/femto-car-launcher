@@ -300,6 +300,7 @@ string/nav_music 6eb00b4b
 string/nav_navigation 3db65f8c
 string/nav_phone 63dceb88
 string/nav_settings 74a883a0
+string/nav_volume b10fb966
 string/notification_trip_channel_desc 992d74dc
 string/notification_trip_channel_name 8bc9b0fb
 string/notification_trip_text c7b0fd44
@@ -775,6 +776,12 @@ string/video_picture_hidden_paused 531af581
 string/video_picture_hidden_playing c5db7355
 string/video_play 436e6101
 string/video_title d534be82
+string/volume_down 6ad50765
+string/volume_fixed e63e503b
+string/volume_mute 8dd6857b
+string/volume_muted 2346f214
+string/volume_unmute ce4ee4ef
+string/volume_up 81233d97
 string/weather_as_of 478cea40
 string/weather_attribution 2ea7e87f
 string/weather_cond_cloudy c63401ab

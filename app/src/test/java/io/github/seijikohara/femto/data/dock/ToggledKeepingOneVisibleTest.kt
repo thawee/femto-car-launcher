@@ -25,6 +25,7 @@ class ToggledKeepingOneVisibleTest {
                 DockNavId.PHONE,
                 DockNavId.APPS,
                 DockNavId.MUSIC,
+                DockNavId.VOLUME,
                 DockNavId.NAVIGATION,
                 DockNavId.CAMP,
                 DockNavId.BROWSER,
