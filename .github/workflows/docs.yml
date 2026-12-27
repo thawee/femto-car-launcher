@@ -34,9 +34,8 @@ name: Docs site
 # validation, import): a broken develop never blocks the stable site, a deploy
 # can ship with only the stable catalog, and the viewer (docs/src/catalog/)
 # hides the nightly switch whenever that happens.
+# In this fork it is started by hand only, like ci.yml.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # Read-only for every job; deploy alone widens its own grant.

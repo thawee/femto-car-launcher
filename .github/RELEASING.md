@@ -6,6 +6,8 @@ Set the four [signing secrets](#signing-secrets) in the fork. Push the branch co
 
 The workflow skips tags that already have a release, including draft releases. It reserves the rolling `nightly` tag for the upstream workflow. It runs the format check, lint and the unit tests first, and publishes nothing when one fails. Each new release includes the signed stable APK and the manifest the in-app updater reads from the fork.
 
+It is the only workflow that starts on its own in this fork. **CI**, **Docs site** and **Record screenshots** run only from **Run workflow** in Actions, so a push to `develop` builds no nightly. The screen pictures are then compared only by CI, or by `verifyRoborazziStableDebug` on your computer before a push.
+
 ## Upstream release process
 
 Upstream Femto Car Launcher publishes two channels, both built and published by [`ci.yml`](workflows/ci.yml). Nobody runs a release command by hand: continuous integration (CI) computes every version, creates every tag, and signs every Android package (APK) it publishes.

@@ -1,9 +1,9 @@
 name: CI
 
+# Started by hand only in this fork, to keep its GitHub Actions use low. tag-release.yml
+# checks the code before it publishes. Upstream also runs this on pull_request and on
+# pushes to main and develop.
 on:
-  pull_request:
-  push:
-    branches: [main, develop]
   workflow_dispatch:
 
 # Cancel superseded PR runs; never cancel an in-flight main/develop publish.
