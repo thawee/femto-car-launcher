@@ -324,6 +324,9 @@
     <string name="settings_group_dock_width">Độ rộng thanh dock</string>
     <string name="settings_dock_width_compact">Gọn</string>
     <string name="settings_dock_width_extended">Mở rộng</string>
+    <string name="settings_group_dock_size">Kích thước thanh dock</string>
+    <string name="settings_dock_size_standard">Tiêu chuẩn</string>
+    <string name="settings_dock_size_large">Lớn</string>
     <string name="settings_group_dock_status">Biểu tượng trạng thái</string>
     <string name="settings_dock_status_summary">Hiện biểu tượng trạng thái bên cạnh các nút trên thanh dock khi thanh dock còn chỗ. Nhấn và giữ một biểu tượng để sắp xếp lại hoặc chỉ ẩn biểu tượng đó.</string>
     <string name="settings_group_driver_side">Phía người lái</string>

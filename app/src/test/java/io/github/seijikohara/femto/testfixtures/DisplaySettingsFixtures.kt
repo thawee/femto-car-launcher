@@ -7,6 +7,7 @@ import io.github.seijikohara.femto.data.display.DisplayPreferences
 import io.github.seijikohara.femto.data.display.DisplaySettings
 import io.github.seijikohara.femto.data.display.DisplaySettingsStore
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
@@ -44,6 +45,7 @@ internal suspend fun DisplaySettingsStore.mutateAllAwayFromDefault(): DisplaySet
     setFullscreen(FullscreenSetting.OFF)
     setDockPosition(DockPosition.LEFT)
     setDockWidth(DockWidth.EXTENDED)
+    setDockSize(DockSize.STANDARD)
     setDriverSide(DriverSide.LEFT)
     setMotionTier(MotionTier.OFF)
     setOrientation(OrientationSetting.PORTRAIT)

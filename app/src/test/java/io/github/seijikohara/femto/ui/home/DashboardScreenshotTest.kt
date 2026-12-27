@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.ui.home
 
 import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.UiScale
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
@@ -123,6 +124,23 @@ class DashboardScreenshotTest {
     @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
     fun dashboard_head_unit_dark() = capture("head-unit-853x512-dark", darkTheme = true)
+
+    // The large dock at night, as a rail, and with the long names of German and Japanese.
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_dark() = capture("mainstream-1280x720-dark", darkTheme = true)
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_dock_left() = capture("mainstream-1280x720-dock-left", dockPosition = DockPosition.LEFT)
+
+    @Test
+    @Config(qualifiers = "de-" + DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_german() = capture("mainstream-1280x720-de")
+
+    @Test
+    @Config(qualifiers = "ja-" + DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_japanese() = capture("mainstream-1280x720-ja")
 
     // The music card offering the track that played last while no session is
     // live: the Playing card's layout with the placeholder art and a lone
@@ -291,6 +309,7 @@ class DashboardScreenshotTest {
         darkTheme: Boolean = false,
         uiState: HomeUiState = DashboardFixtures.state,
         is24Hour: Boolean = PreviewDashboardSettings.is24Hour,
+        dockPosition: DockPosition = DockPosition.BOTTOM,
     ) {
         captureRoboImage(
             filePath = goldenPath("dashboard-$name"),
@@ -302,6 +321,7 @@ class DashboardScreenshotTest {
                 driverSide = driverSide,
                 uiState = uiState,
                 is24Hour = is24Hour,
+                dockPosition = dockPosition,
             )
         }
     }

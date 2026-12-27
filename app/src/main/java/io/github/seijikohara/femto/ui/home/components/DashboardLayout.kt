@@ -129,6 +129,7 @@ internal data class DashboardLayout(
     val landscapeCards: Boolean,
     val bottomCards: Boolean,
     val floatingCardWidth: Dp,
+    val dock: DockMetrics,
     val dockExtent: Dp,
     val attributionBottomInset: Dp,
     val leftSafeFraction: Float,
@@ -197,7 +198,15 @@ internal fun dashboardLayout(
     // The dock floats over the map as a rounded panel, inset from its edge by
     // outerPad like the cards; the overlays inset by that whole footprint (the
     // margin + the thickness) so none sit under it.
-    val dockExtent = FemtoDimens.DockThickness + outerPad
+    val dock =
+        dockMetrics(
+            size = settings.dockSize,
+            position = settings.dockPosition,
+            viewport = viewport,
+            dockMargin = outerPad,
+            navCount = settings.dock.visibleNav.size,
+        )
+    val dockExtent = dock.thickness + outerPad
 
     val attributionBottomInset =
         if (mapCreditClearsDock(
@@ -207,6 +216,7 @@ internal fun dashboardLayout(
                 dockMargin = outerPad,
                 navCount = settings.dock.visibleNav.size,
                 statusCount = settings.dock.visibleStatus.size,
+                metrics = dock,
             )
         ) {
             dockExtent
@@ -240,6 +250,7 @@ internal fun dashboardLayout(
         landscapeCards = landscapeCards,
         bottomCards = bottomCards,
         floatingCardWidth = floatingCardWidth,
+        dock = dock,
         dockExtent = dockExtent,
         attributionBottomInset = attributionBottomInset,
         leftSafeFraction = sideSafeFraction(leftReserve, viewport.width),

@@ -342,6 +342,9 @@
     <string name="settings_group_dock_width">Ширина дока</string>
     <string name="settings_dock_width_compact">Узкий</string>
     <string name="settings_dock_width_extended">Широкий</string>
+    <string name="settings_group_dock_size">Размер дока</string>
+    <string name="settings_dock_size_standard">Обычный</string>
+    <string name="settings_dock_size_large">Крупный</string>
     <string name="settings_group_dock_status">Значки состояния</string>
     <string name="settings_dock_status_summary">Показывать значки состояния рядом с кнопками дока, если в доке хватает места. Нажмите на значок и удерживайте, чтобы переместить или скрыть только его.</string>
     <string name="settings_group_driver_side">Сторона водителя</string>

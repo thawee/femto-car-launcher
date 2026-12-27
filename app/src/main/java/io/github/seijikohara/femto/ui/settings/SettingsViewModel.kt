@@ -368,6 +368,10 @@ internal class SettingsViewModel(
                     displayPreferences.setDockWidth(action.value)
                 }
 
+                is SettingsAction.SetDockSize -> {
+                    displayPreferences.setDockSize(action.value)
+                }
+
                 is SettingsAction.SetDockStatusVisible -> {
                     dockPreferences.setStatusClusterVisible(action.value)
                 }

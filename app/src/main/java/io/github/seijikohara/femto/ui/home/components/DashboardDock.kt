@@ -17,9 +17,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -40,11 +42,15 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.composables.icons.lucide.Bluetooth
 import com.composables.icons.lucide.Globe
@@ -116,49 +122,31 @@ internal data class DockConfig(
 // vertical rail) the read-only status cluster is dropped so the actionable
 // nav — the visible buttons — keeps room to render at >=
 // FemtoDimens.MinTouchTarget without clipping on portrait / narrow head
-// units. Derived from the layout, not tuned to a device: [TUNED_VISIBLE_NAV_COUNT]
-// buttons * 64 dp floor (448 dp) + the status cluster (~140 dp) + dividers and
-// padding (~70 dp) ~= 660 dp, rounded up to [CompactDockExtentBase] for
-// headroom. Each button hidden below (or restored) below that tuned count
-// shifts the threshold by one MinTouchTarget, since fewer buttons need less
-// width before the cluster must yield — see [compactDockExtent] and the
-// per-orientation `showStatusCluster` computation below.
-private val CompactDockExtentBase: Dp = 700.dp
-
-// The visible nav-button count CompactDockExtentBase above was tuned for
-// (the dock before its eighth button, Camp).
-private const val TUNED_VISIBLE_NAV_COUNT = 7
-
-private fun compactDockExtent(visibleNavCount: Int): Dp =
-    CompactDockExtentBase + FemtoDimens.MinTouchTarget * (visibleNavCount - TUNED_VISIBLE_NAV_COUNT)
-
-// Width the horizontal bar's fixed-margin (pill) fit test reserves for the status
-// side when the status cluster shows: the nav/status divider plus the read-only
-// [StatusCluster]. The cluster is five StatusIconSize (20 dp) indicator icons — two
-// of them (GPS, battery) captioned a touch wider than the icon — joined by
-// StatusIndicatorGap (18 dp) gaps (~180 dp),
-// plus the cluster's own DockButtonMargin padding and the divider (~40 dp). The
-// rendered cluster still measures itself; this figure only decides whether the
-// pill fits, and is rounded up so an underestimate can never let the pill overflow
-// — the bias is always toward the weight-shared fallback, which shrinks to fit and
-// never clips (see HorizontalDock).
-private val DockStatusSideReserve: Dp = 240.dp
+// units. Derived from the layout, not tuned to a device: the buttons, the status
+// side and a little slack. Each button hidden needs one button less width before
+// the cluster must yield.
+private fun compactDockExtent(
+    visibleNavCount: Int,
+    metrics: DockMetrics,
+): Dp = metrics.buttonSize * visibleNavCount + metrics.statusReserve + metrics.compactSlack
 
 /**
  * Width past which [DockWidth.EXTENDED]'s glass stops growing and centres.
  *
  * The bar's content stops growing first: the nav cluster caps at
- * [FemtoDimens.DockNavClusterMaxWidth] and the status flank never needs more
- * than [DockStatusSideReserve], so any glass beyond their sum plus the inner
+ * [DockMetrics.navClusterMax] and the status flank never needs more
+ * than [DockMetrics.statusReserve], so any glass beyond their sum plus the inner
  * margins is empty — on an ultrawide panel the full-bleed bar read as a slab
  * of dead glass around a huddled cluster. Derived from the content, not tuned
  * to a device: re-derive by growing a constituent, never by editing a literal
- * here. Every geometry whose bar is narrower than the cap (the 853 dp
- * reference head unit included) renders exactly as before.
+ * here.
  */
-internal fun extendedDockMaxWidth(showsStatus: Boolean): Dp =
-    FemtoDimens.DockNavClusterMaxWidth +
-        (if (showsStatus) DockStatusSideReserve else 0.dp) +
+internal fun extendedDockMaxWidth(
+    showsStatus: Boolean,
+    metrics: DockMetrics = DockMetrics.Standard,
+): Dp =
+    metrics.navClusterMax +
+        (if (showsStatus) metrics.statusReserve else 0.dp) +
         FemtoDimens.DockButtonMargin * 2
 
 // Whether the dock renders the read-only status cluster along [extent] (the
@@ -171,19 +159,22 @@ internal fun dockShowsStatus(
     extent: Dp,
     navCount: Int,
     statusCount: Int,
-): Boolean = statusCount > 0 && extent >= compactDockExtent(navCount)
+    metrics: DockMetrics = DockMetrics.Standard,
+): Boolean = statusCount > 0 && extent >= compactDockExtent(navCount, metrics)
 
 // Whether the fixed-margin (pill) horizontal dock fits [availableWidth]: each nav
-// button is MinTouchTarget + two DockButtonMargins wide, plus DockStatusSideReserve
-// when the status cluster shows.
+// button takes its size and its two margins, plus the pill's edges, plus the status
+// side when the status cluster shows.
 private fun horizontalDockPillFits(
     availableWidth: Dp,
     navCount: Int,
     statusCount: Int,
+    metrics: DockMetrics,
 ): Boolean {
-    val pillButtonWidth = FemtoDimens.MinTouchTarget + FemtoDimens.DockButtonMargin * 2
-    val statusReserve = if (dockShowsStatus(availableWidth, navCount, statusCount)) DockStatusSideReserve else 0.dp
-    return pillButtonWidth * navCount + statusReserve <= availableWidth
+    val pillButtonWidth = metrics.buttonSize + metrics.buttonMargin * 2
+    val statusReserve =
+        if (dockShowsStatus(availableWidth, navCount, statusCount, metrics)) metrics.statusReserve else 0.dp
+    return pillButtonWidth * navCount + metrics.edgePadding * 2 + statusReserve <= availableWidth
 }
 
 // Whether the horizontal bar draws as the centred pill: the user's [dockWidth]
@@ -206,7 +197,8 @@ internal fun horizontalDockUsesPill(
     availableWidth: Dp,
     navCount: Int,
     statusCount: Int,
-): Boolean = dockWidth == DockWidth.COMPACT && horizontalDockPillFits(availableWidth, navCount, statusCount)
+    metrics: DockMetrics = DockMetrics.Standard,
+): Boolean = dockWidth == DockWidth.COMPACT && horizontalDockPillFits(availableWidth, navCount, statusCount, metrics)
 
 // One dock nav button's icon / label / action. Shared by the horizontal bar and
 // the vertical rail so the set and order stay identical; [navSpecFor] is the
@@ -244,7 +236,7 @@ internal class DockEditState {
  *
  * [position] picks the hosting edge: [DockPosition.BOTTOM] / [DockPosition.TOP]
  * render the horizontal bar, [DockPosition.LEFT] / [DockPosition.RIGHT] render the
- * same content as a vertical rail of [FemtoDimens.DockThickness] width — both as a
+ * same content as a vertical rail of [DockMetrics.thickness] width — both as a
  * floating, rounded glass panel over the map (the host insets the dashboard
  * overlays to clear it).
  *
@@ -260,6 +252,8 @@ internal class DockEditState {
  *    section offers the update (the caller has already applied the parked
  *    gate, see `HomeUiState.updateBadge`).
  *
+ * [metrics] sizes the whole dock ([dockMetrics] picks them from the Dock size setting).
+ *
  * Iconography is the Lucide set; its stroke is lightened app-wide via FemtoIcon.
  */
 @Composable
@@ -274,6 +268,7 @@ internal fun DashboardDock(
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
     edit: DockEditState = remember { DockEditState() },
+    metrics: DockMetrics = DockMetrics.Standard,
 ) = when (position) {
     DockPosition.BOTTOM, DockPosition.TOP -> {
         HorizontalDock(
@@ -287,6 +282,7 @@ internal fun DashboardDock(
             dockConfig = dockConfig,
             updateBadge = updateBadge,
             edit = edit,
+            metrics = metrics,
         )
     }
 
@@ -301,6 +297,7 @@ internal fun DashboardDock(
             dockConfig = dockConfig,
             updateBadge = updateBadge,
             edit = edit,
+            metrics = metrics,
         )
     }
 }
@@ -317,6 +314,7 @@ private fun HorizontalDock(
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
     edit: DockEditState = remember { DockEditState() },
+    metrics: DockMetrics = DockMetrics.Standard,
 ) {
     val visibleNav = dockConfig.visibleNav
     // Read the available width before committing to a layout. The fixed-margin
@@ -334,8 +332,9 @@ private fun HorizontalDock(
         // Below the threshold the read-only status cluster yields so the actionable
         // nav keeps room, and an emptied cluster drops at any width — see
         // dockShowsStatus. Applied in both layouts.
-        val showStatusCluster = dockShowsStatus(maxWidth, visibleNav.size, dockConfig.visibleStatus.size)
-        val usesPill = horizontalDockUsesPill(dockWidth, maxWidth, visibleNav.size, dockConfig.visibleStatus.size)
+        val showStatusCluster = dockShowsStatus(maxWidth, visibleNav.size, dockConfig.visibleStatus.size, metrics)
+        val usesPill =
+            horizontalDockUsesPill(dockWidth, maxWidth, visibleNav.size, dockConfig.visibleStatus.size, metrics)
         // Long-pressing any nav button flips the bar into edit mode (see
         // HorizontalDockEditor), which keeps everything inside the bar: the tiles
         // take the nav's place and Reset dock / Done the status cluster's. Where
@@ -352,7 +351,7 @@ private fun HorizontalDock(
                 Modifier
                     // The bar's height at rest; only edit mode grows it, by whole
                     // rows of tiles (HorizontalDockEditor).
-                    .heightIn(min = FemtoDimens.DockThickness)
+                    .heightIn(min = metrics.thickness)
                     .then(
                         if (usesPill) {
                             Modifier
@@ -360,7 +359,7 @@ private fun HorizontalDock(
                             // Fill the inset band up to the content-derived cap; the
                             // scaffold's centre alignment centres a capped bar the same
                             // way it centres the pill (see extendedDockMaxWidth).
-                            Modifier.widthIn(max = extendedDockMaxWidth(showStatusCluster)).fillMaxWidth()
+                            Modifier.widthIn(max = extendedDockMaxWidth(showStatusCluster, metrics)).fillMaxWidth()
                         },
                     ).glassChrome(MaterialTheme.shapes.large, hazeState, glassConfig),
             color = Color.Transparent,
@@ -380,20 +379,30 @@ private fun HorizontalDock(
                         // The bar's content width: all the room there is for a pill,
                         // which wraps, up to the cap for the fallback, which fills.
                         width =
-                            (if (usesPill) maxWidth else minOf(maxWidth, extendedDockMaxWidth(showStatusCluster))) -
+                            (
+                                if (usesPill) {
+                                    maxWidth
+                                } else {
+                                    minOf(
+                                        maxWidth,
+                                        extendedDockMaxWidth(showStatusCluster, metrics),
+                                    )
+                                }
+                            ) -
                                 FemtoDimens.DockButtonMargin * 2,
                         fill = !usesPill,
+                        thickness = metrics.thickness,
                         onAction = onAction,
                         onDone = { edit.editing = false },
                     )
                 } else if (usesPill) {
-                    // Fixed-margin pill: each button reserves a DockButtonMargin on both
+                    // Fixed-margin pill: each button reserves its margin on both
                     // sides, so adjacent buttons sit two margins apart and the first /
                     // last button sits one margin from the bar edge. The row wraps its
                     // content; DashboardScaffold centres the pill. The bar's thickness
                     // centres the row vertically.
                     Row(
-                        modifier = Modifier.height(FemtoDimens.DockThickness),
+                        modifier = Modifier.height(metrics.thickness).padding(horizontal = metrics.edgePadding),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         visibleNav.forEach { id ->
@@ -402,8 +411,12 @@ private fun HorizontalDock(
                                     id = id,
                                     onAction = onAction,
                                     onEnterEdit = { edit.editing = true },
-                                    modifier = Modifier.padding(horizontal = FemtoDimens.DockButtonMargin),
+                                    modifier = Modifier
+                                        .padding(
+                                            horizontal = metrics.buttonMargin,
+                                        ).width(metrics.buttonSize),
                                     updateBadge = updateBadge,
+                                    metrics = metrics,
                                 )
                             }
                         }
@@ -415,6 +428,7 @@ private fun HorizontalDock(
                                 order = dockConfig.visibleStatus,
                                 onAction = onAction,
                                 modifier = Modifier.padding(horizontal = FemtoDimens.DockButtonMargin),
+                                metrics = metrics,
                             )
                         }
                     }
@@ -427,8 +441,8 @@ private fun HorizontalDock(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .height(FemtoDimens.DockThickness)
-                                .padding(horizontal = 24.dp),
+                                .height(metrics.thickness)
+                                .padding(horizontal = DockInnerPadding),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         // The slot competing with the status cluster for width; centred so
@@ -445,7 +459,7 @@ private fun HorizontalDock(
                                 // stay a comfortable cluster instead of spreading edge to edge.
                                 modifier =
                                     Modifier
-                                        .widthIn(max = FemtoDimens.DockNavClusterMaxWidth)
+                                        .widthIn(max = metrics.navClusterMax)
                                         .fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically,
@@ -461,6 +475,7 @@ private fun HorizontalDock(
                                             onEnterEdit = { edit.editing = true },
                                             modifier = Modifier.weight(1f),
                                             updateBadge = updateBadge,
+                                            metrics = metrics,
                                         )
                                     }
                                 }
@@ -474,6 +489,7 @@ private fun HorizontalDock(
                                 order = dockConfig.visibleStatus,
                                 onAction = onAction,
                                 modifier = Modifier.padding(start = 20.dp),
+                                metrics = metrics,
                             )
                         }
                     }
@@ -496,6 +512,7 @@ private fun VerticalDock(
     dockConfig: DockConfig = DockConfig(),
     updateBadge: Boolean = false,
     edit: DockEditState = remember { DockEditState() },
+    metrics: DockMetrics = DockMetrics.Standard,
 ) {
     val visibleNav = dockConfig.visibleNav
     // Long-pressing a nav button flips the rail into edit mode (see
@@ -511,7 +528,7 @@ private fun VerticalDock(
             modifier
                 // The rail's width at rest; only edit mode grows it, by whole
                 // columns of tiles (VerticalDockEditor).
-                .widthIn(min = FemtoDimens.DockThickness)
+                .widthIn(min = metrics.thickness)
                 .glassChrome(MaterialTheme.shapes.large, hazeState, glassConfig),
         color = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
@@ -521,8 +538,8 @@ private fun VerticalDock(
         // the nav keeps the height either way (see dockShowsStatus). The rail's inner
         // margin sits here rather than on each branch for the same reason — the height
         // measured is the height the content gets.
-        BoxWithConstraints(modifier = Modifier.fillMaxHeight().padding(vertical = 24.dp)) {
-            val showStatusCluster = dockShowsStatus(maxHeight, visibleNav.size, dockConfig.visibleStatus.size)
+        BoxWithConstraints(modifier = Modifier.fillMaxHeight().padding(vertical = DockInnerPadding)) {
+            val showStatusCluster = dockShowsStatus(maxHeight, visibleNav.size, dockConfig.visibleStatus.size, metrics)
             // Entering and leaving edit mode dissolves the rail's content in place.
             // Both layers hold to the hosting edge, the one a grown rail grows from,
             // so the normal column fades where it rests.
@@ -537,11 +554,15 @@ private fun VerticalDock(
                         height = maxHeight,
                         onAction = onAction,
                         onDone = { edit.editing = false },
-                        modifier = Modifier.fillMaxHeight(),
+                        // The tiles keep the middle of a rail wider than they are.
+                        modifier =
+                            Modifier
+                                .fillMaxHeight()
+                                .padding(horizontal = (metrics.thickness - DockEditTileSize) / 2),
                     )
                 } else {
                     Column(
-                        modifier = Modifier.width(FemtoDimens.DockThickness).fillMaxHeight(),
+                        modifier = Modifier.width(metrics.thickness).fillMaxHeight(),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         // The slot competing with the status cluster for height; centred so
@@ -557,7 +578,7 @@ private fun VerticalDock(
                                 // matching comment above for the rationale.
                                 modifier =
                                     Modifier
-                                        .heightIn(max = FemtoDimens.DockNavClusterMaxWidth)
+                                        .heightIn(max = metrics.navClusterMax)
                                         .fillMaxHeight(),
                                 verticalArrangement = Arrangement.SpaceBetween,
                                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -572,6 +593,7 @@ private fun VerticalDock(
                                             onEnterEdit = { edit.editing = true },
                                             modifier = Modifier.weight(1f),
                                             updateBadge = updateBadge,
+                                            metrics = metrics,
                                         )
                                     }
                                 }
@@ -585,6 +607,7 @@ private fun VerticalDock(
                                 order = dockConfig.visibleStatus,
                                 onAction = onAction,
                                 modifier = Modifier.padding(top = 20.dp),
+                                metrics = metrics,
                             )
                         }
                     }
@@ -617,9 +640,9 @@ private fun VerticalDockDivider(modifier: Modifier = Modifier) =
                 .width(FemtoDividerLength),
     )
 
-// The nav glyph's size, shared by NavButton and the edit mode's DockNavEditTile so
-// entering edit mode does not resize the icons.
-private val DockGlyphSize: Dp = 26.dp
+// The name under a large dock's icon: it shrinks a step or two for a long word
+// ("ナビゲーション") rather than losing its end.
+private val DockLabelSizes = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 16.sp, stepSize = 1.sp)
 
 @Composable
 private fun NavButton(
@@ -635,6 +658,10 @@ private fun NavButton(
     // Whether the update dot (UpdateBadge) shows on the icon; null on a button
     // that never carries it, which then lays out without the badge's slot.
     updateBadge: Boolean? = null,
+    // The visible name under the icon; [description] already names the button to
+    // accessibility services.
+    label: String? = null,
+    metrics: DockMetrics = DockMetrics.Standard,
     // A long-press-triggered popup (the dock's edit menu) anchored to this same Box.
     menu: @Composable () -> Unit = {},
 ) = Box(
@@ -652,17 +679,36 @@ private fun NavButton(
         FemtoIcon(
             imageVector = icon,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(DockGlyphSize),
+            tint = with(MaterialTheme.colorScheme) { if (metrics.prominent) onSurface else onSurfaceVariant },
+            modifier = Modifier.size(metrics.glyphSize),
         )
     }
-    // The slot stays while the dot comes and goes, so only the dot fades: the
-    // box sizes to the glyph and draws nothing else, and the glyph sits where it
-    // sits without it.
-    if (updateBadge != null) {
-        BadgedBox(badge = { Motion.Presence(visible = updateBadge) { UpdateBadge() } }) { glyph() }
+    val badgedGlyph: @Composable () -> Unit = {
+        // The slot stays while the dot comes and goes, so only the dot fades: the
+        // box sizes to the glyph and draws nothing else, and the glyph sits where it
+        // sits without it.
+        if (updateBadge != null) {
+            BadgedBox(badge = { Motion.Presence(visible = updateBadge) { UpdateBadge() } }) { glyph() }
+        } else {
+            glyph()
+        }
+    }
+    if (label == null) {
+        badgedGlyph()
     } else {
-        glyph()
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            badgedGlyph()
+            Text(
+                text = label,
+                autoSize = DockLabelSizes,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(horizontal = 2.dp).clearAndSetSemantics {},
+            )
+        }
     }
     menu()
 }
@@ -686,11 +732,13 @@ private fun EditableNavButton(
     onEnterEdit: () -> Unit,
     modifier: Modifier = Modifier,
     updateBadge: Boolean = false,
+    metrics: DockMetrics = DockMetrics.Standard,
 ) {
     val spec = navSpecFor(id)
+    val name = stringResource(spec.labelRes)
     NavButton(
         icon = spec.icon,
-        description = stringResource(spec.labelRes),
+        description = name,
         onClick = { onAction(spec.action) },
         modifier = modifier,
         onLongClickLabel = stringResource(R.string.dock_edit),
@@ -698,6 +746,8 @@ private fun EditableNavButton(
         // The update is offered in Settings (its Updates section), so the dot
         // marks the button that leads there.
         updateBadge = updateBadge.takeIf { id == DockNavId.SETTINGS },
+        label = name.takeIf { metrics.prominent },
+        metrics = metrics,
     )
 }
 
@@ -726,6 +776,7 @@ private fun HorizontalDockEditor(
     dockConfig: DockConfig,
     width: Dp,
     fill: Boolean,
+    thickness: Dp,
     onAction: (HomeAction) -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
@@ -771,7 +822,7 @@ private fun HorizontalDockEditor(
                 modifier =
                     modifier
                         .then(if (fill) Modifier.fillMaxWidth() else Modifier)
-                        .height(FemtoDimens.DockThickness)
+                        .height(thickness)
                         .padding(horizontal = FemtoDimens.DockButtonMargin),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -802,7 +853,7 @@ private fun HorizontalDockEditor(
             Box(modifier = modifier.fillMaxWidth().padding(horizontal = FemtoDimens.DockButtonMargin)) {
                 tiles(Modifier.align(Alignment.TopStart).aboveActionsWhileDragging(reorder))
                 Row(
-                    modifier = Modifier.align(Alignment.BottomEnd).height(FemtoDimens.DockThickness),
+                    modifier = Modifier.align(Alignment.BottomEnd).height(DockEditTileSize),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     DockEditSeparator()
@@ -1037,7 +1088,8 @@ private fun DockNavEditTile(
             imageVector = spec.icon,
             contentDescription = stringResource(spec.labelRes),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(DockGlyphSize),
+            // The standard size at either dock size: a larger icon would run under the × badge.
+            modifier = Modifier.size(DockMetrics.Standard.glyphSize),
         )
     }
     RemoveBadge(

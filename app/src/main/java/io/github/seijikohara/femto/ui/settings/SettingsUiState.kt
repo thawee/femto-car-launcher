@@ -7,6 +7,7 @@ import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.ClockSetting
 import io.github.seijikohara.femto.data.display.DisplaySettings
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
@@ -181,6 +182,10 @@ internal sealed interface SettingsAction {
 
     data class SetDockWidth(
         val value: DockWidth,
+    ) : SettingsAction
+
+    data class SetDockSize(
+        val value: DockSize,
     ) : SettingsAction
 
     /**

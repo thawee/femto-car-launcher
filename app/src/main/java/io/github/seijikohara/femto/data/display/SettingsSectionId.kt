@@ -50,6 +50,7 @@ internal enum class SettingsSectionId(
             DisplayPreferences.KEEP_SCREEN_ON_KEY,
             DisplayPreferences.DOCK_POSITION_KEY,
             DisplayPreferences.DOCK_WIDTH_KEY,
+            DisplayPreferences.DOCK_SIZE_KEY,
             DisplayPreferences.DRIVER_SIDE_KEY,
             DisplayPreferences.ASSISTANT_LAUNCH_KEY,
             DisplayPreferences.MOTION_TIER_KEY,

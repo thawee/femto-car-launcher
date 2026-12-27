@@ -326,6 +326,9 @@
     <string name="settings_group_dock_width">Largura da barra</string>
     <string name="settings_dock_width_compact">Compacta</string>
     <string name="settings_dock_width_extended">Ampla</string>
+    <string name="settings_group_dock_size">Tamanho da barra</string>
+    <string name="settings_dock_size_standard">Padrão</string>
+    <string name="settings_dock_size_large">Grande</string>
     <string name="settings_group_dock_status">Ícones de status</string>
     <string name="settings_dock_status_summary">Mostra os ícones de status ao lado dos botões da barra, onde houver espaço. Toque e mantenha pressionado um ícone para reordenar ou ocultar só ele.</string>
     <string name="settings_group_driver_side">Lado do motorista</string>

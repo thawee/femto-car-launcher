@@ -326,6 +326,9 @@
     <string name="settings_group_dock_width">Largeur du dock</string>
     <string name="settings_dock_width_compact">Compact</string>
     <string name="settings_dock_width_extended">Étendu</string>
+    <string name="settings_group_dock_size">Taille du dock</string>
+    <string name="settings_dock_size_standard">Standard</string>
+    <string name="settings_dock_size_large">Grande</string>
     <string name="settings_group_dock_status">Icônes d’état</string>
     <string name="settings_dock_status_summary">Afficher les icônes d’état à côté des boutons du dock, là où le dock a la place. Appuyez de manière prolongée sur une icône pour déplacer ou masquer celle-ci uniquement.</string>
     <string name="settings_group_driver_side">Côté conducteur</string>

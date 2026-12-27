@@ -325,6 +325,9 @@
     <string name="settings_group_dock_width">Dock-Breite</string>
     <string name="settings_dock_width_compact">Kompakt</string>
     <string name="settings_dock_width_extended">Breit</string>
+    <string name="settings_group_dock_size">Dock-Größe</string>
+    <string name="settings_dock_size_standard">Standard</string>
+    <string name="settings_dock_size_large">Groß</string>
     <string name="settings_group_dock_status">Statussymbole</string>
     <string name="settings_dock_status_summary">Statussymbole neben den Dock-Schaltflächen zeigen, wo das Dock Platz dafür hat. Ein Symbol lange drücken, um nur dieses zu verschieben oder auszublenden.</string>
     <string name="settings_group_driver_side">Fahrerseite</string>

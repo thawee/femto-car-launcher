@@ -55,6 +55,8 @@ internal interface DisplaySettingsStore {
 
     suspend fun setDockWidth(value: DockWidth)
 
+    suspend fun setDockSize(value: DockSize)
+
     suspend fun setDriverSide(value: DriverSide)
 
     suspend fun setMotionTier(value: MotionTier)
@@ -185,6 +187,7 @@ internal class DisplayPreferences(
                     fullscreen = prefs[FULLSCREEN_KEY].toEnumOr(d.fullscreen),
                     dockPosition = prefs[DOCK_POSITION_KEY].toEnumOr(d.dockPosition),
                     dockWidth = prefs[DOCK_WIDTH_KEY].toEnumOr(d.dockWidth),
+                    dockSize = prefs[DOCK_SIZE_KEY].toEnumOr(d.dockSize),
                     driverSide = prefs[DRIVER_SIDE_KEY].toEnumOr(d.driverSide),
                     motionTier = prefs[MOTION_TIER_KEY].toEnumOr(d.motionTier),
                     orientation = prefs[ORIENTATION_KEY].toEnumOr(d.orientation),
@@ -262,6 +265,10 @@ internal class DisplayPreferences(
 
     override suspend fun setDockWidth(value: DockWidth) {
         context.displayDataStore.editOrLog(TAG) { it[DOCK_WIDTH_KEY] = value.name }
+    }
+
+    override suspend fun setDockSize(value: DockSize) {
+        context.displayDataStore.editOrLog(TAG) { it[DOCK_SIZE_KEY] = value.name }
     }
 
     override suspend fun setDriverSide(value: DriverSide) {
@@ -464,6 +471,7 @@ internal class DisplayPreferences(
         val FULLSCREEN_KEY = stringPreferencesKey("fullscreen")
         val DOCK_POSITION_KEY = stringPreferencesKey("dock_position")
         val DOCK_WIDTH_KEY = stringPreferencesKey("dock_width")
+        val DOCK_SIZE_KEY = stringPreferencesKey("dock_size")
         val DRIVER_SIDE_KEY = stringPreferencesKey("driver_side")
         val MOTION_TIER_KEY = stringPreferencesKey("motion_tier")
         val ORIENTATION_KEY = stringPreferencesKey("orientation")
@@ -528,6 +536,7 @@ internal class DisplayPreferences(
                 FULLSCREEN_KEY,
                 DOCK_POSITION_KEY,
                 DOCK_WIDTH_KEY,
+                DOCK_SIZE_KEY,
                 DRIVER_SIDE_KEY,
                 MOTION_TIER_KEY,
                 ORIENTATION_KEY,

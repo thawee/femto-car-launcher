@@ -494,6 +494,9 @@
     <string name="settings_group_dock_width">Dock width</string>
     <string name="settings_dock_width_compact">Compact</string>
     <string name="settings_dock_width_extended">Extended</string>
+    <string name="settings_group_dock_size">Dock size</string>
+    <string name="settings_dock_size_standard">Standard</string>
+    <string name="settings_dock_size_large">Large</string>
     <string name="settings_group_dock_status">Status icons</string>
     <string name="settings_dock_status_summary">Show the status icons beside the dock buttons, where the dock has room for them. Long-press an icon to reorder or hide just that one.</string>
     <string name="settings_group_driver_side">Driver side</string>

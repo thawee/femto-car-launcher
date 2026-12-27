@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.display.AccentColor
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.DisplaySettings
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
@@ -966,6 +967,14 @@ class SettingsViewModelTest {
 
             assertEquals(DockNavId.entries, dockStore.navOrder.first())
             assertEquals(emptySet(), dockStore.navHidden.first())
+        }
+
+    @Test
+    fun `SetDockSize writes the value to the store`() =
+        runTest(dispatcher) {
+            viewModel().onAction(SettingsAction.SetDockSize(DockSize.STANDARD))
+            advanceUntilIdle()
+            assertEquals(DockSize.STANDARD, store.settings.first().dockSize)
         }
 
     @Test

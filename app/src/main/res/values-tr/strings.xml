@@ -325,6 +325,9 @@
     <string name="settings_group_dock_width">Çubuk genişliği</string>
     <string name="settings_dock_width_compact">Dar</string>
     <string name="settings_dock_width_extended">Geniş</string>
+    <string name="settings_group_dock_size">Çubuk boyutu</string>
+    <string name="settings_dock_size_standard">Standart</string>
+    <string name="settings_dock_size_large">Büyük</string>
     <string name="settings_group_dock_status">Durum simgeleri</string>
     <string name="settings_dock_status_summary">Çubukta yer olduğunda durum simgelerini çubuk düğmelerinin yanında gösterin. Yalnızca bir simgeyi yeniden sıralamak veya gizlemek için o simgeye uzun basın.</string>
     <string name="settings_group_driver_side">Sürücü tarafı</string>

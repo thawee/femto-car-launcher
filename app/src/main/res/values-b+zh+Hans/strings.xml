@@ -324,6 +324,9 @@
     <string name="settings_group_dock_width">程序坞宽度</string>
     <string name="settings_dock_width_compact">紧凑</string>
     <string name="settings_dock_width_extended">加宽</string>
+    <string name="settings_group_dock_size">程序坞大小</string>
+    <string name="settings_dock_size_standard">标准</string>
+    <string name="settings_dock_size_large">大</string>
     <string name="settings_group_dock_status">状态图标</string>
     <string name="settings_dock_status_summary">在程序坞有空间时，于程序坞按钮旁显示状态图标。长按某个图标可单独调整其顺序或将其隐藏。</string>
     <string name="settings_group_driver_side">驾驶位</string>

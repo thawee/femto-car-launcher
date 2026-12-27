@@ -324,6 +324,9 @@
     <string name="settings_group_dock_width">快捷列寬度</string>
     <string name="settings_dock_width_compact">緊湊</string>
     <string name="settings_dock_width_extended">加寬</string>
+    <string name="settings_group_dock_size">快捷列大小</string>
+    <string name="settings_dock_size_standard">標準</string>
+    <string name="settings_dock_size_large">大</string>
     <string name="settings_group_dock_status">狀態圖示</string>
     <string name="settings_dock_status_summary">快捷列有空間時，在快捷列按鈕旁顯示狀態圖示。長按某個圖示即可單獨調整其順序或隱藏該圖示。</string>
     <string name="settings_group_driver_side">駕駛座位置</string>

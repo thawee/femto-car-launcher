@@ -93,6 +93,13 @@ internal enum class DockPosition {
 internal enum class DockWidth { COMPACT, EXTENDED }
 
 /**
+ * How large the dock draws. [LARGE], the default, has larger icons with their names and
+ * a thicker bar, to be read from the driver's seat, and means "large where it fits": a
+ * screen without the room for it draws [STANDARD] (see `dockMetrics`).
+ */
+internal enum class DockSize { STANDARD, LARGE }
+
+/**
  * Which side the driver sits on. The dashboard anchors its info-dense
  * layout (floating cards, clock, speed reserve, self-marker) to this side so it
  * stays within the driver's reach/glance instead of behind the wheel; the map
@@ -195,6 +202,8 @@ internal data class DisplaySettings(
     // Whether the horizontal dock draws as a centred pill or a full-width bar.
     // COMPACT is the default; see DockWidth for why it is not a hard "pill always".
     val dockWidth: DockWidth,
+    // How large the dock draws; see DockSize for where LARGE falls back.
+    val dockSize: DockSize,
     // Which side the driver sits on; the dashboard anchors to it. RIGHT is
     // today's layout, unchanged for a fresh install.
     val driverSide: DriverSide,
@@ -321,6 +330,7 @@ internal data class DisplaySettings(
                 fullscreen = FullscreenSetting.ON,
                 dockPosition = DockPosition.BOTTOM,
                 dockWidth = DockWidth.COMPACT,
+                dockSize = DockSize.LARGE,
                 driverSide = DriverSide.RIGHT,
                 motionTier = MotionTier.STANDARD,
                 orientation = OrientationSetting.AUTO,

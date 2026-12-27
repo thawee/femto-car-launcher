@@ -229,6 +229,7 @@ class MainActivity :
                             showClockSeconds = settings.showClockSeconds,
                             dockPosition = settings.dockPosition,
                             dockWidth = settings.dockWidth,
+                            dockSize = settings.dockSize,
                             dock = dock,
                             driverSide = settings.driverSide,
                             speedUnit = settings.speedUnit.resolved(),

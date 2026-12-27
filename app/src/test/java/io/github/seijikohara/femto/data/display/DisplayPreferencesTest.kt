@@ -238,6 +238,7 @@ class DisplayPreferencesTest {
                     keepScreenOn = DisplaySettings.Default.keepScreenOn,
                     dockPosition = DisplaySettings.Default.dockPosition,
                     dockWidth = DisplaySettings.Default.dockWidth,
+                    dockSize = DisplaySettings.Default.dockSize,
                     driverSide = DisplaySettings.Default.driverSide,
                     assistantLaunch = DisplaySettings.Default.assistantLaunch,
                     motionTier = DisplaySettings.Default.motionTier,

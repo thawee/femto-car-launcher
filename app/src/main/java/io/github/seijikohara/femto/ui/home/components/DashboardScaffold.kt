@@ -331,6 +331,7 @@ internal fun DashboardScaffold(
         onAction = overlayAction,
         position = settings.dockPosition,
         dockWidth = settings.dockWidth,
+        metrics = layout.dock,
         hazeState = hazeState,
         glassConfig = settings.glass,
         dockConfig = settings.dock,

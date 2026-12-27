@@ -8,6 +8,7 @@ import io.github.seijikohara.femto.data.display.DisplayPreferences
 import io.github.seijikohara.femto.data.display.DisplaySettings
 import io.github.seijikohara.femto.data.display.DisplaySettingsStore
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
@@ -62,6 +63,8 @@ internal class FakeDisplaySettingsStore(
     override suspend fun setDockPosition(value: DockPosition) = state.update { it.copy(dockPosition = value) }
 
     override suspend fun setDockWidth(value: DockWidth) = state.update { it.copy(dockWidth = value) }
+
+    override suspend fun setDockSize(value: DockSize) = state.update { it.copy(dockSize = value) }
 
     override suspend fun setDriverSide(value: DriverSide) = state.update { it.copy(driverSide = value) }
 
@@ -212,6 +215,10 @@ internal class FakeDisplaySettingsStore(
 
             DisplayPreferences.DOCK_WIDTH_KEY -> {
                 copy(dockWidth = default.dockWidth)
+            }
+
+            DisplayPreferences.DOCK_SIZE_KEY -> {
+                copy(dockSize = default.dockSize)
             }
 
             DisplayPreferences.DRIVER_SIDE_KEY -> {

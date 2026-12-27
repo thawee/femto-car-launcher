@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 
 /**
@@ -22,4 +23,11 @@ internal fun rememberSheetHeight(fraction: Float): Dp {
     return remember(containerHeightPx, fraction, density) {
         with(density) { (containerHeightPx * fraction).toDp() }
     }
+}
+
+/** Return the current window's content size, read as [rememberSheetHeight] reads its height. */
+@Composable
+internal fun windowSize(): DpSize {
+    val size = LocalWindowInfo.current.containerSize
+    return with(LocalDensity.current) { DpSize(size.width.toDp(), size.height.toDp()) }
 }

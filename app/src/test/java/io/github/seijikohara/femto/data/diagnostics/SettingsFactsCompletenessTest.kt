@@ -67,6 +67,7 @@ private val propertyToFactLabel: Map<String, String> =
         "fullscreen" to "Fullscreen",
         "dockPosition" to "Dock position",
         "dockWidth" to "Dock width",
+        "dockSize" to "Dock size",
         "driverSide" to "Driver side",
         "motionTier" to "Motion tier",
         "orientation" to "Orientation",

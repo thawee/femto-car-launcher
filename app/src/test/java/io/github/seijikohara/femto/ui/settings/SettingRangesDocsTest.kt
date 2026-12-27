@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.ClockSetting
 import io.github.seijikohara.femto.data.display.DisplaySettings
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
@@ -110,6 +111,7 @@ class SettingRangesDocsTest {
             "Keep screen on" to display.keepScreenOn.onOff,
             "Dock position" to display.dockPosition.shownAs(DockPosition.BOTTOM to "Bottom"),
             "Dock width" to display.dockWidth.shownAs(DockWidth.COMPACT to "Compact"),
+            "Dock size" to display.dockSize.shownAs(DockSize.LARGE to "Large"),
             "Assistant" to display.assistantLaunch.shownAs(AssistantLaunchSetting.SYSTEM to "System"),
             "Motion" to display.motionTier.shownAs(MotionTier.STANDARD to "Standard"),
             "Speed & distance" to display.speedUnit.shownAs(SpeedUnitSetting.AUTO to "Auto"),

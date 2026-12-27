@@ -6,12 +6,15 @@ import androidx.compose.ui.res.stringResource
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
 import io.github.seijikohara.femto.data.display.MotionTier
 import io.github.seijikohara.femto.data.display.OrientationSetting
 import io.github.seijikohara.femto.data.display.UiScale
+import io.github.seijikohara.femto.ui.common.windowSize
+import io.github.seijikohara.femto.ui.home.components.largeDockHasRoom
 import io.github.seijikohara.femto.ui.settings.SettingsAction
 import io.github.seijikohara.femto.ui.settings.SettingsUiState
 
@@ -22,6 +25,7 @@ internal fun ScreenSection(
     uiState: SettingsUiState,
     onAction: (SettingsAction) -> Unit,
     modifier: Modifier = Modifier,
+    offersDockSize: Boolean = largeDockHasRoom(windowSize()),
 ) = SettingsGroup(modifier = modifier) {
     item { shapes ->
         SliderRow(
@@ -112,6 +116,20 @@ internal fun ScreenSection(
                 ),
             selected = uiState.display.dockWidth,
             onSelect = { onAction(SettingsAction.SetDockWidth(it)) },
+            shapes = shapes,
+        )
+    }
+    // A screen without the room draws the standard dock either way, so the row shows only where it changes something.
+    animatedItem(visible = offersDockSize) { shapes ->
+        ChoiceRow(
+            title = stringResource(R.string.settings_group_dock_size),
+            options =
+                listOf(
+                    DockSize.STANDARD to stringResource(R.string.settings_dock_size_standard),
+                    DockSize.LARGE to stringResource(R.string.settings_dock_size_large),
+                ),
+            selected = uiState.display.dockSize,
+            onSelect = { onAction(SettingsAction.SetDockSize(it)) },
             shapes = shapes,
         )
     }

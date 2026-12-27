@@ -324,6 +324,9 @@
     <string name="settings_group_dock_width">ความกว้างด็อก</string>
     <string name="settings_dock_width_compact">แคบ</string>
     <string name="settings_dock_width_extended">กว้าง</string>
+    <string name="settings_group_dock_size">ขนาดด็อก</string>
+    <string name="settings_dock_size_standard">มาตรฐาน</string>
+    <string name="settings_dock_size_large">ใหญ่</string>
     <string name="settings_group_dock_status">ไอคอนสถานะ</string>
     <string name="settings_dock_status_summary">แสดงไอคอนสถานะข้างปุ่มในด็อกเมื่อด็อกมีพื้นที่พอ กดไอคอนค้างไว้เพื่อจัดลำดับหรือซ่อนเฉพาะไอคอนนั้น</string>
     <string name="settings_group_driver_side">ฝั่งคนขับ</string>

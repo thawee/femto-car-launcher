@@ -24,7 +24,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Battery
 import com.composables.icons.lucide.BatteryCharging
@@ -54,10 +54,17 @@ import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.Motion
 import io.github.seijikohara.femto.ui.theme.glanceCaption
 
-// Every indicator's icon size and the gap between indicators. DashboardDock's
-// DockStatusSideReserve is derived from both, so a change here re-derives it.
-private val StatusIconSize: Dp = 20.dp
-private val StatusIndicatorGap: Dp = 18.dp
+// The number under the GPS and battery icons: the glance caption, or body size in the large dock.
+@Composable
+private fun statusCaption(metrics: DockMetrics): TextStyle {
+    val typography = MaterialTheme.typography
+    val caption = typography.glanceCaption()
+    return if (metrics.prominent) {
+        caption.copy(fontSize = typography.bodyLarge.fontSize, lineHeight = typography.bodyLarge.lineHeight)
+    } else {
+        caption
+    }
+}
 
 @Composable
 internal fun StatusCluster(
@@ -72,6 +79,7 @@ internal fun StatusCluster(
     // default no-op keeps every caller that has nothing to wire (there is
     // none left in production, but a stray preview or test) compiling.
     onAction: (HomeAction) -> Unit = {},
+    metrics: DockMetrics = DockMetrics.Standard,
 ) {
     // One content slot rendered into either axis container, so the indicator set
     // and order stay identical between the horizontal bar and the vertical rail.
@@ -85,6 +93,7 @@ internal fun StatusCluster(
                     canMoveLeft = index > 0,
                     canMoveRight = index < order.lastIndex,
                     onAction = onAction,
+                    metrics = metrics,
                 )
             }
         }
@@ -93,7 +102,7 @@ internal fun StatusCluster(
         Column(
             modifier = modifier,
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(StatusIndicatorGap),
+            verticalArrangement = Arrangement.spacedBy(metrics.statusGap),
         ) {
             indicators()
         }
@@ -101,7 +110,7 @@ internal fun StatusCluster(
         Row(
             modifier = modifier.fillMaxHeight(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(StatusIndicatorGap),
+            horizontalArrangement = Arrangement.spacedBy(metrics.statusGap),
         ) {
             indicators()
         }
@@ -136,6 +145,7 @@ private fun EditableStatusIndicator(
     canMoveLeft: Boolean,
     canMoveRight: Boolean,
     onAction: (HomeAction) -> Unit,
+    metrics: DockMetrics,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val openMenuLabel = stringResource(R.string.dock_edit)
@@ -151,7 +161,7 @@ private fun EditableStatusIndicator(
                     detectTapGestures(onLongPress = { menuOpen = true })
                 },
     ) {
-        StatusIndicator(id, status)
+        StatusIndicator(id, status, metrics)
         DockEditMenu(
             expanded = menuOpen,
             onDismiss = { menuOpen = false },
@@ -175,6 +185,7 @@ private fun EditableStatusIndicator(
 private fun StatusIndicator(
     id: DockStatusId,
     status: SystemStatus,
+    metrics: DockMetrics,
 ) {
     when (id) {
         DockStatusId.CELLULAR -> {
@@ -193,6 +204,7 @@ private fun StatusIndicator(
                     icon = level?.let { cellularIconForLevel(it) } ?: Lucide.Signal,
                     active = active,
                     description = cellularDescription(active = active, connected = connected, level = level),
+                    metrics = metrics,
                 )
             }
         }
@@ -207,6 +219,7 @@ private fun StatusIndicator(
                     stringResource(
                         if (status.wifiConnected) R.string.status_wifi_connected else R.string.status_wifi_disconnected,
                     ),
+                metrics = metrics,
             )
         }
 
@@ -225,15 +238,16 @@ private fun StatusIndicator(
                             else -> R.string.status_bluetooth_off
                         },
                     ),
+                metrics = metrics,
             )
         }
 
         DockStatusId.GPS -> {
-            GpsIndicator(fixed = status.gpsFixed, satelliteCount = status.gpsSatelliteCount)
+            GpsIndicator(fixed = status.gpsFixed, satelliteCount = status.gpsSatelliteCount, metrics = metrics)
         }
 
         DockStatusId.BATTERY -> {
-            BatteryIndicator(percent = status.batteryPercent, charging = status.charging)
+            BatteryIndicator(percent = status.batteryPercent, charging = status.charging, metrics = metrics)
         }
     }
 }
@@ -296,10 +310,11 @@ private fun StatusIcon(
     icon: ImageVector,
     active: Boolean,
     description: String,
+    metrics: DockMetrics,
     modifier: Modifier = Modifier,
 ) = Motion.ContentCrossfade(
     // Key on the (glyph, lit-state) pair so a signal-ramp glyph swap or a
-    // connect/disconnect tint flip dissolves; the fixed 20 dp icon slot keeps the
+    // connect/disconnect tint flip dissolves; the fixed icon slot keeps the
     // cluster from reflowing. Both values ride the target so the outgoing layer
     // fades the old glyph out rather than snapping straight to the new one.
     targetState = Pair(icon, active),
@@ -310,7 +325,7 @@ private fun StatusIcon(
         imageVector = glyph,
         contentDescription = description,
         tint = if (lit) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
-        modifier = Modifier.size(StatusIconSize),
+        modifier = Modifier.size(metrics.statusIconSize),
     )
 }
 
@@ -321,6 +336,7 @@ private fun StatusIcon(
 private fun GpsIndicator(
     fixed: Boolean,
     satelliteCount: Int,
+    metrics: DockMetrics,
     modifier: Modifier = Modifier,
 ) = Motion.ContentCrossfade(
     // The whole indicator (satellite glyph + count) dissolves together on a
@@ -341,11 +357,11 @@ private fun GpsIndicator(
                     if (isFixed) R.string.status_gps_fixed else R.string.status_gps_searching,
                 ),
             tint = tint,
-            modifier = Modifier.size(StatusIconSize),
+            modifier = Modifier.size(metrics.statusIconSize),
         )
         Text(
             text = asciiStringResource(R.string.status_gps_satellites, count),
-            style = MaterialTheme.typography.glanceCaption(),
+            style = statusCaption(metrics),
             color = tint,
             maxLines = 1,
         )
@@ -358,6 +374,7 @@ private fun GpsIndicator(
 private fun BatteryIndicator(
     percent: Int?,
     charging: Boolean,
+    metrics: DockMetrics,
     modifier: Modifier = Modifier,
 ) = Motion.ContentCrossfade(
     // The whole indicator (battery glyph + percent) dissolves together on a
@@ -374,13 +391,13 @@ private fun BatteryIndicator(
             imageVector = batteryIconForLevel(percent = pct, charging = isCharging),
             contentDescription = batteryDescription(percent = pct, charging = isCharging),
             tint = if (isCharging) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(StatusIconSize),
+            modifier = Modifier.size(metrics.statusIconSize),
         )
         Text(
             // Render an em-dash while the percent is unknown (cold start / battery-less
             // unit) so the cluster never reads as a dead 0% battery.
             text = if (pct == null) MISSING_VALUE else asciiStringResource(R.string.battery_percent, pct),
-            style = MaterialTheme.typography.glanceCaption(),
+            style = statusCaption(metrics),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             // The icon's description already says the percent, and the indicator

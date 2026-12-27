@@ -324,6 +324,9 @@
     <string name="settings_group_dock_width">Lebar dock</string>
     <string name="settings_dock_width_compact">Ringkas</string>
     <string name="settings_dock_width_extended">Lebar</string>
+    <string name="settings_group_dock_size">Ukuran dock</string>
+    <string name="settings_dock_size_standard">Standar</string>
+    <string name="settings_dock_size_large">Besar</string>
     <string name="settings_group_dock_status">Ikon status</string>
     <string name="settings_dock_status_summary">Tampilkan ikon status di samping tombol dock, jika dock masih punya ruang. Tekan lama ikon untuk mengatur ulang urutan atau menyembunyikan ikon itu saja.</string>
     <string name="settings_group_driver_side">Sisi pengemudi</string>

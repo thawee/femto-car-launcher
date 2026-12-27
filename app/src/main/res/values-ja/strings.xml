@@ -324,6 +324,9 @@
     <string name="settings_group_dock_width">ドックの幅</string>
     <string name="settings_dock_width_compact">コンパクト</string>
     <string name="settings_dock_width_extended">拡張</string>
+    <string name="settings_group_dock_size">ドックのサイズ</string>
+    <string name="settings_dock_size_standard">標準</string>
+    <string name="settings_dock_size_large">大</string>
     <string name="settings_group_dock_status">ステータス アイコン</string>
     <string name="settings_dock_status_summary">ドックに余裕がある場合、ドックのボタンの横にステータス アイコンを表示します。アイコンを長押しすると、そのアイコンだけを並べ替えたり非表示にしたりできます。</string>
     <string name="settings_group_driver_side">運転席の位置</string>

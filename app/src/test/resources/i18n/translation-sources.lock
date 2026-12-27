@@ -428,6 +428,8 @@ string/settings_dialog_close 7d9eb7ac
 string/settings_dock_bottom 479ad21a
 string/settings_dock_left 58eb9032
 string/settings_dock_right 883361d5
+string/settings_dock_size_large ab80540d
+string/settings_dock_size_standard ef669154
 string/settings_dock_status_summary 46412fd8
 string/settings_dock_top d5cdfcf7
 string/settings_dock_width_compact 99452646
@@ -466,6 +468,7 @@ string/settings_group_background_ranging d79a6118
 string/settings_group_clock 93ff9273
 string/settings_group_clock_seconds f516b99a
 string/settings_group_dock_position 160e8227
+string/settings_group_dock_size 4fce4b07
 string/settings_group_dock_status f00324f4
 string/settings_group_dock_width 885ed70d
 string/settings_group_driver_side 95edcfe0

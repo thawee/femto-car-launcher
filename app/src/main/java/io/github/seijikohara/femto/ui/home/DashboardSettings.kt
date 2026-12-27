@@ -2,6 +2,7 @@ package io.github.seijikohara.femto.ui.home
 
 import androidx.compose.runtime.Immutable
 import io.github.seijikohara.femto.data.display.DockPosition
+import io.github.seijikohara.femto.data.display.DockSize
 import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.ui.common.GlassConfig
@@ -32,6 +33,7 @@ internal data class DashboardSettings(
     val glass: GlassConfig,
     val dockPosition: DockPosition = DockPosition.BOTTOM,
     val dockWidth: DockWidth = DockWidth.COMPACT,
+    val dockSize: DockSize = DockSize.LARGE,
     val dock: DockConfig = DockConfig(),
     val driverSide: DriverSide = DriverSide.RIGHT,
     val calendarDateOnly: Boolean = false,

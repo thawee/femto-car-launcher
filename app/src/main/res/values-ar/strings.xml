@@ -329,6 +329,9 @@
     <string name="settings_group_dock_width">عرض الشريط</string>
     <string name="settings_dock_width_compact">مدمج</string>
     <string name="settings_dock_width_extended">موسّع</string>
+    <string name="settings_group_dock_size">حجم الشريط</string>
+    <string name="settings_dock_size_standard">قياسي</string>
+    <string name="settings_dock_size_large">كبير</string>
     <string name="settings_group_dock_status">رموز الحالة</string>
     <string name="settings_dock_status_summary">عرض رموز الحالة بجانب أزرار الشريط، حيث تتوفر لها مساحة فيه. اضغط مع الاستمرار على رمز لإعادة ترتيبه أو إخفائه وحده.</string>
     <string name="settings_group_driver_side">جهة السائق</string>

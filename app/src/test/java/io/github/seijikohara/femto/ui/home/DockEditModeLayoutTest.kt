@@ -166,25 +166,26 @@ class DockEditModeLayoutTest {
             }
         }
         rule.waitForIdle()
+        val rail = dockPosition == DockPosition.LEFT || dockPosition == DockPosition.RIGHT
+        val restThickness = dockThickness(rail)
         rule
             .onNode(
                 hasContentDescription(context.getString(R.string.nav_apps)) and hasClickAction(),
                 useUnmergedTree = true,
             ).performTouchInput { longClick() }
         rule.waitForIdle()
-        val rail = dockPosition == DockPosition.LEFT || dockPosition == DockPosition.RIGHT
         val failures =
             States.flatMap { (name, state) ->
                 uiState = state
                 rule.waitForIdle()
-                editModeFailures(name, keepsSize, rail)
+                editModeFailures(name, restThickness.takeIf { keepsSize }, rail)
             }
         assertEquals(emptyList(), failures)
     }
 
     private fun editModeFailures(
         case: String,
-        keepsSize: Boolean,
+        keptThickness: Float?,
         rail: Boolean,
     ): List<String> {
         val dockNode = rule.onNode(hasTestTag(DashboardTags.DOCK), useUnmergedTree = true).fetchSemanticsNode()
@@ -239,17 +240,26 @@ class DockEditModeLayoutTest {
                     tiles.count { it.overlaps(badge) } == 1 && tiles.any { it.contains(badge) }
                 }
             } +
-            if (keepsSize) keptSizeFailures(case, dock, floor, rail) else emptyList()
+            keptThickness?.let { keptSizeFailures(case, dock, it, rail) }.orEmpty()
     }
+
+    private fun dockThickness(rail: Boolean): Float =
+        rule
+            .onNode(hasTestTag(DashboardTags.DOCK), useUnmergedTree = true)
+            .fetchSemanticsNode()
+            .screenBounds()
+            .let { if (rail) it.width else it.height }
 
     // The dock keeps its thickness, a rail's width or a bar's height, and covers none of the overlays.
     private fun keptSizeFailures(
         case: String,
         dock: Rect,
-        floor: Float,
+        thickness: Float,
         rail: Boolean,
     ): List<String> =
-        listOfNotNull("$case: the dock $dock grew".takeUnless { (if (rail) dock.width else dock.height) == floor }) +
+        listOfNotNull(
+            "$case: the dock $dock grew".takeUnless { (if (rail) dock.width else dock.height) == thickness },
+        ) +
             (DashboardCoverTags + DashboardTags.ROUTE_CHOICE + DashboardTags.TURN_CARD).mapNotNull { tag ->
                 "$case: the dock $dock covers $tag".takeIf {
                     rule

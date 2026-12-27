@@ -47,14 +47,15 @@ internal fun mapCreditClearsDock(
     dockMargin: Dp,
     navCount: Int,
     statusCount: Int,
+    metrics: DockMetrics = DockMetrics.Standard,
 ): Boolean {
     if (dockPosition != DockPosition.BOTTOM) return false
     val barWidth = horizontalDockWidth(viewportWidth, dockMargin)
-    if (horizontalDockUsesPill(dockWidth, barWidth, navCount, statusCount)) return false
+    if (horizontalDockUsesPill(dockWidth, barWidth, navCount, statusCount, metrics)) return false
     // A bar wider than the content cap is clamped and centred (see
     // extendedDockMaxWidth), so it no longer reaches the bottom-start corner and
     // the credit belongs flush in it again.
-    return barWidth <= extendedDockMaxWidth(dockShowsStatus(barWidth, navCount, statusCount))
+    return barWidth <= extendedDockMaxWidth(dockShowsStatus(barWidth, navCount, statusCount, metrics), metrics)
 }
 
 // Margins that float the dock off its free edges by [margin] (a vertical rail's
