@@ -798,4 +798,17 @@
     <plurals name="camp_map_count">
         <item quantity="other">장소 %1$d곳</item>
     </plurals>
+    <string name="camp_batteries">배터리</string>
+    <string name="camp_battery_hours_left">약 %1$s시간 남음</string>
+    <string name="camp_battery_minutes_left">약 %1$s분 남음</string>
+    <string name="camp_battery_days">4일 이상 남음</string>
+    <string name="camp_battery_hours_to_full">약 %1$s시간 후 완충</string>
+    <string name="camp_battery_minutes_to_full">약 %1$s분 후 완충</string>
+    <string name="camp_battery_connecting">연결 중</string>
+    <string name="camp_battery_lost">연결 안 됨</string>
+    <string name="camp_battery_paused">Goodmiles에서 일시중지됨</string>
+    <string name="camp_battery_low">부족</string>
+    <string name="camp_battery_hot">고온</string>
+    <string name="camp_battery_fault">배터리 이상</string>
+    <string name="camp_battery_open">Goodmiles 열기</string>
 </resources>

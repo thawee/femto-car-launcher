@@ -798,4 +798,17 @@
     <plurals name="camp_map_count">
         <item quantity="other">%1$d 个地点</item>
     </plurals>
+    <string name="camp_batteries">电池</string>
+    <string name="camp_battery_hours_left">约剩 %1$s 小时</string>
+    <string name="camp_battery_minutes_left">约剩 %1$s 分钟</string>
+    <string name="camp_battery_days">剩余超过 4 天</string>
+    <string name="camp_battery_hours_to_full">约 %1$s 小时后充满</string>
+    <string name="camp_battery_minutes_to_full">约 %1$s 分钟后充满</string>
+    <string name="camp_battery_connecting">正在连接</string>
+    <string name="camp_battery_lost">未连接</string>
+    <string name="camp_battery_paused">已在 Goodmiles 中暂停</string>
+    <string name="camp_battery_low">电量低</string>
+    <string name="camp_battery_hot">过热</string>
+    <string name="camp_battery_fault">电池故障</string>
+    <string name="camp_battery_open">打开 Goodmiles</string>
 </resources>

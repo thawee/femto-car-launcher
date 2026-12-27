@@ -810,4 +810,17 @@
         <item quantity="many">%1$d de lugares</item>
         <item quantity="other">%1$d lugares</item>
     </plurals>
+    <string name="camp_batteries">Baterias</string>
+    <string name="camp_battery_hours_left">Cerca de %1$s h restantes</string>
+    <string name="camp_battery_minutes_left">Cerca de %1$s min restantes</string>
+    <string name="camp_battery_days">Mais de 4 dias restantes</string>
+    <string name="camp_battery_hours_to_full">Cheia em cerca de %1$s h</string>
+    <string name="camp_battery_minutes_to_full">Cheia em cerca de %1$s min</string>
+    <string name="camp_battery_connecting">Conectando</string>
+    <string name="camp_battery_lost">Não conectada</string>
+    <string name="camp_battery_paused">Em pausa no Goodmiles</string>
+    <string name="camp_battery_low">Carga baixa</string>
+    <string name="camp_battery_hot">Quente</string>
+    <string name="camp_battery_fault">Falha na bateria</string>
+    <string name="camp_battery_open">Abrir o Goodmiles</string>
 </resources>

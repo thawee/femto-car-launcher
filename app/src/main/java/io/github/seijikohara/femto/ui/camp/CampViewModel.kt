@@ -11,13 +11,17 @@ import io.github.seijikohara.femto.data.camp.CampMaps
 import io.github.seijikohara.femto.data.camp.CampPreferences
 import io.github.seijikohara.femto.data.camp.CampStore
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
+import io.github.seijikohara.femto.data.goodmiles.CampBattery
+import io.github.seijikohara.femto.data.goodmiles.campBatteries
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
 import io.github.seijikohara.femto.ui.common.application
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -35,6 +39,7 @@ internal class CampViewModel(
     private val store: CampStore,
     placesStore: SavedPlacesStore,
     private val maps: CampMapSource,
+    batteries: Flow<List<CampBattery>> = flowOf(emptyList()),
 ) : ViewModel() {
     private val ticks = MutableStateFlow(Ticks())
     private val editing = MutableStateFlow(false)
@@ -43,14 +48,15 @@ internal class CampViewModel(
         combine(
             combine(store.links, maps.maps, ::Pair),
             store.checklist,
-            placesStore.places,
+            combine(placesStore.places, batteries, ::Pair),
             ticks,
             editing,
-        ) { (links, maps), checklist, places, ticks, edit ->
+        ) { (links, maps), checklist, (places, batteries), ticks, edit ->
             CampUiState(
                 links = links,
                 maps = maps,
                 spots = places.campSpots(),
+                batteries = batteries,
                 checklist = checklist,
                 ticked = ticks.items,
                 editing = edit,
@@ -123,6 +129,7 @@ internal val CampViewModelFactory =
                 store = CampPreferences(application),
                 placesStore = SavedPlacesPreferences(application),
                 maps = CampMaps.shared.get(application),
+                batteries = campBatteries(application.contentResolver),
             )
         }
     }

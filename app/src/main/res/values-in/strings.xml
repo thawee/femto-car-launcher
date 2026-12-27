@@ -798,4 +798,17 @@
     <plurals name="camp_map_count">
         <item quantity="other">%1$d tempat</item>
     </plurals>
+    <string name="camp_batteries">Baterai</string>
+    <string name="camp_battery_hours_left">Sisa sekitar %1$s jam</string>
+    <string name="camp_battery_minutes_left">Sisa sekitar %1$s menit</string>
+    <string name="camp_battery_days">Sisa lebih dari 4 hari</string>
+    <string name="camp_battery_hours_to_full">Penuh dalam sekitar %1$s jam</string>
+    <string name="camp_battery_minutes_to_full">Penuh dalam sekitar %1$s menit</string>
+    <string name="camp_battery_connecting">Menghubungkan</string>
+    <string name="camp_battery_lost">Tidak terhubung</string>
+    <string name="camp_battery_paused">Dijeda di Goodmiles</string>
+    <string name="camp_battery_low">Lemah</string>
+    <string name="camp_battery_hot">Panas</string>
+    <string name="camp_battery_fault">Gangguan baterai</string>
+    <string name="camp_battery_open">Buka Goodmiles</string>
 </resources>

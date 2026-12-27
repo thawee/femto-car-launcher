@@ -798,4 +798,17 @@
     <plurals name="camp_map_count">
         <item quantity="other">%1$d địa điểm</item>
     </plurals>
+    <string name="camp_batteries">Ắc quy</string>
+    <string name="camp_battery_hours_left">Còn khoảng %1$s giờ</string>
+    <string name="camp_battery_minutes_left">Còn khoảng %1$s phút</string>
+    <string name="camp_battery_days">Còn hơn 4 ngày</string>
+    <string name="camp_battery_hours_to_full">Đầy sau khoảng %1$s giờ</string>
+    <string name="camp_battery_minutes_to_full">Đầy sau khoảng %1$s phút</string>
+    <string name="camp_battery_connecting">Đang kết nối</string>
+    <string name="camp_battery_lost">Chưa kết nối</string>
+    <string name="camp_battery_paused">Đang tạm dừng trong Goodmiles</string>
+    <string name="camp_battery_low">Sắp hết</string>
+    <string name="camp_battery_hot">Nóng</string>
+    <string name="camp_battery_fault">Lỗi ắc quy</string>
+    <string name="camp_battery_open">Mở Goodmiles</string>
 </resources>

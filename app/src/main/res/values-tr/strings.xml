@@ -804,4 +804,17 @@
         <item quantity="one">%1$d yer</item>
         <item quantity="other">%1$d yer</item>
     </plurals>
+    <string name="camp_batteries">Aküler</string>
+    <string name="camp_battery_hours_left">Yaklaşık %1$s sa kaldı</string>
+    <string name="camp_battery_minutes_left">Yaklaşık %1$s dk kaldı</string>
+    <string name="camp_battery_days">4 günden fazla kaldı</string>
+    <string name="camp_battery_hours_to_full">Yaklaşık %1$s sa içinde dolacak</string>
+    <string name="camp_battery_minutes_to_full">Yaklaşık %1$s dk içinde dolacak</string>
+    <string name="camp_battery_connecting">Bağlanıyor</string>
+    <string name="camp_battery_lost">Bağlı değil</string>
+    <string name="camp_battery_paused">Goodmiles\'da duraklatıldı</string>
+    <string name="camp_battery_low">Düşük</string>
+    <string name="camp_battery_hot">Sıcak</string>
+    <string name="camp_battery_fault">Akü arızası</string>
+    <string name="camp_battery_open">Goodmiles\'ı aç</string>
 </resources>

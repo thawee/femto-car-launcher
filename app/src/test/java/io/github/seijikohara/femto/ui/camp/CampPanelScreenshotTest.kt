@@ -14,6 +14,9 @@ import io.github.seijikohara.femto.data.camp.CampMap
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapProblem
 import io.github.seijikohara.femto.data.camp.CampMapStatus
+import io.github.seijikohara.femto.data.goodmiles.CampBattery
+import io.github.seijikohara.femto.data.goodmiles.CampBatteryState
+import io.github.seijikohara.femto.data.goodmiles.CampBatteryWarning
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
@@ -53,6 +56,18 @@ class CampPanelScreenshotTest {
     @Test
     @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
     fun mainstream_linked_maps() = capture("camp-panel-mainstream-1280x720-linked-maps") { Panel(LinkedMaps) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun mainstream_batteries() =
+        capture("camp-panel-mainstream-1280x720-batteries") { Panel(Sample.copy(batteries = SampleBatteries)) }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun mainstream_batteries_low_dark() =
+        capture("camp-panel-mainstream-1280x720-batteries-low-dark", darkTheme = true) {
+            Panel(Sample.copy(batteries = LowBatteries))
+        }
 
     @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
@@ -99,7 +114,14 @@ private fun Panel(uiState: CampUiState) =
                 speedUnit = SpeedUnit.KILOMETERS_PER_HOUR,
                 temperatureUnit = TemperatureUnit.CELSIUS,
             ),
-        links = CampLinks(onNavigate = { _, _ -> }, onOpenUrl = {}, onOpenPlaces = {}, onOpenWeather = {}),
+        links =
+            CampLinks(
+                onNavigate = { _, _ -> },
+                onOpenUrl = {},
+                onOpenPlaces = {},
+                onOpenWeather = {},
+                onOpenBatteries = {},
+            ),
         onAction = {},
         onClose = {},
         modifier = Modifier.fillMaxSize(),
@@ -123,6 +145,36 @@ private val Sample =
                 fakeSavedPlace(id = index + 1L, label = label, target = target).copy(category = category)
             },
         ticked = setOf("Roof closed", "Gas off"),
+    )
+
+private val SampleBatteries =
+    listOf(
+        CampBattery(
+            name = "Air con",
+            state = CampBatteryState.CONNECTED,
+            chargePercent = 68,
+            powerWatts = -606,
+            voltageMillivolts = 26_344,
+            temperatureC = 31.0,
+            minutesLeft = 475,
+        ),
+        CampBattery(
+            name = "Fridge",
+            state = CampBatteryState.CONNECTED,
+            chargePercent = 81,
+            powerWatts = 158,
+            voltageMillivolts = 13_200,
+            temperatureC = 29.0,
+            minutesToFull = 95,
+        ),
+    )
+
+private val LowBatteries =
+    listOf(
+        SampleBatteries
+            .first()
+            .copy(chargePercent = 18, minutesLeft = 65, warning = CampBatteryWarning.LOW),
+        CampBattery(name = "Fridge", state = CampBatteryState.LOST),
     )
 
 private fun mapLink(

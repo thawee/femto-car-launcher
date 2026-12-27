@@ -798,4 +798,17 @@
     <plurals name="camp_map_count">
         <item quantity="other">%1$d สถานที่</item>
     </plurals>
+    <string name="camp_batteries">แบตเตอรี่</string>
+    <string name="camp_battery_hours_left">เหลือประมาณ %1$s ชม.</string>
+    <string name="camp_battery_minutes_left">เหลือประมาณ %1$s นาที</string>
+    <string name="camp_battery_days">เหลือมากกว่า 4 วัน</string>
+    <string name="camp_battery_hours_to_full">เต็มในประมาณ %1$s ชม.</string>
+    <string name="camp_battery_minutes_to_full">เต็มในประมาณ %1$s นาที</string>
+    <string name="camp_battery_connecting">กำลังเชื่อมต่อ</string>
+    <string name="camp_battery_lost">ไม่ได้เชื่อมต่อ</string>
+    <string name="camp_battery_paused">หยุดชั่วคราวใน Goodmiles</string>
+    <string name="camp_battery_low">ใกล้หมด</string>
+    <string name="camp_battery_hot">ร้อน</string>
+    <string name="camp_battery_fault">แบตเตอรี่ผิดปกติ</string>
+    <string name="camp_battery_open">เปิด Goodmiles</string>
 </resources>

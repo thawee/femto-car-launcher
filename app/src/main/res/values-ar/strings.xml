@@ -828,4 +828,17 @@
         <item quantity="many">%1$d مكانًا</item>
         <item quantity="other">%1$d مكان</item>
     </plurals>
+    <string name="camp_batteries">البطاريات</string>
+    <string name="camp_battery_hours_left">يتبقى نحو %1$s س</string>
+    <string name="camp_battery_minutes_left">يتبقى نحو %1$s د</string>
+    <string name="camp_battery_days">يتبقى أكثر من 4 أيام</string>
+    <string name="camp_battery_hours_to_full">تكتمل خلال نحو %1$s س</string>
+    <string name="camp_battery_minutes_to_full">تكتمل خلال نحو %1$s د</string>
+    <string name="camp_battery_connecting">جارٍ الاتصال</string>
+    <string name="camp_battery_lost">غير متصلة</string>
+    <string name="camp_battery_paused">متوقفة مؤقتًا في Goodmiles</string>
+    <string name="camp_battery_low">منخفضة</string>
+    <string name="camp_battery_hot">ساخنة</string>
+    <string name="camp_battery_fault">عطل في البطارية</string>
+    <string name="camp_battery_open">فتح Goodmiles</string>
 </resources>

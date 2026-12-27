@@ -798,4 +798,17 @@
     <plurals name="camp_map_count">
         <item quantity="other">%1$d か所</item>
     </plurals>
+    <string name="camp_batteries">バッテリー</string>
+    <string name="camp_battery_hours_left">残り約 %1$s 時間</string>
+    <string name="camp_battery_minutes_left">残り約 %1$s 分</string>
+    <string name="camp_battery_days">残り 4 日以上</string>
+    <string name="camp_battery_hours_to_full">満充電まで約 %1$s 時間</string>
+    <string name="camp_battery_minutes_to_full">満充電まで約 %1$s 分</string>
+    <string name="camp_battery_connecting">接続中</string>
+    <string name="camp_battery_lost">未接続</string>
+    <string name="camp_battery_paused">Goodmiles で一時停止中</string>
+    <string name="camp_battery_low">残量低下</string>
+    <string name="camp_battery_hot">高温</string>
+    <string name="camp_battery_fault">バッテリー異常</string>
+    <string name="camp_battery_open">Goodmiles を開く</string>
 </resources>

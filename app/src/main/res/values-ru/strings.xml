@@ -837,4 +837,17 @@
         <item quantity="many">%1$d мест</item>
         <item quantity="other">%1$d места</item>
     </plurals>
+    <string name="camp_batteries">Аккумуляторы</string>
+    <string name="camp_battery_hours_left">Осталось около %1$s ч</string>
+    <string name="camp_battery_minutes_left">Осталось около %1$s мин</string>
+    <string name="camp_battery_days">Осталось более 4 дней</string>
+    <string name="camp_battery_hours_to_full">Полный заряд примерно через %1$s ч</string>
+    <string name="camp_battery_minutes_to_full">Полный заряд примерно через %1$s мин</string>
+    <string name="camp_battery_connecting">Подключение</string>
+    <string name="camp_battery_lost">Не подключён</string>
+    <string name="camp_battery_paused">Приостановлено в Goodmiles</string>
+    <string name="camp_battery_low">Низкий заряд</string>
+    <string name="camp_battery_hot">Перегрев</string>
+    <string name="camp_battery_fault">Неисправность аккумулятора</string>
+    <string name="camp_battery_open">Открыть Goodmiles</string>
 </resources>

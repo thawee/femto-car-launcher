@@ -1059,4 +1059,21 @@
         <item quantity="one">%1$d place</item>
         <item quantity="other">%1$d places</item>
     </plurals>
+    <!-- Heading over the camping batteries, which the Goodmiles app reads. -->
+    <string name="camp_batteries">Batteries</string>
+    <!-- Time until a camping battery is empty at its current use, and until it is full while charging. -->
+    <string name="camp_battery_hours_left">About %1$s h left</string>
+    <string name="camp_battery_minutes_left">About %1$s min left</string>
+    <string name="camp_battery_days">Over 4 days left</string>
+    <string name="camp_battery_hours_to_full">Full in about %1$s h</string>
+    <string name="camp_battery_minutes_to_full">Full in about %1$s min</string>
+    <string name="camp_battery_connecting">Connecting</string>
+    <string name="camp_battery_lost">Not connected</string>
+    <string name="camp_battery_paused">Paused in Goodmiles</string>
+    <!-- Warnings on a camping battery: low charge, too hot, or a fault its own electronics report. -->
+    <string name="camp_battery_low">Low</string>
+    <string name="camp_battery_hot">Hot</string>
+    <string name="camp_battery_fault">Battery fault</string>
+    <!-- Spoken for a tap on a battery card. -->
+    <string name="camp_battery_open">Open Goodmiles</string>
 </resources>

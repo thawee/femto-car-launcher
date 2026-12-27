@@ -6,6 +6,7 @@ import io.github.seijikohara.femto.data.camp.CampLink
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapStatus
 import io.github.seijikohara.femto.data.camp.campMapIdOrNull
+import io.github.seijikohara.femto.data.goodmiles.CampBattery
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -17,6 +18,8 @@ internal data class CampUiState(
     // By map id, for the links that open a My Maps map.
     val maps: Map<String, CampMapStatus> = emptyMap(),
     val spots: List<SavedPlace> = emptyList(),
+    // From Goodmiles, for the batteries the user added there.
+    val batteries: List<CampBattery> = emptyList(),
     // Null while the user has not changed the built-in checklist, which the panel words in the app's language.
     val checklist: List<String>? = null,
     val ticked: Set<String> = emptySet(),
