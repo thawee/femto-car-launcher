@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date: 2026-11-27**
+**Effective date: 2026-12-27**
 
 Femto Car Launcher ("the app") is an Android home launcher. This policy explains what data the app accesses, why, and who receives it. The app does **not** contain advertising or analytics software development kits (SDKs), and does **not** sell personal data.
 
@@ -20,6 +20,7 @@ Femto Car Launcher ("the app") is an Android home launcher. This policy explains
 | **Connected Bluetooth devices** | Show in the status icons whether a Bluetooth device is connected | No |
 | **Media playback metadata** | Show the now-playing card, and offer to resume the last track after the app restarts | No — the app, title, and artist of the last track are stored on the device only, and excluded from backup (see "Backup") |
 | **Video files you pick** | Play a file in the dashboard's video window | No — the file is read where it is, and only a reference to it is stored, excluded from backup (see "Backup") |
+| **Goodmiles readings** (if the Goodmiles app is installed) | Show the vehicle connection, the coolant and transmission temperatures, and the camping batteries you added there, with their names and charge | No — read from Goodmiles on the same device and held in memory only |
 | **App settings** | Remember your preferences | Device backup only (see "Backup") |
 
 The app holds calendar and voice data, and music data other than the last played track described below, only in memory while it runs. The app writes none of that data to disk and sends none of it over the network; for voice input, see the speech-recognizer note below. The app sends location coordinates to the third-party services listed below to render the map, the address, and the weather.
