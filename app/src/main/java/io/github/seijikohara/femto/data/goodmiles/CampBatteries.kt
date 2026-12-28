@@ -3,6 +3,9 @@ package io.github.seijikohara.femto.data.goodmiles
 import android.content.ContentResolver
 import android.database.Cursor
 import androidx.core.net.toUri
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBatteryWarning
+import io.github.seijikohara.femto.data.devices.CampDeviceState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -10,28 +13,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 
-internal enum class CampBatteryState { CONNECTING, CONNECTED, LOST, PAUSED }
-
-internal enum class CampBatteryWarning { LOW, HOT, FAULT }
-
-/** A camping battery as Goodmiles reads it. The readings are null unless [state] is [CampBatteryState.CONNECTED]. */
-internal data class CampBattery(
-    val name: String,
-    val state: CampBatteryState,
-    val chargePercent: Int? = null,
-    /** Positive while charging, negative while in use. */
-    val powerWatts: Int? = null,
-    val voltageMillivolts: Int? = null,
-    val temperatureC: Double? = null,
-    val minutesLeft: Int? = null,
-    val minutesToFull: Int? = null,
-    val warning: CampBatteryWarning? = null,
-)
-
 private val BatteriesUri = "content://apincer.android.dashboard.telemetry/v1/batteries".toUri()
 private const val POLL_MS = 5_000L
 
-/** The batteries added in Goodmiles; empty without Goodmiles, or with a version that reads none. */
+/** The batteries added in Goodmiles, shown until a device is added here; empty without Goodmiles, or with a version that reads none. */
 internal fun campBatteries(resolver: ContentResolver): Flow<List<CampBattery>> =
     flow {
         while (true) {
@@ -54,7 +39,7 @@ private fun readBatteries(resolver: ContentResolver): List<CampBattery> =
     }
 
 private fun Cursor.batteryOrNull(): CampBattery? {
-    val state = enumOrNull<CampBatteryState>("state") ?: return null
+    val state = enumOrNull<CampDeviceState>("state") ?: return null
     return CampBattery(
         name = textOrNull("name").orEmpty(),
         state = state,

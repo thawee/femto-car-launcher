@@ -24,7 +24,7 @@ import dev.chrisbanes.haze.rememberHazeState
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
-import io.github.seijikohara.femto.ui.camp.components.CampBatteries
+import io.github.seijikohara.femto.ui.camp.components.CampDevices
 import io.github.seijikohara.femto.ui.camp.components.CampPlaces
 import io.github.seijikohara.femto.ui.camp.components.LeavingChecklist
 import io.github.seijikohara.femto.ui.camp.components.NightClock
@@ -50,11 +50,11 @@ internal class CampLinks(
     val onOpenUrl: (String) -> Unit,
     val onOpenPlaces: () -> Unit,
     val onOpenWeather: () -> Unit,
-    val onOpenBatteries: () -> Unit,
+    val onOpenGoodmiles: () -> Unit,
 )
 
 /**
- * The camp panel, for a parked van: the coming night, the camping batteries, ways to find a place, the nearest saved camp spots and the
+ * The camp panel, for a parked van: the coming night, the camping batteries and fridges, ways to find a place, the nearest saved camp spots and the
  * checklist to go through before leaving. The pencil turns on editing of the links and the checklist, and the moon
  * dims the screen to a night clock.
  */
@@ -103,11 +103,13 @@ internal fun CampPanel(
         val stay: @Composable (Modifier) -> Unit = { part ->
             Column(modifier = part, verticalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter)) {
                 TonightCard(weather = weather, formats = formats, onOpenWeather = links.onOpenWeather)
-                CampBatteries(
-                    batteries = uiState.batteries,
+                CampDevices(
+                    state = uiState.devices,
+                    editing = uiState.editing,
                     columns = columns,
                     temperatureUnit = formats.temperatureUnit,
-                    onOpen = links.onOpenBatteries,
+                    onOpenGoodmiles = links.onOpenGoodmiles,
+                    onAction = onAction,
                 )
                 CampPlaces(
                     uiState = uiState,

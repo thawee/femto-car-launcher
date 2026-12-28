@@ -17,6 +17,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import io.github.seijikohara.femto.data.apps.AppsRepository
+import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.ClockSetting
 import io.github.seijikohara.femto.data.display.DisplayPreferences
@@ -114,6 +115,8 @@ class MainActivity :
             // late swap is the lesser evil against holding the cold start.
             withTimeoutOrNull(FONT_SPLASH_TIMEOUT_MS) { fontRepository.resolvedOnce.first { it } }
             fontsReady = true
+            // After the first frame's work, to keep the cold start lean: starts reading the camping devices, if any.
+            CampDevices.shared.get(this@MainActivity)
         }
         enableEdgeToEdge()
         requestRuntimePermissions(permissionsLauncher) { dashboardRequestInFlight = true }

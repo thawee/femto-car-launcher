@@ -7,6 +7,9 @@ import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBatteryWarning
+import io.github.seijikohara.femto.data.devices.CampDeviceState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -39,7 +42,7 @@ class CampBatteriesTest {
                 listOf(
                     CampBattery(
                         name = "Air con",
-                        state = CampBatteryState.CONNECTED,
+                        state = CampDeviceState.CONNECTED,
                         chargePercent = 18,
                         powerWatts = -606,
                         voltageMillivolts = 26_344,
@@ -47,7 +50,7 @@ class CampBatteriesTest {
                         minutesLeft = 65,
                         warning = CampBatteryWarning.LOW,
                     ),
-                    CampBattery(name = "Fridge", state = CampBatteryState.LOST),
+                    CampBattery(name = "Fridge", state = CampDeviceState.LOST),
                 ),
                 first(),
             )

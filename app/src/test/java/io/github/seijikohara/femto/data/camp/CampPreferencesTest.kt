@@ -2,6 +2,8 @@ package io.github.seijikohara.femto.data.camp
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import io.github.seijikohara.femto.data.devices.CampDevice
+import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -14,7 +16,7 @@ import kotlin.test.assertNull
 class CampPreferencesTest {
     // One test method: the store is a process-wide singleton, which a second method would find filled.
     @Test
-    fun links_and_checklist_persist_change_and_go() =
+    fun links_checklist_and_devices_persist_change_and_go() =
         runTest {
             val store = CampPreferences(ApplicationProvider.getApplicationContext<Context>())
             assertNull(store.checklist.first())
@@ -38,6 +40,13 @@ class CampPreferencesTest {
 
             store.setChecklist(emptyList())
             assertEquals(emptyList(), store.checklist.first())
+
+            val fridge = CampDevice("f", CampDeviceKind.FRIDGE, "Fridge", supplyTenths = 118)
+            store.saveDevice(fridge)
+            store.saveDevice(CampDevice("b", CampDeviceKind.BATTERY, "House"))
+            store.saveDevice(fridge.copy(name = "Cold box"))
+            store.deleteDevice("b")
+            assertEquals(listOf(fridge.copy(name = "Cold box")), store.devices.first())
         }
 
     @Test

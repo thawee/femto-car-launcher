@@ -1,5 +1,11 @@
 package io.github.seijikohara.femto.data.common;
 
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattCallback;
+import android.bluetooth.BluetoothGattCharacteristic;
+import android.bluetooth.BluetoothGattDescriptor;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
@@ -40,5 +46,24 @@ public final class LegacyAndroidApis {
 
     public static List<Address> locate(Geocoder geocoder, String text) throws IOException {
         return geocoder.getFromLocationName(text, 1);
+    }
+
+    public static BluetoothGatt connect(BluetoothDevice device, Context context, BluetoothGattCallback callback)
+            throws SecurityException {
+        return device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE);
+    }
+
+    public static byte[] value(BluetoothGattCharacteristic characteristic) {
+        return characteristic.getValue();
+    }
+
+    public static boolean write(BluetoothGatt gatt, BluetoothGattCharacteristic target, byte[] value)
+            throws SecurityException {
+        return target.setValue(value) && gatt.writeCharacteristic(target);
+    }
+
+    public static boolean write(BluetoothGatt gatt, BluetoothGattDescriptor target, byte[] value)
+            throws SecurityException {
+        return target.setValue(value) && gatt.writeDescriptor(target);
     }
 }

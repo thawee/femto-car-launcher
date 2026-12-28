@@ -234,7 +234,7 @@ private fun ceilDiv(
 
 // Rows of equal cells, so the buttons keep their places as names change length.
 @Composable
-private fun ButtonGrid(
+internal fun ButtonGrid(
     buttons: List<@Composable (Modifier) -> Unit>,
     columns: Int,
     modifier: Modifier = Modifier,

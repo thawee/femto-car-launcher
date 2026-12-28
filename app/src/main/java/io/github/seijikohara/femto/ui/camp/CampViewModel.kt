@@ -11,20 +11,29 @@ import io.github.seijikohara.femto.data.camp.CampMaps
 import io.github.seijikohara.femto.data.camp.CampPreferences
 import io.github.seijikohara.femto.data.camp.CampStore
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
-import io.github.seijikohara.femto.data.goodmiles.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampDevice
+import io.github.seijikohara.femto.data.devices.CampDeviceSource
+import io.github.seijikohara.femto.data.devices.CampDevices
+import io.github.seijikohara.femto.data.devices.DeviceException
+import io.github.seijikohara.femto.data.devices.DeviceProblem
+import io.github.seijikohara.femto.data.devices.NearbyDevice
 import io.github.seijikohara.femto.data.goodmiles.campBatteries
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
 import io.github.seijikohara.femto.ui.common.application
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 // How far from where they were made the checklist's ticks still count. Beyond a parked receiver's drift, and well
 // inside any move to another spot.
@@ -39,24 +48,44 @@ internal class CampViewModel(
     private val store: CampStore,
     placesStore: SavedPlacesStore,
     private val maps: CampMapSource,
-    batteries: Flow<List<CampBattery>> = flowOf(emptyList()),
+    private val devices: CampDeviceSource,
+    goodmilesBatteries: Flow<List<CampBattery>> = flowOf(emptyList()),
 ) : ViewModel() {
     private val ticks = MutableStateFlow(Ticks())
     private val editing = MutableStateFlow(false)
+    private val search = MutableStateFlow<DeviceSearch?>(null)
+    private var searching: Job? = null
+
+    // Goodmiles read the batteries before the launcher did. Its own show until the user adds a device here.
+    private val devicesState: Flow<CampDevicesUiState> =
+        combine(devices.views, devices.devices, devices.paused, search, goodmilesBatteries) {
+            views,
+            added,
+            paused,
+            search,
+            goodmiles,
+            ->
+            CampDevicesUiState(
+                views = if (added.isEmpty()) goodmiles else views,
+                added = added,
+                paused = paused,
+                search = search,
+            )
+        }
 
     val uiState: StateFlow<CampUiState> =
         combine(
             combine(store.links, maps.maps, ::Pair),
             store.checklist,
-            combine(placesStore.places, batteries, ::Pair),
+            combine(placesStore.places, devicesState, ::Pair),
             ticks,
             editing,
-        ) { (links, maps), checklist, (places, batteries), ticks, edit ->
+        ) { (links, maps), checklist, (places, devices), ticks, edit ->
             CampUiState(
                 links = links,
                 maps = maps,
                 spots = places.campSpots(),
-                batteries = batteries,
+                devices = devices,
                 checklist = checklist,
                 ticked = ticks.items,
                 editing = edit,
@@ -102,6 +131,31 @@ internal class CampViewModel(
                 }
             }
 
+            CampAction.SearchDevices -> {
+                searchDevices()
+            }
+
+            is CampAction.PickDevice -> {
+                identify(action.device)
+            }
+
+            CampAction.CloseDeviceSearch -> {
+                closeSearch()
+            }
+
+            is CampAction.SaveDevice -> {
+                closeSearch()
+                viewModelScope.launch { devices.saveDevice(action.device) }
+            }
+
+            is CampAction.DeleteDevice -> {
+                viewModelScope.launch { devices.deleteDevice(action.address) }
+            }
+
+            is CampAction.PauseDevices -> {
+                devices.setPaused(action.paused)
+            }
+
             is CampAction.SetChecklist -> {
                 val items = action.items
                     .map { it.trim() }
@@ -111,7 +165,50 @@ internal class CampViewModel(
             }
         }
     }
+
+    private fun searchDevices() {
+        searching?.cancel()
+        val problem = devices.searchProblemOrNull()
+        search.value = DeviceSearch(problem = problem)
+        if (problem != null) return
+        searching =
+            viewModelScope.launch {
+                try {
+                    val added = devices.devices.first().map { it.address }
+                    devices.nearby().collect { found ->
+                        search.value = DeviceSearch(nearby = found.filterNot { it.address in added })
+                    }
+                } catch (e: DeviceException) {
+                    search.value = DeviceSearch(problem = e.problem)
+                }
+            }
+    }
+
+    // The search ends first: Android connects poorly while it looks around.
+    private fun identify(device: NearbyDevice) {
+        searching?.cancel()
+        search.value = DeviceSearch(checking = device)
+        searching =
+            viewModelScope.launch {
+                search.value =
+                    try {
+                        when (val kind = devices.identify(device.address)) {
+                            null -> DeviceSearch(problem = DeviceProblem.UNSUPPORTED)
+                            else -> DeviceSearch(identified = CampDevice(device.address, kind, device.name.capName()))
+                        }
+                    } catch (e: IOException) {
+                        DeviceSearch(problem = (e as? DeviceException)?.problem ?: DeviceProblem.UNREACHABLE)
+                    }
+            }
+    }
+
+    private fun closeSearch() {
+        searching?.cancel()
+        search.value = null
+    }
 }
+
+private fun String.capName(): String = take(CampDevice.NAME_LENGTH).trim()
 
 private data class Ticks(
     val items: Set<String> = emptySet(),
@@ -129,7 +226,8 @@ internal val CampViewModelFactory =
                 store = CampPreferences(application),
                 placesStore = SavedPlacesPreferences(application),
                 maps = CampMaps.shared.get(application),
-                batteries = campBatteries(application.contentResolver),
+                devices = CampDevices.shared.get(application),
+                goodmilesBatteries = campBatteries(application.contentResolver),
             )
         }
     }

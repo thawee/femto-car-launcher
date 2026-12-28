@@ -1039,7 +1039,7 @@
     <string name="camp_checklist_add">Add an item</string>
     <string name="camp_checklist_edit">Edit item</string>
     <string name="camp_checklist_hint">Write one thing to check before you drive off.</string>
-    <string name="camp_edit">Edit links and checklist</string>
+    <string name="camp_edit">Edit camp</string>
     <string name="camp_night_clock">Night clock</string>
     <string name="camp_night_close">Tap to close</string>
     <string name="camp_save">Save</string>
@@ -1062,8 +1062,51 @@
         <item quantity="one">%1$d place</item>
         <item quantity="other">%1$d places</item>
     </plurals>
-    <!-- Heading over the camping batteries, which the Goodmiles app reads. -->
-    <string name="camp_batteries">Batteries</string>
+    <!-- Camping batteries and fridges -->
+    <string name="camp_devices">Camp devices</string>
+    <string name="camp_device_add">Add battery or fridge</string>
+    <!-- Title of a camping device's dialog, and spoken for a tap on its card. -->
+    <string name="camp_device_edit">Edit device</string>
+    <string name="camp_device_hint">First close the battery or fridge app on your phone, because a connected device does not show here. Camp only reads a device and never changes its settings.</string>
+    <string name="camp_device_searching">Looking for devices nearby…</string>
+    <!-- %1$s is the name the device gives itself. -->
+    <string name="camp_device_checking">Checking %1$s. This can take half a minute.</string>
+    <string name="camp_device_access">Android needs your permission before the launcher can look for Bluetooth devices.</string>
+    <string name="camp_device_allow">Allow access</string>
+    <string name="camp_device_bluetooth_off">Bluetooth is off. Turn it on, then search again.</string>
+    <string name="camp_device_location_off">Location is off. Android needs it to find Bluetooth devices.</string>
+    <string name="camp_device_unreachable">Could not connect. Move closer, and close the device’s app on your phone.</string>
+    <string name="camp_device_unsupported">Camp cannot read this device.</string>
+    <string name="camp_device_search_again">Search again</string>
+    <string name="camp_device_pause">Pause 15 min for the phone app</string>
+    <string name="camp_device_resume">Connect again</string>
+    <string name="camp_device_warn_low">Warn at low charge</string>
+    <string name="camp_device_warn_warm">Warn if it stays warm</string>
+    <string name="camp_device_warn_warm_detail">More than 5 °C (9 °F) above its set temperature, and not getting cooler for 30 minutes</string>
+    <string name="camp_device_warn_supply">Warn at low supply voltage</string>
+    <!-- Spoken for the buttons that change a warning's limit. -->
+    <string name="camp_device_lower">Lower the limit</string>
+    <string name="camp_device_raise">Raise the limit</string>
+    <string name="camp_device_warn_note">Warnings also show over other apps, as long as the launcher is running.</string>
+    <!-- The temperature the fridge is set to. -->
+    <string name="camp_fridge_set">Set to %1$s</string>
+    <string name="camp_fridge_off">Turned off</string>
+    <string name="camp_fridge_warm">Warm</string>
+    <string name="camp_fridge_low_supply">Low supply voltage</string>
+    <!-- Warnings a battery's own electronics report. -->
+    <string name="camp_battery_cold">Too cold to charge</string>
+    <string name="camp_battery_high_voltage">Voltage too high</string>
+    <string name="camp_battery_low_voltage">Voltage too low</string>
+    <string name="camp_battery_overload">Current too high</string>
+    <!-- Readings in the dialog of a camping battery. -->
+    <string name="camp_battery_held">Charge held</string>
+    <string name="camp_battery_cells">Difference between cells</string>
+    <string name="camp_battery_cycles">Charge cycles</string>
+    <string name="notification_camp_channel_name">Camp warnings</string>
+    <string name="notification_camp_channel_desc">A low, hot or faulty battery, or a fridge that is warm</string>
+    <!-- The fridge's own names for its two power modes. -->
+    <string name="camp_fridge_eco" translatable="false">Eco</string>
+    <string name="camp_fridge_max" translatable="false">Max</string>
     <!-- Time until a camping battery is empty at its current use, and until it is full while charging. -->
     <string name="camp_battery_hours_left">About %1$s h left</string>
     <string name="camp_battery_minutes_left">About %1$s min left</string>
@@ -1072,7 +1115,7 @@
     <string name="camp_battery_minutes_to_full">Full in about %1$s min</string>
     <string name="camp_battery_connecting">Connecting</string>
     <string name="camp_battery_lost">Not connected</string>
-    <string name="camp_battery_paused">Paused in Goodmiles</string>
+    <string name="camp_battery_paused">Paused</string>
     <!-- Warnings on a camping battery: low charge, too hot, or a fault its own electronics report. -->
     <string name="camp_battery_low">Low</string>
     <string name="camp_battery_hot">Hot</string>

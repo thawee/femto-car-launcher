@@ -6,7 +6,10 @@ import io.github.seijikohara.femto.data.camp.CampLink
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapStatus
 import io.github.seijikohara.femto.data.camp.campMapIdOrNull
-import io.github.seijikohara.femto.data.goodmiles.CampBattery
+import io.github.seijikohara.femto.data.devices.CampDevice
+import io.github.seijikohara.femto.data.devices.CampDeviceView
+import io.github.seijikohara.femto.data.devices.DeviceProblem
+import io.github.seijikohara.femto.data.devices.NearbyDevice
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -18,12 +21,33 @@ internal data class CampUiState(
     // By map id, for the links that open a My Maps map.
     val maps: Map<String, CampMapStatus> = emptyMap(),
     val spots: List<SavedPlace> = emptyList(),
-    // From Goodmiles, for the batteries the user added there.
-    val batteries: List<CampBattery> = emptyList(),
+    val devices: CampDevicesUiState = CampDevicesUiState(),
     // Null while the user has not changed the built-in checklist, which the panel words in the app's language.
     val checklist: List<String>? = null,
     val ticked: Set<String> = emptySet(),
     val editing: Boolean = false,
+)
+
+/** The batteries and fridges of the panel, and the search for another one. */
+@Immutable
+internal data class CampDevicesUiState(
+    val views: List<CampDeviceView> = emptyList(),
+    // The same devices with their limits; empty while the views come from Goodmiles.
+    val added: List<CampDevice> = emptyList(),
+    val paused: Boolean = false,
+    // Null while the user is not adding a device.
+    val search: DeviceSearch? = null,
+)
+
+/** One step of adding a device: looking around, then finding out what the picked one is. */
+@Immutable
+internal data class DeviceSearch(
+    val nearby: List<NearbyDevice> = emptyList(),
+    // The picked device while it is being asked what it is.
+    val checking: NearbyDevice? = null,
+    val problem: DeviceProblem? = null,
+    // The answer, ready to be named and added.
+    val identified: CampDevice? = null,
 )
 
 internal sealed interface CampAction {
@@ -52,6 +76,27 @@ internal sealed interface CampAction {
 
     data class DeleteLink(
         val id: Long,
+    ) : CampAction
+
+    /** Look for devices nearby, again after a problem or a grant. */
+    data object SearchDevices : CampAction
+
+    data class PickDevice(
+        val device: NearbyDevice,
+    ) : CampAction
+
+    data object CloseDeviceSearch : CampAction
+
+    data class SaveDevice(
+        val device: CampDevice,
+    ) : CampAction
+
+    data class DeleteDevice(
+        val address: String,
+    ) : CampAction
+
+    data class PauseDevices(
+        val paused: Boolean,
     ) : CampAction
 
     data class SetChecklist(

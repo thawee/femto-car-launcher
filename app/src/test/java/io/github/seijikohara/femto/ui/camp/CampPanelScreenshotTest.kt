@@ -14,9 +14,14 @@ import io.github.seijikohara.femto.data.camp.CampMap
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapProblem
 import io.github.seijikohara.femto.data.camp.CampMapStatus
-import io.github.seijikohara.femto.data.goodmiles.CampBattery
-import io.github.seijikohara.femto.data.goodmiles.CampBatteryState
-import io.github.seijikohara.femto.data.goodmiles.CampBatteryWarning
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBatteryWarning
+import io.github.seijikohara.femto.data.devices.CampDevice
+import io.github.seijikohara.femto.data.devices.CampDeviceKind
+import io.github.seijikohara.femto.data.devices.CampDeviceState
+import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampFridgeWarning
+import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
@@ -59,14 +64,14 @@ class CampPanelScreenshotTest {
 
     @Test
     @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
-    fun mainstream_batteries() =
-        capture("camp-panel-mainstream-1280x720-batteries") { Panel(Sample.copy(batteries = SampleBatteries)) }
+    fun mainstream_devices() =
+        capture("camp-panel-mainstream-1280x720-devices") { Panel(Sample.copy(devices = SampleDevices)) }
 
     @Test
     @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
-    fun mainstream_batteries_low_dark() =
-        capture("camp-panel-mainstream-1280x720-batteries-low-dark", darkTheme = true) {
-            Panel(Sample.copy(batteries = LowBatteries))
+    fun mainstream_devices_warning_dark() =
+        capture("camp-panel-mainstream-1280x720-devices-warning-dark", darkTheme = true) {
+            Panel(Sample.copy(devices = WarnedDevices))
         }
 
     @Test
@@ -120,7 +125,7 @@ private fun Panel(uiState: CampUiState) =
                 onOpenUrl = {},
                 onOpenPlaces = {},
                 onOpenWeather = {},
-                onOpenBatteries = {},
+                onOpenGoodmiles = {},
             ),
         onAction = {},
         onClose = {},
@@ -147,34 +152,49 @@ private val Sample =
         ticked = setOf("Roof closed", "Gas off"),
     )
 
-private val SampleBatteries =
-    listOf(
-        CampBattery(
-            name = "Air con",
-            state = CampBatteryState.CONNECTED,
-            chargePercent = 68,
-            powerWatts = -606,
-            voltageMillivolts = 26_344,
-            temperatureC = 31.0,
-            minutesLeft = 475,
-        ),
-        CampBattery(
-            name = "Fridge",
-            state = CampBatteryState.CONNECTED,
-            chargePercent = 81,
-            powerWatts = 158,
-            voltageMillivolts = 13_200,
-            temperatureC = 29.0,
-            minutesToFull = 95,
-        ),
+private val AirCon =
+    CampBattery(
+        name = "Air con",
+        state = CampDeviceState.CONNECTED,
+        address = "a",
+        chargePercent = 68,
+        powerWatts = -606,
+        voltageMillivolts = 26_344,
+        temperatureC = 31.0,
+        minutesLeft = 475,
     )
 
-private val LowBatteries =
-    listOf(
-        SampleBatteries
-            .first()
-            .copy(chargePercent = 18, minutesLeft = 65, warning = CampBatteryWarning.LOW),
-        CampBattery(name = "Fridge", state = CampBatteryState.LOST),
+private val Fridge =
+    CampFridge(
+        name = "Fridge",
+        state = CampDeviceState.CONNECTED,
+        address = "f",
+        reading = FridgeReading(on = true, eco = true, targetC = 4.0, currentC = 5.0, volts = 12.7),
+    )
+
+private val House = CampBattery(name = "House", state = CampDeviceState.LOST, address = "h")
+
+private val SampleDevices =
+    CampDevicesUiState(
+        views = listOf(AirCon, Fridge, House),
+        added =
+            listOf(
+                CampDevice("a", CampDeviceKind.BATTERY, "Air con"),
+                CampDevice("f", CampDeviceKind.FRIDGE, "Fridge"),
+                CampDevice("h", CampDeviceKind.BATTERY, "House"),
+            ),
+    )
+
+private val WarnedDevices =
+    SampleDevices.copy(
+        views =
+            listOf(
+                AirCon.copy(chargePercent = 18, minutesLeft = 65, warning = CampBatteryWarning.LOW),
+                Fridge.copy(
+                    reading = Fridge.reading?.copy(currentC = 14.0),
+                    warning = CampFridgeWarning.WARM,
+                ),
+            ),
     )
 
 private fun mapLink(

@@ -3,8 +3,16 @@ package io.github.seijikohara.femto.ui.camp
 import io.github.seijikohara.femto.data.camp.CampMap
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapStatus
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampDevice
+import io.github.seijikohara.femto.data.devices.CampDeviceKind
+import io.github.seijikohara.femto.data.devices.CampDeviceState
+import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.DeviceProblem
+import io.github.seijikohara.femto.data.devices.NearbyDevice
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
+import io.github.seijikohara.femto.testfixtures.FakeCampDevices
 import io.github.seijikohara.femto.testfixtures.FakeCampMapSource
 import io.github.seijikohara.femto.testfixtures.FakeCampStore
 import io.github.seijikohara.femto.testfixtures.FakeSavedPlacesStore
@@ -12,6 +20,7 @@ import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
 import io.github.seijikohara.femto.testfixtures.TokyoStation
 import io.github.seijikohara.femto.testfixtures.fakeSavedPlace
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -37,9 +46,11 @@ class CampViewModelTest {
 
     private val store = FakeCampStore()
     private val maps = FakeCampMapSource()
+    private val devices = FakeCampDevices()
+    private val goodmiles = MutableStateFlow(emptyList<CampBattery>())
 
     private fun TestScope.subscribed(places: FakeSavedPlacesStore = FakeSavedPlacesStore()): CampViewModel =
-        CampViewModel(store, places, maps).also { viewModel ->
+        CampViewModel(store, places, maps, devices, goodmiles).also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         }
 
@@ -116,5 +127,78 @@ class CampViewModelTest {
             val nearby = spots.nearestFirst(TokyoStation)
             assertEquals(listOf(near, far, text), nearby.map { it.place })
             assertNull(nearby.last().distanceMeters)
+        }
+
+    @Test
+    fun `a picked device is identified, named and added`() =
+        runTest {
+            val viewModel = subscribed()
+            val nearby = NearbyDevice("f", "Cool box", likely = false)
+            devices.around.value = listOf(nearby)
+            devices.kinds["f"] = CampDeviceKind.FRIDGE
+
+            viewModel.onAction(CampAction.SearchDevices)
+            assertEquals(
+                listOf(nearby),
+                viewModel.uiState.value.devices.search
+                    ?.nearby,
+            )
+
+            viewModel.onAction(CampAction.PickDevice(nearby))
+            val found = CampDevice("f", CampDeviceKind.FRIDGE, "Cool box")
+            assertEquals(
+                found,
+                viewModel.uiState.value.devices.search
+                    ?.identified,
+            )
+
+            viewModel.onAction(CampAction.SaveDevice(found.copy(name = "Fridge")))
+            assertEquals(
+                listOf("Fridge"),
+                viewModel.uiState.value.devices.added
+                    .map { it.name },
+            )
+            assertNull(viewModel.uiState.value.devices.search)
+
+            viewModel.onAction(CampAction.SearchDevices)
+            assertEquals(
+                emptyList(),
+                viewModel.uiState.value.devices.search
+                    ?.nearby,
+            )
+        }
+
+    @Test
+    fun `a device of another kind and a blocked search say so`() =
+        runTest {
+            val viewModel = subscribed()
+            viewModel.onAction(CampAction.PickDevice(NearbyDevice("x", "Headset", likely = false)))
+            assertEquals(
+                DeviceProblem.UNSUPPORTED,
+                viewModel.uiState.value.devices.search
+                    ?.problem,
+            )
+
+            devices.problem = DeviceProblem.BLUETOOTH_OFF
+            viewModel.onAction(CampAction.SearchDevices)
+            assertEquals(
+                DeviceProblem.BLUETOOTH_OFF,
+                viewModel.uiState.value.devices.search
+                    ?.problem,
+            )
+        }
+
+    @Test
+    fun `batteries from Goodmiles show until a device is added here`() =
+        runTest {
+            val viewModel = subscribed()
+            val old = CampBattery("Air con", CampDeviceState.CONNECTED)
+            goodmiles.value = listOf(old)
+            assertEquals(listOf(old), viewModel.uiState.value.devices.views)
+
+            val own = CampFridge("Fridge", CampDeviceState.CONNECTING, address = "f")
+            devices.saveDevice(CampDevice("f", CampDeviceKind.FRIDGE, "Fridge"))
+            devices.views.value = listOf(own)
+            assertEquals(listOf(own), viewModel.uiState.value.devices.views)
         }
 }

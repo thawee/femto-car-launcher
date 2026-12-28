@@ -11,7 +11,10 @@ import io.github.seijikohara.femto.data.common.LenientJson
 import io.github.seijikohara.femto.data.common.catchIoAsDefaults
 import io.github.seijikohara.femto.data.common.editOrLog
 import io.github.seijikohara.femto.data.common.resetOnCorruption
+import io.github.seijikohara.femto.data.devices.CampDevice
+import io.github.seijikohara.femto.data.devices.CampDeviceStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
@@ -61,10 +64,11 @@ internal interface CampStore {
     suspend fun setChecklist(items: List<String>)
 }
 
-/** DataStore-backed [CampStore], each list one JSON value. */
+/** DataStore-backed [CampStore] and [CampDeviceStore], each list one JSON value. */
 internal class CampPreferences(
     private val context: Context,
-) : CampStore {
+) : CampStore,
+    CampDeviceStore {
     override val links: Flow<List<CampLink>> =
         context.campDataStore.data
             .catchIoAsDefaults(TAG)
@@ -74,6 +78,12 @@ internal class CampPreferences(
         context.campDataStore.data
             .catchIoAsDefaults(TAG)
             .map { prefs -> prefs[CHECKLIST_KEY]?.let { decodeOrNull<List<String>>(it) } }
+
+    override val devices: Flow<List<CampDevice>> =
+        context.campDataStore.data
+            .catchIoAsDefaults(TAG)
+            .map { it.devicesOrNull().orEmpty() }
+            .distinctUntilChanged()
 
     override suspend fun saveLink(
         id: Long?,
@@ -104,8 +114,30 @@ internal class CampPreferences(
         context.campDataStore.editOrLog(TAG) { prefs -> prefs[CHECKLIST_KEY] = LenientJson.encodeToString(items) }
     }
 
-    private fun Preferences.linksOrNull(): List<CampLink>? =
-        when (val json = this[LINKS_KEY]) {
+    override suspend fun saveDevice(device: CampDevice) =
+        editDevices { current ->
+            if (current.any { it.address == device.address }) {
+                current.map { if (it.address == device.address) device else it }
+            } else {
+                current + device
+            }
+        }
+
+    override suspend fun deleteDevice(address: String) =
+        editDevices { current -> current.filterNot { it.address == address } }
+
+    private suspend fun editDevices(change: (List<CampDevice>) -> List<CampDevice>) {
+        context.campDataStore.editOrLog(TAG) { prefs ->
+            prefs.devicesOrNull()?.let { prefs[DEVICES_KEY] = LenientJson.encodeToString(change(it)) }
+        }
+    }
+
+    private fun Preferences.linksOrNull(): List<CampLink>? = listOrNull(LINKS_KEY)
+
+    private fun Preferences.devicesOrNull(): List<CampDevice>? = listOrNull(DEVICES_KEY)
+
+    private inline fun <reified T> Preferences.listOrNull(key: Preferences.Key<String>): List<T>? =
+        when (val json = this[key]) {
             null -> emptyList()
             else -> decodeOrNull(json)
         }
@@ -119,6 +151,7 @@ internal class CampPreferences(
     private companion object {
         val LINKS_KEY = stringPreferencesKey("links")
         val NEXT_ID_KEY = longPreferencesKey("next_link_id")
+        val DEVICES_KEY = stringPreferencesKey("devices")
         val CHECKLIST_KEY = stringPreferencesKey("checklist")
     }
 }
