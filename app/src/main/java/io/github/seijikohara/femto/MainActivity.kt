@@ -117,6 +117,7 @@ class MainActivity :
             fontsReady = true
             // After the first frame's work, to keep the cold start lean: starts reading the camping devices, if any.
             CampDevices.shared.get(this@MainActivity)
+            SensorStatusIcons.shared.get(this@MainActivity)
         }
         enableEdgeToEdge()
         requestRuntimePermissions(permissionsLauncher) { dashboardRequestInFlight = true }

@@ -849,6 +849,10 @@
     <string name="camp_sensor_waiting">Aguardando uma leitura</string>
     <string name="camp_sensor_humidity">Umidade %1$s</string>
     <string name="camp_sensor_battery">Bateria %1$s</string>
+    <string name="camp_sensor_status_bar">Mostrar na barra de status</string>
+    <string name="camp_sensor_status_bar_detail">Um pequeno ícone que também aparece sobre outros apps. Para mantê-lo atualizado, ative “%1$s” nas configurações.</string>
+    <string name="camp_sensor_inside">O sensor está dentro</string>
+    <string name="camp_sensor_inside_detail">Adiciona um teto ao ícone</string>
     <string name="camp_battery_cold">Demasiado fria para carregar</string>
     <string name="camp_battery_high_voltage">Tensão demasiado alta</string>
     <string name="camp_battery_low_voltage">Tensão demasiado baixa</string>
@@ -858,6 +862,8 @@
     <string name="camp_battery_cycles">Ciclos de carga</string>
     <string name="notification_camp_channel_name">Avisos de campismo</string>
     <string name="notification_camp_channel_desc">Uma bateria fraca, quente ou avariada, ou uma geleira quente</string>
+    <string name="notification_sensor_channel_name">Temperaturas dos sensores</string>
+    <string name="notification_sensor_channel_desc">As temperaturas que você mostra na barra de status</string>
     <string name="camp_battery_hours_left">Cerca de %1$s h restantes</string>
     <string name="camp_battery_minutes_left">Cerca de %1$s min restantes</string>
     <string name="camp_battery_days">Mais de 4 dias restantes</string>

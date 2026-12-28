@@ -1104,6 +1104,11 @@
     <!-- A temperature sensor's humidity and the charge of its own battery, such as 45%. -->
     <string name="camp_sensor_humidity">Humidity %1$s</string>
     <string name="camp_sensor_battery">Battery %1$s</string>
+    <string name="camp_sensor_status_bar">Show in the status bar</string>
+    <!-- %1$s is the name of a setting, "Background ranging". -->
+    <string name="camp_sensor_status_bar_detail">A small icon that also shows over other apps. To keep it current there, turn on “%1$s” in Settings.</string>
+    <string name="camp_sensor_inside">Sensor is inside</string>
+    <string name="camp_sensor_inside_detail">Adds a roof to its icon</string>
     <!-- Warnings a battery's own electronics report. -->
     <string name="camp_battery_cold">Too cold to charge</string>
     <string name="camp_battery_high_voltage">Voltage too high</string>
@@ -1115,6 +1120,8 @@
     <string name="camp_battery_cycles">Charge cycles</string>
     <string name="notification_camp_channel_name">Camp warnings</string>
     <string name="notification_camp_channel_desc">A low, hot or faulty battery, or a fridge that is warm</string>
+    <string name="notification_sensor_channel_name">Sensor temperatures</string>
+    <string name="notification_sensor_channel_desc">The temperatures you show in the status bar</string>
     <!-- The fridge's own names for its two power modes. -->
     <string name="camp_fridge_eco" translatable="false">Eco</string>
     <string name="camp_fridge_max" translatable="false">Max</string>

@@ -837,6 +837,10 @@
     <string name="camp_sensor_waiting">กำลังรอค่าที่วัดได้</string>
     <string name="camp_sensor_humidity">ความชื้น %1$s</string>
     <string name="camp_sensor_battery">แบตเตอรี่ %1$s</string>
+    <string name="camp_sensor_status_bar">แสดงบนแถบสถานะ</string>
+    <string name="camp_sensor_status_bar_detail">ไอคอนเล็กที่แสดงแม้เปิดแอปอื่นอยู่ หากต้องการให้ค่าอัปเดตต่อเนื่อง ให้เปิด “%1$s” ในการตั้งค่า</string>
+    <string name="camp_sensor_inside">เซ็นเซอร์อยู่ในรถ</string>
+    <string name="camp_sensor_inside_detail">เพิ่มรูปหลังคาบนไอคอน</string>
     <string name="camp_battery_cold">เย็นเกินกว่าจะชาร์จ</string>
     <string name="camp_battery_high_voltage">แรงดันไฟสูงเกินไป</string>
     <string name="camp_battery_low_voltage">แรงดันไฟต่ำเกินไป</string>
@@ -846,6 +850,8 @@
     <string name="camp_battery_cycles">รอบการชาร์จ</string>
     <string name="notification_camp_channel_name">คำเตือนแคมป์</string>
     <string name="notification_camp_channel_desc">แบตเตอรี่ใกล้หมด ร้อน หรือผิดปกติ หรือตู้เย็นไม่เย็น</string>
+    <string name="notification_sensor_channel_name">อุณหภูมิจากเซ็นเซอร์</string>
+    <string name="notification_sensor_channel_desc">อุณหภูมิที่คุณแสดงบนแถบสถานะ</string>
     <string name="camp_battery_hours_left">เหลือประมาณ %1$s ชม.</string>
     <string name="camp_battery_minutes_left">เหลือประมาณ %1$s นาที</string>
     <string name="camp_battery_days">เหลือมากกว่า 4 วัน</string>

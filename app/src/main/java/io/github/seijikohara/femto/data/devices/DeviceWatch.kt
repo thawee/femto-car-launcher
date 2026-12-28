@@ -262,6 +262,8 @@ internal data class DeviceTrack(
                             low.warning -> CampSensorWarning.COLD
                             else -> null
                         },
+                    statusBar = device.statusBar,
+                    inside = device.inside,
                 )
             }
         }

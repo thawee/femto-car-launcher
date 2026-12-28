@@ -843,6 +843,10 @@
     <string name="camp_sensor_waiting">Warten auf Messwert</string>
     <string name="camp_sensor_humidity">Luftfeuchtigkeit %1$s</string>
     <string name="camp_sensor_battery">Batterie %1$s</string>
+    <string name="camp_sensor_status_bar">In der Statusleiste anzeigen</string>
+    <string name="camp_sensor_status_bar_detail">Ein kleines Symbol, das auch über anderen Apps erscheint. Damit es dort aktuell bleibt, schalten Sie „%1$s“ in den Einstellungen ein.</string>
+    <string name="camp_sensor_inside">Sensor ist innen</string>
+    <string name="camp_sensor_inside_detail">Ergänzt sein Symbol um ein Dach</string>
     <string name="camp_battery_cold">Zu kalt zum Laden</string>
     <string name="camp_battery_high_voltage">Spannung zu hoch</string>
     <string name="camp_battery_low_voltage">Spannung zu niedrig</string>
@@ -852,6 +856,8 @@
     <string name="camp_battery_cycles">Ladezyklen</string>
     <string name="notification_camp_channel_name">Camping-Warnungen</string>
     <string name="notification_camp_channel_desc">Eine schwache, heiße oder defekte Batterie oder eine warme Kühlbox</string>
+    <string name="notification_sensor_channel_name">Sensortemperaturen</string>
+    <string name="notification_sensor_channel_desc">Die Temperaturen in Ihrer Statusleiste</string>
     <string name="camp_battery_hours_left">Noch etwa %1$s Std.</string>
     <string name="camp_battery_minutes_left">Noch etwa %1$s Min.</string>
     <string name="camp_battery_days">Noch über 4 Tage</string>

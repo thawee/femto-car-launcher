@@ -23,6 +23,10 @@ internal data class CampDevice(
     val warnCold: Boolean = false,
     /** A sensor's lowest temperature, in °C. */
     val coldC: Int = 5,
+    /** Whether a sensor's temperature shows in the status bar. */
+    val statusBar: Boolean = false,
+    /** Marks a sensor's icon in the status bar as the one in the vehicle. */
+    val inside: Boolean = true,
 ) {
     /** The supply limit; twice as high on a 24 V supply, which the fridge's own [volts] give away. */
     fun supplyLimit(volts: Double?): Double = supplyTenths / 10.0 * if (volts != null && volts >= SUPPLY_24V) 2 else 1
@@ -94,6 +98,8 @@ internal data class CampSensor(
     override val problem: DeviceProblem? = null,
     val reading: SensorReading? = null,
     val warning: CampSensorWarning? = null,
+    val statusBar: Boolean = false,
+    val inside: Boolean = true,
 ) : CampDeviceView {
     override val hasWarning: Boolean get() = warning != null
 }

@@ -837,6 +837,10 @@
     <string name="camp_sensor_waiting">Đang chờ số đo</string>
     <string name="camp_sensor_humidity">Độ ẩm %1$s</string>
     <string name="camp_sensor_battery">Pin %1$s</string>
+    <string name="camp_sensor_status_bar">Hiện trên thanh trạng thái</string>
+    <string name="camp_sensor_status_bar_detail">Một biểu tượng nhỏ, cũng hiện khi bạn dùng ứng dụng khác. Để số đo luôn mới, hãy bật “%1$s” trong Cài đặt.</string>
+    <string name="camp_sensor_inside">Cảm biến ở trong xe</string>
+    <string name="camp_sensor_inside_detail">Thêm mái nhà vào biểu tượng</string>
     <string name="camp_battery_cold">Quá lạnh để sạc</string>
     <string name="camp_battery_high_voltage">Điện áp quá cao</string>
     <string name="camp_battery_low_voltage">Điện áp quá thấp</string>
@@ -846,6 +850,8 @@
     <string name="camp_battery_cycles">Chu kỳ sạc</string>
     <string name="notification_camp_channel_name">Cảnh báo cắm trại</string>
     <string name="notification_camp_channel_desc">Ắc quy yếu, nóng hoặc lỗi, hoặc tủ lạnh bị ấm</string>
+    <string name="notification_sensor_channel_name">Nhiệt độ cảm biến</string>
+    <string name="notification_sensor_channel_desc">Nhiệt độ bạn hiện trên thanh trạng thái</string>
     <string name="camp_battery_hours_left">Còn khoảng %1$s giờ</string>
     <string name="camp_battery_minutes_left">Còn khoảng %1$s phút</string>
     <string name="camp_battery_days">Còn hơn 4 ngày</string>

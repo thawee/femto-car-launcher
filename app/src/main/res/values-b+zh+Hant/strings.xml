@@ -837,6 +837,10 @@
     <string name="camp_sensor_waiting">正在等待讀數</string>
     <string name="camp_sensor_humidity">濕度 %1$s</string>
     <string name="camp_sensor_battery">電池 %1$s</string>
+    <string name="camp_sensor_status_bar">在狀態列中顯示</string>
+    <string name="camp_sensor_status_bar_detail">一個小圖示,在其他應用程式上方也會顯示。要讓它在那裡保持更新,請在設定中開啟「%1$s」。</string>
+    <string name="camp_sensor_inside">感測器在車內</string>
+    <string name="camp_sensor_inside_detail">為其圖示加上屋頂</string>
     <string name="camp_battery_cold">溫度過低，無法充電</string>
     <string name="camp_battery_high_voltage">電壓過高</string>
     <string name="camp_battery_low_voltage">電壓過低</string>
@@ -846,6 +850,8 @@
     <string name="camp_battery_cycles">充電循環</string>
     <string name="notification_camp_channel_name">露營警告</string>
     <string name="notification_camp_channel_desc">電池電量低、過熱或故障，或冰箱未冷卻</string>
+    <string name="notification_sensor_channel_name">感測器溫度</string>
+    <string name="notification_sensor_channel_desc">您在狀態列中顯示的溫度</string>
     <string name="camp_battery_hours_left">約剩 %1$s 小時</string>
     <string name="camp_battery_minutes_left">約剩 %1$s 分鐘</string>
     <string name="camp_battery_days">剩餘超過 4 天</string>

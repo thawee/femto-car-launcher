@@ -121,6 +121,10 @@ string/camp_sensor_battery 6df6a0b7
 string/camp_sensor_cold 3aa92072
 string/camp_sensor_hot 1fa7adde
 string/camp_sensor_humidity cc1b23ad
+string/camp_sensor_inside 189c0d57
+string/camp_sensor_inside_detail 2ecd0815
+string/camp_sensor_status_bar 6b89c896
+string/camp_sensor_status_bar_detail d83d0296
 string/camp_sensor_waiting 3fa2cc2b
 string/camp_shared_added 268f19a1
 string/camp_shared_already abfe8f24
@@ -345,6 +349,8 @@ string/nav_settings 74a883a0
 string/nav_volume b10fb966
 string/notification_camp_channel_desc 26fff12a
 string/notification_camp_channel_name fc381fe1
+string/notification_sensor_channel_desc 5b9c5fed
+string/notification_sensor_channel_name e837cc84
 string/notification_trip_channel_desc 992d74dc
 string/notification_trip_channel_name 8bc9b0fb
 string/notification_trip_text c7b0fd44

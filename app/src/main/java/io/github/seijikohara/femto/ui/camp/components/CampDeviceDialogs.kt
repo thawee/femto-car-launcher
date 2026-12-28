@@ -223,6 +223,7 @@ internal fun CampDeviceDialog(
                     }
 
                     CampDeviceKind.SENSOR -> {
+                        SensorStatusBar(edited) { edited = it }
                         SensorWarnings(edited, temperatureUnit) { edited = it }
                     }
                 }
@@ -287,7 +288,7 @@ private fun BatteryWarnings(
     device: CampDevice,
     onChange: (CampDevice) -> Unit,
 ) {
-    WarningSwitch(R.string.camp_device_warn_low, device.warn) { onChange(device.copy(warn = it)) }
+    SwitchRow(R.string.camp_device_warn_low, device.warn) { onChange(device.copy(warn = it)) }
     if (device.warn) {
         LimitStepper("${device.lowPercent}%") { up ->
             val percent = device.lowPercent + if (up) PERCENT_STEP else -PERCENT_STEP
@@ -302,14 +303,35 @@ private fun FridgeWarnings(
     volts: Double?,
     onChange: (CampDevice) -> Unit,
 ) {
-    WarningSwitch(R.string.camp_device_warn_warm, device.warn, R.string.camp_device_warn_warm_detail) {
+    SwitchRow(R.string.camp_device_warn_warm, device.warn, stringResource(R.string.camp_device_warn_warm_detail)) {
         onChange(device.copy(warn = it))
     }
-    WarningSwitch(R.string.camp_device_warn_supply, device.warnSupply) { onChange(device.copy(warnSupply = it)) }
+    SwitchRow(R.string.camp_device_warn_supply, device.warnSupply) { onChange(device.copy(warnSupply = it)) }
     if (device.warnSupply) {
         LimitStepper(voltsText(device.supplyLimit(volts))) { up ->
             val tenths = device.supplyTenths + if (up) 1 else -1
             onChange(device.copy(supplyTenths = tenths.coerceIn(CampDevice.SupplyRange)))
+        }
+    }
+}
+
+@Composable
+private fun SensorStatusBar(
+    device: CampDevice,
+    onChange: (CampDevice) -> Unit,
+) {
+    SwitchRow(
+        label = R.string.camp_sensor_status_bar,
+        checked = device.statusBar,
+        detail =
+            stringResource(
+                R.string.camp_sensor_status_bar_detail,
+                stringResource(R.string.settings_group_background_ranging),
+            ),
+    ) { onChange(device.copy(statusBar = it)) }
+    if (device.statusBar) {
+        SwitchRow(R.string.camp_sensor_inside, device.inside, stringResource(R.string.camp_sensor_inside_detail)) {
+            onChange(device.copy(inside = it))
         }
     }
 }
@@ -320,14 +342,14 @@ private fun SensorWarnings(
     temperatureUnit: TemperatureUnit,
     onChange: (CampDevice) -> Unit,
 ) {
-    WarningSwitch(R.string.camp_device_warn_hot, device.warnHot) { onChange(device.copy(warnHot = it)) }
+    SwitchRow(R.string.camp_device_warn_hot, device.warnHot) { onChange(device.copy(warnHot = it)) }
     if (device.warnHot) {
         LimitStepper(temperatureUnit.degreesLabel(device.hotC.toDouble())) { up ->
             val celsius = device.hotC + if (up) 1 else -1
             onChange(device.copy(hotC = celsius.coerceIn(CampDevice.HotRange)))
         }
     }
-    WarningSwitch(R.string.camp_device_warn_cold, device.warnCold) { onChange(device.copy(warnCold = it)) }
+    SwitchRow(R.string.camp_device_warn_cold, device.warnCold) { onChange(device.copy(warnCold = it)) }
     if (device.warnCold) {
         LimitStepper(temperatureUnit.degreesLabel(device.coldC.toDouble())) { up ->
             val celsius = device.coldC + if (up) 1 else -1
@@ -337,10 +359,10 @@ private fun SensorWarnings(
 }
 
 @Composable
-private fun WarningSwitch(
+private fun SwitchRow(
     @StringRes label: Int,
     checked: Boolean,
-    @StringRes detail: Int? = null,
+    detail: String? = null,
     onCheckedChange: (Boolean) -> Unit,
 ) = Row(
     modifier =
@@ -357,7 +379,7 @@ private fun WarningSwitch(
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        detail?.let { Text(text = stringResource(it), style = MaterialTheme.typography.bodyMedium) }
+        detail?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium) }
     }
     Switch(checked = checked, onCheckedChange = null)
 }

@@ -837,6 +837,10 @@
     <string name="camp_sensor_waiting">Menunggu data</string>
     <string name="camp_sensor_humidity">Kelembapan %1$s</string>
     <string name="camp_sensor_battery">Baterai %1$s</string>
+    <string name="camp_sensor_status_bar">Tampilkan di bilah status</string>
+    <string name="camp_sensor_status_bar_detail">Ikon kecil yang juga terlihat di atas aplikasi lain. Agar tetap diperbarui di sana, aktifkan “%1$s” di Setelan.</string>
+    <string name="camp_sensor_inside">Sensor ada di dalam</string>
+    <string name="camp_sensor_inside_detail">Menambahkan atap pada ikonnya</string>
     <string name="camp_battery_cold">Terlalu dingin untuk diisi</string>
     <string name="camp_battery_high_voltage">Tegangan terlalu tinggi</string>
     <string name="camp_battery_low_voltage">Tegangan terlalu rendah</string>
@@ -846,6 +850,8 @@
     <string name="camp_battery_cycles">Siklus pengisian</string>
     <string name="notification_camp_channel_name">Peringatan kemah</string>
     <string name="notification_camp_channel_desc">Baterai rendah, panas, atau bermasalah, atau kulkas yang hangat</string>
+    <string name="notification_sensor_channel_name">Suhu sensor</string>
+    <string name="notification_sensor_channel_desc">Suhu yang Anda tampilkan di bilah status</string>
     <string name="camp_battery_hours_left">Sisa sekitar %1$s jam</string>
     <string name="camp_battery_minutes_left">Sisa sekitar %1$s menit</string>
     <string name="camp_battery_days">Sisa lebih dari 4 hari</string>

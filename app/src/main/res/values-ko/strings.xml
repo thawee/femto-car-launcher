@@ -837,6 +837,10 @@
     <string name="camp_sensor_waiting">측정값을 기다리는 중</string>
     <string name="camp_sensor_humidity">습도 %1$s</string>
     <string name="camp_sensor_battery">배터리 %1$s</string>
+    <string name="camp_sensor_status_bar">상태 표시줄에 표시</string>
+    <string name="camp_sensor_status_bar_detail">다른 앱 위에도 보이는 작은 아이콘입니다. 다른 앱을 쓰는 동안에도 갱신하려면 설정에서 ‘%1$s’을(를) 켜세요.</string>
+    <string name="camp_sensor_inside">센서가 차 안에 있음</string>
+    <string name="camp_sensor_inside_detail">아이콘에 지붕을 추가합니다</string>
     <string name="camp_battery_cold">너무 차가워 충전 불가</string>
     <string name="camp_battery_high_voltage">전압이 너무 높음</string>
     <string name="camp_battery_low_voltage">전압이 너무 낮음</string>
@@ -846,6 +850,8 @@
     <string name="camp_battery_cycles">충전 횟수</string>
     <string name="notification_camp_channel_name">캠핑 경고</string>
     <string name="notification_camp_channel_desc">배터리 부족, 과열, 고장 또는 따뜻해진 냉장고</string>
+    <string name="notification_sensor_channel_name">센서 온도</string>
+    <string name="notification_sensor_channel_desc">상태 표시줄에 표시하는 온도</string>
     <string name="camp_battery_hours_left">약 %1$s시간 남음</string>
     <string name="camp_battery_minutes_left">약 %1$s분 남음</string>
     <string name="camp_battery_days">4일 이상 남음</string>

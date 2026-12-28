@@ -867,6 +867,10 @@
     <string name="camp_sensor_waiting">في انتظار قراءة</string>
     <string name="camp_sensor_humidity">الرطوبة %1$s</string>
     <string name="camp_sensor_battery">البطارية %1$s</string>
+    <string name="camp_sensor_status_bar">الإظهار في شريط الحالة</string>
+    <string name="camp_sensor_status_bar_detail">رمز صغير يظهر أيضًا فوق التطبيقات الأخرى. لإبقائه محدَّثًا هناك، فعِّل «%1$s» في الإعدادات.</string>
+    <string name="camp_sensor_inside">المستشعر في الداخل</string>
+    <string name="camp_sensor_inside_detail">يضيف سقفًا إلى رمزه</string>
     <string name="camp_battery_cold">باردة جداً للشحن</string>
     <string name="camp_battery_high_voltage">الجهد مرتفع جداً</string>
     <string name="camp_battery_low_voltage">الجهد منخفض جداً</string>
@@ -876,6 +880,8 @@
     <string name="camp_battery_cycles">دورات الشحن</string>
     <string name="notification_camp_channel_name">تحذيرات التخييم</string>
     <string name="notification_camp_channel_desc">بطارية منخفضة أو ساخنة أو معطلة، أو ثلاجة دافئة</string>
+    <string name="notification_sensor_channel_name">درجات حرارة المستشعرات</string>
+    <string name="notification_sensor_channel_desc">درجات الحرارة التي تُظهرها في شريط الحالة</string>
     <string name="camp_battery_hours_left">يتبقى نحو %1$s س</string>
     <string name="camp_battery_minutes_left">يتبقى نحو %1$s د</string>
     <string name="camp_battery_days">يتبقى أكثر من 4 أيام</string>

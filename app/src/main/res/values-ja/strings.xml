@@ -837,6 +837,10 @@
     <string name="camp_sensor_waiting">測定値を待っています</string>
     <string name="camp_sensor_humidity">湿度 %1$s</string>
     <string name="camp_sensor_battery">電池 %1$s</string>
+    <string name="camp_sensor_status_bar">ステータスバーに表示</string>
+    <string name="camp_sensor_status_bar_detail">他のアプリの上にも表示される小さなアイコンです。他のアプリの使用中も更新するには、設定で「%1$s」をオンにしてください。</string>
+    <string name="camp_sensor_inside">センサーは車内にある</string>
+    <string name="camp_sensor_inside_detail">アイコンに屋根を付けます</string>
     <string name="camp_battery_cold">低温のため充電不可</string>
     <string name="camp_battery_high_voltage">電圧が高すぎます</string>
     <string name="camp_battery_low_voltage">電圧が低すぎます</string>
@@ -846,6 +850,8 @@
     <string name="camp_battery_cycles">充電回数</string>
     <string name="notification_camp_channel_name">キャンプの警告</string>
     <string name="notification_camp_channel_desc">バッテリーの残量低下・高温・異常、または冷蔵庫の温度上昇</string>
+    <string name="notification_sensor_channel_name">センサーの温度</string>
+    <string name="notification_sensor_channel_desc">ステータスバーに表示する温度</string>
     <string name="camp_battery_hours_left">残り約 %1$s 時間</string>
     <string name="camp_battery_minutes_left">残り約 %1$s 分</string>
     <string name="camp_battery_days">残り 4 日以上</string>

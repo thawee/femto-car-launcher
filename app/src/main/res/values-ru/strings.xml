@@ -876,6 +876,10 @@
     <string name="camp_sensor_waiting">Ожидание показаний</string>
     <string name="camp_sensor_humidity">Влажность %1$s</string>
     <string name="camp_sensor_battery">Батарейка %1$s</string>
+    <string name="camp_sensor_status_bar">Показывать в строке состояния</string>
+    <string name="camp_sensor_status_bar_detail">Небольшой значок, который виден и поверх других приложений. Чтобы он там обновлялся, включите «%1$s» в настройках.</string>
+    <string name="camp_sensor_inside">Датчик внутри</string>
+    <string name="camp_sensor_inside_detail">Добавляет к значку крышу</string>
     <string name="camp_battery_cold">Слишком холодно для зарядки</string>
     <string name="camp_battery_high_voltage">Слишком высокое напряжение</string>
     <string name="camp_battery_low_voltage">Слишком низкое напряжение</string>
@@ -885,6 +889,8 @@
     <string name="camp_battery_cycles">Циклы зарядки</string>
     <string name="notification_camp_channel_name">Предупреждения кемпинга</string>
     <string name="notification_camp_channel_desc">Разряд, перегрев или неисправность батареи либо тёплый холодильник</string>
+    <string name="notification_sensor_channel_name">Температура с датчиков</string>
+    <string name="notification_sensor_channel_desc">Температура, которую вы показываете в строке состояния</string>
     <string name="camp_battery_hours_left">Осталось около %1$s ч</string>
     <string name="camp_battery_minutes_left">Осталось около %1$s мин</string>
     <string name="camp_battery_days">Осталось более 4 дней</string>

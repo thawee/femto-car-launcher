@@ -843,6 +843,10 @@
     <string name="camp_sensor_waiting">Ölçüm bekleniyor</string>
     <string name="camp_sensor_humidity">Nem %1$s</string>
     <string name="camp_sensor_battery">Pil %1$s</string>
+    <string name="camp_sensor_status_bar">Durum çubuğunda göster</string>
+    <string name="camp_sensor_status_bar_detail">Diğer uygulamaların üzerinde de görünen küçük bir simge. Orada güncel kalması için Ayarlar’da “%1$s” seçeneğini açın.</string>
+    <string name="camp_sensor_inside">Sensör içeride</string>
+    <string name="camp_sensor_inside_detail">Simgesine bir çatı ekler</string>
     <string name="camp_battery_cold">Şarj için çok soğuk</string>
     <string name="camp_battery_high_voltage">Gerilim çok yüksek</string>
     <string name="camp_battery_low_voltage">Gerilim çok düşük</string>
@@ -852,6 +856,8 @@
     <string name="camp_battery_cycles">Şarj döngüsü</string>
     <string name="notification_camp_channel_name">Kamp uyarıları</string>
     <string name="notification_camp_channel_desc">Zayıf, sıcak veya arızalı akü ya da ısınan buzdolabı</string>
+    <string name="notification_sensor_channel_name">Sensör sıcaklıkları</string>
+    <string name="notification_sensor_channel_desc">Durum çubuğunda gösterdiğiniz sıcaklıklar</string>
     <string name="camp_battery_hours_left">Yaklaşık %1$s sa kaldı</string>
     <string name="camp_battery_minutes_left">Yaklaşık %1$s dk kaldı</string>
     <string name="camp_battery_days">4 günden fazla kaldı</string>
