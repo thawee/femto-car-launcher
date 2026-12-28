@@ -832,7 +832,7 @@
         <item quantity="other">%1$d مكان</item>
     </plurals>
     <string name="camp_devices">أجهزة التخييم</string>
-    <string name="camp_devices_setting_summary">يعرض البطاريات والثلاجات والمستشعرات التي أضفتها في «التخييم».</string>
+    <string name="camp_devices_setting_summary">يعرض البطاريات والثلاجات والمستشعرات وخزانات الماء التي أضفتها في «التخييم».</string>
     <string name="camp_device_add">إضافة جهاز</string>
     <string name="camp_device_edit">تعديل الجهاز</string>
     <string name="camp_device_hint">أغلق أولاً تطبيق البطارية أو الثلاجة على هاتفك، لأن الجهاز المتصل لا يظهر هنا. يقرأ التخييم الجهاز فقط ولا يغيّر إعداداته أبداً.</string>
@@ -871,6 +871,15 @@
     <string name="camp_sensor_status_bar_detail">رمز صغير يظهر أيضًا فوق التطبيقات الأخرى. لإبقائه محدَّثًا هناك، فعِّل «%1$s» في الإعدادات.</string>
     <string name="camp_sensor_inside">المستشعر في الداخل</string>
     <string name="camp_sensor_inside_detail">يضيف سقفًا إلى رمزه</string>
+    <string name="camp_tank_full">شبه ممتلئ</string>
+    <string name="camp_tank_not_full">غير ممتلئ</string>
+    <string name="camp_tank_low">الماء منخفض</string>
+    <string name="camp_tank_problem">افحص مستشعرات الخزان</string>
+    <string name="camp_device_warn_water">التحذير عند انخفاض الماء</string>
+    <string name="camp_device_warn_full">التحذير عند اقتراب الامتلاء</string>
+    <string name="camp_tank_size">سعة الخزان</string>
+    <string name="camp_tank_smaller">خزان أصغر</string>
+    <string name="camp_tank_larger">خزان أكبر</string>
     <string name="camp_battery_cold">باردة جداً للشحن</string>
     <string name="camp_battery_high_voltage">الجهد مرتفع جداً</string>
     <string name="camp_battery_low_voltage">الجهد منخفض جداً</string>

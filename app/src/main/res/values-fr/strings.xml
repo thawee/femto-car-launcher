@@ -814,7 +814,7 @@
         <item quantity="other">%1$d lieux</item>
     </plurals>
     <string name="camp_devices">Appareils de camping</string>
-    <string name="camp_devices_setting_summary">Affiche les batteries, frigos et capteurs ajoutés dans Camping.</string>
+    <string name="camp_devices_setting_summary">Affiche les batteries, frigos, capteurs et réservoirs d’eau ajoutés dans Camping.</string>
     <string name="camp_device_add">Ajouter un appareil</string>
     <string name="camp_device_edit">Modifier l’appareil</string>
     <string name="camp_device_hint">Fermez d’abord l’application de la batterie ou du frigo sur votre téléphone, car un appareil connecté n’apparaît pas ici. Camping lit seulement l’appareil et ne modifie jamais ses réglages.</string>
@@ -853,6 +853,15 @@
     <string name="camp_sensor_status_bar_detail">Une petite icône, visible aussi par-dessus les autres applications. Pour qu’elle y reste à jour, activez « %1$s » dans les paramètres.</string>
     <string name="camp_sensor_inside">Le capteur est à l’intérieur</string>
     <string name="camp_sensor_inside_detail">Ajoute un toit à son icône</string>
+    <string name="camp_tank_full">Presque plein</string>
+    <string name="camp_tank_not_full">Pas plein</string>
+    <string name="camp_tank_low">Peu d’eau</string>
+    <string name="camp_tank_problem">Vérifiez les capteurs du réservoir</string>
+    <string name="camp_device_warn_water">Avertir s’il reste peu d’eau</string>
+    <string name="camp_device_warn_full">Avertir s’il est presque plein</string>
+    <string name="camp_tank_size">Capacité du réservoir</string>
+    <string name="camp_tank_smaller">Réservoir plus petit</string>
+    <string name="camp_tank_larger">Réservoir plus grand</string>
     <string name="camp_battery_cold">Trop froide pour charger</string>
     <string name="camp_battery_high_voltage">Tension trop élevée</string>
     <string name="camp_battery_low_voltage">Tension trop basse</string>

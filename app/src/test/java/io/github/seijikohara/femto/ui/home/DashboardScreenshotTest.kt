@@ -7,6 +7,7 @@ import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampFridge
 import io.github.seijikohara.femto.data.devices.CampFridgeWarning
 import io.github.seijikohara.femto.data.devices.CampSensor
+import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.data.display.DockPosition
@@ -332,9 +333,10 @@ class DashboardScreenshotTest {
             listOf("Inside" to 27.4, "Outside" to 19.2).map { (name, celsius) ->
                 CampSensor(name, CampDeviceState.CONNECTED, reading = SensorReading(celsius, humidityPercent = 61))
             }
+        val water = CampWater("Water", CampDeviceState.CONNECTED, litres = 14.0, percent = 35)
         capture(
             "mainstream-1280x720-camp-sensors",
-            uiState = devices.copy(campDevices = devices.campDevices + sensors),
+            uiState = devices.copy(campDevices = devices.campDevices + sensors + water),
         )
     }
 

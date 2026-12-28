@@ -814,7 +814,7 @@
         <item quantity="other">%1$d lugares</item>
     </plurals>
     <string name="camp_devices">Dispositivos de camping</string>
-    <string name="camp_devices_setting_summary">Muestra las baterías, neveras y sensores que has añadido en Acampada.</string>
+    <string name="camp_devices_setting_summary">Muestra las baterías, neveras, sensores y depósitos de agua que has añadido en Acampada.</string>
     <string name="camp_device_add">Añadir dispositivo</string>
     <string name="camp_device_edit">Editar dispositivo</string>
     <string name="camp_device_hint">Cierra primero la app de la batería o la nevera en el teléfono, porque un dispositivo conectado no aparece aquí. Acampada solo lee el dispositivo y nunca cambia sus ajustes.</string>
@@ -853,6 +853,15 @@
     <string name="camp_sensor_status_bar_detail">Un icono pequeño que también se ve sobre otras aplicaciones. Para que siga al día, activa «%1$s» en Ajustes.</string>
     <string name="camp_sensor_inside">El sensor está dentro</string>
     <string name="camp_sensor_inside_detail">Añade un techo a su icono</string>
+    <string name="camp_tank_full">Casi lleno</string>
+    <string name="camp_tank_not_full">No está lleno</string>
+    <string name="camp_tank_low">Poca agua</string>
+    <string name="camp_tank_problem">Revisa los sensores del depósito</string>
+    <string name="camp_device_warn_water">Avisar con poca agua</string>
+    <string name="camp_device_warn_full">Avisar cuando esté casi lleno</string>
+    <string name="camp_tank_size">Capacidad del depósito</string>
+    <string name="camp_tank_smaller">Depósito más pequeño</string>
+    <string name="camp_tank_larger">Depósito más grande</string>
     <string name="camp_battery_cold">Demasiado fría para cargar</string>
     <string name="camp_battery_high_voltage">Tensión demasiado alta</string>
     <string name="camp_battery_low_voltage">Tensión demasiado baja</string>

@@ -21,8 +21,10 @@ import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampFridge
 import io.github.seijikohara.femto.data.devices.CampFridgeWarning
+import io.github.seijikohara.femto.data.devices.CampGreyTank
 import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.CampSensorWarning
+import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.data.places.PlaceCategory
@@ -219,6 +221,8 @@ private val SensorDevices =
                     reading = SensorReading(3.6, 88, 85),
                     warning = CampSensorWarning.COLD,
                 ),
+                CampWater("Fresh water", CampDeviceState.CONNECTED, "w", litres = 14.0, percent = 35),
+                CampGreyTank("Grey tank", CampDeviceState.CONNECTED, "g", full = true, hasWarning = true),
             ),
     )
 

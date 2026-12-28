@@ -76,7 +76,7 @@ internal fun Context.nearbyDevices(): Flow<List<NearbyDevice>> =
                         if (found.put(address, sensor) != sensor) trySend(found.values.sortedByDescending { it.likely })
                         return
                     }
-                    // Its broadcasts without a temperature do not make a sensor something else.
+                    // Its broadcasts without a reading do not make a sensor something else.
                     if (found[address]?.kind != null) return
                     val name = record?.deviceName?.trim().orEmpty()
                     val battery =
@@ -108,7 +108,9 @@ private fun ScanRecord.sensorOrNull(
 ): NearbyDevice? {
     val data = getServiceData(ParcelUuid(SensorService)) ?: return null
     val encrypted = isEncryptedSensor(data)
-    if (!encrypted && sensorReadingOrNull(data) == null) return null
+    // What an encrypted one measures is not known, and it is not added.
+    val kind = if (encrypted) CampDeviceKind.SENSOR else broadcastKindOrNull(broadcastReadingOrNull(data))
+    if (kind == null) return null
     // Not every broadcast carries the name. Two sensors of one model share it, so the end of the address follows.
     val name = deviceName?.trim().orEmpty()
     val end = address.takeLast(ADDRESS_END)
@@ -116,7 +118,7 @@ private fun ScanRecord.sensorOrNull(
         address = address,
         name = if (name.isEmpty()) known?.name ?: "BTHome $end" else "$name $end",
         likely = true,
-        kind = CampDeviceKind.SENSOR,
+        kind = kind,
         problem = DeviceProblem.ENCRYPTED.takeIf { encrypted },
     )
 }
@@ -138,7 +140,7 @@ internal fun Context.sensorReports(addresses: Set<String>): Flow<SensorReport> =
                     result: ScanResult,
                 ) {
                     val data = result.scanRecord?.getServiceData(ParcelUuid(SensorService)) ?: return
-                    val reading = sensorReadingOrNull(data)
+                    val reading = broadcastReadingOrNull(data)
                     if (reading != null || isEncryptedSensor(data)) {
                         trySend(SensorReport(result.device.address, reading))
                     }

@@ -814,7 +814,7 @@
         <item quantity="other">%1$d luoghi</item>
     </plurals>
     <string name="camp_devices">Dispositivi da campeggio</string>
-    <string name="camp_devices_setting_summary">Mostra le batterie, i frigoriferi e i sensori aggiunti in Campeggio.</string>
+    <string name="camp_devices_setting_summary">Mostra le batterie, i frigoriferi, i sensori e i serbatoi d’acqua aggiunti in Campeggio.</string>
     <string name="camp_device_add">Aggiungi dispositivo</string>
     <string name="camp_device_edit">Modifica dispositivo</string>
     <string name="camp_device_hint">Chiudi prima l’app della batteria o del frigorifero sul telefono, perché un dispositivo connesso non appare qui. Campeggio legge soltanto il dispositivo e non ne cambia mai le impostazioni.</string>
@@ -853,6 +853,15 @@
     <string name="camp_sensor_status_bar_detail">Una piccola icona visibile anche sopra le altre app. Per tenerla aggiornata, attiva “%1$s” nelle impostazioni.</string>
     <string name="camp_sensor_inside">Il sensore è all’interno</string>
     <string name="camp_sensor_inside_detail">Aggiunge un tetto alla sua icona</string>
+    <string name="camp_tank_full">Quasi pieno</string>
+    <string name="camp_tank_not_full">Non pieno</string>
+    <string name="camp_tank_low">Poca acqua</string>
+    <string name="camp_tank_problem">Controlla i sensori del serbatoio</string>
+    <string name="camp_device_warn_water">Avvisa con poca acqua</string>
+    <string name="camp_device_warn_full">Avvisa quando è quasi pieno</string>
+    <string name="camp_tank_size">Capacità del serbatoio</string>
+    <string name="camp_tank_smaller">Serbatoio più piccolo</string>
+    <string name="camp_tank_larger">Serbatoio più grande</string>
     <string name="camp_battery_cold">Troppo fredda per la carica</string>
     <string name="camp_battery_high_voltage">Tensione troppo alta</string>
     <string name="camp_battery_low_voltage">Tensione troppo bassa</string>

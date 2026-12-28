@@ -802,7 +802,7 @@
         <item quantity="other">%1$d tempat</item>
     </plurals>
     <string name="camp_devices">Perangkat kemah</string>
-    <string name="camp_devices_setting_summary">Menampilkan baterai, kulkas, dan sensor yang Anda tambahkan di Kemah.</string>
+    <string name="camp_devices_setting_summary">Menampilkan baterai, kulkas, sensor, dan tangki air yang Anda tambahkan di Kemah.</string>
     <string name="camp_device_add">Tambah perangkat</string>
     <string name="camp_device_edit">Edit perangkat</string>
     <string name="camp_device_hint">Tutup dulu aplikasi baterai atau kulkas di ponsel, karena perangkat yang terhubung tidak muncul di sini. Kemah hanya membaca perangkat dan tidak pernah mengubah setelannya.</string>
@@ -841,6 +841,15 @@
     <string name="camp_sensor_status_bar_detail">Ikon kecil yang juga terlihat di atas aplikasi lain. Agar tetap diperbarui di sana, aktifkan “%1$s” di Setelan.</string>
     <string name="camp_sensor_inside">Sensor ada di dalam</string>
     <string name="camp_sensor_inside_detail">Menambahkan atap pada ikonnya</string>
+    <string name="camp_tank_full">Hampir penuh</string>
+    <string name="camp_tank_not_full">Belum penuh</string>
+    <string name="camp_tank_low">Air sedikit</string>
+    <string name="camp_tank_problem">Periksa sensor tangki</string>
+    <string name="camp_device_warn_water">Peringatkan saat air sedikit</string>
+    <string name="camp_device_warn_full">Peringatkan saat hampir penuh</string>
+    <string name="camp_tank_size">Ukuran tangki</string>
+    <string name="camp_tank_smaller">Tangki lebih kecil</string>
+    <string name="camp_tank_larger">Tangki lebih besar</string>
     <string name="camp_battery_cold">Terlalu dingin untuk diisi</string>
     <string name="camp_battery_high_voltage">Tegangan terlalu tinggi</string>
     <string name="camp_battery_low_voltage">Tegangan terlalu rendah</string>

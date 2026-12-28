@@ -1062,9 +1062,9 @@
         <item quantity="one">%1$d place</item>
         <item quantity="other">%1$d places</item>
     </plurals>
-    <!-- Camping batteries, fridges and temperature sensors -->
+    <!-- Camping batteries, fridges, temperature sensors and water tanks -->
     <string name="camp_devices">Camp devices</string>
-    <string name="camp_devices_setting_summary">Shows the batteries, fridges and sensors you added in Camp.</string>
+    <string name="camp_devices_setting_summary">Shows the batteries, fridges, sensors and water tanks you added in Camp.</string>
     <string name="camp_device_add">Add device</string>
     <!-- Title of a camping device's dialog, and spoken for a tap on its card. -->
     <string name="camp_device_edit">Edit device</string>
@@ -1109,6 +1109,18 @@
     <string name="camp_sensor_status_bar_detail">A small icon that also shows over other apps. To keep it current there, turn on “%1$s” in Settings.</string>
     <string name="camp_sensor_inside">Sensor is inside</string>
     <string name="camp_sensor_inside_detail">Adds a roof to its icon</string>
+    <!-- Of a grey (waste) water tank. -->
+    <string name="camp_tank_full">Nearly full</string>
+    <string name="camp_tank_not_full">Not full</string>
+    <!-- Warnings of a fresh water tank. -->
+    <string name="camp_tank_low">Low water</string>
+    <string name="camp_tank_problem">Check the tank’s sensors</string>
+    <string name="camp_device_warn_water">Warn at low water</string>
+    <string name="camp_device_warn_full">Warn when nearly full</string>
+    <string name="camp_tank_size">Tank size</string>
+    <!-- Spoken for the buttons that change the tank size. -->
+    <string name="camp_tank_smaller">Smaller tank</string>
+    <string name="camp_tank_larger">Larger tank</string>
     <!-- Warnings a battery's own electronics report. -->
     <string name="camp_battery_cold">Too cold to charge</string>
     <string name="camp_battery_high_voltage">Voltage too high</string>

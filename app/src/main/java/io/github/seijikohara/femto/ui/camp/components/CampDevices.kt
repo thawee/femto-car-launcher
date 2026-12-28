@@ -30,18 +30,23 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.BatteryCharging
 import com.composables.icons.lucide.BatteryMedium
 import com.composables.icons.lucide.Bluetooth
+import com.composables.icons.lucide.Droplets
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Refrigerator
 import com.composables.icons.lucide.Thermometer
 import com.composables.icons.lucide.TriangleAlert
+import com.composables.icons.lucide.Waves
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBroadcastView
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampGreyTank
 import io.github.seijikohara.femto.data.devices.CampSensor
+import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.devices.warningLabelOrNull
 import io.github.seijikohara.femto.ui.camp.CampAction
@@ -200,6 +205,8 @@ internal val CampDeviceView.icon: ImageVector
             is CampBattery -> if ((powerWatts ?: 0) > 0) Lucide.BatteryCharging else Lucide.BatteryMedium
             is CampFridge -> Lucide.Refrigerator
             is CampSensor -> Lucide.Thermometer
+            is CampWater -> Lucide.Droplets
+            is CampGreyTank -> Lucide.Waves
         }
 
 internal fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? =
@@ -207,13 +214,15 @@ internal fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? 
         is CampBattery -> chargePercent?.let { "$it%" }
         is CampFridge -> reading?.let { temperatureUnit.degreesLabel(it.currentC) }
         is CampSensor -> reading?.let { temperatureUnit.degreesLabel(it.temperatureC) }
+        is CampWater -> percent?.let { "$it%" }
+        is CampGreyTank -> null
     }
 
 /** With `+` while charging and a minus sign while in use. */
 internal fun CampBattery.powerTextOrNull(): String? =
     powerWatts?.let { if (it > 0) "+$it W" else "$it W".replace('-', '\u2212') }
 
-/** Null while there are readings. A sensor is only listened to, so it has no connection to speak of. */
+/** Null while there are readings. A sensor or tank is only listened to, so it has no connection to speak of. */
 @Composable
 internal fun CampDeviceView.stateLabelOrNull(): String? =
     when (state) {
@@ -227,18 +236,27 @@ internal fun CampDeviceView.stateLabelOrNull(): String? =
 
         CampDeviceState.CONNECTING -> {
             stringResource(
-                if (this is CampSensor) R.string.camp_sensor_waiting else R.string.camp_battery_connecting,
+                if (this is CampBroadcastView) R.string.camp_sensor_waiting else R.string.camp_battery_connecting,
             )
         }
 
         CampDeviceState.LOST -> {
-            stringResource(if (this is CampSensor) R.string.camp_sensor_waiting else R.string.camp_battery_lost)
+            stringResource(if (this is CampBroadcastView) R.string.camp_sensor_waiting else R.string.camp_battery_lost)
         }
     }
 
 @Composable
 internal fun CampSensor.humidityTextOrNull(): String? =
     reading?.humidityPercent?.let { stringResource(R.string.camp_sensor_humidity, "$it%") }
+
+internal fun CampWater.litresTextOrNull(): String? = litres?.let { "${it.roundToInt()} L" }
+
+/** Null when nothing is known or the warning already says it. */
+@Composable
+internal fun CampGreyTank.fillTextOrNull(): String? =
+    full?.takeUnless { hasWarning }?.let {
+        stringResource(if (it) R.string.camp_tank_full else R.string.camp_tank_not_full)
+    }
 
 /** The warning first, then the time left, the set temperature or the connection. */
 @Composable
@@ -250,6 +268,8 @@ private fun CampDeviceView.summary(temperatureUnit: TemperatureUnit): String =
                 is CampBattery -> timeText()
                 is CampFridge -> reading?.targetText(temperatureUnit)
                 is CampSensor -> humidityTextOrNull()
+                is CampWater -> litresTextOrNull()
+                is CampGreyTank -> fillTextOrNull()
             },
     ).joinToString(" · ")
 
@@ -320,6 +340,10 @@ private fun CampDeviceView.readings(temperatureUnit: TemperatureUnit): String? =
 
         is CampSensor -> {
             listOfNotNull(reading?.batteryPercent?.let { stringResource(R.string.camp_sensor_battery, "$it%") })
+        }
+
+        is CampWater, is CampGreyTank -> {
+            emptyList()
         }
     }.joinToString(" · ").ifEmpty { null }
 

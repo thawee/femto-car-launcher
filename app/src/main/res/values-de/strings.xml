@@ -808,7 +808,7 @@
         <item quantity="other">%1$d Orte</item>
     </plurals>
     <string name="camp_devices">Camping-Geräte</string>
-    <string name="camp_devices_setting_summary">Zeigt die unter „Camp“ hinzugefügten Batterien, Kühlboxen und Sensoren.</string>
+    <string name="camp_devices_setting_summary">Zeigt die unter „Camp“ hinzugefügten Batterien, Kühlboxen, Sensoren und Wassertanks.</string>
     <string name="camp_device_add">Gerät hinzufügen</string>
     <string name="camp_device_edit">Gerät bearbeiten</string>
     <string name="camp_device_hint">Schließen Sie zuerst die Batterie- oder Kühlbox-App auf dem Telefon, denn ein verbundenes Gerät erscheint hier nicht. Camp liest ein Gerät nur aus und ändert nie seine Einstellungen.</string>
@@ -847,6 +847,15 @@
     <string name="camp_sensor_status_bar_detail">Ein kleines Symbol, das auch über anderen Apps erscheint. Damit es dort aktuell bleibt, schalten Sie „%1$s“ in den Einstellungen ein.</string>
     <string name="camp_sensor_inside">Sensor ist innen</string>
     <string name="camp_sensor_inside_detail">Ergänzt sein Symbol um ein Dach</string>
+    <string name="camp_tank_full">Fast voll</string>
+    <string name="camp_tank_not_full">Nicht voll</string>
+    <string name="camp_tank_low">Wenig Wasser</string>
+    <string name="camp_tank_problem">Tanksensoren prüfen</string>
+    <string name="camp_device_warn_water">Bei wenig Wasser warnen</string>
+    <string name="camp_device_warn_full">Warnen, wenn fast voll</string>
+    <string name="camp_tank_size">Tankgröße</string>
+    <string name="camp_tank_smaller">Kleinerer Tank</string>
+    <string name="camp_tank_larger">Größerer Tank</string>
     <string name="camp_battery_cold">Zu kalt zum Laden</string>
     <string name="camp_battery_high_voltage">Spannung zu hoch</string>
     <string name="camp_battery_low_voltage">Spannung zu niedrig</string>

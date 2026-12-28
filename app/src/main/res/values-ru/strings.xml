@@ -841,7 +841,7 @@
         <item quantity="other">%1$d места</item>
     </plurals>
     <string name="camp_devices">Устройства для кемпинга</string>
-    <string name="camp_devices_setting_summary">Показывает батареи, холодильники и датчики, добавленные в разделе «Кемпинг».</string>
+    <string name="camp_devices_setting_summary">Показывает батареи, холодильники, датчики и баки для воды, добавленные в разделе «Кемпинг».</string>
     <string name="camp_device_add">Добавить устройство</string>
     <string name="camp_device_edit">Изменить устройство</string>
     <string name="camp_device_hint">Сначала закройте приложение батареи или холодильника на телефоне: подключённое устройство здесь не появится. Кемпинг только считывает данные и никогда не меняет настройки устройства.</string>
@@ -880,6 +880,15 @@
     <string name="camp_sensor_status_bar_detail">Небольшой значок, который виден и поверх других приложений. Чтобы он там обновлялся, включите «%1$s» в настройках.</string>
     <string name="camp_sensor_inside">Датчик внутри</string>
     <string name="camp_sensor_inside_detail">Добавляет к значку крышу</string>
+    <string name="camp_tank_full">Почти полон</string>
+    <string name="camp_tank_not_full">Не полон</string>
+    <string name="camp_tank_low">Мало воды</string>
+    <string name="camp_tank_problem">Проверьте датчики бака</string>
+    <string name="camp_device_warn_water">Предупреждать, если мало воды</string>
+    <string name="camp_device_warn_full">Предупреждать, когда почти полон</string>
+    <string name="camp_tank_size">Объём бака</string>
+    <string name="camp_tank_smaller">Меньше</string>
+    <string name="camp_tank_larger">Больше</string>
     <string name="camp_battery_cold">Слишком холодно для зарядки</string>
     <string name="camp_battery_high_voltage">Слишком высокое напряжение</string>
     <string name="camp_battery_low_voltage">Слишком низкое напряжение</string>

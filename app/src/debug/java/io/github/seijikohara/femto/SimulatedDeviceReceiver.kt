@@ -9,7 +9,7 @@ import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.devices.DeviceLink
 import io.github.seijikohara.femto.data.devices.SensorReport
-import io.github.seijikohara.femto.data.devices.sensorReadingOrNull
+import io.github.seijikohara.femto.data.devices.broadcastReadingOrNull
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -46,7 +46,7 @@ internal class SimulatedDeviceReceiver : BroadcastReceiver() {
         val address = intent.getStringExtra("address") ?: return
         intent.getStringExtra("data")?.let { hex ->
             val data = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-            SensorReports.tryEmit(SensorReport(address, sensorReadingOrNull(data)))
+            SensorReports.tryEmit(SensorReport(address, broadcastReadingOrNull(data)))
         }
         val kind = CampDeviceKind.valueOf(intent.getStringExtra("kind") ?: return)
         val device = CampDevice(address, kind, intent.getStringExtra("name") ?: address)

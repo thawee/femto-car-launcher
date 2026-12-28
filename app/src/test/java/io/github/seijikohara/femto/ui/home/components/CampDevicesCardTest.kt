@@ -11,8 +11,11 @@ import io.github.seijikohara.femto.data.devices.CampBatteryWarning
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampGreyTank
 import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.CampSensorWarning
+import io.github.seijikohara.femto.data.devices.CampWater
+import io.github.seijikohara.femto.data.devices.CampWaterWarning
 import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
@@ -110,5 +113,36 @@ class CampDevicesCardTest {
         setCard(sensor("Inside", 41.0, CampSensorWarning.HOT), sensor("Outside", 33.0))
         assertShows(stringRes(R.string.camp_sensor_hot))
         assertShows(stringRes(R.string.camp_sensor_humidity, "45%"))
+    }
+
+    private fun water(warning: CampWaterWarning? = null) =
+        CampWater("Water", CampDeviceState.CONNECTED, litres = 14.0, percent = 35, warning = warning)
+
+    private fun grey(full: Boolean) = CampGreyTank("Grey", CampDeviceState.CONNECTED, full = full, hasWarning = full)
+
+    @Test
+    fun `fresh water shares the sensors' line, and a grey tank with room left waits`() {
+        setCard(grey(full = false), battery("A", 0), battery("B", 0), sensor("Inside", 27.0), water())
+        rule
+            .onNode(hasText("27", substring = true) and hasText("35%", substring = true), useUnmergedTree = true)
+            .assertIsDisplayed()
+        assertShows("A")
+        assertShows("B")
+        rule.onNodeWithText("Grey", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a grey tank that is nearly full comes first`() {
+        setCard(battery("A", 0), battery("B", 0), sensor("Inside", 27.0), water(), grey(full = true))
+        assertShows(stringRes(R.string.camp_tank_full))
+        rule.onNodeWithText("B", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `tanks alone say what they hold`() {
+        setCard(water(CampWaterWarning.LOW), grey(full = false))
+        assertShows(stringRes(R.string.camp_tank_low))
+        assertShows("35%")
+        assertShows(stringRes(R.string.camp_tank_not_full))
     }
 }

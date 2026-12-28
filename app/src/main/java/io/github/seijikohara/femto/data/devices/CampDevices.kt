@@ -90,7 +90,7 @@ internal class CampDevices(
     // A new name or limit does not disturb the connections.
     private suspend fun follow() =
         combine(
-            kinds.map { all -> all.filterValues { it != CampDeviceKind.SENSOR } }.distinctUntilChanged(),
+            kinds.map { all -> all.filterValues { !it.broadcasts } }.distinctUntilChanged(),
             paused,
             ::Pair,
         ).collectLatest { (devices, paused) ->
@@ -110,7 +110,7 @@ internal class CampDevices(
     // A pause leaves this running, since listening keeps no sensor from its own app.
     private suspend fun listenToSensors() =
         kinds
-            .map { all -> all.filterValues { it == CampDeviceKind.SENSOR }.keys }
+            .map { all -> all.filterValues { it.broadcasts }.keys }
             .distinctUntilChanged()
             .collectLatest { sensors ->
                 while (sensors.isNotEmpty()) {
@@ -147,7 +147,7 @@ internal class CampDevices(
                     devices.map {
                         (tracks.value[it.address] ?: DeviceTrack()).view(
                             it,
-                            paused && it.kind != CampDeviceKind.SENSOR,
+                            paused && !it.kind.broadcasts,
                             nowMs,
                         )
                     }

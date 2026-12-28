@@ -802,7 +802,7 @@
         <item quantity="other">%1$d か所</item>
     </plurals>
     <string name="camp_devices">キャンプ機器</string>
-    <string name="camp_devices_setting_summary">「キャンプ」で追加したバッテリー、冷蔵庫、センサーを表示します。</string>
+    <string name="camp_devices_setting_summary">「キャンプ」で追加したバッテリー、冷蔵庫、センサー、水タンクを表示します。</string>
     <string name="camp_device_add">デバイスを追加</string>
     <string name="camp_device_edit">機器を編集</string>
     <string name="camp_device_hint">接続中の機器はここに表示されないため、先にスマートフォンのバッテリーや冷蔵庫のアプリを閉じてください。キャンプは機器を読み取るだけで、設定は変更しません。</string>
@@ -841,6 +841,15 @@
     <string name="camp_sensor_status_bar_detail">他のアプリの上にも表示される小さなアイコンです。他のアプリの使用中も更新するには、設定で「%1$s」をオンにしてください。</string>
     <string name="camp_sensor_inside">センサーは車内にある</string>
     <string name="camp_sensor_inside_detail">アイコンに屋根を付けます</string>
+    <string name="camp_tank_full">ほぼ満杯</string>
+    <string name="camp_tank_not_full">満杯ではない</string>
+    <string name="camp_tank_low">水が少ない</string>
+    <string name="camp_tank_problem">タンクのセンサーを確認してください</string>
+    <string name="camp_device_warn_water">水が少ないとき警告</string>
+    <string name="camp_device_warn_full">ほぼ満杯のとき警告</string>
+    <string name="camp_tank_size">タンクの容量</string>
+    <string name="camp_tank_smaller">容量を減らす</string>
+    <string name="camp_tank_larger">容量を増やす</string>
     <string name="camp_battery_cold">低温のため充電不可</string>
     <string name="camp_battery_high_voltage">電圧が高すぎます</string>
     <string name="camp_battery_low_voltage">電圧が低すぎます</string>

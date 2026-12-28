@@ -808,7 +808,7 @@
         <item quantity="other">%1$d yer</item>
     </plurals>
     <string name="camp_devices">Kamp cihazları</string>
-    <string name="camp_devices_setting_summary">Kamp bölümünde eklediğiniz aküleri, buzdolaplarını ve sensörleri gösterir.</string>
+    <string name="camp_devices_setting_summary">Kamp bölümünde eklediğiniz aküleri, buzdolaplarını, sensörleri ve su depolarını gösterir.</string>
     <string name="camp_device_add">Cihaz ekle</string>
     <string name="camp_device_edit">Cihazı düzenle</string>
     <string name="camp_device_hint">Önce telefondaki akü veya buzdolabı uygulamasını kapatın, çünkü bağlı bir cihaz burada görünmez. Kamp cihazı yalnızca okur, ayarlarını asla değiştirmez.</string>
@@ -847,6 +847,15 @@
     <string name="camp_sensor_status_bar_detail">Diğer uygulamaların üzerinde de görünen küçük bir simge. Orada güncel kalması için Ayarlar’da “%1$s” seçeneğini açın.</string>
     <string name="camp_sensor_inside">Sensör içeride</string>
     <string name="camp_sensor_inside_detail">Simgesine bir çatı ekler</string>
+    <string name="camp_tank_full">Neredeyse dolu</string>
+    <string name="camp_tank_not_full">Dolu değil</string>
+    <string name="camp_tank_low">Su az</string>
+    <string name="camp_tank_problem">Depo sensörlerini kontrol edin</string>
+    <string name="camp_device_warn_water">Su azalınca uyar</string>
+    <string name="camp_device_warn_full">Neredeyse dolunca uyar</string>
+    <string name="camp_tank_size">Depo boyutu</string>
+    <string name="camp_tank_smaller">Daha küçük depo</string>
+    <string name="camp_tank_larger">Daha büyük depo</string>
     <string name="camp_battery_cold">Şarj için çok soğuk</string>
     <string name="camp_battery_high_voltage">Gerilim çok yüksek</string>
     <string name="camp_battery_low_voltage">Gerilim çok düşük</string>

@@ -814,7 +814,7 @@
         <item quantity="other">%1$d lugares</item>
     </plurals>
     <string name="camp_devices">Dispositivos de campismo</string>
-    <string name="camp_devices_setting_summary">Mostra as baterias, geladeiras e sensores adicionados em Acampar.</string>
+    <string name="camp_devices_setting_summary">Mostra as baterias, geladeiras, sensores e tanques de água adicionados em Acampar.</string>
     <string name="camp_device_add">Adicionar dispositivo</string>
     <string name="camp_device_edit">Editar dispositivo</string>
     <string name="camp_device_hint">Feche primeiro a app da bateria ou da geleira no telemóvel, porque um dispositivo ligado não aparece aqui. Acampar só lê o dispositivo e nunca altera as suas definições.</string>
@@ -853,6 +853,15 @@
     <string name="camp_sensor_status_bar_detail">Um pequeno ícone que também aparece sobre outros apps. Para mantê-lo atualizado, ative “%1$s” nas configurações.</string>
     <string name="camp_sensor_inside">O sensor está dentro</string>
     <string name="camp_sensor_inside_detail">Adiciona um teto ao ícone</string>
+    <string name="camp_tank_full">Quase cheio</string>
+    <string name="camp_tank_not_full">Não está cheio</string>
+    <string name="camp_tank_low">Pouca água</string>
+    <string name="camp_tank_problem">Verifique os sensores do tanque</string>
+    <string name="camp_device_warn_water">Avisar com pouca água</string>
+    <string name="camp_device_warn_full">Avisar quando estiver quase cheio</string>
+    <string name="camp_tank_size">Capacidade do tanque</string>
+    <string name="camp_tank_smaller">Tanque menor</string>
+    <string name="camp_tank_larger">Tanque maior</string>
     <string name="camp_battery_cold">Demasiado fria para carregar</string>
     <string name="camp_battery_high_voltage">Tensão demasiado alta</string>
     <string name="camp_battery_low_voltage">Tensão demasiado baixa</string>

@@ -178,7 +178,7 @@ internal data class DeviceTrack(
     private fun freshOrNull(
         kind: CampDeviceKind,
         nowMs: Long,
-    ): DeviceReply? = reply?.takeIf { nowMs - atMs <= if (kind == CampDeviceKind.SENSOR) SENSOR_FRESH_MS else FRESH_MS }
+    ): DeviceReply? = reply?.takeIf { nowMs - atMs <= if (kind.broadcasts) SENSOR_FRESH_MS else FRESH_MS }
 
     fun watched(
         device: CampDevice,
@@ -208,6 +208,16 @@ internal data class DeviceTrack(
                     hot = hot.roomHeat(celsius, device.hotC.takeIf { device.warnHot }, nowMs),
                     low = low.roomCold(celsius, device.coldC.takeIf { device.warnCold }, nowMs),
                 )
+            }
+
+            CampDeviceKind.WATER -> {
+                val percent = (now as? WaterReading)?.percentOf(device)
+                copy(low = low.charge(percent, device.lowPercent.takeIf { device.warn }, nowMs))
+            }
+
+            // The tank's own sensor has waited for the water to settle.
+            CampDeviceKind.GREY_TANK -> {
+                this
             }
         }
     }
@@ -266,6 +276,37 @@ internal data class DeviceTrack(
                     inside = device.inside,
                 )
             }
+
+            CampDeviceKind.WATER -> {
+                val water = now as? WaterReading
+                CampWater(
+                    name = device.name,
+                    state = state,
+                    address = device.address,
+                    problem = shown,
+                    litres = water?.litres,
+                    percent = water?.percentOf(device),
+                    warning =
+                        when {
+                            water == null -> null
+                            water.problem -> CampWaterWarning.PROBLEM
+                            low.warning -> CampWaterWarning.LOW
+                            else -> null
+                        },
+                )
+            }
+
+            CampDeviceKind.GREY_TANK -> {
+                val full = (now as? GreyTankReading)?.full
+                CampGreyTank(
+                    name = device.name,
+                    state = state,
+                    address = device.address,
+                    problem = shown,
+                    full = full,
+                    hasWarning = device.warn && full == true,
+                )
+            }
         }
     }
 
@@ -294,3 +335,6 @@ internal data class DeviceTrack(
             )
         }
 }
+
+private fun WaterReading.percentOf(device: CampDevice): Int =
+    (litres / device.litres * 100).roundToInt().coerceIn(0, 100)

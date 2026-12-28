@@ -802,7 +802,7 @@
         <item quantity="other">%1$d สถานที่</item>
     </plurals>
     <string name="camp_devices">อุปกรณ์แคมป์</string>
-    <string name="camp_devices_setting_summary">แสดงแบตเตอรี่ ตู้เย็น และเซ็นเซอร์ที่คุณเพิ่มไว้ในแคมป์</string>
+    <string name="camp_devices_setting_summary">แสดงแบตเตอรี่ ตู้เย็น เซ็นเซอร์ และถังน้ำที่คุณเพิ่มไว้ในแคมป์</string>
     <string name="camp_device_add">เพิ่มอุปกรณ์</string>
     <string name="camp_device_edit">แก้ไขอุปกรณ์</string>
     <string name="camp_device_hint">ปิดแอปแบตเตอรี่หรือตู้เย็นบนโทรศัพท์ก่อน เพราะอุปกรณ์ที่เชื่อมต่ออยู่จะไม่แสดงที่นี่ แคมป์อ่านค่าเท่านั้นและไม่เปลี่ยนการตั้งค่าของอุปกรณ์</string>
@@ -841,6 +841,15 @@
     <string name="camp_sensor_status_bar_detail">ไอคอนเล็กที่แสดงแม้เปิดแอปอื่นอยู่ หากต้องการให้ค่าอัปเดตต่อเนื่อง ให้เปิด “%1$s” ในการตั้งค่า</string>
     <string name="camp_sensor_inside">เซ็นเซอร์อยู่ในรถ</string>
     <string name="camp_sensor_inside_detail">เพิ่มรูปหลังคาบนไอคอน</string>
+    <string name="camp_tank_full">ใกล้เต็ม</string>
+    <string name="camp_tank_not_full">ยังไม่เต็ม</string>
+    <string name="camp_tank_low">น้ำเหลือน้อย</string>
+    <string name="camp_tank_problem">ตรวจสอบเซ็นเซอร์ของถังน้ำ</string>
+    <string name="camp_device_warn_water">เตือนเมื่อน้ำเหลือน้อย</string>
+    <string name="camp_device_warn_full">เตือนเมื่อใกล้เต็ม</string>
+    <string name="camp_tank_size">ขนาดถัง</string>
+    <string name="camp_tank_smaller">ลดขนาดถัง</string>
+    <string name="camp_tank_larger">เพิ่มขนาดถัง</string>
     <string name="camp_battery_cold">เย็นเกินกว่าจะชาร์จ</string>
     <string name="camp_battery_high_voltage">แรงดันไฟสูงเกินไป</string>
     <string name="camp_battery_low_voltage">แรงดันไฟต่ำเกินไป</string>

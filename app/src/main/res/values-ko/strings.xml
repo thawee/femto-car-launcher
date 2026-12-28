@@ -802,7 +802,7 @@
         <item quantity="other">장소 %1$d곳</item>
     </plurals>
     <string name="camp_devices">캠핑 기기</string>
-    <string name="camp_devices_setting_summary">캠핑에서 추가한 배터리, 냉장고, 센서를 표시합니다.</string>
+    <string name="camp_devices_setting_summary">캠핑에서 추가한 배터리, 냉장고, 센서, 물탱크를 표시합니다.</string>
     <string name="camp_device_add">기기 추가</string>
     <string name="camp_device_edit">기기 편집</string>
     <string name="camp_device_hint">연결된 기기는 여기에 표시되지 않으므로 먼저 휴대전화에서 배터리나 냉장고 앱을 닫으세요. 캠핑은 기기를 읽기만 하며 설정을 바꾸지 않습니다.</string>
@@ -841,6 +841,15 @@
     <string name="camp_sensor_status_bar_detail">다른 앱 위에도 보이는 작은 아이콘입니다. 다른 앱을 쓰는 동안에도 갱신하려면 설정에서 ‘%1$s’을(를) 켜세요.</string>
     <string name="camp_sensor_inside">센서가 차 안에 있음</string>
     <string name="camp_sensor_inside_detail">아이콘에 지붕을 추가합니다</string>
+    <string name="camp_tank_full">거의 가득 참</string>
+    <string name="camp_tank_not_full">가득 차지 않음</string>
+    <string name="camp_tank_low">물 부족</string>
+    <string name="camp_tank_problem">물탱크 센서를 확인하세요</string>
+    <string name="camp_device_warn_water">물이 적으면 경고</string>
+    <string name="camp_device_warn_full">거의 가득 차면 경고</string>
+    <string name="camp_tank_size">탱크 용량</string>
+    <string name="camp_tank_smaller">용량 줄이기</string>
+    <string name="camp_tank_larger">용량 늘리기</string>
     <string name="camp_battery_cold">너무 차가워 충전 불가</string>
     <string name="camp_battery_high_voltage">전압이 너무 높음</string>
     <string name="camp_battery_low_voltage">전압이 너무 낮음</string>

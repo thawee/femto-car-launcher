@@ -20,13 +20,18 @@ import com.composables.icons.lucide.TriangleAlert
 import dev.chrisbanes.haze.HazeState
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBroadcastView
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampGreyTank
 import io.github.seijikohara.femto.data.devices.CampSensor
+import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.devices.warningLabelOrNull
+import io.github.seijikohara.femto.ui.camp.components.fillTextOrNull
 import io.github.seijikohara.femto.ui.camp.components.headline
 import io.github.seijikohara.femto.ui.camp.components.humidityTextOrNull
 import io.github.seijikohara.femto.ui.camp.components.icon
+import io.github.seijikohara.femto.ui.camp.components.litresTextOrNull
 import io.github.seijikohara.femto.ui.camp.components.powerTextOrNull
 import io.github.seijikohara.femto.ui.camp.components.stateLabelOrNull
 import io.github.seijikohara.femto.ui.common.GlassConfig
@@ -42,8 +47,8 @@ import io.github.seijikohara.femto.ui.theme.FemtoIcon
 private const val MOST_DEVICES = 3
 
 /**
- * One line for each camping device, those with a warning first when not all fit. Sensors without one share the last
- * line. A tap opens Camp.
+ * One line for each camping device, those with a warning first when not all fit. Sensors and fresh water without
+ * one share the last line, and a grey tank without one gives way first. A tap opens Camp.
  */
 @Composable
 internal fun CampDevicesCard(
@@ -63,19 +68,31 @@ internal fun CampDevicesCard(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp, alignment = Alignment.CenterVertically),
     ) {
-        val sensors = devices.filterIsInstance<CampSensor>().filterNot { it.hasWarning }
-        val shared = sensors.takeIf { it.size > 1 }.orEmpty()
+        val shared =
+            devices
+                .filterIsInstance<CampBroadcastView>()
+                .filterNot { it.hasWarning || it is CampGreyTank }
+                .takeIf { it.size > 1 }
+                .orEmpty()
         val single = devices - shared.toSet()
         val room = if (shared.isEmpty()) MOST_DEVICES else MOST_DEVICES - 1
-        val shown = if (single.size > room) single.sortedByDescending { it.hasWarning } else single
+        val shown = if (single.size > room) single.sortedBy { it.rank } else single
         shown.take(room).forEach { DeviceLine(view = it, temperatureUnit = temperatureUnit) }
-        if (shared.isNotEmpty()) SensorsLine(sensors = shared, temperatureUnit = temperatureUnit)
+        if (shared.isNotEmpty()) SharedLine(views = shared, temperatureUnit = temperatureUnit)
     }
 }
 
+private val CampDeviceView.rank: Int
+    get() =
+        when {
+            hasWarning -> 0
+            this is CampGreyTank -> 2
+            else -> 1
+        }
+
 @Composable
-private fun SensorsLine(
-    sensors: List<CampSensor>,
+private fun SharedLine(
+    views: List<CampBroadcastView>,
     temperatureUnit: TemperatureUnit,
     modifier: Modifier = Modifier,
 ) = Row(
@@ -84,13 +101,13 @@ private fun SensorsLine(
     verticalAlignment = Alignment.CenterVertically,
 ) {
     FemtoIcon(
-        imageVector = sensors.first().icon,
+        imageVector = views.first().icon,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.size(FemtoDimens.InlineIconSize),
     )
     Text(
-        text = sensors.joinToString(" · ") { "${it.name.bidiIsolated()} ${it.headline(temperatureUnit) ?: "–"}" },
+        text = views.joinToString(" · ") { "${it.name.bidiIsolated()} ${it.headline(temperatureUnit) ?: "–"}" },
         style = MaterialTheme.typography.bodyMedium,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -144,4 +161,6 @@ private fun CampDeviceView.detailOrNull(): String? =
             is CampBattery -> powerTextOrNull()
             is CampFridge -> if (reading?.on == false) stringResource(R.string.camp_fridge_off) else null
             is CampSensor -> humidityTextOrNull()
+            is CampWater -> litresTextOrNull()
+            is CampGreyTank -> fillTextOrNull()
         }

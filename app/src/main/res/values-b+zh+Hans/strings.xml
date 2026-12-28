@@ -802,7 +802,7 @@
         <item quantity="other">%1$d 个地点</item>
     </plurals>
     <string name="camp_devices">露营设备</string>
-    <string name="camp_devices_setting_summary">显示您在“露营”中添加的电池、冰箱和传感器。</string>
+    <string name="camp_devices_setting_summary">显示您在“露营”中添加的电池、冰箱、传感器和水箱。</string>
     <string name="camp_device_add">添加设备</string>
     <string name="camp_device_edit">编辑设备</string>
     <string name="camp_device_hint">请先关闭手机上的电池或冰箱应用，因为已连接的设备不会显示在这里。露营只读取设备，绝不更改其设置。</string>
@@ -841,6 +841,15 @@
     <string name="camp_sensor_status_bar_detail">一个小图标,在其他应用上方也会显示。要让它在那里保持更新,请在设置中开启“%1$s”。</string>
     <string name="camp_sensor_inside">传感器在车内</string>
     <string name="camp_sensor_inside_detail">为其图标加上屋顶</string>
+    <string name="camp_tank_full">快满了</string>
+    <string name="camp_tank_not_full">未满</string>
+    <string name="camp_tank_low">水量低</string>
+    <string name="camp_tank_problem">请检查水箱传感器</string>
+    <string name="camp_device_warn_water">水量低时警告</string>
+    <string name="camp_device_warn_full">快满时警告</string>
+    <string name="camp_tank_size">水箱容量</string>
+    <string name="camp_tank_smaller">减小容量</string>
+    <string name="camp_tank_larger">增大容量</string>
     <string name="camp_battery_cold">温度过低，无法充电</string>
     <string name="camp_battery_high_voltage">电压过高</string>
     <string name="camp_battery_low_voltage">电压过低</string>

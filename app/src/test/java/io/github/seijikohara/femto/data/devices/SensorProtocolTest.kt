@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 class SensorProtocolTest {
     private fun bytes(hex: String) = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
 
-    private fun reading(hex: String) = sensorReadingOrNull(bytes(hex))
+    private fun reading(hex: String) = broadcastReadingOrNull(bytes(hex))
 
     @Test
     fun `reads battery, humidity and temperature`() {
@@ -34,7 +34,7 @@ class SensorProtocolTest {
     @Test
     fun `an encrypted broadcast gives no reading and says why`() {
         val encrypted = bytes("4101642E2D45FA00")
-        assertNull(sensorReadingOrNull(encrypted))
+        assertNull(broadcastReadingOrNull(encrypted))
         assertTrue(isEncryptedSensor(encrypted))
         assertFalse(isEncryptedSensor(bytes("4001642E2D45FA00")))
     }
@@ -44,5 +44,21 @@ class SensorProtocolTest {
         listOf("", "40", "400164", "4001642E2D45FA", "2001642E2D45FA00", "40FF45FA00").forEach {
             assertNull(reading(it), it)
         }
+    }
+
+    @Test
+    fun `reads the broadcasts of the two water tanks`() {
+        assertEquals(WaterReading(litres = 24.0), reading("400001260055C05D0000"))
+        assertEquals(WaterReading(litres = 4.0, problem = true), reading("400001260155A00F0000"))
+        assertEquals(GreyTankReading(full = true), reading("4000012001"))
+        assertEquals(GreyTankReading(full = false), reading("4000012000"))
+    }
+
+    @Test
+    fun `a broadcast says what kind of device sent it`() {
+        assertEquals(CampDeviceKind.SENSOR, broadcastKindOrNull(SensorReading(20.0)))
+        assertEquals(CampDeviceKind.WATER, broadcastKindOrNull(WaterReading(20.0)))
+        assertEquals(CampDeviceKind.GREY_TANK, broadcastKindOrNull(GreyTankReading(full = false)))
+        assertNull(broadcastKindOrNull(null))
     }
 }

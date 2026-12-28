@@ -22,6 +22,8 @@ internal fun CampDeviceView.warningLabelOrNull(): Int? =
         is CampBattery -> warning?.label
         is CampFridge -> warning?.label
         is CampSensor -> warning?.label
+        is CampWater -> warning?.label
+        is CampGreyTank -> R.string.camp_tank_full.takeIf { hasWarning }
     }
 
 private val CampBatteryWarning.label: Int
@@ -48,6 +50,13 @@ private val CampSensorWarning.label: Int
         when (this) {
             CampSensorWarning.HOT -> R.string.camp_sensor_hot
             CampSensorWarning.COLD -> R.string.camp_sensor_cold
+        }
+
+private val CampWaterWarning.label: Int
+    @StringRes get() =
+        when (this) {
+            CampWaterWarning.LOW -> R.string.camp_tank_low
+            CampWaterWarning.PROBLEM -> R.string.camp_tank_problem
         }
 
 /**

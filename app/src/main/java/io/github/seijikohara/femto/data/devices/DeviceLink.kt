@@ -89,9 +89,6 @@ private fun portOrNull(
 internal fun CampDeviceKind.portOrNull(services: List<GattServiceInfo>): SerialPort? =
     when (this) {
         CampDeviceKind.BATTERY -> jkPortOrNull(services)
-
         CampDeviceKind.FRIDGE -> fridgePortOrNull(services)
-
-        // A sensor is only listened to.
-        CampDeviceKind.SENSOR -> null
+        CampDeviceKind.SENSOR, CampDeviceKind.WATER, CampDeviceKind.GREY_TANK -> null
     }

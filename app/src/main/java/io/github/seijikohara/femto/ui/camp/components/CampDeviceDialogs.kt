@@ -31,10 +31,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.composables.icons.lucide.BatteryMedium
 import com.composables.icons.lucide.Bluetooth
+import com.composables.icons.lucide.Droplets
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minus
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Thermometer
+import com.composables.icons.lucide.Waves
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDevice
@@ -107,6 +109,8 @@ internal fun AddDeviceDialog(
                     CampButton(
                         icon =
                             when {
+                                device.kind == CampDeviceKind.WATER -> Lucide.Droplets
+                                device.kind == CampDeviceKind.GREY_TANK -> Lucide.Waves
                                 device.kind == CampDeviceKind.SENSOR -> Lucide.Thermometer
                                 device.likely -> Lucide.BatteryMedium
                                 else -> Lucide.Bluetooth
@@ -215,7 +219,7 @@ internal fun CampDeviceDialog(
                 )
                 when (device.kind) {
                     CampDeviceKind.BATTERY -> {
-                        BatteryWarnings(edited) { edited = it }
+                        LowWarning(R.string.camp_device_warn_low, edited) { edited = it }
                     }
 
                     CampDeviceKind.FRIDGE -> {
@@ -225,6 +229,15 @@ internal fun CampDeviceDialog(
                     CampDeviceKind.SENSOR -> {
                         SensorStatusBar(edited) { edited = it }
                         SensorWarnings(edited, temperatureUnit) { edited = it }
+                    }
+
+                    CampDeviceKind.WATER -> {
+                        TankSize(edited) { edited = it }
+                        LowWarning(R.string.camp_device_warn_water, edited) { edited = it }
+                    }
+
+                    CampDeviceKind.GREY_TANK -> {
+                        SwitchRow(R.string.camp_device_warn_full, edited.warn) { edited = edited.copy(warn = it) }
                     }
                 }
                 Text(
@@ -284,11 +297,33 @@ private fun DetailRow(
 }
 
 @Composable
-private fun BatteryWarnings(
+private fun TankSize(
     device: CampDevice,
     onChange: (CampDevice) -> Unit,
 ) {
-    SwitchRow(R.string.camp_device_warn_low, device.warn) { onChange(device.copy(warn = it)) }
+    Text(
+        text = stringResource(R.string.camp_tank_size),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+    )
+    LimitStepper(
+        value = "${device.litres} L",
+        lower = R.string.camp_tank_smaller,
+        raise = R.string.camp_tank_larger,
+    ) { up ->
+        val litres = device.litres + if (up) LITRES_STEP else -LITRES_STEP
+        onChange(device.copy(litres = litres.coerceIn(CampDevice.LitresRange)))
+    }
+}
+
+/** For the charge of a battery and the water in a tank. */
+@Composable
+private fun LowWarning(
+    @StringRes label: Int,
+    device: CampDevice,
+    onChange: (CampDevice) -> Unit,
+) {
+    SwitchRow(label, device.warn) { onChange(device.copy(warn = it)) }
     if (device.warn) {
         LimitStepper("${device.lowPercent}%") { up ->
             val percent = device.lowPercent + if (up) PERCENT_STEP else -PERCENT_STEP
@@ -387,19 +422,22 @@ private fun SwitchRow(
 @Composable
 private fun LimitStepper(
     value: String,
+    @StringRes lower: Int = R.string.camp_device_lower,
+    @StringRes raise: Int = R.string.camp_device_raise,
     onStep: (up: Boolean) -> Unit,
 ) = Row(verticalAlignment = Alignment.CenterVertically) {
     PanelIconButton(
         icon = Lucide.Minus,
-        description = stringResource(R.string.camp_device_lower),
+        description = stringResource(lower),
         onClick = { onStep(false) },
     )
     Text(text = value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface)
     PanelIconButton(
         icon = Lucide.Plus,
-        description = stringResource(R.string.camp_device_raise),
+        description = stringResource(raise),
         onClick = { onStep(true) },
     )
 }
 
 private const val PERCENT_STEP = 5
+private const val LITRES_STEP = 5

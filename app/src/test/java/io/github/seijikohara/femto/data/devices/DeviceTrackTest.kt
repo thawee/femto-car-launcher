@@ -12,6 +12,9 @@ class DeviceTrackTest {
     private val fridge = CampDevice("f", CampDeviceKind.FRIDGE, "Fridge")
     private val sensor = CampDevice("s", CampDeviceKind.SENSOR, "Inside", warnHot = true, warnCold = true)
 
+    private val water = CampDevice("w", CampDeviceKind.WATER, "Fresh water", litres = 40)
+    private val grey = CampDevice("g", CampDeviceKind.GREY_TANK, "Grey tank")
+
     private fun status(
         percent: Int = 80,
         currentMa: Int = 0,
@@ -53,6 +56,8 @@ class DeviceTrackTest {
             is CampBattery -> view.warning
             is CampFridge -> view.warning
             is CampSensor -> view.warning
+            is CampWater -> view.warning
+            is CampGreyTank -> view.hasWarning
         }
 
     private fun fridgeAfter(
@@ -154,5 +159,34 @@ class DeviceTrackTest {
         val track = DeviceTrack().received(SensorReading(27.0), nowMs = 0)
         assertEquals(CampDeviceState.CONNECTED, track.view(sensor, paused = false, nowMs = SENSOR_FRESH_MS).state)
         assertEquals(CampDeviceState.LOST, track.view(sensor, paused = false, nowMs = SENSOR_FRESH_MS + 1).state)
+    }
+
+    @Test
+    fun `fresh water shows its share of the tank and warns when low`() {
+        val view = assertIs<CampWater>(after(water, listOf(WaterReading(14.0))))
+        assertEquals(35, view.percent)
+        assertEquals(14.0, view.litres)
+        assertNull(view.warning)
+        val low = WaterReading(4.0)
+        assertEquals(CampWaterWarning.LOW, warnings(water, low, low))
+        assertNull(warnings(water.copy(warn = false), low, low))
+    }
+
+    @Test
+    fun `more water than the tank holds is a full tank`() {
+        assertEquals(100, assertIs<CampWater>(after(water, listOf(WaterReading(55.0)))).percent)
+    }
+
+    @Test
+    fun `tank sensors that contradict each other warn even with the low warning off`() {
+        val confused = WaterReading(4.0, problem = true)
+        assertEquals(CampWaterWarning.PROBLEM, warnings(water.copy(warn = false), confused))
+    }
+
+    @Test
+    fun `a grey tank warns once it is nearly full, unless told not to`() {
+        assertEquals(true, warnings(grey, GreyTankReading(full = true)))
+        assertEquals(false, warnings(grey, GreyTankReading(full = false)))
+        assertEquals(false, warnings(grey.copy(warn = false), GreyTankReading(full = true)))
     }
 }
