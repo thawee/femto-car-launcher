@@ -802,6 +802,7 @@
         <item quantity="other">%1$d สถานที่</item>
     </plurals>
     <string name="camp_devices">อุปกรณ์แคมป์</string>
+    <string name="camp_devices_setting_summary">แสดงแบตเตอรี่และตู้เย็นที่คุณเพิ่มไว้ในแคมป์</string>
     <string name="camp_device_add">เพิ่มแบตเตอรี่หรือตู้เย็น</string>
     <string name="camp_device_edit">แก้ไขอุปกรณ์</string>
     <string name="camp_device_hint">ปิดแอปแบตเตอรี่หรือตู้เย็นบนโทรศัพท์ก่อน เพราะอุปกรณ์ที่เชื่อมต่ออยู่จะไม่แสดงที่นี่ แคมป์อ่านค่าเท่านั้นและไม่เปลี่ยนการตั้งค่าของอุปกรณ์</string>

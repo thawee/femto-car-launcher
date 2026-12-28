@@ -1,0 +1,111 @@
+package io.github.seijikohara.femto.ui.home.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.TriangleAlert
+import dev.chrisbanes.haze.HazeState
+import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampDeviceView
+import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.warningLabelOrNull
+import io.github.seijikohara.femto.ui.camp.components.headline
+import io.github.seijikohara.femto.ui.camp.components.icon
+import io.github.seijikohara.femto.ui.camp.components.labelOrNull
+import io.github.seijikohara.femto.ui.camp.components.powerTextOrNull
+import io.github.seijikohara.femto.ui.common.GlassConfig
+import io.github.seijikohara.femto.ui.common.GlassSurface
+import io.github.seijikohara.femto.ui.common.expandOnClick
+import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.locale.contentDirection
+import io.github.seijikohara.femto.ui.theme.FemtoDimens
+import io.github.seijikohara.femto.ui.theme.FemtoIcon
+
+// More lines would take the weather card's place.
+private const val MOST_DEVICES = 3
+
+/** One line for each camping battery and fridge, those with a warning first when not all fit. A tap opens Camp. */
+@Composable
+internal fun CampDevicesCard(
+    devices: List<CampDeviceView>,
+    temperatureUnit: TemperatureUnit,
+    onOpen: () -> Unit,
+    hazeState: HazeState,
+    glassConfig: GlassConfig,
+    modifier: Modifier = Modifier,
+) = GlassSurface(hazeState = hazeState, glassConfig = glassConfig, modifier = modifier) {
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .expandOnClick(stringResource(R.string.nav_camp), onOpen)
+                .heightIn(min = FemtoDimens.MinTouchTarget)
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp, alignment = Alignment.CenterVertically),
+    ) {
+        val shown = if (devices.size > MOST_DEVICES) devices.sortedByDescending { it.hasWarning } else devices
+        shown.take(MOST_DEVICES).forEach { DeviceLine(view = it, temperatureUnit = temperatureUnit) }
+    }
+}
+
+@Composable
+private fun DeviceLine(
+    view: CampDeviceView,
+    temperatureUnit: TemperatureUnit,
+    modifier: Modifier = Modifier,
+) = Row(
+    modifier = modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    val ink = if (view.hasWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
+    FemtoIcon(
+        imageVector = if (view.hasWarning) Lucide.TriangleAlert else view.icon,
+        contentDescription = null,
+        tint = ink,
+        modifier = Modifier.size(FemtoDimens.InlineIconSize),
+    )
+    Text(
+        text = view.name,
+        style = MaterialTheme.typography.bodyMedium.contentDirection(),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f),
+    )
+    view.detailOrNull()?.let {
+        Text(
+            text = it,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (view.hasWarning) ink else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    view.headline(temperatureUnit)?.let {
+        Text(text = it, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 1)
+    }
+}
+
+/** The warning, else the connection, else whether the battery charges or is in use, or that the fridge is off. */
+@Composable
+private fun CampDeviceView.detailOrNull(): String? =
+    warningLabelOrNull()?.let { stringResource(it) }
+        ?: state.labelOrNull()
+        ?: when (this) {
+            is CampBattery -> powerTextOrNull()
+            is CampFridge -> if (reading?.on == false) stringResource(R.string.camp_fridge_off) else null
+        }

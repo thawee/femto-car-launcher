@@ -97,6 +97,7 @@ internal fun displaySettingsFacts(display: DisplaySettings): List<DiagnosticFact
             "${display.showCalendar} / ${display.showWeather} / ${display.showMusic}",
         ),
         entry("Goodmiles panel", "${display.showGoodmiles}"),
+        entry("Camp devices panel", "${display.showCampDevices}"),
         entry("Calendar date only", "${display.calendarDateOnly}"),
         entry("Music spectrum", "${display.musicSpectrum}"),
         entry("Music album / art", "${display.musicShowAlbum} / ${display.musicShowArt}"),

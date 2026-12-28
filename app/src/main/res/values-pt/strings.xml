@@ -814,6 +814,7 @@
         <item quantity="other">%1$d lugares</item>
     </plurals>
     <string name="camp_devices">Dispositivos de campismo</string>
+    <string name="camp_devices_setting_summary">Mostra as baterias e geladeiras adicionadas em Acampar.</string>
     <string name="camp_device_add">Adicionar bateria ou geleira</string>
     <string name="camp_device_edit">Editar dispositivo</string>
     <string name="camp_device_hint">Feche primeiro a app da bateria ou da geleira no telemóvel, porque um dispositivo ligado não aparece aqui. Acampar só lê o dispositivo e nunca altera as suas definições.</string>

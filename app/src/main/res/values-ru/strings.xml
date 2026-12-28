@@ -841,6 +841,7 @@
         <item quantity="other">%1$d места</item>
     </plurals>
     <string name="camp_devices">Устройства для кемпинга</string>
+    <string name="camp_devices_setting_summary">Показывает батареи и холодильники, добавленные в разделе «Кемпинг».</string>
     <string name="camp_device_add">Добавить батарею или холодильник</string>
     <string name="camp_device_edit">Изменить устройство</string>
     <string name="camp_device_hint">Сначала закройте приложение батареи или холодильника на телефоне: подключённое устройство здесь не появится. Кемпинг только считывает данные и никогда не меняет настройки устройства.</string>

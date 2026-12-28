@@ -1064,6 +1064,7 @@
     </plurals>
     <!-- Camping batteries and fridges -->
     <string name="camp_devices">Camp devices</string>
+    <string name="camp_devices_setting_summary">Shows the batteries and fridges you added in Camp.</string>
     <string name="camp_device_add">Add battery or fridge</string>
     <!-- Title of a camping device's dialog, and spoken for a tap on its card. -->
     <string name="camp_device_edit">Edit device</string>

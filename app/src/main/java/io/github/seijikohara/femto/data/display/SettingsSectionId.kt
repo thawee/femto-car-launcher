@@ -98,6 +98,7 @@ internal enum class SettingsSectionId(
             DisplayPreferences.SHOW_WEATHER_KEY,
             DisplayPreferences.SHOW_MUSIC_KEY,
             DisplayPreferences.SHOW_GOODMILES_KEY,
+            DisplayPreferences.SHOW_CAMP_DEVICES_KEY,
             DisplayPreferences.CALENDAR_DATE_ONLY_KEY,
             DisplayPreferences.MUSIC_SPECTRUM_KEY,
             DisplayPreferences.MUSIC_SHOW_ALBUM_KEY,

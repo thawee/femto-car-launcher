@@ -300,6 +300,7 @@ class DisplayPreferencesTest {
                     showWeather = DisplaySettings.Default.showWeather,
                     showMusic = DisplaySettings.Default.showMusic,
                     showGoodmiles = DisplaySettings.Default.showGoodmiles,
+                    showCampDevices = DisplaySettings.Default.showCampDevices,
                     calendarDateOnly = DisplaySettings.Default.calendarDateOnly,
                     musicSpectrum = DisplaySettings.Default.musicSpectrum,
                     musicShowAlbum = DisplaySettings.Default.musicShowAlbum,

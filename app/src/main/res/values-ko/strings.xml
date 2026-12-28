@@ -802,6 +802,7 @@
         <item quantity="other">장소 %1$d곳</item>
     </plurals>
     <string name="camp_devices">캠핑 기기</string>
+    <string name="camp_devices_setting_summary">캠핑에서 추가한 배터리와 냉장고를 표시합니다.</string>
     <string name="camp_device_add">배터리 또는 냉장고 추가</string>
     <string name="camp_device_edit">기기 편집</string>
     <string name="camp_device_hint">연결된 기기는 여기에 표시되지 않으므로 먼저 휴대전화에서 배터리나 냉장고 앱을 닫으세요. 캠핑은 기기를 읽기만 하며 설정을 바꾸지 않습니다.</string>

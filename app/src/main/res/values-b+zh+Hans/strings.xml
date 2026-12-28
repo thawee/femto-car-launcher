@@ -802,6 +802,7 @@
         <item quantity="other">%1$d 个地点</item>
     </plurals>
     <string name="camp_devices">露营设备</string>
+    <string name="camp_devices_setting_summary">显示您在“露营”中添加的电池和冰箱。</string>
     <string name="camp_device_add">添加电池或冰箱</string>
     <string name="camp_device_edit">编辑设备</string>
     <string name="camp_device_hint">请先关闭手机上的电池或冰箱应用，因为已连接的设备不会显示在这里。露营只读取设备，绝不更改其设置。</string>

@@ -3,6 +3,7 @@ package io.github.seijikohara.femto.ui.home
 import android.location.Location
 import androidx.compose.runtime.Immutable
 import io.github.seijikohara.femto.data.calendar.CalendarSnapshot
+import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.geocoding.ShortAddress
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.location.TripState
@@ -45,6 +46,8 @@ internal data class HomeUiState(
     val pinnedPlaces: List<SavedPlace> = emptyList(),
     val moving: Boolean = false,
     val goodmiles: GoodmilesSnapshot? = null,
+    // The camping batteries and fridges for the dashboard card; empty hides it.
+    val campDevices: List<CampDeviceView> = emptyList(),
     // The media volume for the dock's volume panel, or null until it is read.
     val volume: MediaVolume? = null,
     // The reset or clear that happens shortly unless the driver takes it back.

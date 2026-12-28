@@ -16,6 +16,7 @@ import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.home.HomeUiState
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import kotlinx.coroutines.flow.StateFlow
 
 // Which info cards the dashboard renders. Each defaults to visible; hiding one
@@ -26,10 +27,11 @@ internal data class PanelVisibility(
     val weather: Boolean = true,
     val music: Boolean = true,
     val goodmiles: Boolean = false,
+    val campDevices: Boolean = false,
 ) {
     // True while at least one info card is shown. When false the floating card
     // overlay is dropped entirely so the map shows uncovered.
-    val anyInfoPanel: Boolean get() = calendar || weather || music || goodmiles
+    val anyInfoPanel: Boolean get() = calendar || weather || music || goodmiles || campDevices
 }
 
 // The floating info cards, hosted in the landscape right column or the portrait bottom
@@ -109,7 +111,7 @@ internal fun FloatingCardColumn(
     val weatherSample: @Composable () -> Unit = {
         WeatherHeightSample(temperatureUnit = temperatureUnit, speedUnit = speedUnit, is24Hour = is24Hour)
     }
-    val vehicle: @Composable () -> Unit = {
+    val statusCards: @Composable () -> Unit = {
         uiState.goodmiles?.let { snapshot ->
             GoodmilesCard(
                 snapshot = snapshot,
@@ -120,10 +122,20 @@ internal fun FloatingCardColumn(
                 modifier = Modifier.fillMaxWidth(),
             )
         }
+        if (uiState.campDevices.isNotEmpty()) {
+            CampDevicesCard(
+                devices = uiState.campDevices,
+                temperatureUnit = temperatureUnit,
+                onOpen = { onAction(HomeAction.OpenCamp) },
+                hazeState = hazeState,
+                glassConfig = glassConfig,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
     val stacked: @Composable (Modifier) -> Unit = { columnModifier ->
         Column(modifier = columnModifier, verticalArrangement = Arrangement.spacedBy(cardGap)) {
-            vehicle()
+            statusCards()
             // Calendar + weather pair side by side so each keeps its designed height
             // instead of stacking three full cards into a column too short for them; a
             // single visible card takes the whole width. The pair is the only weighted
@@ -161,7 +173,7 @@ internal fun FloatingCardColumn(
                 )
             if (fitsOneRow) {
                 Column(verticalArrangement = Arrangement.spacedBy(cardGap)) {
-                    vehicle()
+                    statusCards()
                     InfoCardRow(
                         calendar = calendar.takeIf { panels.calendar },
                         weather = weather.takeIf { panels.weather },
@@ -213,6 +225,10 @@ private fun CalendarWeatherPair(
         ),
     modifier = modifier,
 ) { (calendarMeasurables, weatherMeasurables, sampleMeasurables), constraints ->
+    // On a short screen the cards around the pair can leave it a strip too low to read or tap: it then gives way.
+    if (constraints.maxHeight < FemtoDimens.MinTouchTarget.roundToPx()) {
+        return@Layout layout(constraints.maxWidth, constraints.minHeight) {}
+    }
     val calendarCard = calendarMeasurables.singleOrNull()
     val weatherCard = weatherMeasurables.singleOrNull()
     val gapPx = gap.roundToPx()

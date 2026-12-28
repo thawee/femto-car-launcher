@@ -802,6 +802,7 @@
         <item quantity="other">%1$d tempat</item>
     </plurals>
     <string name="camp_devices">Perangkat kemah</string>
+    <string name="camp_devices_setting_summary">Menampilkan baterai dan kulkas yang Anda tambahkan di Kemah.</string>
     <string name="camp_device_add">Tambah baterai atau kulkas</string>
     <string name="camp_device_edit">Edit perangkat</string>
     <string name="camp_device_hint">Tutup dulu aplikasi baterai atau kulkas di ponsel, karena perangkat yang terhubung tidak muncul di sini. Kemah hanya membaca perangkat dan tidak pernah mengubah setelannya.</string>

@@ -814,6 +814,7 @@
         <item quantity="other">%1$d lieux</item>
     </plurals>
     <string name="camp_devices">Appareils de camping</string>
+    <string name="camp_devices_setting_summary">Affiche les batteries et frigos ajoutés dans Camping.</string>
     <string name="camp_device_add">Ajouter une batterie ou un frigo</string>
     <string name="camp_device_edit">Modifier l’appareil</string>
     <string name="camp_device_hint">Fermez d’abord l’application de la batterie ou du frigo sur votre téléphone, car un appareil connecté n’apparaît pas ici. Camping lit seulement l’appareil et ne modifie jamais ses réglages.</string>

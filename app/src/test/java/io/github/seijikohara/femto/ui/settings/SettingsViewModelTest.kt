@@ -403,6 +403,7 @@ class SettingsViewModelTest {
                     showWeather = default.showWeather,
                     showMusic = default.showMusic,
                     showGoodmiles = default.showGoodmiles,
+                    showCampDevices = default.showCampDevices,
                     calendarDateOnly = default.calendarDateOnly,
                     musicSpectrum = default.musicSpectrum,
                     musicShowAlbum = default.musicShowAlbum,

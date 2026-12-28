@@ -32,6 +32,7 @@ internal fun HomeRoute(
     val moving by viewModel.moving.collectAsStateWithLifecycle()
     val pendingUndo by viewModel.pendingUndo.collectAsStateWithLifecycle()
     val goodmiles by viewModel.goodmiles.collectAsStateWithLifecycle()
+    val campDevices by viewModel.campDevices.collectAsStateWithLifecycle()
     val volume by viewModel.volume.collectAsStateWithLifecycle()
     val updatePrompt by viewModel.updatePrompt.collectAsStateWithLifecycle()
     val receivedPlace by viewModel.receivedPlace.collectAsStateWithLifecycle()
@@ -62,12 +63,16 @@ internal fun HomeRoute(
     HomeScreen(
         uiState = uiState.copy(
             goodmiles = goodmiles,
+            campDevices = campDevices,
             volume = volume,
             pinnedPlaces = pinnedPlaces,
             pendingUndo = pendingUndo,
             moving = moving,
         ),
-        settings = settings.copy(panels = settings.panels.copy(goodmiles = goodmiles != null)),
+        settings =
+            settings.copy(
+                panels = settings.panels.copy(goodmiles = goodmiles != null, campDevices = campDevices.isNotEmpty()),
+            ),
         onAction = viewModel::onAction,
         modifier = modifier,
         spectrum = viewModel.audioSpectrum,

@@ -301,6 +301,10 @@ internal sealed interface SettingsAction {
         val value: Boolean,
     ) : SettingsAction
 
+    data class SetShowCampDevices(
+        val value: Boolean,
+    ) : SettingsAction
+
     data class SetShowMusic(
         val value: Boolean,
     ) : SettingsAction

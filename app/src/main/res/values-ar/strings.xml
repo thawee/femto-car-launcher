@@ -832,6 +832,7 @@
         <item quantity="other">%1$d مكان</item>
     </plurals>
     <string name="camp_devices">أجهزة التخييم</string>
+    <string name="camp_devices_setting_summary">يعرض البطاريات والثلاجات التي أضفتها في «التخييم».</string>
     <string name="camp_device_add">إضافة بطارية أو ثلاجة</string>
     <string name="camp_device_edit">تعديل الجهاز</string>
     <string name="camp_device_hint">أغلق أولاً تطبيق البطارية أو الثلاجة على هاتفك، لأن الجهاز المتصل لا يظهر هنا. يقرأ التخييم الجهاز فقط ولا يغيّر إعداداته أبداً.</string>

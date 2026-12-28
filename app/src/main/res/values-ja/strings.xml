@@ -802,6 +802,7 @@
         <item quantity="other">%1$d か所</item>
     </plurals>
     <string name="camp_devices">キャンプ機器</string>
+    <string name="camp_devices_setting_summary">「キャンプ」で追加したバッテリーと冷蔵庫を表示します。</string>
     <string name="camp_device_add">バッテリーか冷蔵庫を追加</string>
     <string name="camp_device_edit">機器を編集</string>
     <string name="camp_device_hint">接続中の機器はここに表示されないため、先にスマートフォンのバッテリーや冷蔵庫のアプリを閉じてください。キャンプは機器を読み取るだけで、設定は変更しません。</string>

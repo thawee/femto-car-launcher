@@ -808,6 +808,7 @@
         <item quantity="other">%1$d Orte</item>
     </plurals>
     <string name="camp_devices">Camping-Geräte</string>
+    <string name="camp_devices_setting_summary">Zeigt die unter „Camp“ hinzugefügten Batterien und Kühlboxen.</string>
     <string name="camp_device_add">Batterie oder Kühlbox hinzufügen</string>
     <string name="camp_device_edit">Gerät bearbeiten</string>
     <string name="camp_device_hint">Schließen Sie zuerst die Batterie- oder Kühlbox-App auf dem Telefon, denn ein verbundenes Gerät erscheint hier nicht. Camp liest ein Gerät nur aus und ändert nie seine Einstellungen.</string>

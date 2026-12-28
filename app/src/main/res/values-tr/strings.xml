@@ -808,6 +808,7 @@
         <item quantity="other">%1$d yer</item>
     </plurals>
     <string name="camp_devices">Kamp cihazları</string>
+    <string name="camp_devices_setting_summary">Kamp bölümünde eklediğiniz aküleri ve buzdolaplarını gösterir.</string>
     <string name="camp_device_add">Akü veya buzdolabı ekle</string>
     <string name="camp_device_edit">Cihazı düzenle</string>
     <string name="camp_device_hint">Önce telefondaki akü veya buzdolabı uygulamasını kapatın, çünkü bağlı bir cihaz burada görünmez. Kamp cihazı yalnızca okur, ayarlarını asla değiştirmez.</string>

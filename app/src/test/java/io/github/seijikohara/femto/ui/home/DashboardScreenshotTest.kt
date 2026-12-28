@@ -1,9 +1,17 @@
 package io.github.seijikohara.femto.ui.home
 
 import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBatteryWarning
+import io.github.seijikohara.femto.data.devices.CampDeviceState
+import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampFridgeWarning
+import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.UiScale
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
 import io.github.seijikohara.femto.testfixtures.DashboardForCapture
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
@@ -299,6 +307,40 @@ class DashboardScreenshotTest {
                             "Hospital",
                             "Temple",
                         ).mapIndexed { index, name -> fakeSavedPlace(id = index.toLong(), name = name) },
+                ),
+        )
+
+    // The status cards above the others: Goodmiles, then a battery in use and a fridge that is off. In dark, at the
+    // smallest common head unit, both devices warn.
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_camp_devices() =
+        capture("mainstream-1280x720-camp-devices", uiState = campDevices(warned = false))
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
+    fun dashboard_head_unit_camp_devices_dark() =
+        capture("head-unit-853x512-camp-devices-dark", darkTheme = true, uiState = campDevices(warned = true))
+
+    private fun campDevices(warned: Boolean) =
+        DashboardFixtures.state.copy(
+            goodmiles = GoodmilesSnapshot(GoodmilesConnection.CONNECTED, coolantC = 88, atfC = null),
+            campDevices =
+                listOf(
+                    CampFridge(
+                        name = "Fridge",
+                        state = CampDeviceState.CONNECTED,
+                        reading =
+                            FridgeReading(on = warned, eco = true, targetC = 4.0, currentC = 15.0, volts = 12.9),
+                        warning = CampFridgeWarning.WARM.takeIf { warned },
+                    ),
+                    CampBattery(
+                        name = "Air con",
+                        state = CampDeviceState.CONNECTED,
+                        chargePercent = if (warned) 18 else 92,
+                        powerWatts = -606,
+                        warning = CampBatteryWarning.LOW.takeIf { warned },
+                    ),
                 ),
         )
 

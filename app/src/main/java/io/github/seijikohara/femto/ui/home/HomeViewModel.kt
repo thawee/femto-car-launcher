@@ -25,6 +25,8 @@ import io.github.seijikohara.femto.data.common.WhileUiSubscribed
 import io.github.seijikohara.femto.data.common.WhileUiSubscribedFresh
 import io.github.seijikohara.femto.data.common.catchAsDefault
 import io.github.seijikohara.femto.data.common.femtoUserAgent
+import io.github.seijikohara.femto.data.devices.CampDeviceView
+import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.display.DisplayPreferences
 import io.github.seijikohara.femto.data.display.DisplaySettingsStore
 import io.github.seijikohara.femto.data.dock.DockPreferences
@@ -86,9 +88,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
@@ -139,6 +143,7 @@ internal class HomeViewModel(
     private val volumePort: VolumePort,
     savedPlaces: Flow<List<SavedPlace>>,
     goodmilesFlow: Flow<GoodmilesSnapshot?> = emptyFlow(),
+    campDevicesFlow: Flow<List<CampDeviceView>> = emptyFlow(),
     private val resolveGoodmiles: () -> ComponentName? = { null },
     // Told each time the network comes to have internet, for what the launcher keeps up to date by itself.
     private val whenOnline: () -> Unit = {},
@@ -275,6 +280,14 @@ internal class HomeViewModel(
             .distinctUntilChanged()
             .flatMapLatest { enabled -> if (enabled) goodmilesFlow else flowOf(null) }
             .stateIn(viewModelScope, WhileUiSubscribedFresh, null)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val campDevices: StateFlow<List<CampDeviceView>> =
+        displayStore.settings
+            .map { it.showCampDevices }
+            .distinctUntilChanged()
+            .flatMapLatest { enabled -> if (enabled) campDevicesFlow else flowOf(emptyList()) }
+            .stateIn(viewModelScope, WhileUiSubscribedFresh, emptyList())
 
     /**
      * Whether the default network has validated internet, for the live map's
@@ -655,6 +668,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                         resolver = application.contentResolver,
                         isInstalled = { apps.launcherComponentFor(GoodmilesRepository.PACKAGE_NAME) != null },
                     ).snapshots,
+                campDevicesFlow = flow { emitAll(CampDevices.shared.get(application).views) },
                 resolveGoodmiles = { apps.launcherComponentFor(GoodmilesRepository.PACKAGE_NAME) },
                 updatePort =
                     UpdatePort(

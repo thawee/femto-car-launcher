@@ -74,6 +74,7 @@ internal suspend fun DisplaySettingsStore.mutateAllAwayFromDefault(): DisplaySet
     setShowWeather(false)
     setShowMusic(false)
     setShowGoodmiles(true)
+    setShowCampDevices(false)
     setCalendarDateOnly(true)
     setMusicSpectrum(true)
     setMusicShowAlbum(false)

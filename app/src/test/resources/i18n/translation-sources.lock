@@ -87,6 +87,7 @@ string/camp_device_warn_supply 41011e62
 string/camp_device_warn_warm 910c9ffb
 string/camp_device_warn_warm_detail bbe8d055
 string/camp_devices 728ffcca
+string/camp_devices_setting_summary 1969f295
 string/camp_edit 0f0f5bc3
 string/camp_edit_link 94026ca2
 string/camp_find 7fcce81a

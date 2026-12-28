@@ -191,17 +191,31 @@ private fun DeviceCard(
     }
 }
 
-private val CampDeviceView.icon: ImageVector
+internal val CampDeviceView.icon: ImageVector
     get() =
         when (this) {
             is CampBattery -> if ((powerWatts ?: 0) > 0) Lucide.BatteryCharging else Lucide.BatteryMedium
             is CampFridge -> Lucide.Refrigerator
         }
 
-private fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? =
+internal fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? =
     when (this) {
         is CampBattery -> chargePercent?.let { "$it%" }
         is CampFridge -> reading?.let { temperatureUnit.degreesLabel(it.currentC) }
+    }
+
+/** With `+` while charging and a minus sign while in use. */
+internal fun CampBattery.powerTextOrNull(): String? =
+    powerWatts?.let { if (it > 0) "+$it W" else "$it W".replace('-', '\u2212') }
+
+/** Null while connected. */
+@Composable
+internal fun CampDeviceState.labelOrNull(): String? =
+    when (this) {
+        CampDeviceState.CONNECTING -> stringResource(R.string.camp_battery_connecting)
+        CampDeviceState.LOST -> stringResource(R.string.camp_battery_lost)
+        CampDeviceState.PAUSED -> stringResource(R.string.camp_battery_paused)
+        CampDeviceState.CONNECTED -> null
     }
 
 /** The warning first, then the time left, the set temperature or the connection. */
@@ -209,26 +223,11 @@ private fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? =
 private fun CampDeviceView.summary(temperatureUnit: TemperatureUnit): String =
     listOfNotNull(
         warningLabelOrNull()?.let { stringResource(it) },
-        when (state) {
-            CampDeviceState.CONNECTING -> {
-                stringResource(R.string.camp_battery_connecting)
-            }
-
-            CampDeviceState.LOST -> {
-                stringResource(R.string.camp_battery_lost)
-            }
-
-            CampDeviceState.PAUSED -> {
-                stringResource(R.string.camp_battery_paused)
-            }
-
-            CampDeviceState.CONNECTED -> {
-                when (this) {
-                    is CampBattery -> timeText()
-                    is CampFridge -> reading?.targetText(temperatureUnit)
-                }
-            }
-        },
+        state.labelOrNull()
+            ?: when (this) {
+                is CampBattery -> timeText()
+                is CampFridge -> reading?.targetText(temperatureUnit)
+            },
     ).joinToString(" · ")
 
 @Composable
@@ -281,7 +280,7 @@ private fun CampDeviceView.readings(temperatureUnit: TemperatureUnit): String? =
     when (this) {
         is CampBattery -> {
             listOfNotNull(
-                powerWatts?.let { if (it > 0) "+$it W" else "$it W".replace('-', '\u2212') },
+                powerTextOrNull(),
                 voltageMillivolts?.let { voltsText(it / 1000.0) },
                 temperatureC?.let { temperatureUnit.degreesLabel(it) },
             )

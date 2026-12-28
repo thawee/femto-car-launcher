@@ -814,6 +814,7 @@
         <item quantity="other">%1$d luoghi</item>
     </plurals>
     <string name="camp_devices">Dispositivi da campeggio</string>
+    <string name="camp_devices_setting_summary">Mostra le batterie e i frigoriferi aggiunti in Campeggio.</string>
     <string name="camp_device_add">Aggiungi batteria o frigorifero</string>
     <string name="camp_device_edit">Modifica dispositivo</string>
     <string name="camp_device_hint">Chiudi prima l’app della batteria o del frigorifero sul telefono, perché un dispositivo connesso non appare qui. Campeggio legge soltanto il dispositivo e non ne cambia mai le impostazioni.</string>

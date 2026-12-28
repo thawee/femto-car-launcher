@@ -484,6 +484,10 @@ internal class SettingsViewModel(
                     displayPreferences.setShowGoodmiles(action.value)
                 }
 
+                is SettingsAction.SetShowCampDevices -> {
+                    displayPreferences.setShowCampDevices(action.value)
+                }
+
                 is SettingsAction.SetShowMusic -> {
                     displayPreferences.setShowMusic(action.value)
                 }

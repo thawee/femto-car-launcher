@@ -814,6 +814,7 @@
         <item quantity="other">%1$d lugares</item>
     </plurals>
     <string name="camp_devices">Dispositivos de camping</string>
+    <string name="camp_devices_setting_summary">Muestra las baterías y neveras que has añadido en Acampada.</string>
     <string name="camp_device_add">Añadir batería o nevera</string>
     <string name="camp_device_edit">Editar dispositivo</string>
     <string name="camp_device_hint">Cierra primero la app de la batería o la nevera en el teléfono, porque un dispositivo conectado no aparece aquí. Acampada solo lee el dispositivo y nunca cambia sus ajustes.</string>

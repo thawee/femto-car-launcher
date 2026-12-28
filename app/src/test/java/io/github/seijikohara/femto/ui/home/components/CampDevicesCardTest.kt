@@ -1,0 +1,88 @@
+package io.github.seijikohara.femto.ui.home.components
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import dev.chrisbanes.haze.HazeState
+import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampBatteryWarning
+import io.github.seijikohara.femto.data.devices.CampDeviceState
+import io.github.seijikohara.femto.data.devices.CampDeviceView
+import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.FridgeReading
+import io.github.seijikohara.femto.testfixtures.DashboardGeometries
+import io.github.seijikohara.femto.testfixtures.performClickAndSettle
+import io.github.seijikohara.femto.testfixtures.stringRes
+import io.github.seijikohara.femto.ui.common.GlassConfig
+import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.theme.FemtoTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import kotlin.test.assertEquals
+
+/** What the dashboard says of each camping device, and that a tap opens Camp. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
+class CampDevicesCardTest {
+    @get:Rule
+    val rule = createComposeRule()
+
+    private var opened = 0
+
+    private fun battery(
+        name: String,
+        watts: Int,
+        warning: CampBatteryWarning? = null,
+    ) = CampBattery(name, CampDeviceState.CONNECTED, chargePercent = 68, powerWatts = watts, warning = warning)
+
+    private fun setCard(vararg devices: CampDeviceView) =
+        rule.setContent {
+            FemtoTheme {
+                CampDevicesCard(
+                    devices = devices.toList(),
+                    temperatureUnit = TemperatureUnit.CELSIUS,
+                    onOpen = { opened++ },
+                    hazeState = HazeState(),
+                    glassConfig = GlassConfig(),
+                )
+            }
+        }
+
+    private fun assertShows(text: String) =
+        rule.onNodeWithText(text, substring = true, useUnmergedTree = true).assertIsDisplayed()
+
+    @Test
+    fun `batteries say whether they charge or are in use, and a tap opens Camp`() {
+        setCard(battery("House", watts = 240), battery("Air con", watts = -606))
+        assertShows("+240 W")
+        assertShows("\u2212606 W")
+        rule.onNodeWithText("House", substring = true).performClickAndSettle(rule)
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun `a fridge that is off and a lost battery say so`() {
+        val off = FridgeReading(on = false, eco = false, targetC = 4.0, currentC = 15.0, volts = 12.9)
+        setCard(
+            CampFridge("Fridge", CampDeviceState.CONNECTED, reading = off),
+            CampBattery("House", CampDeviceState.LOST),
+        )
+        assertShows("15")
+        assertShows(stringRes(R.string.camp_fridge_off))
+        assertShows(stringRes(R.string.camp_battery_lost))
+    }
+
+    @Test
+    fun `a fourth device with a warning takes the place of one without`() {
+        setCard(battery("A", 0), battery("B", 0), battery("C", 0), battery("D", -9, CampBatteryWarning.LOW))
+        assertShows("D")
+        assertShows(stringRes(R.string.camp_battery_low))
+        rule.onNodeWithText("C", useUnmergedTree = true).assertDoesNotExist()
+    }
+}

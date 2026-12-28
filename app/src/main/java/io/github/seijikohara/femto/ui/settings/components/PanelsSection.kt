@@ -117,6 +117,15 @@ internal fun PanelsSection(
                 summary = stringResource(R.string.goodmiles_setting_summary),
             )
         }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.camp_devices),
+                checked = uiState.display.showCampDevices,
+                onCheckedChange = { onAction(SettingsAction.SetShowCampDevices(it)) },
+                shapes = shapes,
+                summary = stringResource(R.string.camp_devices_setting_summary),
+            )
+        }
         if (BuildConfig.MUSIC_CARD_AVAILABLE) {
             item { shapes ->
                 SwitchRow(

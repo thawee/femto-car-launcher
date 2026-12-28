@@ -802,6 +802,7 @@
         <item quantity="other">%1$d địa điểm</item>
     </plurals>
     <string name="camp_devices">Thiết bị cắm trại</string>
+    <string name="camp_devices_setting_summary">Hiển thị ắc quy và tủ lạnh bạn đã thêm trong Cắm trại.</string>
     <string name="camp_device_add">Thêm ắc quy hoặc tủ lạnh</string>
     <string name="camp_device_edit">Sửa thiết bị</string>
     <string name="camp_device_hint">Trước tiên hãy đóng ứng dụng ắc quy hoặc tủ lạnh trên điện thoại, vì thiết bị đang kết nối sẽ không hiện ở đây. Cắm trại chỉ đọc thiết bị và không bao giờ thay đổi cài đặt.</string>
