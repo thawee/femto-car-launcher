@@ -54,7 +54,10 @@ internal sealed interface HomeAction {
 
     data object ConnectMusicPlayer : HomeAction
 
-    data object LaunchGoodmiles : HomeAction
+    /** Open Goodmiles: the strip over the launcher first when [stripFirst], else the full app. */
+    data class LaunchGoodmiles(
+        val stripFirst: Boolean,
+    ) : HomeAction
 
     /** Open the app behind the current media session (the music card's source icon). */
     data class LaunchMusicSource(

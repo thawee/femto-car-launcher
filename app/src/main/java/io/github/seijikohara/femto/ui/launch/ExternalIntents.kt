@@ -15,6 +15,7 @@ import io.github.seijikohara.femto.MAIN_ACTIVITY_TAG
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.common.survivingActivityStart
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.destinationIntent
 import io.github.seijikohara.femto.data.places.geoCentreUri
@@ -127,6 +128,14 @@ internal class ExternalIntents(
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         tryStart(intent)
     }
+
+    // False with a Goodmiles build from before this action.
+    fun launchGoodmilesStrip(): Boolean =
+        tryStart(
+            Intent(GoodmilesRepository.ACTION_SHOW_STRIP)
+                .setPackage(GoodmilesRepository.PACKAGE_NAME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
 
     // ACTION_DIAL opens the dial pad of whichever phone app the device uses,
     // with no number filled in, and needs no permission. Many head units have

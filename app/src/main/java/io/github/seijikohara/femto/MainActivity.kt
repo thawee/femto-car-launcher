@@ -293,6 +293,10 @@ class MainActivity :
                 appsRepository.launch(event.component)
             }
 
+            is HomeEvent.LaunchGoodmilesStrip -> {
+                if (!intents.launchGoodmilesStrip()) appsRepository.launch(event.fallback)
+            }
+
             is HomeEvent.LaunchAppCategory -> {
                 intents.launchAppCategory(event.intentCategory)
             }

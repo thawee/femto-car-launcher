@@ -66,6 +66,7 @@ internal class GoodmilesRepository(
 
     companion object {
         const val PACKAGE_NAME = "apincer.android.dashboard"
+        const val ACTION_SHOW_STRIP = "apincer.android.dashboard.action.SHOW_STRIP"
         private val SNAPSHOT_URI = "content://apincer.android.dashboard.telemetry/v1/snapshot".toUri()
     }
 }

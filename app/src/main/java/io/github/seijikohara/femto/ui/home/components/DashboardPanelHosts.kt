@@ -222,7 +222,7 @@ internal fun DashboardPanelHosts(
                     onOpenUrl = { onAction(HomeAction.OpenUrl(it)) },
                     onOpenPlaces = { onAction(HomeAction.OpenDestinations) },
                     onOpenWeather = onOpenWeather,
-                    onOpenGoodmiles = { onAction(HomeAction.LaunchGoodmiles) },
+                    onOpenGoodmiles = { onAction(HomeAction.LaunchGoodmiles(stripFirst = false)) },
                 ),
             onClose = onCloseCamp,
             hazeState = hazeState,

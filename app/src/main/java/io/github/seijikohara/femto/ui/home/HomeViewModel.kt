@@ -418,8 +418,12 @@ internal class HomeViewModel(
                 mutableEvents.tryEmit(HomeEvent.OpenNotificationListenerSettings)
             }
 
-            HomeAction.LaunchGoodmiles -> {
-                resolveGoodmiles()?.let { mutableEvents.tryEmit(HomeEvent.LaunchComponent(it)) }
+            is HomeAction.LaunchGoodmiles -> {
+                resolveGoodmiles()?.let { app ->
+                    mutableEvents.tryEmit(
+                        if (action.stripFirst) HomeEvent.LaunchGoodmilesStrip(app) else HomeEvent.LaunchComponent(app),
+                    )
+                }
             }
 
             is HomeAction.LaunchMusicSource -> {

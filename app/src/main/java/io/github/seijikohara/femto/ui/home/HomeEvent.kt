@@ -17,6 +17,11 @@ internal sealed interface HomeEvent {
         val component: ComponentName,
     ) : HomeEvent
 
+    /** Show the Goodmiles strip, or open [fallback], its full app, when the installed build cannot show it alone. */
+    data class LaunchGoodmilesStrip(
+        val fallback: ComponentName,
+    ) : HomeEvent
+
     /**
      * Launch whichever app is registered for an
      * [android.content.Intent] selector category (e.g. `CATEGORY_APP_MAPS`).

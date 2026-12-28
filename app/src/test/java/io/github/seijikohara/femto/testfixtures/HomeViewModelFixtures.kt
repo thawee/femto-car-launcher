@@ -122,8 +122,10 @@ internal fun homeViewModel(
     setSpokenPrompts: suspend (Boolean) -> Unit = {},
     volumeFlow: Flow<MediaVolume> = flowOf(MediaVolume(percent = 40, muted = false)),
     stepVolume: (VolumeStep) -> Unit = {},
+    resolveGoodmiles: () -> ComponentName? = { null },
 ): HomeViewModel =
     HomeViewModel(
+        resolveGoodmiles = resolveGoodmiles,
         volumePort = VolumePort(volume = volumeFlow, step = stepVolume),
         locationFlow = locationFlow,
         addressFlow = addressFlow,
