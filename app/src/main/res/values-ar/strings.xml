@@ -832,8 +832,8 @@
         <item quantity="other">%1$d مكان</item>
     </plurals>
     <string name="camp_devices">أجهزة التخييم</string>
-    <string name="camp_devices_setting_summary">يعرض البطاريات والثلاجات التي أضفتها في «التخييم».</string>
-    <string name="camp_device_add">إضافة بطارية أو ثلاجة</string>
+    <string name="camp_devices_setting_summary">يعرض البطاريات والثلاجات والمستشعرات التي أضفتها في «التخييم».</string>
+    <string name="camp_device_add">إضافة جهاز</string>
     <string name="camp_device_edit">تعديل الجهاز</string>
     <string name="camp_device_hint">أغلق أولاً تطبيق البطارية أو الثلاجة على هاتفك، لأن الجهاز المتصل لا يظهر هنا. يقرأ التخييم الجهاز فقط ولا يغيّر إعداداته أبداً.</string>
     <string name="camp_device_searching">جارٍ البحث عن أجهزة قريبة…</string>
@@ -858,6 +858,15 @@
     <string name="camp_fridge_off">متوقفة</string>
     <string name="camp_fridge_warm">دافئة</string>
     <string name="camp_fridge_low_supply">جهد التغذية منخفض</string>
+    <string name="camp_device_hint_sensor">لإضافة مستشعر حرارة، اضغط زره مرة واحدة ليظهر هنا أسرع.</string>
+    <string name="camp_device_encrypted">هذا المستشعر مشفَّر. أوقف التشفير في تطبيقه، ثم ابحث مجددًا.</string>
+    <string name="camp_device_warn_hot">التحذير عند ارتفاع الحرارة كثيرًا</string>
+    <string name="camp_device_warn_cold">التحذير عند انخفاض الحرارة كثيرًا</string>
+    <string name="camp_sensor_hot">حار جدًا</string>
+    <string name="camp_sensor_cold">بارد جدًا</string>
+    <string name="camp_sensor_waiting">في انتظار قراءة</string>
+    <string name="camp_sensor_humidity">الرطوبة %1$s</string>
+    <string name="camp_sensor_battery">البطارية %1$s</string>
     <string name="camp_battery_cold">باردة جداً للشحن</string>
     <string name="camp_battery_high_voltage">الجهد مرتفع جداً</string>
     <string name="camp_battery_low_voltage">الجهد منخفض جداً</string>

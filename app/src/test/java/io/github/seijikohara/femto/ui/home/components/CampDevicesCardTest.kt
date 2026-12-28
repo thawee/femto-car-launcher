@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.ui.home.components
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import dev.chrisbanes.haze.HazeState
@@ -10,7 +11,10 @@ import io.github.seijikohara.femto.data.devices.CampBatteryWarning
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampSensor
+import io.github.seijikohara.femto.data.devices.CampSensorWarning
 import io.github.seijikohara.femto.data.devices.FridgeReading
+import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
 import io.github.seijikohara.femto.testfixtures.performClickAndSettle
 import io.github.seijikohara.femto.testfixtures.stringRes
@@ -84,5 +88,27 @@ class CampDevicesCardTest {
         assertShows("D")
         assertShows(stringRes(R.string.camp_battery_low))
         rule.onNodeWithText("C", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    private fun sensor(
+        name: String,
+        celsius: Double,
+        warning: CampSensorWarning? = null,
+    ) = CampSensor(name, CampDeviceState.CONNECTED, reading = SensorReading(celsius, 45), warning = warning)
+
+    @Test
+    fun `sensors share a line below the other devices`() {
+        setCard(battery("A", 0), sensor("Inside", 27.0), sensor("Outside", 19.0), battery("B", 0), battery("C", 0))
+        rule
+            .onNode(hasText("27", substring = true) and hasText("19", substring = true), useUnmergedTree = true)
+            .assertIsDisplayed()
+        rule.onNodeWithText("C", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `a sensor with a warning keeps a line of its own`() {
+        setCard(sensor("Inside", 41.0, CampSensorWarning.HOT), sensor("Outside", 33.0))
+        assertShows(stringRes(R.string.camp_sensor_hot))
+        assertShows(stringRes(R.string.camp_sensor_humidity, "45%"))
     }
 }

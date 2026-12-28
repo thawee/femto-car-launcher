@@ -6,6 +6,9 @@ import kotlin.math.roundToInt
 /** Longer than a round of reading every device in turn. */
 internal const val FRESH_MS = 120_000L
 
+/** A sensor broadcasts once a minute, and many of its broadcasts go by unheard. */
+internal const val SENSOR_FRESH_MS = 15 * 60_000L
+
 private const val HOT_C = 50.0
 
 private data class LowRule(
@@ -18,6 +21,8 @@ private val Heat = LowRule(holdMs = 30_000, clearGap = 3.0)
 
 // Long enough to pass a compressor start.
 private val LowSupply = LowRule(holdMs = 60_000, clearGap = 0.4)
+
+private val RoomTemperature = LowRule(holdMs = 60_000, clearGap = 1.0)
 
 /** Warns once a value has stayed under a limit, and clears only with some margin, so it does not flicker. */
 internal data class LimitWatch(
@@ -54,6 +59,18 @@ internal data class LimitWatch(
         celsius: Double?,
         nowMs: Long,
     ) = next(celsius?.let { -it }, -HOT_C, Heat, nowMs)
+
+    fun roomHeat(
+        celsius: Double?,
+        limit: Int?,
+        nowMs: Long,
+    ) = next(celsius?.let { -it }, limit?.let { -it.toDouble() }, RoomTemperature, nowMs)
+
+    fun roomCold(
+        celsius: Double?,
+        limit: Int?,
+        nowMs: Long,
+    ) = next(celsius, limit?.toDouble(), RoomTemperature, nowMs)
 }
 
 /**
@@ -158,13 +175,16 @@ internal data class DeviceTrack(
 
     fun failed(problem: DeviceProblem): DeviceTrack = copy(problem = problem)
 
-    private fun freshOrNull(nowMs: Long): DeviceReply? = reply?.takeIf { nowMs - atMs <= FRESH_MS }
+    private fun freshOrNull(
+        kind: CampDeviceKind,
+        nowMs: Long,
+    ): DeviceReply? = reply?.takeIf { nowMs - atMs <= if (kind == CampDeviceKind.SENSOR) SENSOR_FRESH_MS else FRESH_MS }
 
     fun watched(
         device: CampDevice,
         nowMs: Long,
     ): DeviceTrack {
-        val now = freshOrNull(nowMs)
+        val now = freshOrNull(device.kind, nowMs)
         return when (device.kind) {
             CampDeviceKind.BATTERY -> {
                 val status = now as? JkStatus
@@ -181,6 +201,14 @@ internal data class DeviceTrack(
                     warm = if (device.warn) warm.next(now as? FridgeReading, nowMs) else WarmWatch(),
                 )
             }
+
+            CampDeviceKind.SENSOR -> {
+                val celsius = (now as? SensorReading)?.temperatureC
+                copy(
+                    hot = hot.roomHeat(celsius, device.hotC.takeIf { device.warnHot }, nowMs),
+                    low = low.roomCold(celsius, device.coldC.takeIf { device.warnCold }, nowMs),
+                )
+            }
         }
     }
 
@@ -189,7 +217,7 @@ internal data class DeviceTrack(
         paused: Boolean,
         nowMs: Long,
     ): CampDeviceView {
-        val now = freshOrNull(nowMs)?.takeUnless { paused }
+        val now = freshOrNull(device.kind, nowMs)?.takeUnless { paused }
         val state =
             when {
                 paused -> CampDeviceState.PAUSED
@@ -215,6 +243,23 @@ internal data class DeviceTrack(
                             now == null -> null
                             warm.warning -> CampFridgeWarning.WARM
                             low.warning -> CampFridgeWarning.LOW_SUPPLY
+                            else -> null
+                        },
+                )
+            }
+
+            CampDeviceKind.SENSOR -> {
+                CampSensor(
+                    name = device.name,
+                    state = state,
+                    address = device.address,
+                    problem = shown,
+                    reading = now as? SensorReading,
+                    warning =
+                        when {
+                            now == null -> null
+                            hot.warning -> CampSensorWarning.HOT
+                            low.warning -> CampSensorWarning.COLD
                             else -> null
                         },
                 )

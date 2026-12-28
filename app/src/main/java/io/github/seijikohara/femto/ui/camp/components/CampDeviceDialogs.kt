@@ -34,6 +34,7 @@ import com.composables.icons.lucide.Bluetooth
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minus
 import com.composables.icons.lucide.Plus
+import com.composables.icons.lucide.Thermometer
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDevice
@@ -47,14 +48,17 @@ import io.github.seijikohara.femto.ui.camp.DeviceSearch
 import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
 import io.github.seijikohara.femto.ui.common.PanelIconButton
+import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.bidiIsolated
+import io.github.seijikohara.femto.ui.locale.degreesLabel
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import java.util.Locale
 
-/** Find a device nearby and add it; the launcher finds out by itself whether it is a battery or a fridge. */
+/** Find a device nearby and add it; the launcher finds out by itself what it is. */
 @Composable
 internal fun AddDeviceDialog(
     search: DeviceSearch,
+    temperatureUnit: TemperatureUnit,
     onAction: (CampAction) -> Unit,
 ) {
     // Also when the panel closes under the dialog as the van drives off.
@@ -64,6 +68,7 @@ internal fun AddDeviceDialog(
         CampDeviceDialog(
             device = search.identified,
             view = null,
+            temperatureUnit = temperatureUnit,
             onSave = { onAction(CampAction.SaveDevice(it)) },
             onDelete = null,
             onDismiss = { onAction(CampAction.CloseDeviceSearch) },
@@ -85,6 +90,10 @@ internal fun AddDeviceDialog(
             ) {
                 Text(text = stringResource(R.string.camp_device_hint), style = MaterialTheme.typography.bodyLarge)
                 Text(
+                    text = stringResource(R.string.camp_device_hint_sensor),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
                     text = search.statusText(),
                     style = MaterialTheme.typography.titleMedium,
                     color =
@@ -96,7 +105,12 @@ internal fun AddDeviceDialog(
                 )
                 search.nearby.forEach { device ->
                     CampButton(
-                        icon = if (device.likely) Lucide.BatteryMedium else Lucide.Bluetooth,
+                        icon =
+                            when {
+                                device.kind == CampDeviceKind.SENSOR -> Lucide.Thermometer
+                                device.likely -> Lucide.BatteryMedium
+                                else -> Lucide.Bluetooth
+                            },
                         label = device.name,
                         onClick = { onAction(CampAction.PickDevice(device)) },
                         modifier = Modifier.fillMaxWidth(),
@@ -156,6 +170,7 @@ private val DeviceProblem.label: Int
             DeviceProblem.NO_ACCESS -> R.string.camp_device_access
             DeviceProblem.UNREACHABLE -> R.string.camp_device_unreachable
             DeviceProblem.UNSUPPORTED -> R.string.camp_device_unsupported
+            DeviceProblem.ENCRYPTED -> R.string.camp_device_encrypted
         }
 
 /**
@@ -166,6 +181,7 @@ private val DeviceProblem.label: Int
 internal fun CampDeviceDialog(
     device: CampDevice,
     view: CampDeviceView?,
+    temperatureUnit: TemperatureUnit,
     onSave: (CampDevice) -> Unit,
     onDelete: (() -> Unit)?,
     onDismiss: () -> Unit,
@@ -204,6 +220,10 @@ internal fun CampDeviceDialog(
 
                     CampDeviceKind.FRIDGE -> {
                         FridgeWarnings(edited, volts = (view as? CampFridge)?.reading?.volts) { edited = it }
+                    }
+
+                    CampDeviceKind.SENSOR -> {
+                        SensorWarnings(edited, temperatureUnit) { edited = it }
                     }
                 }
                 Text(
@@ -290,6 +310,28 @@ private fun FridgeWarnings(
         LimitStepper(voltsText(device.supplyLimit(volts))) { up ->
             val tenths = device.supplyTenths + if (up) 1 else -1
             onChange(device.copy(supplyTenths = tenths.coerceIn(CampDevice.SupplyRange)))
+        }
+    }
+}
+
+@Composable
+private fun SensorWarnings(
+    device: CampDevice,
+    temperatureUnit: TemperatureUnit,
+    onChange: (CampDevice) -> Unit,
+) {
+    WarningSwitch(R.string.camp_device_warn_hot, device.warnHot) { onChange(device.copy(warnHot = it)) }
+    if (device.warnHot) {
+        LimitStepper(temperatureUnit.degreesLabel(device.hotC.toDouble())) { up ->
+            val celsius = device.hotC + if (up) 1 else -1
+            onChange(device.copy(hotC = celsius.coerceIn(CampDevice.HotRange)))
+        }
+    }
+    WarningSwitch(R.string.camp_device_warn_cold, device.warnCold) { onChange(device.copy(warnCold = it)) }
+    if (device.warnCold) {
+        LimitStepper(temperatureUnit.degreesLabel(device.coldC.toDouble())) { up ->
+            val celsius = device.coldC + if (up) 1 else -1
+            onChange(device.copy(coldC = celsius.coerceIn(CampDevice.ColdRange)))
         }
     }
 }

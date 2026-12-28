@@ -814,8 +814,8 @@
         <item quantity="other">%1$d luoghi</item>
     </plurals>
     <string name="camp_devices">Dispositivi da campeggio</string>
-    <string name="camp_devices_setting_summary">Mostra le batterie e i frigoriferi aggiunti in Campeggio.</string>
-    <string name="camp_device_add">Aggiungi batteria o frigorifero</string>
+    <string name="camp_devices_setting_summary">Mostra le batterie, i frigoriferi e i sensori aggiunti in Campeggio.</string>
+    <string name="camp_device_add">Aggiungi dispositivo</string>
     <string name="camp_device_edit">Modifica dispositivo</string>
     <string name="camp_device_hint">Chiudi prima l’app della batteria o del frigorifero sul telefono, perché un dispositivo connesso non appare qui. Campeggio legge soltanto il dispositivo e non ne cambia mai le impostazioni.</string>
     <string name="camp_device_searching">Ricerca di dispositivi vicini…</string>
@@ -840,6 +840,15 @@
     <string name="camp_fridge_off">Spento</string>
     <string name="camp_fridge_warm">Caldo</string>
     <string name="camp_fridge_low_supply">Tensione di alimentazione bassa</string>
+    <string name="camp_device_hint_sensor">Per un sensore di temperatura, premi una volta il suo pulsante per vederlo prima qui.</string>
+    <string name="camp_device_encrypted">Questo sensore è cifrato. Disattiva la cifratura nella sua app, poi cerca di nuovo.</string>
+    <string name="camp_device_warn_hot">Avvisa se fa troppo caldo</string>
+    <string name="camp_device_warn_cold">Avvisa se fa troppo freddo</string>
+    <string name="camp_sensor_hot">Troppo caldo</string>
+    <string name="camp_sensor_cold">Troppo freddo</string>
+    <string name="camp_sensor_waiting">In attesa di una lettura</string>
+    <string name="camp_sensor_humidity">Umidità %1$s</string>
+    <string name="camp_sensor_battery">Batteria %1$s</string>
     <string name="camp_battery_cold">Troppo fredda per la carica</string>
     <string name="camp_battery_high_voltage">Tensione troppo alta</string>
     <string name="camp_battery_low_voltage">Tensione troppo bassa</string>

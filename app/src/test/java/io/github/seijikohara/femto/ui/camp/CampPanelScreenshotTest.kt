@@ -21,7 +21,10 @@ import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampFridge
 import io.github.seijikohara.femto.data.devices.CampFridgeWarning
+import io.github.seijikohara.femto.data.devices.CampSensor
+import io.github.seijikohara.femto.data.devices.CampSensorWarning
 import io.github.seijikohara.femto.data.devices.FridgeReading
+import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
@@ -73,6 +76,11 @@ class CampPanelScreenshotTest {
         capture("camp-panel-mainstream-1280x720-devices-warning-dark", darkTheme = true) {
             Panel(Sample.copy(devices = WarnedDevices))
         }
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun mainstream_sensors() =
+        capture("camp-panel-mainstream-1280x720-sensors") { Panel(Sample.copy(devices = SensorDevices)) }
 
     @Test
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
@@ -193,6 +201,23 @@ private val WarnedDevices =
                 Fridge.copy(
                     reading = Fridge.reading?.copy(currentC = 14.0),
                     warning = CampFridgeWarning.WARM,
+                ),
+            ),
+    )
+
+private val SensorDevices =
+    SampleDevices.copy(
+        views =
+            listOf(
+                AirCon,
+                Fridge,
+                CampSensor("Inside", CampDeviceState.CONNECTED, "i", reading = SensorReading(27.4, 61, 90)),
+                CampSensor(
+                    name = "Outside",
+                    state = CampDeviceState.CONNECTED,
+                    address = "o",
+                    reading = SensorReading(3.6, 88, 85),
+                    warning = CampSensorWarning.COLD,
                 ),
             ),
     )

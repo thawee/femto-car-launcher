@@ -20,9 +20,14 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 private const val TAG = "CampDevices"
 private const val TICK_MS = 2_000L
+
+// Android slows down a search that runs for half an hour, and one that Bluetooth being off has ended stays silent.
+private const val LISTEN_MS = 5 * 60_000L
+private const val LISTEN_AGAIN_MS = 10_000L
 
 /** Where the added devices are kept. */
 internal interface CampDeviceStore {
@@ -52,12 +57,13 @@ internal interface CampDeviceSource : CampDeviceStore {
 }
 
 /**
- * Reads the added batteries and fridges for the life of the process, so a warning also comes while another app is in
+ * Reads the added devices for the life of the process, so a warning also comes while another app is in
  * front. Without any device it does nothing.
  */
 internal class CampDevices(
     private val store: CampDeviceStore,
     private val connect: (address: String, pick: (List<GattServiceInfo>) -> SerialPort?) -> DeviceLink,
+    private val listen: (addresses: Set<String>) -> Flow<SensorReport>,
     private val search: () -> Flow<List<NearbyDevice>>,
     private val searchProblem: () -> DeviceProblem?,
     private val onWarnings: (warned: List<CampDeviceView>, started: Boolean) -> Unit,
@@ -72,19 +78,22 @@ internal class CampDevices(
     override val views: StateFlow<List<CampDeviceView>> = _views.asStateFlow()
     override val paused: StateFlow<Boolean> = _paused.asStateFlow()
 
+    private val kinds: Flow<Map<String, CampDeviceKind>> =
+        store.devices.map { devices -> devices.associate { it.address to it.kind } }.distinctUntilChanged()
+
     init {
         scope.launch { follow() }
+        scope.launch { listenToSensors() }
         scope.launch { watch() }
     }
 
     // A new name or limit does not disturb the connections.
     private suspend fun follow() =
         combine(
-            store.devices.map { devices -> devices.associate { it.address to it.kind } }.distinctUntilChanged(),
+            kinds.map { all -> all.filterValues { it != CampDeviceKind.SENSOR } }.distinctUntilChanged(),
             paused,
             ::Pair,
         ).collectLatest { (devices, paused) ->
-            tracks.update { it.filterKeys(devices::containsKey) }
             if (paused || devices.isEmpty()) return@collectLatest
             DeviceMonitor(
                 devices = devices,
@@ -98,6 +107,29 @@ internal class CampDevices(
             ).run()
         }
 
+    // A pause leaves this running, since listening keeps no sensor from its own app.
+    private suspend fun listenToSensors() =
+        kinds
+            .map { all -> all.filterValues { it == CampDeviceKind.SENSOR }.keys }
+            .distinctUntilChanged()
+            .collectLatest { sensors ->
+                while (sensors.isNotEmpty()) {
+                    try {
+                        withTimeoutOrNull(LISTEN_MS) {
+                            listen(sensors).collect { (address, reading) ->
+                                change(address) {
+                                    if (reading == null) failed(DeviceProblem.ENCRYPTED) else received(reading, now())
+                                }
+                            }
+                        }
+                    } catch (e: DeviceException) {
+                        Log.i(TAG, "sensors: ${e.problem}")
+                        sensors.forEach { change(it) { failed(e.problem) } }
+                    }
+                    delay(LISTEN_AGAIN_MS)
+                }
+            }
+
     private fun change(
         address: String,
         by: DeviceTrack.() -> DeviceTrack,
@@ -109,8 +141,16 @@ internal class CampDevices(
             while (true) {
                 val nowMs = now()
                 if (pausedUntilMs.value?.let { nowMs >= it } == true) setPaused(false)
+                tracks.update { all -> all.filterKeys { address -> devices.any { it.address == address } } }
                 devices.forEach { change(it.address) { watched(it, nowMs) } }
-                _views.value = devices.map { (tracks.value[it.address] ?: DeviceTrack()).view(it, paused, nowMs) }
+                _views.value =
+                    devices.map {
+                        (tracks.value[it.address] ?: DeviceTrack()).view(
+                            it,
+                            paused && it.kind != CampDeviceKind.SENSOR,
+                            nowMs,
+                        )
+                    }
                 val warned = _views.value.filter { it.hasWarning }
                 val warnings = warned.associate { it.address to it.warningLabelOrNull() }
                 if (warnings != warnedBefore) {
@@ -142,11 +182,16 @@ internal class CampDevices(
         @Volatile
         var simulated: ((address: String) -> DeviceLink?)? = null
 
+        /** Stands in for the broadcasts of sensors in the debug build. */
+        @Volatile
+        var simulatedReports: Flow<SensorReport>? = null
+
         val shared =
             ProcessSingleton { app ->
                 CampDevices(
                     store = CampPreferences(app),
                     connect = { address, pick -> simulated?.invoke(address) ?: app.gattLink(address, pick) },
+                    listen = { simulatedReports ?: app.sensorReports(it) },
                     search = app::nearbyDevices,
                     searchProblem = app::deviceSearchProblemOrNull,
                     onWarnings = app::notifyCampWarnings,

@@ -129,6 +129,7 @@ private suspend fun DeviceLink.converse(
 ) = when (kind) {
     CampDeviceKind.BATTERY -> converseWithBattery(more)
     CampDeviceKind.FRIDGE -> converseWithFridge(more)
+    CampDeviceKind.SENSOR -> throw DeviceException(DeviceProblem.UNSUPPORTED)
 }
 
 // The board repeats its status by itself once asked.

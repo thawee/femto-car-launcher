@@ -3,9 +3,9 @@ package io.github.seijikohara.femto.data.devices
 import kotlinx.serialization.Serializable
 
 @Serializable
-internal enum class CampDeviceKind { BATTERY, FRIDGE }
+internal enum class CampDeviceKind { BATTERY, FRIDGE, SENSOR }
 
-/** A camping battery or fridge the user added, with its warnings. A limit is kept while its warning is off. */
+/** A camping battery, fridge or temperature sensor the user added, with its warnings. A limit is kept while its warning is off. */
 @Serializable
 internal data class CampDevice(
     val address: String,
@@ -17,6 +17,12 @@ internal data class CampDevice(
     val warnSupply: Boolean = true,
     /** The fridge's lowest supply on 12 V, in tenths of a volt. */
     val supplyTenths: Int = 120,
+    val warnHot: Boolean = false,
+    /** A sensor's highest temperature, in °C. */
+    val hotC: Int = 35,
+    val warnCold: Boolean = false,
+    /** A sensor's lowest temperature, in °C. */
+    val coldC: Int = 5,
 ) {
     /** The supply limit; twice as high on a 24 V supply, which the fridge's own [volts] give away. */
     fun supplyLimit(volts: Double?): Double = supplyTenths / 10.0 * if (volts != null && volts >= SUPPLY_24V) 2 else 1
@@ -25,6 +31,8 @@ internal data class CampDevice(
         const val NAME_LENGTH = 20
         val LowPercentRange = 10..60
         val SupplyRange = 105..130
+        val HotRange = 25..50
+        val ColdRange = -20..20
         private const val SUPPLY_24V = 18.0
     }
 }
@@ -73,6 +81,19 @@ internal data class CampFridge(
     override val problem: DeviceProblem? = null,
     val reading: FridgeReading? = null,
     val warning: CampFridgeWarning? = null,
+) : CampDeviceView {
+    override val hasWarning: Boolean get() = warning != null
+}
+
+internal enum class CampSensorWarning { HOT, COLD }
+
+internal data class CampSensor(
+    override val name: String,
+    override val state: CampDeviceState,
+    override val address: String? = null,
+    override val problem: DeviceProblem? = null,
+    val reading: SensorReading? = null,
+    val warning: CampSensorWarning? = null,
 ) : CampDeviceView {
     override val hasWarning: Boolean get() = warning != null
 }

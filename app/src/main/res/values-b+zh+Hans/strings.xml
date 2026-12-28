@@ -802,8 +802,8 @@
         <item quantity="other">%1$d 个地点</item>
     </plurals>
     <string name="camp_devices">露营设备</string>
-    <string name="camp_devices_setting_summary">显示您在“露营”中添加的电池和冰箱。</string>
-    <string name="camp_device_add">添加电池或冰箱</string>
+    <string name="camp_devices_setting_summary">显示您在“露营”中添加的电池、冰箱和传感器。</string>
+    <string name="camp_device_add">添加设备</string>
     <string name="camp_device_edit">编辑设备</string>
     <string name="camp_device_hint">请先关闭手机上的电池或冰箱应用，因为已连接的设备不会显示在这里。露营只读取设备，绝不更改其设置。</string>
     <string name="camp_device_searching">正在查找附近的设备…</string>
@@ -828,6 +828,15 @@
     <string name="camp_fridge_off">已关闭</string>
     <string name="camp_fridge_warm">未冷却</string>
     <string name="camp_fridge_low_supply">供电电压低</string>
+    <string name="camp_device_hint_sensor">添加温度传感器时,请按一下它的按钮,它会更快显示在这里。</string>
+    <string name="camp_device_encrypted">此传感器已加密。请在其应用中关闭加密,然后重新搜索。</string>
+    <string name="camp_device_warn_hot">温度过高时警告</string>
+    <string name="camp_device_warn_cold">温度过低时警告</string>
+    <string name="camp_sensor_hot">温度过高</string>
+    <string name="camp_sensor_cold">温度过低</string>
+    <string name="camp_sensor_waiting">正在等待读数</string>
+    <string name="camp_sensor_humidity">湿度 %1$s</string>
+    <string name="camp_sensor_battery">电池 %1$s</string>
     <string name="camp_battery_cold">温度过低，无法充电</string>
     <string name="camp_battery_high_voltage">电压过高</string>
     <string name="camp_battery_low_voltage">电压过低</string>

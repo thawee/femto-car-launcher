@@ -802,8 +802,8 @@
         <item quantity="other">%1$d か所</item>
     </plurals>
     <string name="camp_devices">キャンプ機器</string>
-    <string name="camp_devices_setting_summary">「キャンプ」で追加したバッテリーと冷蔵庫を表示します。</string>
-    <string name="camp_device_add">バッテリーか冷蔵庫を追加</string>
+    <string name="camp_devices_setting_summary">「キャンプ」で追加したバッテリー、冷蔵庫、センサーを表示します。</string>
+    <string name="camp_device_add">デバイスを追加</string>
     <string name="camp_device_edit">機器を編集</string>
     <string name="camp_device_hint">接続中の機器はここに表示されないため、先にスマートフォンのバッテリーや冷蔵庫のアプリを閉じてください。キャンプは機器を読み取るだけで、設定は変更しません。</string>
     <string name="camp_device_searching">近くの機器を探しています…</string>
@@ -828,6 +828,15 @@
     <string name="camp_fridge_off">電源オフ</string>
     <string name="camp_fridge_warm">冷えていない</string>
     <string name="camp_fridge_low_supply">供給電圧が低い</string>
+    <string name="camp_device_hint_sensor">温度センサーは、ボタンを1回押すと早く表示されます。</string>
+    <string name="camp_device_encrypted">このセンサーは暗号化されています。専用アプリで暗号化をオフにしてから、もう一度検索してください。</string>
+    <string name="camp_device_warn_hot">暑すぎるとき警告</string>
+    <string name="camp_device_warn_cold">寒すぎるとき警告</string>
+    <string name="camp_sensor_hot">暑すぎます</string>
+    <string name="camp_sensor_cold">寒すぎます</string>
+    <string name="camp_sensor_waiting">測定値を待っています</string>
+    <string name="camp_sensor_humidity">湿度 %1$s</string>
+    <string name="camp_sensor_battery">電池 %1$s</string>
     <string name="camp_battery_cold">低温のため充電不可</string>
     <string name="camp_battery_high_voltage">電圧が高すぎます</string>
     <string name="camp_battery_low_voltage">電圧が低すぎます</string>

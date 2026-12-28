@@ -34,12 +34,14 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Refrigerator
+import com.composables.icons.lucide.Thermometer
 import com.composables.icons.lucide.TriangleAlert
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.FridgeReading
 import io.github.seijikohara.femto.data.devices.warningLabelOrNull
 import io.github.seijikohara.femto.ui.camp.CampAction
@@ -61,7 +63,7 @@ private const val MINUTE_STEP = 5
 private const val MOST_HOURS = 96
 
 /**
- * The camping batteries and fridges, side by side, and the ways to add one or leave them to a phone app. A tap on a
+ * The camping devices, side by side, and the ways to add one or leave them to a phone app. A tap on a
  * device opens its details; on a battery Goodmiles still reads, it opens Goodmiles.
  */
 @Composable
@@ -79,12 +81,13 @@ internal fun CampDevices(
         CampDeviceDialog(
             device = device,
             view = state.views.firstOrNull { it.address == device.address },
+            temperatureUnit = temperatureUnit,
             onSave = { onAction(CampAction.SaveDevice(it)) },
             onDelete = { onAction(CampAction.DeleteDevice(device.address)) },
             onDismiss = { opened = null },
         )
     }
-    state.search?.let { AddDeviceDialog(search = it, onAction = onAction) }
+    state.search?.let { AddDeviceDialog(search = it, temperatureUnit = temperatureUnit, onAction = onAction) }
     val perRow = columns.coerceAtMost(2)
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap)) {
         CampSectionTitle(text = stringResource(R.string.camp_devices))
@@ -196,37 +199,57 @@ internal val CampDeviceView.icon: ImageVector
         when (this) {
             is CampBattery -> if ((powerWatts ?: 0) > 0) Lucide.BatteryCharging else Lucide.BatteryMedium
             is CampFridge -> Lucide.Refrigerator
+            is CampSensor -> Lucide.Thermometer
         }
 
 internal fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? =
     when (this) {
         is CampBattery -> chargePercent?.let { "$it%" }
         is CampFridge -> reading?.let { temperatureUnit.degreesLabel(it.currentC) }
+        is CampSensor -> reading?.let { temperatureUnit.degreesLabel(it.temperatureC) }
     }
 
 /** With `+` while charging and a minus sign while in use. */
 internal fun CampBattery.powerTextOrNull(): String? =
     powerWatts?.let { if (it > 0) "+$it W" else "$it W".replace('-', '\u2212') }
 
-/** Null while connected. */
+/** Null while there are readings. A sensor is only listened to, so it has no connection to speak of. */
 @Composable
-internal fun CampDeviceState.labelOrNull(): String? =
-    when (this) {
-        CampDeviceState.CONNECTING -> stringResource(R.string.camp_battery_connecting)
-        CampDeviceState.LOST -> stringResource(R.string.camp_battery_lost)
-        CampDeviceState.PAUSED -> stringResource(R.string.camp_battery_paused)
-        CampDeviceState.CONNECTED -> null
+internal fun CampDeviceView.stateLabelOrNull(): String? =
+    when (state) {
+        CampDeviceState.CONNECTED -> {
+            null
+        }
+
+        CampDeviceState.PAUSED -> {
+            stringResource(R.string.camp_battery_paused)
+        }
+
+        CampDeviceState.CONNECTING -> {
+            stringResource(
+                if (this is CampSensor) R.string.camp_sensor_waiting else R.string.camp_battery_connecting,
+            )
+        }
+
+        CampDeviceState.LOST -> {
+            stringResource(if (this is CampSensor) R.string.camp_sensor_waiting else R.string.camp_battery_lost)
+        }
     }
+
+@Composable
+internal fun CampSensor.humidityTextOrNull(): String? =
+    reading?.humidityPercent?.let { stringResource(R.string.camp_sensor_humidity, "$it%") }
 
 /** The warning first, then the time left, the set temperature or the connection. */
 @Composable
 private fun CampDeviceView.summary(temperatureUnit: TemperatureUnit): String =
     listOfNotNull(
         warningLabelOrNull()?.let { stringResource(it) },
-        state.labelOrNull()
+        stateLabelOrNull()
             ?: when (this) {
                 is CampBattery -> timeText()
                 is CampFridge -> reading?.targetText(temperatureUnit)
+                is CampSensor -> humidityTextOrNull()
             },
     ).joinToString(" · ")
 
@@ -293,6 +316,10 @@ private fun CampDeviceView.readings(temperatureUnit: TemperatureUnit): String? =
                 },
                 reading?.let { voltsText(it.volts) },
             )
+        }
+
+        is CampSensor -> {
+            listOfNotNull(reading?.batteryPercent?.let { stringResource(R.string.camp_sensor_battery, "$it%") })
         }
     }.joinToString(" · ").ifEmpty { null }
 

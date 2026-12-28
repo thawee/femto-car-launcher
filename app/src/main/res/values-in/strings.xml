@@ -802,8 +802,8 @@
         <item quantity="other">%1$d tempat</item>
     </plurals>
     <string name="camp_devices">Perangkat kemah</string>
-    <string name="camp_devices_setting_summary">Menampilkan baterai dan kulkas yang Anda tambahkan di Kemah.</string>
-    <string name="camp_device_add">Tambah baterai atau kulkas</string>
+    <string name="camp_devices_setting_summary">Menampilkan baterai, kulkas, dan sensor yang Anda tambahkan di Kemah.</string>
+    <string name="camp_device_add">Tambah perangkat</string>
     <string name="camp_device_edit">Edit perangkat</string>
     <string name="camp_device_hint">Tutup dulu aplikasi baterai atau kulkas di ponsel, karena perangkat yang terhubung tidak muncul di sini. Kemah hanya membaca perangkat dan tidak pernah mengubah setelannya.</string>
     <string name="camp_device_searching">Mencari perangkat di sekitar…</string>
@@ -828,6 +828,15 @@
     <string name="camp_fridge_off">Dimatikan</string>
     <string name="camp_fridge_warm">Hangat</string>
     <string name="camp_fridge_low_supply">Tegangan suplai rendah</string>
+    <string name="camp_device_hint_sensor">Untuk sensor suhu, tekan tombolnya sekali agar lebih cepat muncul di sini.</string>
+    <string name="camp_device_encrypted">Sensor ini terenkripsi. Matikan enkripsi di aplikasinya, lalu cari lagi.</string>
+    <string name="camp_device_warn_hot">Peringatkan jika terlalu panas</string>
+    <string name="camp_device_warn_cold">Peringatkan jika terlalu dingin</string>
+    <string name="camp_sensor_hot">Terlalu panas</string>
+    <string name="camp_sensor_cold">Terlalu dingin</string>
+    <string name="camp_sensor_waiting">Menunggu data</string>
+    <string name="camp_sensor_humidity">Kelembapan %1$s</string>
+    <string name="camp_sensor_battery">Baterai %1$s</string>
     <string name="camp_battery_cold">Terlalu dingin untuk diisi</string>
     <string name="camp_battery_high_voltage">Tegangan terlalu tinggi</string>
     <string name="camp_battery_low_voltage">Tegangan terlalu rendah</string>

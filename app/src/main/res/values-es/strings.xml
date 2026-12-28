@@ -814,8 +814,8 @@
         <item quantity="other">%1$d lugares</item>
     </plurals>
     <string name="camp_devices">Dispositivos de camping</string>
-    <string name="camp_devices_setting_summary">Muestra las baterías y neveras que has añadido en Acampada.</string>
-    <string name="camp_device_add">Añadir batería o nevera</string>
+    <string name="camp_devices_setting_summary">Muestra las baterías, neveras y sensores que has añadido en Acampada.</string>
+    <string name="camp_device_add">Añadir dispositivo</string>
     <string name="camp_device_edit">Editar dispositivo</string>
     <string name="camp_device_hint">Cierra primero la app de la batería o la nevera en el teléfono, porque un dispositivo conectado no aparece aquí. Acampada solo lee el dispositivo y nunca cambia sus ajustes.</string>
     <string name="camp_device_searching">Buscando dispositivos cercanos…</string>
@@ -840,6 +840,15 @@
     <string name="camp_fridge_off">Apagada</string>
     <string name="camp_fridge_warm">Caliente</string>
     <string name="camp_fridge_low_supply">Tensión de alimentación baja</string>
+    <string name="camp_device_hint_sensor">Si es un sensor de temperatura, pulsa su botón una vez para que aparezca antes.</string>
+    <string name="camp_device_encrypted">Este sensor está cifrado. Desactiva el cifrado en su aplicación y busca de nuevo.</string>
+    <string name="camp_device_warn_hot">Avisar si hace demasiado calor</string>
+    <string name="camp_device_warn_cold">Avisar si hace demasiado frío</string>
+    <string name="camp_sensor_hot">Demasiado calor</string>
+    <string name="camp_sensor_cold">Demasiado frío</string>
+    <string name="camp_sensor_waiting">Esperando una lectura</string>
+    <string name="camp_sensor_humidity">Humedad %1$s</string>
+    <string name="camp_sensor_battery">Batería %1$s</string>
     <string name="camp_battery_cold">Demasiado fría para cargar</string>
     <string name="camp_battery_high_voltage">Tensión demasiado alta</string>
     <string name="camp_battery_low_voltage">Tensión demasiado baja</string>

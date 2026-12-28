@@ -22,15 +22,18 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.warningLabelOrNull
 import io.github.seijikohara.femto.ui.camp.components.headline
+import io.github.seijikohara.femto.ui.camp.components.humidityTextOrNull
 import io.github.seijikohara.femto.ui.camp.components.icon
-import io.github.seijikohara.femto.ui.camp.components.labelOrNull
 import io.github.seijikohara.femto.ui.camp.components.powerTextOrNull
+import io.github.seijikohara.femto.ui.camp.components.stateLabelOrNull
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.GlassSurface
 import io.github.seijikohara.femto.ui.common.expandOnClick
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.locale.bidiIsolated
 import io.github.seijikohara.femto.ui.locale.contentDirection
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
@@ -38,7 +41,10 @@ import io.github.seijikohara.femto.ui.theme.FemtoIcon
 // More lines would take the weather card's place.
 private const val MOST_DEVICES = 3
 
-/** One line for each camping battery and fridge, those with a warning first when not all fit. A tap opens Camp. */
+/**
+ * One line for each camping device, those with a warning first when not all fit. Sensors without one share the last
+ * line. A tap opens Camp.
+ */
 @Composable
 internal fun CampDevicesCard(
     devices: List<CampDeviceView>,
@@ -57,9 +63,38 @@ internal fun CampDevicesCard(
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp, alignment = Alignment.CenterVertically),
     ) {
-        val shown = if (devices.size > MOST_DEVICES) devices.sortedByDescending { it.hasWarning } else devices
-        shown.take(MOST_DEVICES).forEach { DeviceLine(view = it, temperatureUnit = temperatureUnit) }
+        val sensors = devices.filterIsInstance<CampSensor>().filterNot { it.hasWarning }
+        val shared = sensors.takeIf { it.size > 1 }.orEmpty()
+        val single = devices - shared.toSet()
+        val room = if (shared.isEmpty()) MOST_DEVICES else MOST_DEVICES - 1
+        val shown = if (single.size > room) single.sortedByDescending { it.hasWarning } else single
+        shown.take(room).forEach { DeviceLine(view = it, temperatureUnit = temperatureUnit) }
+        if (shared.isNotEmpty()) SensorsLine(sensors = shared, temperatureUnit = temperatureUnit)
     }
+}
+
+@Composable
+private fun SensorsLine(
+    sensors: List<CampSensor>,
+    temperatureUnit: TemperatureUnit,
+    modifier: Modifier = Modifier,
+) = Row(
+    modifier = modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    FemtoIcon(
+        imageVector = sensors.first().icon,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.size(FemtoDimens.InlineIconSize),
+    )
+    Text(
+        text = sensors.joinToString(" · ") { "${it.name.bidiIsolated()} ${it.headline(temperatureUnit) ?: "–"}" },
+        style = MaterialTheme.typography.bodyMedium,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable
@@ -104,8 +139,9 @@ private fun DeviceLine(
 @Composable
 private fun CampDeviceView.detailOrNull(): String? =
     warningLabelOrNull()?.let { stringResource(it) }
-        ?: state.labelOrNull()
+        ?: stateLabelOrNull()
         ?: when (this) {
             is CampBattery -> powerTextOrNull()
             is CampFridge -> if (reading?.on == false) stringResource(R.string.camp_fridge_off) else null
+            is CampSensor -> humidityTextOrNull()
         }

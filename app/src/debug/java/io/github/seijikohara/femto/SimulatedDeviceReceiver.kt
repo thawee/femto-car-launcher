@@ -8,10 +8,14 @@ import io.github.seijikohara.femto.data.devices.CampDevice
 import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.devices.DeviceLink
+import io.github.seijikohara.femto.data.devices.SensorReport
+import io.github.seijikohara.femto.data.devices.sensorReadingOrNull
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -24,6 +28,10 @@ import java.net.Socket
  * `adb shell am broadcast -n <package>/io.github.seijikohara.femto.SimulatedDeviceReceiver --es address
  * 10.0.2.2:36002 --es kind FRIDGE --es name Fridge`
  *
+ * A sensor takes its broadcast instead of a server, here 25.0 °C and 45%, and each call sends another:
+ *
+ * `... --es address inside --es kind SENSOR --es name Inside --es data 4001642E2D45FA00`
+ *
  * Without extras it only makes the simulated devices reachable again after a restart.
  */
 internal class SimulatedDeviceReceiver : BroadcastReceiver() {
@@ -34,13 +42,21 @@ internal class SimulatedDeviceReceiver : BroadcastReceiver() {
         CampDevices.simulated = { address ->
             address.split(':').takeIf { it.size == 2 }?.let { (host, port) -> SocketLink(host, port.toInt()) }
         }
+        CampDevices.simulatedReports = SensorReports
         val address = intent.getStringExtra("address") ?: return
+        intent.getStringExtra("data")?.let { hex ->
+            val data = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+            SensorReports.tryEmit(SensorReport(address, sensorReadingOrNull(data)))
+        }
         val kind = CampDeviceKind.valueOf(intent.getStringExtra("kind") ?: return)
         val device = CampDevice(address, kind, intent.getStringExtra("name") ?: address)
         val devices = CampDevices.shared.get(context)
         finishAsync("SimulatedDevice") { devices.saveDevice(device) }
     }
 }
+
+// Kept for the sensors that are listened to only after their broadcast.
+private val SensorReports = MutableSharedFlow<SensorReport>(replay = 8, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
 private class SocketLink(
     private val host: String,

@@ -808,8 +808,8 @@
         <item quantity="other">%1$d yer</item>
     </plurals>
     <string name="camp_devices">Kamp cihazları</string>
-    <string name="camp_devices_setting_summary">Kamp bölümünde eklediğiniz aküleri ve buzdolaplarını gösterir.</string>
-    <string name="camp_device_add">Akü veya buzdolabı ekle</string>
+    <string name="camp_devices_setting_summary">Kamp bölümünde eklediğiniz aküleri, buzdolaplarını ve sensörleri gösterir.</string>
+    <string name="camp_device_add">Cihaz ekle</string>
     <string name="camp_device_edit">Cihazı düzenle</string>
     <string name="camp_device_hint">Önce telefondaki akü veya buzdolabı uygulamasını kapatın, çünkü bağlı bir cihaz burada görünmez. Kamp cihazı yalnızca okur, ayarlarını asla değiştirmez.</string>
     <string name="camp_device_searching">Yakındaki cihazlar aranıyor…</string>
@@ -834,6 +834,15 @@
     <string name="camp_fridge_off">Kapalı</string>
     <string name="camp_fridge_warm">Sıcak</string>
     <string name="camp_fridge_low_supply">Düşük besleme gerilimi</string>
+    <string name="camp_device_hint_sensor">Sıcaklık sensörünün burada daha çabuk görünmesi için düğmesine bir kez basın.</string>
+    <string name="camp_device_encrypted">Bu sensör şifreli. Kendi uygulamasında şifrelemeyi kapatın, sonra yeniden arayın.</string>
+    <string name="camp_device_warn_hot">Çok sıcak olunca uyar</string>
+    <string name="camp_device_warn_cold">Çok soğuk olunca uyar</string>
+    <string name="camp_sensor_hot">Çok sıcak</string>
+    <string name="camp_sensor_cold">Çok soğuk</string>
+    <string name="camp_sensor_waiting">Ölçüm bekleniyor</string>
+    <string name="camp_sensor_humidity">Nem %1$s</string>
+    <string name="camp_sensor_battery">Pil %1$s</string>
     <string name="camp_battery_cold">Şarj için çok soğuk</string>
     <string name="camp_battery_high_voltage">Gerilim çok yüksek</string>
     <string name="camp_battery_low_voltage">Gerilim çok düşük</string>

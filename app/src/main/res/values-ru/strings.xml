@@ -841,8 +841,8 @@
         <item quantity="other">%1$d места</item>
     </plurals>
     <string name="camp_devices">Устройства для кемпинга</string>
-    <string name="camp_devices_setting_summary">Показывает батареи и холодильники, добавленные в разделе «Кемпинг».</string>
-    <string name="camp_device_add">Добавить батарею или холодильник</string>
+    <string name="camp_devices_setting_summary">Показывает батареи, холодильники и датчики, добавленные в разделе «Кемпинг».</string>
+    <string name="camp_device_add">Добавить устройство</string>
     <string name="camp_device_edit">Изменить устройство</string>
     <string name="camp_device_hint">Сначала закройте приложение батареи или холодильника на телефоне: подключённое устройство здесь не появится. Кемпинг только считывает данные и никогда не меняет настройки устройства.</string>
     <string name="camp_device_searching">Поиск устройств поблизости…</string>
@@ -867,6 +867,15 @@
     <string name="camp_fridge_off">Выключен</string>
     <string name="camp_fridge_warm">Тепло</string>
     <string name="camp_fridge_low_supply">Низкое напряжение питания</string>
+    <string name="camp_device_hint_sensor">Нажмите кнопку датчика температуры один раз, чтобы он быстрее появился здесь.</string>
+    <string name="camp_device_encrypted">Этот датчик использует шифрование. Отключите его в приложении датчика и повторите поиск.</string>
+    <string name="camp_device_warn_hot">Предупреждать о жаре</string>
+    <string name="camp_device_warn_cold">Предупреждать о холоде</string>
+    <string name="camp_sensor_hot">Слишком жарко</string>
+    <string name="camp_sensor_cold">Слишком холодно</string>
+    <string name="camp_sensor_waiting">Ожидание показаний</string>
+    <string name="camp_sensor_humidity">Влажность %1$s</string>
+    <string name="camp_sensor_battery">Батарейка %1$s</string>
     <string name="camp_battery_cold">Слишком холодно для зарядки</string>
     <string name="camp_battery_high_voltage">Слишком высокое напряжение</string>
     <string name="camp_battery_low_voltage">Слишком низкое напряжение</string>

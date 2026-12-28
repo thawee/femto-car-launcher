@@ -6,7 +6,9 @@ import io.github.seijikohara.femto.data.devices.CampBatteryWarning
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampFridge
 import io.github.seijikohara.femto.data.devices.CampFridgeWarning
+import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.FridgeReading
+import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.UiScale
@@ -321,6 +323,20 @@ class DashboardScreenshotTest {
     @Config(qualifiers = DashboardGeometries.HEAD_UNIT_853X512)
     fun dashboard_head_unit_camp_devices_dark() =
         capture("head-unit-853x512-camp-devices-dark", darkTheme = true, uiState = campDevices(warned = true))
+
+    @Test
+    @Config(qualifiers = DashboardGeometries.MAINSTREAM_1280X720)
+    fun dashboard_mainstream_camp_sensors() {
+        val devices = campDevices(warned = false)
+        val sensors =
+            listOf("Inside" to 27.4, "Outside" to 19.2).map { (name, celsius) ->
+                CampSensor(name, CampDeviceState.CONNECTED, reading = SensorReading(celsius, humidityPercent = 61))
+            }
+        capture(
+            "mainstream-1280x720-camp-sensors",
+            uiState = devices.copy(campDevices = devices.campDevices + sensors),
+        )
+    }
 
     private fun campDevices(warned: Boolean) =
         DashboardFixtures.state.copy(

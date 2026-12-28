@@ -5,7 +5,7 @@ import java.io.IOException
 import java.util.UUID
 
 /** Why a camping device cannot be found or read, in terms the panel words for the user. */
-internal enum class DeviceProblem { BLUETOOTH_OFF, LOCATION_OFF, NO_ACCESS, UNREACHABLE, UNSUPPORTED }
+internal enum class DeviceProblem { BLUETOOTH_OFF, LOCATION_OFF, NO_ACCESS, UNREACHABLE, UNSUPPORTED, ENCRYPTED }
 
 /** An [IOException], so it ends a connection like any other failure of the link. */
 internal class DeviceException(
@@ -89,5 +89,9 @@ private fun portOrNull(
 internal fun CampDeviceKind.portOrNull(services: List<GattServiceInfo>): SerialPort? =
     when (this) {
         CampDeviceKind.BATTERY -> jkPortOrNull(services)
+
         CampDeviceKind.FRIDGE -> fridgePortOrNull(services)
+
+        // A sensor is only listened to.
+        CampDeviceKind.SENSOR -> null
     }

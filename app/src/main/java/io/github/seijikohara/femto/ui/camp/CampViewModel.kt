@@ -187,6 +187,14 @@ internal class CampViewModel(
     // The search ends first: Android connects poorly while it looks around.
     private fun identify(device: NearbyDevice) {
         searching?.cancel()
+        if (device.kind != null) {
+            search.value =
+                when (device.problem) {
+                    null -> DeviceSearch(identified = CampDevice(device.address, device.kind, device.name.capName()))
+                    else -> DeviceSearch(problem = device.problem)
+                }
+            return
+        }
         search.value = DeviceSearch(checking = device)
         searching =
             viewModelScope.launch {

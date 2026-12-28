@@ -802,8 +802,8 @@
         <item quantity="other">장소 %1$d곳</item>
     </plurals>
     <string name="camp_devices">캠핑 기기</string>
-    <string name="camp_devices_setting_summary">캠핑에서 추가한 배터리와 냉장고를 표시합니다.</string>
-    <string name="camp_device_add">배터리 또는 냉장고 추가</string>
+    <string name="camp_devices_setting_summary">캠핑에서 추가한 배터리, 냉장고, 센서를 표시합니다.</string>
+    <string name="camp_device_add">기기 추가</string>
     <string name="camp_device_edit">기기 편집</string>
     <string name="camp_device_hint">연결된 기기는 여기에 표시되지 않으므로 먼저 휴대전화에서 배터리나 냉장고 앱을 닫으세요. 캠핑은 기기를 읽기만 하며 설정을 바꾸지 않습니다.</string>
     <string name="camp_device_searching">주변 기기를 찾는 중…</string>
@@ -828,6 +828,15 @@
     <string name="camp_fridge_off">꺼짐</string>
     <string name="camp_fridge_warm">따뜻함</string>
     <string name="camp_fridge_low_supply">공급 전압 낮음</string>
+    <string name="camp_device_hint_sensor">온도 센서는 버튼을 한 번 누르면 여기에 더 빨리 표시됩니다.</string>
+    <string name="camp_device_encrypted">이 센서는 암호화되어 있습니다. 센서 앱에서 암호화를 끈 다음 다시 검색하세요.</string>
+    <string name="camp_device_warn_hot">너무 더우면 경고</string>
+    <string name="camp_device_warn_cold">너무 추우면 경고</string>
+    <string name="camp_sensor_hot">너무 더움</string>
+    <string name="camp_sensor_cold">너무 추움</string>
+    <string name="camp_sensor_waiting">측정값을 기다리는 중</string>
+    <string name="camp_sensor_humidity">습도 %1$s</string>
+    <string name="camp_sensor_battery">배터리 %1$s</string>
     <string name="camp_battery_cold">너무 차가워 충전 불가</string>
     <string name="camp_battery_high_voltage">전압이 너무 높음</string>
     <string name="camp_battery_low_voltage">전압이 너무 낮음</string>

@@ -1062,10 +1062,10 @@
         <item quantity="one">%1$d place</item>
         <item quantity="other">%1$d places</item>
     </plurals>
-    <!-- Camping batteries and fridges -->
+    <!-- Camping batteries, fridges and temperature sensors -->
     <string name="camp_devices">Camp devices</string>
-    <string name="camp_devices_setting_summary">Shows the batteries and fridges you added in Camp.</string>
-    <string name="camp_device_add">Add battery or fridge</string>
+    <string name="camp_devices_setting_summary">Shows the batteries, fridges and sensors you added in Camp.</string>
+    <string name="camp_device_add">Add device</string>
     <!-- Title of a camping device's dialog, and spoken for a tap on its card. -->
     <string name="camp_device_edit">Edit device</string>
     <string name="camp_device_hint">First close the battery or fridge app on your phone, because a connected device does not show here. Camp only reads a device and never changes its settings.</string>
@@ -1094,6 +1094,16 @@
     <string name="camp_fridge_off">Turned off</string>
     <string name="camp_fridge_warm">Warm</string>
     <string name="camp_fridge_low_supply">Low supply voltage</string>
+    <string name="camp_device_hint_sensor">For a temperature sensor, press its button once so it shows here sooner.</string>
+    <string name="camp_device_encrypted">This sensor is encrypted. Turn encryption off in its own app, then search again.</string>
+    <string name="camp_device_warn_hot">Warn when it is too hot</string>
+    <string name="camp_device_warn_cold">Warn when it is too cold</string>
+    <string name="camp_sensor_hot">Too hot</string>
+    <string name="camp_sensor_cold">Too cold</string>
+    <string name="camp_sensor_waiting">Waiting for a reading</string>
+    <!-- A temperature sensor's humidity and the charge of its own battery, such as 45%. -->
+    <string name="camp_sensor_humidity">Humidity %1$s</string>
+    <string name="camp_sensor_battery">Battery %1$s</string>
     <!-- Warnings a battery's own electronics report. -->
     <string name="camp_battery_cold">Too cold to charge</string>
     <string name="camp_battery_high_voltage">Voltage too high</string>

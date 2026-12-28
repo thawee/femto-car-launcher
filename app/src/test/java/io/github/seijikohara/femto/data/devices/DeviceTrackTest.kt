@@ -10,6 +10,7 @@ private const val MINUTE = 60_000L
 class DeviceTrackTest {
     private val battery = CampDevice("a", CampDeviceKind.BATTERY, "Air con")
     private val fridge = CampDevice("f", CampDeviceKind.FRIDGE, "Fridge")
+    private val sensor = CampDevice("s", CampDeviceKind.SENSOR, "Inside", warnHot = true, warnCold = true)
 
     private fun status(
         percent: Int = 80,
@@ -51,6 +52,7 @@ class DeviceTrackTest {
         when (val view = after(device, replies.toList())) {
             is CampBattery -> view.warning
             is CampFridge -> view.warning
+            is CampSensor -> view.warning
         }
 
     private fun fridgeAfter(
@@ -131,5 +133,26 @@ class DeviceTrackTest {
         assertEquals(DeviceProblem.UNREACHABLE, old.problem)
         assertNull(old.reading)
         assertEquals(CampDeviceState.PAUSED, track.view(fridge, true, 0).state)
+    }
+
+    @Test
+    fun `a sensor warns at its limits only, and only when asked to`() {
+        fun warningAt(
+            celsius: Double,
+            device: CampDevice = sensor,
+        ) = warnings(device, SensorReading(celsius), SensorReading(celsius))
+        assertEquals(CampSensorWarning.HOT, warningAt(35.5))
+        assertNull(warningAt(35.0))
+        assertNull(warningAt(5.0))
+        assertEquals(CampSensorWarning.COLD, warningAt(4.5))
+        assertNull(warningAt(60.0, sensor.copy(warnHot = false)))
+        assertNull(warningAt(-9.0, sensor.copy(warnCold = false)))
+    }
+
+    @Test
+    fun `a sensor's reading outlasts broadcasts that went by unheard, but not for ever`() {
+        val track = DeviceTrack().received(SensorReading(27.0), nowMs = 0)
+        assertEquals(CampDeviceState.CONNECTED, track.view(sensor, paused = false, nowMs = SENSOR_FRESH_MS).state)
+        assertEquals(CampDeviceState.LOST, track.view(sensor, paused = false, nowMs = SENSOR_FRESH_MS + 1).state)
     }
 }

@@ -201,4 +201,23 @@ class CampViewModelTest {
             devices.views.value = listOf(own)
             assertEquals(listOf(own), viewModel.uiState.value.devices.views)
         }
+
+    @Test
+    fun `a picked sensor is added without connecting, unless it is encrypted`() =
+        runTest {
+            val viewModel = subscribed()
+            val sensor = NearbyDevice("s", "Sensor", likely = true, kind = CampDeviceKind.SENSOR)
+            viewModel.onAction(CampAction.PickDevice(sensor))
+            assertEquals(
+                CampDevice("s", CampDeviceKind.SENSOR, "Sensor"),
+                viewModel.uiState.value.devices.search
+                    ?.identified,
+            )
+            viewModel.onAction(CampAction.PickDevice(sensor.copy(problem = DeviceProblem.ENCRYPTED)))
+            assertEquals(
+                DeviceProblem.ENCRYPTED,
+                viewModel.uiState.value.devices.search
+                    ?.problem,
+            )
+        }
 }

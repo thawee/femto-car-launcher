@@ -2,23 +2,32 @@ package io.github.seijikohara.femto.data.devices
 
 import android.Manifest
 import android.bluetooth.BluetoothManager
+import android.bluetooth.le.BluetoothLeScanner
 import android.bluetooth.le.ScanCallback
+import android.bluetooth.le.ScanFilter
+import android.bluetooth.le.ScanRecord
 import android.bluetooth.le.ScanResult
 import android.bluetooth.le.ScanSettings
 import android.content.Context
 import android.location.LocationManager
 import android.os.Build
+import android.os.ParcelUuid
 import androidx.core.location.LocationManagerCompat
 import io.github.seijikohara.femto.data.common.isGranted
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-/** A device nearby; [likely] ones look like a battery this app reads. */
+/**
+ * A device nearby; [likely] ones look like something this app reads. A sensor's broadcast says what it is, so its
+ * [kind] is known without connecting, as is the [problem] of one that cannot be read.
+ */
 internal data class NearbyDevice(
     val address: String,
     val name: String,
     val likely: Boolean,
+    val kind: CampDeviceKind? = null,
+    val problem: DeviceProblem? = null,
 )
 
 /** What a search needs: Android 12 has Bluetooth permissions of its own, and earlier versions ask for location. */
@@ -61,12 +70,19 @@ internal fun Context.nearbyDevices(): Flow<List<NearbyDevice>> =
                     result: ScanResult,
                 ) {
                     val record = result.scanRecord
+                    val address = result.device.address
+                    val sensor = record?.sensorOrNull(address, known = found[address])
+                    if (sensor != null) {
+                        if (found.put(address, sensor) != sensor) trySend(found.values.sortedByDescending { it.likely })
+                        return
+                    }
+                    // Its broadcasts without a temperature do not make a sensor something else.
+                    if (found[address]?.kind != null) return
                     val name = record?.deviceName?.trim().orEmpty()
                     val battery =
                         record?.serviceUuids.orEmpty().any { it.uuid == JkService } ||
                             name.startsWith("JK", ignoreCase = true)
                     if (name.isEmpty() && !battery) return
-                    val address = result.device.address
                     val device =
                         NearbyDevice(
                             address = address,
@@ -83,13 +99,76 @@ internal fun Context.nearbyDevices(): Flow<List<NearbyDevice>> =
         } catch (_: SecurityException) {
             close(DeviceException(DeviceProblem.NO_ACCESS))
         }
-        awaitClose {
-            try {
-                scanner?.stopScan(callback)
-            } catch (_: SecurityException) {
-                // The grant was taken back, which has already ended the search.
-            } catch (_: IllegalStateException) {
-                // Bluetooth was turned off, which has as well.
-            }
-        }
+        awaitClose { scanner?.stop(callback) }
     }
+
+private fun ScanRecord.sensorOrNull(
+    address: String,
+    known: NearbyDevice?,
+): NearbyDevice? {
+    val data = getServiceData(ParcelUuid(SensorService)) ?: return null
+    val encrypted = isEncryptedSensor(data)
+    if (!encrypted && sensorReadingOrNull(data) == null) return null
+    // Not every broadcast carries the name. Two sensors of one model share it, so the end of the address follows.
+    val name = deviceName?.trim().orEmpty()
+    val end = address.takeLast(ADDRESS_END)
+    return NearbyDevice(
+        address = address,
+        name = if (name.isEmpty()) known?.name ?: "BTHome $end" else "$name $end",
+        likely = true,
+        kind = CampDeviceKind.SENSOR,
+        problem = DeviceProblem.ENCRYPTED.takeIf { encrypted },
+    )
+}
+
+private const val ADDRESS_END = 5
+
+/**
+ * Listen while collected to the sensors at [addresses]. The search is a light one, so music and the connections to
+ * the other devices keep most of the radio, and it names the addresses, since Android stops one that does not while
+ * the screen is off.
+ */
+internal fun Context.sensorReports(addresses: Set<String>): Flow<SensorReport> =
+    callbackFlow {
+        deviceSearchProblemOrNull()?.let { throw DeviceException(it) }
+        val callback =
+            object : ScanCallback() {
+                override fun onScanResult(
+                    callbackType: Int,
+                    result: ScanResult,
+                ) {
+                    val data = result.scanRecord?.getServiceData(ParcelUuid(SensorService)) ?: return
+                    val reading = sensorReadingOrNull(data)
+                    if (reading != null || isEncryptedSensor(data)) {
+                        trySend(SensorReport(result.device.address, reading))
+                    }
+                }
+
+                override fun onScanFailed(errorCode: Int) {
+                    close(DeviceException(DeviceProblem.UNREACHABLE))
+                }
+            }
+        val scanner = getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner
+        try {
+            scanner?.startScan(
+                addresses.map { ScanFilter.Builder().setDeviceAddress(it).build() },
+                ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_BALANCED).build(),
+                callback,
+            )
+        } catch (_: SecurityException) {
+            close(DeviceException(DeviceProblem.NO_ACCESS))
+        } catch (_: IllegalStateException) {
+            close(DeviceException(DeviceProblem.BLUETOOTH_OFF))
+        }
+        awaitClose { scanner?.stop(callback) }
+    }
+
+private fun BluetoothLeScanner.stop(callback: ScanCallback) {
+    try {
+        stopScan(callback)
+    } catch (_: SecurityException) {
+        // The grant was taken back, which has already ended the search.
+    } catch (_: IllegalStateException) {
+        // Bluetooth was turned off, which has as well.
+    }
+}
