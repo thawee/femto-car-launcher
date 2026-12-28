@@ -850,6 +850,10 @@
     <string name="camp_tank_size">탱크 용량</string>
     <string name="camp_tank_smaller">용량 줄이기</string>
     <string name="camp_tank_larger">용량 늘리기</string>
+    <string name="camp_battery_charge_first">한 번 완전히 충전하면 잔량이 표시됩니다</string>
+    <string name="camp_battery_size">배터리 용량</string>
+    <string name="camp_battery_smaller">배터리 용량 줄이기</string>
+    <string name="camp_battery_larger">배터리 용량 늘리기</string>
     <string name="camp_battery_cold">너무 차가워 충전 불가</string>
     <string name="camp_battery_high_voltage">전압이 너무 높음</string>
     <string name="camp_battery_low_voltage">전압이 너무 낮음</string>

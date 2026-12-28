@@ -850,6 +850,10 @@
     <string name="camp_tank_size">ขนาดถัง</string>
     <string name="camp_tank_smaller">ลดขนาดถัง</string>
     <string name="camp_tank_larger">เพิ่มขนาดถัง</string>
+    <string name="camp_battery_charge_first">ชาร์จให้เต็มหนึ่งครั้งเพื่อให้แสดงเปอร์เซ็นต์</string>
+    <string name="camp_battery_size">ขนาดแบตเตอรี่</string>
+    <string name="camp_battery_smaller">ลดขนาดแบตเตอรี่</string>
+    <string name="camp_battery_larger">เพิ่มขนาดแบตเตอรี่</string>
     <string name="camp_battery_cold">เย็นเกินกว่าจะชาร์จ</string>
     <string name="camp_battery_high_voltage">แรงดันไฟสูงเกินไป</string>
     <string name="camp_battery_low_voltage">แรงดันไฟต่ำเกินไป</string>

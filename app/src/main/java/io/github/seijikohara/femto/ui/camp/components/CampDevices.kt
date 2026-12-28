@@ -211,10 +211,15 @@ internal val CampDeviceView.icon: ImageVector
 
 internal fun CampDeviceView.headline(temperatureUnit: TemperatureUnit): String? =
     when (this) {
-        is CampBattery -> chargePercent?.let { "$it%" }
+        // The voltage stands in for a charge that is not known yet.
+        is CampBattery -> chargePercent?.let { "$it%" } ?: voltageMillivolts?.let { voltsText(it / 1000.0) }
+
         is CampFridge -> reading?.let { temperatureUnit.degreesLabel(it.currentC) }
+
         is CampSensor -> reading?.let { temperatureUnit.degreesLabel(it.temperatureC) }
+
         is CampWater -> percent?.let { "$it%" }
+
         is CampGreyTank -> null
     }
 
@@ -224,8 +229,9 @@ internal fun CampBattery.powerTextOrNull(): String? =
 
 /** Null while there are readings. A sensor or tank is only listened to, so it has no connection to speak of. */
 @Composable
-internal fun CampDeviceView.stateLabelOrNull(): String? =
-    when (state) {
+internal fun CampDeviceView.stateLabelOrNull(): String? {
+    val listened = this is CampBroadcastView || (this is CampBattery && metered)
+    return when (state) {
         CampDeviceState.CONNECTED -> {
             null
         }
@@ -236,14 +242,15 @@ internal fun CampDeviceView.stateLabelOrNull(): String? =
 
         CampDeviceState.CONNECTING -> {
             stringResource(
-                if (this is CampBroadcastView) R.string.camp_sensor_waiting else R.string.camp_battery_connecting,
+                if (listened) R.string.camp_sensor_waiting else R.string.camp_battery_connecting,
             )
         }
 
         CampDeviceState.LOST -> {
-            stringResource(if (this is CampBroadcastView) R.string.camp_sensor_waiting else R.string.camp_battery_lost)
+            stringResource(if (listened) R.string.camp_sensor_waiting else R.string.camp_battery_lost)
         }
     }
+}
 
 @Composable
 internal fun CampSensor.humidityTextOrNull(): String? =
@@ -284,6 +291,10 @@ private fun FridgeReading.targetText(temperatureUnit: TemperatureUnit): String =
 @Composable
 private fun CampBattery.timeText(): String? =
     when {
+        chargePercent == null && metered -> {
+            stringResource(R.string.camp_battery_charge_first)
+        }
+
         minutesLeft != null && minutesLeft > MOST_HOURS * MINUTES_PER_HOUR -> {
             stringResource(R.string.camp_battery_days)
         }

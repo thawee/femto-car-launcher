@@ -862,6 +862,10 @@
     <string name="camp_tank_size">Capacità del serbatoio</string>
     <string name="camp_tank_smaller">Serbatoio più piccolo</string>
     <string name="camp_tank_larger">Serbatoio più grande</string>
+    <string name="camp_battery_charge_first">Caricala del tutto una volta per vedere la percentuale</string>
+    <string name="camp_battery_size">Capacità della batteria</string>
+    <string name="camp_battery_smaller">Batteria più piccola</string>
+    <string name="camp_battery_larger">Batteria più grande</string>
     <string name="camp_battery_cold">Troppo fredda per la carica</string>
     <string name="camp_battery_high_voltage">Tensione troppo alta</string>
     <string name="camp_battery_low_voltage">Tensione troppo bassa</string>

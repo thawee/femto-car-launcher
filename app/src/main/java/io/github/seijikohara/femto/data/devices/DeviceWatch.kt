@@ -97,15 +97,21 @@ internal data class UseWatch(
         return UseWatch(kept + (nowMs to currentMa))
     }
 
-    fun minutesLeft(status: JkStatus): Int? =
+    fun minutesLeft(
+        remainingMah: Double,
+        fullMah: Double,
+    ): Int? =
         settledMa
             ?.takeIf { it <= -RESTING_MA }
-            ?.let { minutes(status.remainingMah - status.fullMah * RESERVE, -it) }
+            ?.let { minutes(remainingMah - fullMah * RESERVE, -it) }
 
-    fun minutesToFull(status: JkStatus): Int? =
+    fun minutesToFull(
+        remainingMah: Double,
+        fullMah: Double,
+    ): Int? =
         settledMa
-            ?.takeIf { it >= RESTING_MA && status.chargePercent < 100 }
-            ?.let { minutes(status.fullMah.toDouble() - status.remainingMah, it) }
+            ?.takeIf { it >= RESTING_MA && remainingMah < fullMah }
+            ?.let { minutes(fullMah - remainingMah, it) }
 
     private fun minutes(
         mah: Double,
@@ -170,7 +176,12 @@ internal data class DeviceTrack(
             reply = reply,
             atMs = nowMs,
             problem = null,
-            use = if (reply is JkStatus) use.next(reply.currentMa, nowMs) else use,
+            use =
+                when (reply) {
+                    is JkStatus -> use.next(reply.currentMa, nowMs)
+                    is BatteryReading -> use.next(reply.currentMa, nowMs)
+                    else -> use
+                },
         )
 
     fun failed(problem: DeviceProblem): DeviceTrack = copy(problem = problem)
@@ -212,6 +223,11 @@ internal data class DeviceTrack(
 
             CampDeviceKind.WATER -> {
                 val percent = (now as? WaterReading)?.percentOf(device)
+                copy(low = low.charge(percent, device.lowPercent.takeIf { device.warn }, nowMs))
+            }
+
+            CampDeviceKind.METERED_BATTERY -> {
+                val percent = (now as? BatteryReading)?.chargePercent
                 copy(low = low.charge(percent, device.lowPercent.takeIf { device.warn }, nowMs))
             }
 
@@ -296,6 +312,14 @@ internal data class DeviceTrack(
                 )
             }
 
+            CampDeviceKind.METERED_BATTERY -> {
+                metered(
+                    now as? BatteryReading,
+                    device.ampHours * 1_000L,
+                    CampBattery(device.name, state, device.address, shown, metered = true),
+                )
+            }
+
             CampDeviceKind.GREY_TANK -> {
                 val full = (now as? GreyTankReading)?.full
                 CampGreyTank(
@@ -310,6 +334,25 @@ internal data class DeviceTrack(
         }
     }
 
+    private fun metered(
+        now: BatteryReading?,
+        fullMah: Long,
+        silent: CampBattery,
+    ): CampBattery {
+        if (now == null) return silent
+        val remainingMah = now.chargePercent?.let { fullMah * it / 100 }
+        return silent.copy(
+            chargePercent = now.chargePercent,
+            powerWatts = now.powerWatts.roundToInt(),
+            voltageMillivolts = now.voltageMv,
+            minutesLeft = remainingMah?.let { use.minutesLeft(it.toDouble(), fullMah.toDouble()) },
+            minutesToFull = remainingMah?.let { use.minutesToFull(it.toDouble(), fullMah.toDouble()) },
+            warning = CampBatteryWarning.LOW.takeIf { low.warning },
+            remainingMah = remainingMah,
+            fullMah = fullMah,
+        )
+    }
+
     private fun battery(
         now: JkStatus?,
         silent: CampBattery,
@@ -322,8 +365,11 @@ internal data class DeviceTrack(
                 powerWatts = now.powerWatts.roundToInt(),
                 voltageMillivolts = now.voltageMv.toInt(),
                 temperatureC = now.hottestC,
-                minutesLeft = use.minutesLeft(now),
-                minutesToFull = use.minutesToFull(now),
+                minutesLeft = use.minutesLeft(now.remainingMah.toDouble(), now.fullMah.toDouble()),
+                minutesToFull = use.minutesToFull(now.remainingMah.toDouble(), now.fullMah.toDouble()).takeIf {
+                    now.chargePercent <
+                        100
+                },
                 warning =
                     now.fault
                         ?: CampBatteryWarning.HOT.takeIf { hot.warning }

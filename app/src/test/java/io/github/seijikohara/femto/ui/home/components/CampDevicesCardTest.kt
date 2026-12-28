@@ -86,11 +86,17 @@ class CampDevicesCardTest {
     }
 
     @Test
-    fun `a fourth device with a warning takes the place of one without`() {
-        setCard(battery("A", 0), battery("B", 0), battery("C", 0), battery("D", -9, CampBatteryWarning.LOW))
-        assertShows("D")
+    fun `a fifth device with a warning takes the place of one without`() {
+        setCard(
+            battery("A", 0),
+            battery("B", 0),
+            battery("C", 0),
+            battery("D", 0),
+            battery("E", -9, CampBatteryWarning.LOW),
+        )
+        assertShows("E")
         assertShows(stringRes(R.string.camp_battery_low))
-        rule.onNodeWithText("C", useUnmergedTree = true).assertDoesNotExist()
+        rule.onNodeWithText("D", useUnmergedTree = true).assertDoesNotExist()
     }
 
     private fun sensor(
@@ -101,11 +107,19 @@ class CampDevicesCardTest {
 
     @Test
     fun `sensors share a line below the other devices`() {
-        setCard(battery("A", 0), sensor("Inside", 27.0), sensor("Outside", 19.0), battery("B", 0), battery("C", 0))
+        setCard(
+            battery("A", 0),
+            sensor("Inside", 27.0),
+            sensor("Outside", 19.0),
+            battery("B", 0),
+            battery("C", 0),
+            battery("D", 0),
+        )
         rule
             .onNode(hasText("27", substring = true) and hasText("19", substring = true), useUnmergedTree = true)
             .assertIsDisplayed()
-        rule.onNodeWithText("C", useUnmergedTree = true).assertDoesNotExist()
+        assertShows("C")
+        rule.onNodeWithText("D", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
@@ -122,20 +136,21 @@ class CampDevicesCardTest {
 
     @Test
     fun `fresh water shares the sensors' line, and a grey tank with room left waits`() {
-        setCard(grey(full = false), battery("A", 0), battery("B", 0), sensor("Inside", 27.0), water())
+        setCard(grey(full = false), battery("A", 0), battery("B", 0), battery("C", 0), sensor("Inside", 27.0), water())
         rule
             .onNode(hasText("27", substring = true) and hasText("35%", substring = true), useUnmergedTree = true)
             .assertIsDisplayed()
         assertShows("A")
         assertShows("B")
+        assertShows("C")
         rule.onNodeWithText("Grey", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
     fun `a grey tank that is nearly full comes first`() {
-        setCard(battery("A", 0), battery("B", 0), sensor("Inside", 27.0), water(), grey(full = true))
+        setCard(battery("A", 0), battery("B", 0), battery("C", 0), sensor("Inside", 27.0), water(), grey(full = true))
         assertShows(stringRes(R.string.camp_tank_full))
-        rule.onNodeWithText("B", useUnmergedTree = true).assertDoesNotExist()
+        rule.onNodeWithText("C", useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test

@@ -90,5 +90,5 @@ internal fun CampDeviceKind.portOrNull(services: List<GattServiceInfo>): SerialP
     when (this) {
         CampDeviceKind.BATTERY -> jkPortOrNull(services)
         CampDeviceKind.FRIDGE -> fridgePortOrNull(services)
-        CampDeviceKind.SENSOR, CampDeviceKind.WATER, CampDeviceKind.GREY_TANK -> null
+        CampDeviceKind.SENSOR, CampDeviceKind.WATER, CampDeviceKind.GREY_TANK, CampDeviceKind.METERED_BATTERY -> null
     }

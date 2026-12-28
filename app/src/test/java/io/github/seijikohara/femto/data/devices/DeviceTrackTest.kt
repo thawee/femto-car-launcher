@@ -189,4 +189,33 @@ class DeviceTrackTest {
         assertEquals(false, warnings(grey, GreyTankReading(full = false)))
         assertEquals(false, warnings(grey.copy(warn = false), GreyTankReading(full = true)))
     }
+
+    private val metered = CampDevice("m", CampDeviceKind.METERED_BATTERY, "Fridge battery", ampHours = 120)
+
+    @Test
+    fun `a metered battery shows its charge and the time left at the present use`() {
+        val inUse = BatteryReading(chargePercent = 60, voltageMv = 13_000, powerWatts = -78.0)
+        val view = assertIs<CampBattery>(after(metered, List(3) { inUse }))
+        assertEquals(60, view.chargePercent)
+        assertEquals(-78, view.powerWatts)
+        // 72 Ah less the reserve of 12, at 6 A.
+        assertEquals(600, view.minutesLeft)
+        assertNull(view.warning)
+        assertEquals(
+            CampBatteryWarning.LOW,
+            warnings(metered, inUse.copy(chargePercent = 15), inUse.copy(chargePercent = 15)),
+        )
+    }
+
+    @Test
+    fun `a metered battery has no charge before its first full one`() {
+        val view =
+            assertIs<CampBattery>(
+                after(metered, List(3) { BatteryReading(null, voltageMv = 12_900, powerWatts = -78.0) }),
+            )
+        assertNull(view.chargePercent)
+        assertNull(view.minutesLeft)
+        assertNull(view.warning)
+        assertEquals(12_900, view.voltageMillivolts)
+    }
 }

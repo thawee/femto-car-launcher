@@ -135,7 +135,7 @@ private suspend fun DeviceLink.converse(
         converseWithFridge(more)
     }
 
-    CampDeviceKind.SENSOR, CampDeviceKind.WATER, CampDeviceKind.GREY_TANK -> {
+    CampDeviceKind.SENSOR, CampDeviceKind.WATER, CampDeviceKind.GREY_TANK, CampDeviceKind.METERED_BATTERY -> {
         throw DeviceException(DeviceProblem.UNSUPPORTED)
     }
 }

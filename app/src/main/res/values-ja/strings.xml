@@ -850,6 +850,10 @@
     <string name="camp_tank_size">タンクの容量</string>
     <string name="camp_tank_smaller">容量を減らす</string>
     <string name="camp_tank_larger">容量を増やす</string>
+    <string name="camp_battery_charge_first">一度満充電にすると残量が表示されます</string>
+    <string name="camp_battery_size">バッテリーの容量</string>
+    <string name="camp_battery_smaller">バッテリー容量を減らす</string>
+    <string name="camp_battery_larger">バッテリー容量を増やす</string>
     <string name="camp_battery_cold">低温のため充電不可</string>
     <string name="camp_battery_high_voltage">電圧が高すぎます</string>
     <string name="camp_battery_low_voltage">電圧が低すぎます</string>

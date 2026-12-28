@@ -850,6 +850,10 @@
     <string name="camp_tank_size">Ukuran tangki</string>
     <string name="camp_tank_smaller">Tangki lebih kecil</string>
     <string name="camp_tank_larger">Tangki lebih besar</string>
+    <string name="camp_battery_charge_first">Isi penuh sekali untuk melihat persentase</string>
+    <string name="camp_battery_size">Ukuran baterai</string>
+    <string name="camp_battery_smaller">Baterai lebih kecil</string>
+    <string name="camp_battery_larger">Baterai lebih besar</string>
     <string name="camp_battery_cold">Terlalu dingin untuk diisi</string>
     <string name="camp_battery_high_voltage">Tegangan terlalu tinggi</string>
     <string name="camp_battery_low_voltage">Tegangan terlalu rendah</string>

@@ -43,8 +43,8 @@ import io.github.seijikohara.femto.ui.locale.contentDirection
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 
-// More lines would take the weather card's place.
-private const val MOST_DEVICES = 3
+// More lines would push the weather card out on a 720 dp high screen.
+private const val MOST_DEVICES = 4
 
 /**
  * One line for each camping device, those with a warning first when not all fit. Sensors and fresh water without

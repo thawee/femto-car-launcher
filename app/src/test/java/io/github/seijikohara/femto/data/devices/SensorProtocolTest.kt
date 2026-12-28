@@ -61,4 +61,13 @@ class SensorProtocolTest {
         assertEquals(CampDeviceKind.GREY_TANK, broadcastKindOrNull(GreyTankReading(full = false)))
         assertNull(broadcastKindOrNull(null))
     }
+
+    @Test
+    fun `reads the broadcast of a current sensor on a battery`() {
+        val inUse = BatteryReading(chargePercent = 80, voltageMv = 13_250, powerWatts = -60.5)
+        assertEquals(inUse, reading("40000101500CC2335C5EE8FFFF"))
+        assertEquals(-4_566, inUse.currentMa)
+        assertEquals(inUse.copy(chargePercent = null), reading("4000010CC2335C5EE8FFFF"))
+        assertEquals(CampDeviceKind.METERED_BATTERY, broadcastKindOrNull(inUse))
+    }
 }

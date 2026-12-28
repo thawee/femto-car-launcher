@@ -333,10 +333,18 @@ class DashboardScreenshotTest {
             listOf("Inside" to 27.4, "Outside" to 19.2).map { (name, celsius) ->
                 CampSensor(name, CampDeviceState.CONNECTED, reading = SensorReading(celsius, humidityPercent = 61))
             }
+        val metered =
+            CampBattery(
+                name = "Fridge batt",
+                state = CampDeviceState.CONNECTED,
+                chargePercent = 60,
+                powerWatts = -48,
+                metered = true,
+            )
         val water = CampWater("Water", CampDeviceState.CONNECTED, litres = 14.0, percent = 35)
         capture(
             "mainstream-1280x720-camp-sensors",
-            uiState = devices.copy(campDevices = devices.campDevices + sensors + water),
+            uiState = devices.copy(campDevices = devices.campDevices + metered + sensors + water),
         )
     }
 

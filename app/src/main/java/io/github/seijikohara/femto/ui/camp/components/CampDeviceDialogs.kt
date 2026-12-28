@@ -236,6 +236,11 @@ internal fun CampDeviceDialog(
                         LowWarning(R.string.camp_device_warn_water, edited) { edited = it }
                     }
 
+                    CampDeviceKind.METERED_BATTERY -> {
+                        BatterySize(edited) { edited = it }
+                        LowWarning(R.string.camp_device_warn_low, edited) { edited = it }
+                    }
+
                     CampDeviceKind.GREY_TANK -> {
                         SwitchRow(R.string.camp_device_warn_full, edited.warn) { edited = edited.copy(warn = it) }
                     }
@@ -301,11 +306,7 @@ private fun TankSize(
     device: CampDevice,
     onChange: (CampDevice) -> Unit,
 ) {
-    Text(
-        text = stringResource(R.string.camp_tank_size),
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurface,
-    )
+    StepperTitle(R.string.camp_tank_size)
     LimitStepper(
         value = "${device.litres} L",
         lower = R.string.camp_tank_smaller,
@@ -315,6 +316,31 @@ private fun TankSize(
         onChange(device.copy(litres = litres.coerceIn(CampDevice.LitresRange)))
     }
 }
+
+@Composable
+private fun BatterySize(
+    device: CampDevice,
+    onChange: (CampDevice) -> Unit,
+) {
+    StepperTitle(R.string.camp_battery_size)
+    LimitStepper(
+        value = "${device.ampHours} Ah",
+        lower = R.string.camp_battery_smaller,
+        raise = R.string.camp_battery_larger,
+    ) { up ->
+        val ampHours = device.ampHours + if (up) AMP_HOURS_STEP else -AMP_HOURS_STEP
+        onChange(device.copy(ampHours = ampHours.coerceIn(CampDevice.AmpHoursRange)))
+    }
+}
+
+@Composable
+private fun StepperTitle(
+    @StringRes title: Int,
+) = Text(
+    text = stringResource(title),
+    style = MaterialTheme.typography.titleMedium,
+    color = MaterialTheme.colorScheme.onSurface,
+)
 
 /** For the charge of a battery and the water in a tank. */
 @Composable
@@ -441,3 +467,4 @@ private fun LimitStepper(
 
 private const val PERCENT_STEP = 5
 private const val LITRES_STEP = 5
+private const val AMP_HOURS_STEP = 10

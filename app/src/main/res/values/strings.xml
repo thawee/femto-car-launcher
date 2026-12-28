@@ -1121,6 +1121,12 @@
     <!-- Spoken for the buttons that change the tank size. -->
     <string name="camp_tank_smaller">Smaller tank</string>
     <string name="camp_tank_larger">Larger tank</string>
+    <!-- In place of the time left, for a battery measured by a current sensor. -->
+    <string name="camp_battery_charge_first">Charge it fully once to see the percentage</string>
+    <string name="camp_battery_size">Battery size</string>
+    <!-- Spoken for the buttons that change the battery size. -->
+    <string name="camp_battery_smaller">Smaller battery</string>
+    <string name="camp_battery_larger">Larger battery</string>
     <!-- Warnings a battery's own electronics report. -->
     <string name="camp_battery_cold">Too cold to charge</string>
     <string name="camp_battery_high_voltage">Voltage too high</string>

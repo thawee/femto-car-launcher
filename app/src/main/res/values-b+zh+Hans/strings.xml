@@ -850,6 +850,10 @@
     <string name="camp_tank_size">水箱容量</string>
     <string name="camp_tank_smaller">减小容量</string>
     <string name="camp_tank_larger">增大容量</string>
+    <string name="camp_battery_charge_first">充满一次后显示百分比</string>
+    <string name="camp_battery_size">电池容量</string>
+    <string name="camp_battery_smaller">减小电池容量</string>
+    <string name="camp_battery_larger">增大电池容量</string>
     <string name="camp_battery_cold">温度过低，无法充电</string>
     <string name="camp_battery_high_voltage">电压过高</string>
     <string name="camp_battery_low_voltage">电压过低</string>

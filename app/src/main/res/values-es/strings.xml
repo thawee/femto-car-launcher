@@ -862,6 +862,10 @@
     <string name="camp_tank_size">Capacidad del depósito</string>
     <string name="camp_tank_smaller">Depósito más pequeño</string>
     <string name="camp_tank_larger">Depósito más grande</string>
+    <string name="camp_battery_charge_first">Cárgala por completo una vez para ver el porcentaje</string>
+    <string name="camp_battery_size">Capacidad de la batería</string>
+    <string name="camp_battery_smaller">Batería más pequeña</string>
+    <string name="camp_battery_larger">Batería más grande</string>
     <string name="camp_battery_cold">Demasiado fría para cargar</string>
     <string name="camp_battery_high_voltage">Tensión demasiado alta</string>
     <string name="camp_battery_low_voltage">Tensión demasiado baja</string>

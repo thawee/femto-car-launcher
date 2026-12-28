@@ -856,6 +856,10 @@
     <string name="camp_tank_size">Tankgröße</string>
     <string name="camp_tank_smaller">Kleinerer Tank</string>
     <string name="camp_tank_larger">Größerer Tank</string>
+    <string name="camp_battery_charge_first">Für die Prozentanzeige einmal voll laden</string>
+    <string name="camp_battery_size">Batteriegröße</string>
+    <string name="camp_battery_smaller">Kleinere Batterie</string>
+    <string name="camp_battery_larger">Größere Batterie</string>
     <string name="camp_battery_cold">Zu kalt zum Laden</string>
     <string name="camp_battery_high_voltage">Spannung zu hoch</string>
     <string name="camp_battery_low_voltage">Spannung zu niedrig</string>

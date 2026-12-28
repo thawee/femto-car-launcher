@@ -856,6 +856,10 @@
     <string name="camp_tank_size">Depo boyutu</string>
     <string name="camp_tank_smaller">Daha küçük depo</string>
     <string name="camp_tank_larger">Daha büyük depo</string>
+    <string name="camp_battery_charge_first">Yüzdeyi görmek için bir kez tam şarj edin</string>
+    <string name="camp_battery_size">Akü kapasitesi</string>
+    <string name="camp_battery_smaller">Daha küçük akü</string>
+    <string name="camp_battery_larger">Daha büyük akü</string>
     <string name="camp_battery_cold">Şarj için çok soğuk</string>
     <string name="camp_battery_high_voltage">Gerilim çok yüksek</string>
     <string name="camp_battery_low_voltage">Gerilim çok düşük</string>

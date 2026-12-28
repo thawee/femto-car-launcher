@@ -850,6 +850,10 @@
     <string name="camp_tank_size">Dung tích bình</string>
     <string name="camp_tank_smaller">Bình nhỏ hơn</string>
     <string name="camp_tank_larger">Bình lớn hơn</string>
+    <string name="camp_battery_charge_first">Sạc đầy một lần để xem phần trăm</string>
+    <string name="camp_battery_size">Dung lượng ắc quy</string>
+    <string name="camp_battery_smaller">Ắc quy nhỏ hơn</string>
+    <string name="camp_battery_larger">Ắc quy lớn hơn</string>
     <string name="camp_battery_cold">Quá lạnh để sạc</string>
     <string name="camp_battery_high_voltage">Điện áp quá cao</string>
     <string name="camp_battery_low_voltage">Điện áp quá thấp</string>

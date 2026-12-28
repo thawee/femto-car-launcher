@@ -889,6 +889,10 @@
     <string name="camp_tank_size">Объём бака</string>
     <string name="camp_tank_smaller">Меньше</string>
     <string name="camp_tank_larger">Больше</string>
+    <string name="camp_battery_charge_first">Зарядите полностью один раз, чтобы увидеть процент</string>
+    <string name="camp_battery_size">Ёмкость батареи</string>
+    <string name="camp_battery_smaller">Меньше ёмкость</string>
+    <string name="camp_battery_larger">Больше ёмкость</string>
     <string name="camp_battery_cold">Слишком холодно для зарядки</string>
     <string name="camp_battery_high_voltage">Слишком высокое напряжение</string>
     <string name="camp_battery_low_voltage">Слишком низкое напряжение</string>

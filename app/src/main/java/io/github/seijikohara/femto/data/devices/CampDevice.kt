@@ -12,6 +12,9 @@ internal enum class CampDeviceKind(
     SENSOR(broadcasts = true),
     WATER(broadcasts = true),
     GREY_TANK(broadcasts = true),
+
+    /** A battery without Bluetooth, measured by a current sensor that broadcasts. */
+    METERED_BATTERY(broadcasts = true),
 }
 
 /** A camping battery, fridge, temperature sensor or water tank the user added, with its warnings. A limit is kept while its warning is off. */
@@ -38,6 +41,8 @@ internal data class CampDevice(
     val inside: Boolean = true,
     /** The size of a fresh water tank. */
     val litres: Int = 40,
+    /** The size of a battery whose sensor does not tell it. */
+    val ampHours: Int = 100,
 ) {
     /** The supply limit; twice as high on a 24 V supply, which the fridge's own [volts] give away. */
     fun supplyLimit(volts: Double?): Double = supplyTenths / 10.0 * if (volts != null && volts >= SUPPLY_24V) 2 else 1
@@ -49,6 +54,7 @@ internal data class CampDevice(
         val HotRange = 25..50
         val ColdRange = -20..20
         val LitresRange = 5..300
+        val AmpHoursRange = 10..1_000
         private const val SUPPLY_24V = 18.0
     }
 }
@@ -84,6 +90,8 @@ internal data class CampBattery(
     val fullMah: Long? = null,
     val cellGapMillivolts: Int? = null,
     val cycles: Long? = null,
+    /** Whether a current sensor broadcasts the readings, rather than the battery itself. */
+    val metered: Boolean = false,
 ) : CampDeviceView {
     override val hasWarning: Boolean get() = warning != null
 }

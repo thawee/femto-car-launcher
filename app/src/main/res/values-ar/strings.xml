@@ -880,6 +880,10 @@
     <string name="camp_tank_size">سعة الخزان</string>
     <string name="camp_tank_smaller">خزان أصغر</string>
     <string name="camp_tank_larger">خزان أكبر</string>
+    <string name="camp_battery_charge_first">اشحنها بالكامل مرة لعرض النسبة</string>
+    <string name="camp_battery_size">سعة البطارية</string>
+    <string name="camp_battery_smaller">بطارية أصغر</string>
+    <string name="camp_battery_larger">بطارية أكبر</string>
     <string name="camp_battery_cold">باردة جداً للشحن</string>
     <string name="camp_battery_high_voltage">الجهد مرتفع جداً</string>
     <string name="camp_battery_low_voltage">الجهد منخفض جداً</string>

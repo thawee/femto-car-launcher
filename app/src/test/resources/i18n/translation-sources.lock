@@ -36,6 +36,7 @@ string/calendar_query_failed ba571f81
 string/calendar_title d5d0a30b
 string/camp_add_link b1109578
 string/camp_battery_cells db6a30c7
+string/camp_battery_charge_first d9496d28
 string/camp_battery_cold e307ff3b
 string/camp_battery_connecting d403c686
 string/camp_battery_cycles 501f69c8
@@ -46,6 +47,7 @@ string/camp_battery_high_voltage f80962d9
 string/camp_battery_hot 0ec53894
 string/camp_battery_hours_left c4bb7948
 string/camp_battery_hours_to_full 577bbbad
+string/camp_battery_larger 49b36b18
 string/camp_battery_lost 0303e182
 string/camp_battery_low f793de20
 string/camp_battery_low_voltage 3c6cd584
@@ -54,6 +56,8 @@ string/camp_battery_minutes_to_full e3b4fc1f
 string/camp_battery_open 637f51ef
 string/camp_battery_overload 2a939677
 string/camp_battery_paused e159b061
+string/camp_battery_size 9bf7a347
+string/camp_battery_smaller 089442c9
 string/camp_check_gas ca5db8e7
 string/camp_check_outside d9637764
 string/camp_check_power d8cbdb7e
