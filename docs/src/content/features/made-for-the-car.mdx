@@ -1,7 +1,7 @@
 ---
 title: Automotive defaults and adjustments
 summary: Automotive defaults for legibility and touch accuracy across screen shapes and sizes, adjustable in Settings.
-order: 5
+order: 6
 ---
 
 Automotive defaults keep the dashboard legible and operable while driving. At the default display size, body text stays at or above 16 scale-independent pixels (sp), and touch targets stay at or above 64 density-independent pixels (dp). A few controls are deliberate exceptions at 48 dp: the map's compass and its zoom and locate buttons, the trip reset button, and the route clear button in nightly builds. The remove badges in the edit mode of the dock and of the pinned-apps row are smaller still. The **Settings → Screen → Driver side** setting (Left or Right) anchors the cards and the clock on the driver's side of the screen, within reach, and puts the map's compass and its locate and zoom buttons on the opposite side. The settings on this page change these defaults; they are user choices, not lockouts.
@@ -44,13 +44,14 @@ The launcher's text follows the device language. Besides English, it ships 15 tr
 - Numbers use the digits 0–9 in every language.
 - Spoken turn prompts stay in English.
 
-The translations are machine translations that no native speaker has reviewed yet. If a phrase reads wrong, report it as [`CONTRIBUTING.md`](https://github.com/seijikohara/femto-car-launcher/blob/main/CONTRIBUTING.md) describes, and I will correct it.
+The translations are machine translations that no native speaker has reviewed yet. If a phrase reads wrong, report it as [`CONTRIBUTING.md`](CONTRIBUTING.md) describes, and I will correct it.
 
 ## Vehicle motion
 
 The dashboard layout does not change with vehicle motion, and the launcher has no driving lockout. Responsibility for distraction stays with the driver. A few features gate themselves on motion instead:
 
 - The optional video window's picture stays hidden until the Global Positioning System (GPS) reads the vehicle as stopped.
+- The **Camp** panel opens only while the vehicle is standing and closes automatically when you drive off.
 - Destination typing, saving, renaming and deleting pause while GPS reads the vehicle as moving.
 - Long music titles scroll only while the vehicle is parked.
 - While the vehicle is known to be moving, an update does not start installing, and the dashboard does not show the update prompt. An install confirmation already on screen when motion starts stays answerable.

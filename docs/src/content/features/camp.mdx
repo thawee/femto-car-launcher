@@ -1,0 +1,56 @@
+---
+title: Camp and road trips
+summary: Overnight weather at your current location or saved camp spots, Bluetooth batteries, fridges, temperature sensors and water tanks, offline camp maps, GPX and KML import, a van leveler, a dim night clock, and local camp backups.
+order: 5
+---
+
+The dock's **Camp** button opens a panel built for road trips and overnight stops. It opens only while the vehicle stands, and driving off closes it automatically. If you do not camp, hide the button by editing the dock.
+
+## Quick start for a weekend trip
+
+1. **Save or import your camp spots.** In the [Destinations](/features/apps-and-voice/#destinations) panel, save places under **Campsite**, **Free overnight**, **Water**, **Toilet**, **Dump point**, **Cooking gas** or **Laundry**. Or open **Camp**, tap the pencil to turn on editing, and import waypoints from a GPS Exchange Format (GPX) or Keyhole Markup Language (KML) file — or share a public Google My Maps link to **Add to Camp**.
+2. **Add your camping devices.** Close each device's own phone app first so its Bluetooth slot is free, tap **Add device** in **Camp** (behind the pencil once you have a device), and pick your battery, fridge, temperature sensor or water tank.
+3. **Check tonight's weather before you drive.** Tap **Here** in the **Tonight** heading to preview tonight's temperature, rain, wind, sunset and sunrise at any saved camp spot.
+4. **Calibrate the leveler once on flat ground.** Tap the compass icon in **Camp** while parked on level ground and save your zero reference so future camp spots show true pitch and roll.
+5. **Pair with Goodmiles for engine readings.** Install a compatible Goodmiles build and turn on **Settings → Panels → Goodmiles**. See [Glanceable panels](/features/panels/#goodmiles).
+6. **Keep a backup.** In **Camp** edit mode, export your camp backup JSON file to local storage or a USB stick so your links, checklist, devices and leveler zero survive a head-unit reset.
+
+## Tonight weather
+
+**Tonight** shows the night's lowest temperature, expected rain and when it starts, the strongest wind, sunset and sunrise. A tap opens the full-screen weather panel.
+
+When you have saved camp spots with coordinates, tap **Here** in the **Tonight** heading to switch the forecast between your current location and any saved camp spot before you drive there.
+
+## Camp devices
+
+**Camp devices** reads camping batteries, compressor fridges, temperature sensors and water tanks over Bluetooth. The launcher only reads each device and never changes its settings.
+
+- **Batteries (JK Bluetooth protocol, software version 6.0 or newer):** shows charge percentage, estimated time left at current use or time to full charge, projected charge by sunrise while discharging overnight, power in watts, voltage and temperature.
+- **External battery monitor (BTHome v2):** a battery without built-in Bluetooth can be shown when a current sensor broadcasts voltage, power and charge (objects `0C`, `5C` and `01`); set its capacity in amp-hours to see remaining time and sunrise projection.
+- **Compressor fridges (Bluetooth service `1234`):** shows current temperature, target set temperature, power mode and supply voltage.
+- **Temperature sensors (BTHome v2):** shows temperature, humidity and sensor battery. The launcher only listens to broadcasts, so the sensor's own app keeps working. Turning on **Show in the status bar** puts the reading in Android's status bar over other apps; **Sensor is inside** adds a roof icon to tell indoor and outdoor sensors apart.
+- **Water tanks (BTHome v2):** shows fresh water in litres and as a percentage of the tank size you set (object `55`, volume storage), or whether a grey tank is nearly full (object `20`, moisture).
+
+### Adding, pausing and warnings
+
+- **Add a device:** close its own phone app first (most Bluetooth devices talk to one app at a time), then tap **Add device** (behind the pencil once you have at least one device) and select it from the scan list. The launcher detects the device type automatically. A passive sensor can take a minute to appear; pressing its button makes it broadcast immediately. Encrypted sensors must have encryption turned off in their own app. Tap any saved device later to rename it, adjust its warnings or remove it.
+- **Pause 15 min for the phone app:** tap this button right in the **Camp devices** heading to release Bluetooth-connected devices for their own phone app without entering edit mode.
+- **Warnings:** batteries warn on low charge (20% by default), at 50 °C, and on a management-system fault. Fridges warn if they stay more than 5 °C above target without cooling for 30 minutes, or when supply voltage stays below the limit (12.0 V by default, doubled on 24 V). Temperature sensors can warn above and below thresholds you set. Fresh water warns at a low level (20% by default) or on contradictory sensor readings (object `26`, problem), and grey tanks warn when nearly full. Passive sensors hold their last reading for up to 15 minutes. Warnings also appear as Android notifications while the launcher runs, and on the dashboard's **Camp devices** card.
+- **Android 10 and 11 note:** passive Bluetooth sensors need location turned on, and Android may throttle scans while another app is in front. Enabling **Settings → Location → Background ranging** helps keep readings flowing.
+
+## Finding and saving camp spots
+
+- **Find a place** searches your preferred maps app for nearby campsites with **Campsites near me**, and holds a button for each link you add, such as a shared map list. The quickest way to add a link is to share it from your maps app or browser and pick **Add to Camp** (this works while driving too), or copy the link and tap **Paste** in edit mode.
+- **From my maps** appears once you add a public [Google My Maps](https://www.google.com/mymaps) link (shared so anyone with the link can view it). It lists the map's nearest points and keeps an offline copy on the device, checking for updates once a day while online and when you open the panel. Tap any point to open it in your maps app.
+- **My camp spots** lists the nearest places you saved with a camping category, along with straight-line distance. Tap one to hand it to your maps app.
+- **Import GPX or KML:** in edit mode (pencil icon), import waypoints from a `.gpx` or `.kml` file to add camp spots in bulk.
+
+## Before leaving, van leveler and Night Clock
+
+- **Before leaving** is a departure checklist. Your ticks survive a head-unit restart, clear automatically when you open Camp at a new spot, and can be cleared in one tap. Tap the pencil to add, edit or remove checklist items.
+- **Van leveler:** tap the compass icon in the Camp header (shown when the device has an accelerometer) to see live pitch and roll in degrees. Park on level ground once and tap **Set zero** to calibrate for your head unit's mounting angle.
+- **Night Clock:** tap the moon icon in the Camp header to open a dim full-screen clock that keeps the screen awake overnight and shows live camping device readings underneath. Tap anywhere to close it.
+
+## Backup and restore
+
+Camp links, checklist items, camping devices and your van leveler calibration are excluded from Android Auto Backup so your travel data stays private on the device. In **Camp** edit mode (pencil icon), use **Export backup** to save a local JSON file (for example to a USB stick) and **Import backup** to restore it on a reset or replacement head unit.
