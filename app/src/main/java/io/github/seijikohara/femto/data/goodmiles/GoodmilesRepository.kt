@@ -67,6 +67,26 @@ internal class GoodmilesRepository(
     companion object {
         const val PACKAGE_NAME = "apincer.android.dashboard"
         const val ACTION_SHOW_STRIP = "apincer.android.dashboard.action.SHOW_STRIP"
-        private val SNAPSHOT_URI = "content://apincer.android.dashboard.telemetry/v1/snapshot".toUri()
+        internal const val METHOD_LAUNCHER_FOREGROUND = "launcher_foreground"
+        internal val SNAPSHOT_URI = "content://apincer.android.dashboard.telemetry/v1/snapshot".toUri()
+    }
+}
+
+/** Tells Goodmiles whether Femto is currently in front so its floating dial can step aside when configured. */
+internal fun notifyGoodmilesLauncherForeground(
+    resolver: ContentResolver,
+    inFront: Boolean,
+) {
+    try {
+        resolver.call(
+            GoodmilesRepository.SNAPSHOT_URI,
+            GoodmilesRepository.METHOD_LAUNCHER_FOREGROUND,
+            inFront.toString(),
+            null,
+        )
+    } catch (_: IllegalArgumentException) {
+        // Older Goodmiles or not installed.
+    } catch (_: SecurityException) {
+        // Refused by provider.
     }
 }

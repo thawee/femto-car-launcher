@@ -916,4 +916,27 @@
     <string name="volume_unmute">إلغاء الكتم</string>
     <string name="volume_muted">مكتوم</string>
     <string name="volume_fixed">تضبط وحدة السيارة مستوى الصوت بنفسها. استخدم عنصر التحكم الخاص بها.</string>
+    <string name="camp_level_title">ميزان المركبة</string>
+    <string name="camp_level_no_sensor">لا يوجد مستشعر ميلان في هذا الجهاز.</string>
+    <string name="camp_level_front_back">أمام – خلف</string>
+    <string name="camp_level_left_right">يسار – يمين</string>
+    <string name="camp_level_flat">مستوٍ</string>
+    <string name="camp_level_hint">توقف على أرض مستوية وانقر تعيين المستوى للمعايرة.</string>
+    <string name="camp_level_set">تعيين المستوى</string>
+    <string name="camp_level_reset">إعادة تعيين</string>
+    <string name="camp_battery_at_sunrise">~%1$s عند %2$s</string>
+    <string name="camp_battery_low_by_sunrise">منخفضة قبل %1$s</string>
+    <string name="camp_weather_here">هنا</string>
+    <string name="camp_weather_loading">جارٍ تحميل التوقعات…</string>
+    <string name="camp_weather_pick_spot">طقس الليلة في</string>
+    <string name="camp_data">النسخ الاحتياطي والاستيراد</string>
+    <string name="camp_import_places">استيراد GPX / KML</string>
+    <string name="camp_import_places_done">تم استيراد %1$s موقعًا.</string>
+    <string name="camp_import_failed">تعذرت قراءة المواقع من هذا الملف.</string>
+    <string name="camp_backup_export">تصدير نسخة احتياطية</string>
+    <string name="camp_backup_import">استيراد نسخة احتياطية</string>
+    <string name="camp_backup_exported">تم حفظ نسخة التخييم الاحتياطية.</string>
+    <string name="camp_backup_imported">تمت استعادة نسخة التخييم الاحتياطية.</string>
+    <string name="camp_backup_failed">تعذرت قراءة النسخة الاحتياطية أو حفظها.</string>
+    <string name="camp_no_file_picker">لا يوجد منتقي ملفات في هذا الجهاز.</string>
 </resources>

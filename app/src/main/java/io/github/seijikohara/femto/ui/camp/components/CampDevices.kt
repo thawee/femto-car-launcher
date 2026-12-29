@@ -24,15 +24,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.BatteryCharging
 import com.composables.icons.lucide.BatteryMedium
-import com.composables.icons.lucide.Bluetooth
 import com.composables.icons.lucide.Droplets
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Refrigerator
 import com.composables.icons.lucide.Thermometer
@@ -48,21 +47,27 @@ import io.github.seijikohara.femto.data.devices.CampGreyTank
 import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.devices.FridgeReading
+import io.github.seijikohara.femto.data.devices.UseWatch
 import io.github.seijikohara.femto.data.devices.warningLabelOrNull
 import io.github.seijikohara.femto.ui.camp.CampAction
 import io.github.seijikohara.femto.ui.camp.CampDevicesUiState
 import io.github.seijikohara.femto.ui.common.expandOnClick
+import io.github.seijikohara.femto.ui.home.components.clockTimeFormatter
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.contentDirection
 import io.github.seijikohara.femto.ui.locale.degreesLabel
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
+import java.time.LocalTime
 import java.util.Locale
 import kotlin.math.roundToInt
 
 private const val CARD_FILL_ALPHA = 0.06f
 private const val MINUTES_PER_HOUR = 60
 private const val MINUTE_STEP = 5
+private const val DAY_SECONDS = 24 * 3_600
+private const val MAX_SUNRISE_HOURS = 16
+private const val LOW_SUNRISE_PERCENT = 10
 
 // Beyond four days the number says nothing more, and a nearly idle battery would show hundreds of hours.
 private const val MOST_HOURS = 96
@@ -80,6 +85,8 @@ internal fun CampDevices(
     onOpenGoodmiles: () -> Unit,
     onAction: (CampAction) -> Unit,
     modifier: Modifier = Modifier,
+    sunrise: LocalTime? = null,
+    is24Hour: Boolean = true,
 ) {
     var opened by remember { mutableStateOf<String?>(null) }
     state.added.firstOrNull { it.address == opened }?.let { device ->
@@ -94,8 +101,19 @@ internal fun CampDevices(
     }
     state.search?.let { AddDeviceDialog(search = it, temperatureUnit = temperatureUnit, onAction = onAction) }
     val perRow = columns.coerceAtMost(2)
+    val canPause = state.paused || state.added.any { !it.kind.broadcasts }
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap)) {
-        CampSectionTitle(text = stringResource(R.string.camp_devices))
+        CampSectionTitle(text = stringResource(R.string.camp_devices)) {
+            if (canPause) {
+                CampTextButton(
+                    label =
+                        stringResource(
+                            if (state.paused) R.string.camp_device_resume else R.string.camp_device_pause,
+                        ),
+                    onClick = { onAction(CampAction.PauseDevices(!state.paused)) },
+                )
+            }
+        }
         state.views.chunked(perRow).forEach { row ->
             Row(
                 modifier = Modifier.height(IntrinsicSize.Min),
@@ -105,6 +123,8 @@ internal fun CampDevices(
                     DeviceCard(
                         view = view,
                         temperatureUnit = temperatureUnit,
+                        sunrise = sunrise,
+                        is24Hour = is24Hour,
                         onClick = { view.address?.let { opened = it } ?: onOpenGoodmiles() },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
@@ -112,33 +132,19 @@ internal fun CampDevices(
                 if (row.size < perRow && state.views.size > perRow) Spacer(modifier = Modifier.weight(1f))
             }
         }
-        val buttons =
-            buildList<@Composable (Modifier) -> Unit> {
-                if (editing || state.views.isEmpty()) {
-                    add { cell ->
-                        CampButton(
-                            icon = Lucide.Plus,
-                            label = stringResource(R.string.camp_device_add),
-                            onClick = { onAction(CampAction.SearchDevices) },
-                            modifier = cell,
-                        )
-                    }
-                }
-                if (state.added.isNotEmpty() && (editing || state.paused)) {
-                    add { cell ->
-                        CampButton(
-                            icon = if (state.paused) Lucide.Bluetooth else Lucide.Pause,
-                            label =
-                                stringResource(
-                                    if (state.paused) R.string.camp_device_resume else R.string.camp_device_pause,
-                                ),
-                            onClick = { onAction(CampAction.PauseDevices(!state.paused)) },
-                            modifier = cell,
-                        )
-                    }
-                }
-            }
-        if (buttons.isNotEmpty()) ButtonGrid(buttons, perRow)
+        if (editing || state.views.isEmpty()) {
+            ButtonGrid(
+                listOf { cell ->
+                    CampButton(
+                        icon = Lucide.Plus,
+                        label = stringResource(R.string.camp_device_add),
+                        onClick = { onAction(CampAction.SearchDevices) },
+                        modifier = cell,
+                    )
+                },
+                perRow,
+            )
+        }
     }
 }
 
@@ -146,6 +152,8 @@ internal fun CampDevices(
 private fun DeviceCard(
     view: CampDeviceView,
     temperatureUnit: TemperatureUnit,
+    sunrise: LocalTime?,
+    is24Hour: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) = Row(
@@ -183,7 +191,7 @@ private fun DeviceCard(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        view.readings(temperatureUnit)?.let {
+        view.readings(temperatureUnit, sunrise, is24Hour)?.let {
             Text(
                 text = it,
                 style = MaterialTheme.typography.bodyMedium,
@@ -330,11 +338,27 @@ private fun roundedTime(
     }
 
 @Composable
-private fun CampDeviceView.readings(temperatureUnit: TemperatureUnit): String? =
+private fun CampDeviceView.readings(
+    temperatureUnit: TemperatureUnit,
+    sunrise: LocalTime?,
+    is24Hour: Boolean,
+): String? =
     when (this) {
         is CampBattery -> {
+            val projected =
+                sunrise?.let { at ->
+                    sunriseChargeOrNull(this, at, LocalTime.now())?.let { pct ->
+                        val clock = clockTimeFormatter(is24Hour, LocalLocale.current.platformLocale)
+                        if (pct <= LOW_SUNRISE_PERCENT) {
+                            stringResource(R.string.camp_battery_low_by_sunrise, at.format(clock))
+                        } else {
+                            stringResource(R.string.camp_battery_at_sunrise, "$pct%", at.format(clock))
+                        }
+                    }
+                }
             listOfNotNull(
                 powerTextOrNull(),
+                projected,
                 voltageMillivolts?.let { voltsText(it / 1000.0) },
                 temperatureC?.let { temperatureUnit.degreesLabel(it) },
             )
@@ -362,3 +386,22 @@ internal fun voltsText(
     volts: Double,
     decimals: Int = 1,
 ): String = String.format(Locale.ROOT, "%.${decimals}f V", volts)
+
+/** Projected battery percentage at [sunrise] at the current discharge rate, or null when not discharging overnight. */
+internal fun sunriseChargeOrNull(
+    battery: CampBattery,
+    sunrise: LocalTime?,
+    now: LocalTime,
+): Int? {
+    val at = sunrise ?: return null
+    val minutesLeft = battery.minutesLeft?.takeIf { it > 0 } ?: return null
+    val remaining = battery.remainingMah ?: return null
+    val full = battery.fullMah?.takeIf { it > 0 } ?: return null
+    if ((battery.powerWatts ?: 0) >= 0) return null
+    val minutesUntilSunrise =
+        ((at.toSecondOfDay() - now.toSecondOfDay() + DAY_SECONDS) % DAY_SECONDS) / MINUTES_PER_HOUR
+    if (minutesUntilSunrise !in 1..(MAX_SUNRISE_HOURS * MINUTES_PER_HOUR)) return null
+    val usable = (remaining - full * UseWatch.RESERVE).coerceAtLeast(0.0)
+    val projectedMah = (remaining - usable / minutesLeft * minutesUntilSunrise).coerceAtLeast(0.0)
+    return (projectedMah / full * 100.0).roundToInt().coerceIn(0, 100)
+}

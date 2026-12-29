@@ -2,17 +2,25 @@
 
 package io.github.seijikohara.femto.ui.camp
 
+import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.data.camp.CAMP_MAP_DAILY
 import io.github.seijikohara.femto.data.camp.CAMP_MAP_ON_OPEN
+import io.github.seijikohara.femto.data.camp.CampBackup
+import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapSource
 import io.github.seijikohara.femto.data.camp.CampMaps
 import io.github.seijikohara.femto.data.camp.CampPreferences
 import io.github.seijikohara.femto.data.camp.CampStore
+import io.github.seijikohara.femto.data.camp.CampTicks
+import io.github.seijikohara.femto.data.camp.targetOrNull
+import io.github.seijikohara.femto.data.common.HttpClients
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
+import io.github.seijikohara.femto.data.common.femtoUserAgent
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDevice
 import io.github.seijikohara.femto.data.devices.CampDeviceSource
@@ -21,9 +29,15 @@ import io.github.seijikohara.femto.data.devices.DeviceException
 import io.github.seijikohara.femto.data.devices.DeviceProblem
 import io.github.seijikohara.femto.data.devices.NearbyDevice
 import io.github.seijikohara.femto.data.goodmiles.campBatteries
+import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
+import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
+import io.github.seijikohara.femto.data.weather.ForecastResult
+import io.github.seijikohara.femto.data.weather.MetNorwayApi
+import io.github.seijikohara.femto.data.weather.WeatherSnapshot
+import io.github.seijikohara.femto.data.weather.toSnapshot
 import io.github.seijikohara.femto.ui.common.application
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -37,13 +51,23 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.time.Instant
+import java.time.ZoneId
+import kotlin.math.abs
 
 // How far from where they were made the checklist's ticks still count. Beyond a parked receiver's drift, and well
 // inside any move to another spot.
 private const val SAME_SPOT_METERS = 200.0
+private const val DUPLICATE_DEG = 1e-4
+private const val MAX_IMPORT_PLACES = 200
+
+private data class SpotWeatherState(
+    val spotId: Long? = null,
+    val weather: WeatherSnapshot? = null,
+    val loading: Boolean = false,
+)
 
 /**
  * Backs the camp panel. The checklist's ticks belong to the spot they were made at: opened somewhere else, the panel
@@ -52,15 +76,17 @@ private const val SAME_SPOT_METERS = 200.0
  */
 internal class CampViewModel(
     private val store: CampStore,
-    placesStore: SavedPlacesStore,
+    private val placesStore: SavedPlacesStore,
     private val maps: CampMapSource,
     private val devices: CampDeviceSource,
     goodmilesBatteries: Flow<List<CampBattery>> = flowOf(emptyList()),
+    private val fetchWeather: suspend (latitude: Double, longitude: Double) -> WeatherSnapshot? = { _, _ -> null },
 ) : ViewModel() {
-    private val ticks = MutableStateFlow(Ticks())
     private val editing = MutableStateFlow(false)
     private val search = MutableStateFlow<DeviceSearch?>(null)
+    private val spotWeather = MutableStateFlow(SpotWeatherState())
     private var searching: Job? = null
+    private var weatherJob: Job? = null
 
     // Goodmiles read the batteries before the launcher did. Only poll it while no device is added here.
     private val legacyBatteries: Flow<List<CampBattery>> =
@@ -88,11 +114,11 @@ internal class CampViewModel(
     val uiState: StateFlow<CampUiState> =
         combine(
             combine(store.links, maps.maps, ::Pair),
-            store.checklist,
+            combine(store.checklist, store.ticks, store.levelZero, ::Triple),
             combine(placesStore.places, devicesState, ::Pair),
-            ticks,
+            spotWeather,
             editing,
-        ) { (links, maps), checklist, (places, devices), ticks, edit ->
+        ) { (links, maps), (checklist, ticks, levelZero), (places, devices), spot, edit ->
             CampUiState(
                 links = links,
                 maps = maps,
@@ -101,6 +127,10 @@ internal class CampViewModel(
                 checklist = checklist,
                 ticked = ticks.items,
                 editing = edit,
+                levelZero = levelZero,
+                selectedWeatherSpotId = spot.spotId,
+                spotWeather = spot.weather,
+                spotWeatherLoading = spot.loading,
             )
         }.stateIn(viewModelScope, WhileUiSubscribed, CampUiState())
 
@@ -109,20 +139,31 @@ internal class CampViewModel(
             is CampAction.Opened -> {
                 editing.value = false
                 maps.refresh(CAMP_MAP_ON_OPEN)
-                ticks.update { if (it.madeAwayFrom(action.here)) Ticks() else it }
+                viewModelScope.launch {
+                    store.updateTicks { if (it.madeAwayFrom(action.here)) CampTicks() else it }
+                }
             }
 
             is CampAction.Tick -> {
-                ticks.update {
-                    Ticks(
-                        items = if (action.item in it.items) it.items - action.item else it.items + action.item,
-                        at = action.here ?: it.at,
-                    )
+                viewModelScope.launch {
+                    store.updateTicks { current ->
+                        val items =
+                            if (action.item in current.items) {
+                                current.items - action.item
+                            } else {
+                                current.items + action.item
+                            }
+                        CampTicks(
+                            items = items,
+                            latitude = action.here?.latitude ?: current.latitude,
+                            longitude = action.here?.longitude ?: current.longitude,
+                        )
+                    }
                 }
             }
 
             CampAction.ClearTicks -> {
-                ticks.value = Ticks()
+                viewModelScope.launch { store.updateTicks { CampTicks() } }
             }
 
             is CampAction.SetEditing -> {
@@ -175,7 +216,95 @@ internal class CampViewModel(
                     .distinct()
                 viewModelScope.launch { store.setChecklist(items) }
             }
+
+            is CampAction.SetLevelZero -> {
+                viewModelScope.launch { store.setLevelZero(action.zero) }
+            }
+
+            is CampAction.SelectWeatherSpot -> {
+                selectWeatherSpot(action.placeId)
+            }
+
+            is CampAction.ImportPlaces -> {
+                viewModelScope.launch { importPlaces(action.places) }
+            }
+
+            is CampAction.RestoreBackup -> {
+                viewModelScope.launch { restoreBackup(action.backup) }
+            }
         }
+    }
+
+    private fun selectWeatherSpot(placeId: Long?) {
+        weatherJob?.cancel()
+        if (placeId == null) {
+            spotWeather.value = SpotWeatherState()
+            return
+        }
+        weatherJob =
+            viewModelScope.launch {
+                val point =
+                    placesStore.places
+                        .first()
+                        .firstOrNull { it.id == placeId }
+                        ?.target as? PlaceTarget.Point
+                if (point == null) {
+                    spotWeather.value = SpotWeatherState()
+                    return@launch
+                }
+                spotWeather.value = SpotWeatherState(spotId = placeId, loading = true)
+                val forecast = fetchWeather(point.latitude, point.longitude)
+                spotWeather.value = SpotWeatherState(spotId = placeId, weather = forecast, loading = false)
+            }
+    }
+
+    private suspend fun importPlaces(places: List<CampMapPlace>) {
+        val existing = placesStore.places.first().toMutableList()
+        places.take(MAX_IMPORT_PLACES).forEach { imported ->
+            val target = PlaceTarget.Point(imported.latitude, imported.longitude)
+            if (existing.hasNear(target)) return@forEach
+            val label = imported.name.ifBlank { "${imported.latitude}, ${imported.longitude}" }
+            val id = placesStore.add(label, target) ?: return@forEach
+            placesStore.updatePreset(
+                id = id,
+                name = imported.name.takeIf { it.isNotBlank() && it != label },
+                category = PlaceCategory.CAMPSITE,
+                icon = null,
+                pinned = false,
+            )
+            existing += SavedPlace(id = id, label = label, target = target, category = PlaceCategory.CAMPSITE)
+        }
+    }
+
+    private suspend fun restoreBackup(backup: CampBackup) {
+        store.replaceLinks(backup.links)
+        backup.checklist?.let { store.setChecklist(it) }
+        store.replaceDevices(backup.devices)
+        store.setLevelZero(backup.levelZero)
+        val existing = placesStore.places.first().toMutableList()
+        backup.spots.forEach { spot ->
+            val target = spot.targetOrNull() ?: return@forEach
+            if (target is PlaceTarget.Point && existing.hasNear(target)) return@forEach
+            if (target is PlaceTarget.Query && existing.any { it.target == target }) return@forEach
+            val id = placesStore.add(spot.label, target) ?: return@forEach
+            placesStore.updatePreset(
+                id = id,
+                name = spot.name,
+                category = spot.category,
+                icon = spot.icon,
+                pinned = false,
+            )
+            existing +=
+                SavedPlace(
+                    id = id,
+                    label = spot.label,
+                    target = target,
+                    name = spot.name,
+                    category = spot.category,
+                    icon = spot.icon,
+                )
+        }
+        maps.refresh(CAMP_MAP_DAILY)
     }
 
     private fun searchDevices() {
@@ -228,26 +357,60 @@ internal class CampViewModel(
     }
 }
 
+private fun List<SavedPlace>.hasNear(point: PlaceTarget.Point): Boolean =
+    any { place ->
+        val other = place.target as? PlaceTarget.Point ?: return@any false
+        abs(other.latitude - point.latitude) < DUPLICATE_DEG && abs(other.longitude - point.longitude) < DUPLICATE_DEG
+    }
+
 private fun String.capName(): String = take(CampDevice.NAME_LENGTH).trim()
 
-private data class Ticks(
-    val items: Set<String> = emptySet(),
-    val at: PlaceTarget.Point? = null,
-) {
-    fun madeAwayFrom(here: PlaceTarget.Point?): Boolean =
-        here != null && at != null && here.distanceTo(at) > SAME_SPOT_METERS
-}
+private fun CampTicks.madeAwayFrom(here: PlaceTarget.Point?): Boolean =
+    here != null &&
+        latitude != null &&
+        longitude != null &&
+        here.distanceTo(PlaceTarget.Point(latitude, longitude)) > SAME_SPOT_METERS
 
 internal val CampViewModelFactory =
     viewModelFactory {
         initializer {
             val application = application()
+            val weatherApi =
+                MetNorwayApi(
+                    client = HttpClients.cached(application),
+                    baseUrl = BuildConfig.WEATHER_BASE_URL,
+                    userAgent = femtoUserAgent,
+                )
             CampViewModel(
                 store = CampPreferences(application),
                 placesStore = SavedPlacesPreferences(application),
                 maps = CampMaps.shared.get(application),
                 devices = CampDevices.shared.get(application),
                 goodmilesBatteries = campBatteries(application.contentResolver),
+                fetchWeather = { latitude, longitude ->
+                    when (val result = weatherApi.forecast(latitude, longitude)) {
+                        is ForecastResult.Received -> {
+                            val now = Instant.now()
+                            val location =
+                                Location("camp").apply {
+                                    this.latitude = latitude
+                                    this.longitude = longitude
+                                }
+                            runCatching {
+                                result.forecast.toSnapshot(
+                                    location = location,
+                                    zone = ZoneId.systemDefault(),
+                                    now = now,
+                                    fetchedAt = result.cachedAtMs?.let(Instant::ofEpochMilli) ?: now,
+                                )
+                            }.getOrNull()
+                        }
+
+                        else -> {
+                            null
+                        }
+                    }
+                },
             )
         }
     }

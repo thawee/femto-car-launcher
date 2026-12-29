@@ -28,6 +28,21 @@ internal data class CampLink(
     val url: String,
 )
 
+/** Leaving-checklist ticks with the spot they were made at, so they survive a head-unit reboot until the van moves on. */
+@Serializable
+internal data class CampTicks(
+    val items: Set<String> = emptySet(),
+    val latitude: Double? = null,
+    val longitude: Double? = null,
+)
+
+/** Saved tilt offset when the van is parked on level ground, in degrees. */
+@Serializable
+internal data class CampLevelZero(
+    val pitchDeg: Double = 0.0,
+    val rollDeg: Double = 0.0,
+)
+
 private val HttpsUrl = Regex("""https://[^\s/]+(/\S*)?""")
 
 /**
@@ -52,6 +67,12 @@ internal interface CampStore {
     /** The leaving checklist, or null while the user has not changed the built-in one. */
     val checklist: Flow<List<String>?>
 
+    /** The ticked leaving-checklist items and where they were ticked. */
+    val ticks: Flow<CampTicks>
+
+    /** The van leveler's zero offset. */
+    val levelZero: Flow<CampLevelZero>
+
     /** Store a link: a new one when [id] is null, otherwise in place of the link with that id. */
     suspend fun saveLink(
         id: Long?,
@@ -61,7 +82,15 @@ internal interface CampStore {
 
     suspend fun deleteLink(id: Long)
 
+    suspend fun replaceLinks(links: List<CampLink>)
+
     suspend fun setChecklist(items: List<String>)
+
+    suspend fun updateTicks(change: (CampTicks) -> CampTicks)
+
+    suspend fun setLevelZero(zero: CampLevelZero)
+
+    suspend fun replaceDevices(devices: List<CampDevice>)
 }
 
 /** DataStore-backed [CampStore] and [CampDeviceStore], each list one JSON value. */
@@ -78,6 +107,18 @@ internal class CampPreferences(
         context.campDataStore.data
             .catchIoAsDefaults(TAG)
             .map { prefs -> prefs[CHECKLIST_KEY]?.let { decodeOrNull<List<String>>(it) } }
+
+    override val ticks: Flow<CampTicks> =
+        context.campDataStore.data
+            .catchIoAsDefaults(TAG)
+            .map { prefs -> prefs[TICKS_KEY]?.let { decodeOrNull<CampTicks>(it) } ?: CampTicks() }
+            .distinctUntilChanged()
+
+    override val levelZero: Flow<CampLevelZero> =
+        context.campDataStore.data
+            .catchIoAsDefaults(TAG)
+            .map { prefs -> prefs[LEVEL_ZERO_KEY]?.let { decodeOrNull<CampLevelZero>(it) } ?: CampLevelZero() }
+            .distinctUntilChanged()
 
     override val devices: Flow<List<CampDevice>> =
         context.campDataStore.data
@@ -110,8 +151,32 @@ internal class CampPreferences(
         }
     }
 
+    override suspend fun replaceLinks(links: List<CampLink>) {
+        context.campDataStore.editOrLog(TAG) { prefs ->
+            prefs[LINKS_KEY] = LenientJson.encodeToString(links)
+            val nextId = (links.maxOfOrNull { it.id } ?: 0L) + 1L
+            if ((prefs[NEXT_ID_KEY] ?: 1L) < nextId) prefs[NEXT_ID_KEY] = nextId
+        }
+    }
+
     override suspend fun setChecklist(items: List<String>) {
         context.campDataStore.editOrLog(TAG) { prefs -> prefs[CHECKLIST_KEY] = LenientJson.encodeToString(items) }
+    }
+
+    override suspend fun updateTicks(change: (CampTicks) -> CampTicks) {
+        context.campDataStore.editOrLog(TAG) { prefs ->
+            val current = prefs[TICKS_KEY]?.let { decodeOrNull<CampTicks>(it) } ?: CampTicks()
+            val next = change(current)
+            if (next != current) prefs[TICKS_KEY] = LenientJson.encodeToString(next)
+        }
+    }
+
+    override suspend fun setLevelZero(zero: CampLevelZero) {
+        context.campDataStore.editOrLog(TAG) { prefs -> prefs[LEVEL_ZERO_KEY] = LenientJson.encodeToString(zero) }
+    }
+
+    override suspend fun replaceDevices(devices: List<CampDevice>) {
+        context.campDataStore.editOrLog(TAG) { prefs -> prefs[DEVICES_KEY] = LenientJson.encodeToString(devices) }
     }
 
     override suspend fun saveDevice(device: CampDevice) =
@@ -153,5 +218,7 @@ internal class CampPreferences(
         val NEXT_ID_KEY = longPreferencesKey("next_link_id")
         val DEVICES_KEY = stringPreferencesKey("devices")
         val CHECKLIST_KEY = stringPreferencesKey("checklist")
+        val TICKS_KEY = stringPreferencesKey("ticks")
+        val LEVEL_ZERO_KEY = stringPreferencesKey("level_zero")
     }
 }

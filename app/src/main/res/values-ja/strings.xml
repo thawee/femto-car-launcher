@@ -886,4 +886,27 @@
     <string name="volume_unmute">ミュート解除</string>
     <string name="volume_muted">ミュート中</string>
     <string name="volume_fixed">この車載機は音量を本体で調整します。本体の音量操作を使ってください。</string>
+    <string name="camp_level_title">水平器</string>
+    <string name="camp_level_no_sensor">この端末には傾斜センサーがありません。</string>
+    <string name="camp_level_front_back">前後</string>
+    <string name="camp_level_left_right">左右</string>
+    <string name="camp_level_flat">水平</string>
+    <string name="camp_level_hint">平らな場所に停めて「水平に設定」を押して校正してください。</string>
+    <string name="camp_level_set">水平に設定</string>
+    <string name="camp_level_reset">リセット</string>
+    <string name="camp_battery_at_sunrise">%2$s 時点で約 %1$s</string>
+    <string name="camp_battery_low_by_sunrise">%1$s 前に残量低下</string>
+    <string name="camp_weather_here">現在地</string>
+    <string name="camp_weather_loading">予報を読み込み中…</string>
+    <string name="camp_weather_pick_spot">今夜の天気</string>
+    <string name="camp_data">バックアップとインポート</string>
+    <string name="camp_import_places">GPX / KML を読み込む</string>
+    <string name="camp_import_places_done">%1$s 件の場所を読み込みました。</string>
+    <string name="camp_import_failed">ファイルから場所を読み込めませんでした。</string>
+    <string name="camp_backup_export">バックアップを書き出す</string>
+    <string name="camp_backup_import">バックアップを読み込む</string>
+    <string name="camp_backup_exported">キャンプのバックアップを保存しました。</string>
+    <string name="camp_backup_imported">キャンプのバックアップを復元しました。</string>
+    <string name="camp_backup_failed">バックアップを読み書きできませんでした。</string>
+    <string name="camp_no_file_picker">この端末にはファイル選択画面がありません。</string>
 </resources>

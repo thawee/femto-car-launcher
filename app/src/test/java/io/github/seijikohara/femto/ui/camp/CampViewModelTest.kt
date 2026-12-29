@@ -1,5 +1,9 @@
 package io.github.seijikohara.femto.ui.camp
 
+import io.github.seijikohara.femto.data.camp.CampBackup
+import io.github.seijikohara.femto.data.camp.CampBackupSpot
+import io.github.seijikohara.femto.data.camp.CampLevelZero
+import io.github.seijikohara.femto.data.camp.CampLink
 import io.github.seijikohara.femto.data.camp.CampMap
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapStatus
@@ -8,8 +12,10 @@ import io.github.seijikohara.femto.data.devices.CampDevice
 import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampFridge
+import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.DeviceProblem
 import io.github.seijikohara.femto.data.devices.NearbyDevice
+import io.github.seijikohara.femto.data.devices.SensorReading
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.testfixtures.FakeCampDevices
@@ -19,6 +25,13 @@ import io.github.seijikohara.femto.testfixtures.FakeSavedPlacesStore
 import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
 import io.github.seijikohara.femto.testfixtures.TokyoStation
 import io.github.seijikohara.femto.testfixtures.fakeSavedPlace
+import io.github.seijikohara.femto.testfixtures.fakeWeatherSnapshot
+import io.github.seijikohara.femto.ui.camp.components.adjustedTilt
+import io.github.seijikohara.femto.ui.camp.components.nightClockReadingsOrNull
+import io.github.seijikohara.femto.ui.camp.components.sunriseChargeOrNull
+import io.github.seijikohara.femto.ui.camp.components.tiltDegrees
+import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.locale.degreesLabel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -29,6 +42,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.time.LocalTime
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
@@ -68,6 +82,119 @@ class CampViewModelTest {
 
             viewModel.onAction(CampAction.Opened(NextCamp))
             assertEquals(emptySet(), viewModel.uiState.value.ticked)
+        }
+
+    @Test
+    fun `ticks survive a ViewModel restart at the same camp`() =
+        runTest {
+            val first = subscribed()
+            first.onAction(CampAction.Tick("Gas off", TokyoStation))
+
+            val restarted = subscribed()
+            restarted.onAction(CampAction.Opened(Drift))
+            assertEquals(setOf("Gas off"), restarted.uiState.value.ticked)
+        }
+
+    @Test
+    fun `night clock formats connected device headlines and skips silent ones`() {
+        val battery = CampBattery("24V", CampDeviceState.CONNECTED, chargePercent = 92)
+        val sensor = CampSensor("Inside", CampDeviceState.CONNECTED, reading = SensorReading(26.2))
+        val lost = CampBattery("House", CampDeviceState.LOST)
+
+        assertEquals(
+            "\u206824V\u2069 92% · \u2068Inside\u2069 ${TemperatureUnit.CELSIUS.degreesLabel(26.2)}",
+            nightClockReadingsOrNull(listOf(battery, sensor, lost), TemperatureUnit.CELSIUS),
+        )
+        assertNull(nightClockReadingsOrNull(listOf(lost), TemperatureUnit.CELSIUS))
+    }
+
+    @Test
+    fun `sunrise projection estimates charge left by morning while discharging`() {
+        val battery =
+            CampBattery(
+                name = "24V",
+                state = CampDeviceState.CONNECTED,
+                chargePercent = 80,
+                powerWatts = -120,
+                minutesLeft = 840,
+                remainingMah = 80_000,
+                fullMah = 100_000,
+            )
+        // 8 hours (480 min) until 06:00 sunrise from 22:00: burns 480/840 of the 70% usable reserve = 40%, leaving 40%.
+        assertEquals(40, sunriseChargeOrNull(battery, LocalTime.of(6, 0), LocalTime.of(22, 0)))
+        // Charging produces no discharge projection.
+        assertNull(sunriseChargeOrNull(battery.copy(powerWatts = 200), LocalTime.of(6, 0), LocalTime.of(22, 0)))
+    }
+
+    @Test
+    fun `leveler computes pitch, roll and zero offset`() {
+        val flat = tiltDegrees(0f, 0f, 9.81f)
+        assertEquals(0.0, flat.first, 0.01)
+        assertEquals(0.0, flat.second, 0.01)
+        val adjusted = adjustedTilt(3.5 to -2.0, CampLevelZero(pitchDeg = 1.5, rollDeg = -2.0))
+        assertEquals(2.0, adjusted.first, 0.01)
+        assertEquals(0.0, adjusted.second, 0.01)
+    }
+
+    @Test
+    fun `selecting a saved spot fetches its tonight forecast`() =
+        runTest {
+            val spot = fakeSavedPlace(5, "Mountain", NextCamp).copy(category = PlaceCategory.CAMPSITE)
+            val expected = fakeWeatherSnapshot()
+            val viewModel =
+                CampViewModel(
+                    store = store,
+                    placesStore = FakeSavedPlacesStore(listOf(spot)),
+                    maps = maps,
+                    devices = devices,
+                    goodmilesBatteries = goodmiles,
+                    fetchWeather = { _, _ -> expected },
+                ).also { vm ->
+                    backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+                }
+
+            viewModel.onAction(CampAction.SelectWeatherSpot(5))
+            assertEquals(5L, viewModel.uiState.value.selectedWeatherSpotId)
+            assertEquals(expected, viewModel.uiState.value.spotWeather)
+
+            viewModel.onAction(CampAction.SelectWeatherSpot(null))
+            assertNull(viewModel.uiState.value.selectedWeatherSpotId)
+            assertNull(viewModel.uiState.value.spotWeather)
+        }
+
+    @Test
+    fun `import places deduplicates and restore backup writes camp state`() =
+        runTest {
+            val places = FakeSavedPlacesStore()
+            val viewModel = subscribed(places)
+            viewModel.onAction(
+                CampAction.ImportPlaces(
+                    listOf(
+                        CampMapPlace("Pine camp", NextCamp.latitude, NextCamp.longitude),
+                        CampMapPlace("Pine camp dup", NextCamp.latitude, NextCamp.longitude),
+                    ),
+                ),
+            )
+            assertEquals(
+                listOf("Pine camp"),
+                viewModel.uiState.value.spots
+                    .map { it.title },
+            )
+
+            val backup =
+                CampBackup(
+                    links = listOf(CampLink(1, "North", "https://example.com/north")),
+                    checklist = listOf("Gas off"),
+                    devices = listOf(CampDevice("a", CampDeviceKind.BATTERY, "24V")),
+                    levelZero = CampLevelZero(1.0, -0.5),
+                    spots = listOf(CampBackupSpot("Lake", latitude = Drift.latitude, longitude = Drift.longitude)),
+                )
+            viewModel.onAction(CampAction.RestoreBackup(backup))
+            assertEquals(backup.links, store.links.value)
+            assertEquals(listOf("Gas off"), store.checklist.value)
+            assertEquals(backup.devices, store.replacedDevices.value)
+            assertEquals(backup.levelZero, store.levelZero.value)
+            assertEquals(2, viewModel.uiState.value.spots.size)
         }
 
     @Test

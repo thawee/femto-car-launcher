@@ -41,6 +41,11 @@ class CampPreferencesTest {
             store.setChecklist(emptyList())
             assertEquals(emptyList(), store.checklist.first())
 
+            store.updateTicks { CampTicks(items = setOf("Gas off"), latitude = 13.75, longitude = 100.5) }
+            assertEquals(CampTicks(items = setOf("Gas off"), latitude = 13.75, longitude = 100.5), store.ticks.first())
+            store.updateTicks { CampTicks() }
+            assertEquals(CampTicks(), store.ticks.first())
+
             val fridge = CampDevice("f", CampDeviceKind.FRIDGE, "Fridge", supplyTenths = 118)
             store.saveDevice(fridge)
             store.saveDevice(CampDevice("b", CampDeviceKind.BATTERY, "House"))

@@ -35,6 +35,12 @@ string/calendar_permission_denied 7256bd3f
 string/calendar_query_failed ba571f81
 string/calendar_title d5d0a30b
 string/camp_add_link b1109578
+string/camp_backup_export d6dfd0f0
+string/camp_backup_exported 5987ccdf
+string/camp_backup_failed 3a37c9e6
+string/camp_backup_import a4c8f47c
+string/camp_backup_imported 92857fb6
+string/camp_battery_at_sunrise c0bba922
 string/camp_battery_cells db6a30c7
 string/camp_battery_charge_first d9496d28
 string/camp_battery_cold e307ff3b
@@ -50,6 +56,7 @@ string/camp_battery_hours_to_full 577bbbad
 string/camp_battery_larger 49b36b18
 string/camp_battery_lost 0303e182
 string/camp_battery_low f793de20
+string/camp_battery_low_by_sunrise 40739e3b
 string/camp_battery_low_voltage 3c6cd584
 string/camp_battery_minutes_left 72624778
 string/camp_battery_minutes_to_full e3b4fc1f
@@ -68,6 +75,7 @@ string/camp_checklist_add d9442036
 string/camp_checklist_clear 0e6f572e
 string/camp_checklist_edit 9f84eeeb
 string/camp_checklist_hint dd7d9c0c
+string/camp_data 87e699b6
 string/camp_delete e2d0a549
 string/camp_device_access 5ea63633
 string/camp_device_add 419d18af
@@ -105,6 +113,17 @@ string/camp_fridge_low_supply b7e3f197
 string/camp_fridge_off 462e3498
 string/camp_fridge_set ef059b2b
 string/camp_fridge_warm 316f2428
+string/camp_import_failed b44b119c
+string/camp_import_places c5f2c9a7
+string/camp_import_places_done 796880ce
+string/camp_level_flat 1709305c
+string/camp_level_front_back c01ba950
+string/camp_level_hint 813d2cdb
+string/camp_level_left_right d04995ff
+string/camp_level_no_sensor fef81c22
+string/camp_level_reset daee7606
+string/camp_level_set 3629acd5
+string/camp_level_title 09bbe730
 string/camp_link_address a6a32dbc
 string/camp_link_hint 841d8e11
 string/camp_link_name dcd1d522
@@ -119,6 +138,7 @@ string/camp_near_me 661eec71
 string/camp_near_me_query 63371516
 string/camp_night_clock 11c27e51
 string/camp_night_close e263da9d
+string/camp_no_file_picker 2f6f9873
 string/camp_paste f3380f7b
 string/camp_rain a6d20aa6
 string/camp_rain_from 86e5dd92
@@ -150,6 +170,9 @@ string/camp_tank_problem 37e42213
 string/camp_tank_size 830e7dc1
 string/camp_tank_smaller a59d3e25
 string/camp_tonight 8a7adbce
+string/camp_weather_here aa3b1760
+string/camp_weather_loading b4e821d9
+string/camp_weather_pick_spot e3b56106
 string/camp_wind 1d6500a0
 string/dashboard_more_places d47d7cb0
 string/destination_avoid_motorways 423891c8

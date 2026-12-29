@@ -1168,4 +1168,27 @@
     <string name="volume_unmute">Unmute</string>
     <string name="volume_muted">Muted</string>
     <string name="volume_fixed">This head unit sets the volume itself. Use its own volume control.</string>
+    <string name="camp_level_title">Van level</string>
+    <string name="camp_level_no_sensor">No tilt sensor on this device.</string>
+    <string name="camp_level_front_back">Front – back</string>
+    <string name="camp_level_left_right">Left – right</string>
+    <string name="camp_level_flat">Level</string>
+    <string name="camp_level_hint">Park on flat ground and tap Set level to calibrate.</string>
+    <string name="camp_level_set">Set level</string>
+    <string name="camp_level_reset">Reset</string>
+    <string name="camp_battery_at_sunrise">~%1$s at %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Low before %1$s</string>
+    <string name="camp_weather_here">Here</string>
+    <string name="camp_weather_loading">Loading forecast…</string>
+    <string name="camp_weather_pick_spot">Tonight\'s weather at</string>
+    <string name="camp_data">Backup and import</string>
+    <string name="camp_import_places">Import GPX / KML</string>
+    <string name="camp_import_places_done">Imported %1$s places.</string>
+    <string name="camp_import_failed">Could not read places from that file.</string>
+    <string name="camp_backup_export">Export backup</string>
+    <string name="camp_backup_import">Import backup</string>
+    <string name="camp_backup_exported">Camp backup saved.</string>
+    <string name="camp_backup_imported">Camp backup restored.</string>
+    <string name="camp_backup_failed">Could not read or save backup.</string>
+    <string name="camp_no_file_picker">This device has no file picker.</string>
 </resources>

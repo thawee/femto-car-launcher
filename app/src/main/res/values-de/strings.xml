@@ -892,4 +892,27 @@
     <string name="volume_unmute">Ton einschalten</string>
     <string name="volume_muted">Stumm</string>
     <string name="volume_fixed">Dieses Gerät regelt die Lautstärke selbst. Nutzen Sie dessen eigenen Regler.</string>
+    <string name="camp_level_title">Wasserwaage</string>
+    <string name="camp_level_no_sensor">Dieses Gerät hat keinen Neigungssensor.</string>
+    <string name="camp_level_front_back">Vorne – hinten</string>
+    <string name="camp_level_left_right">Links – rechts</string>
+    <string name="camp_level_flat">Waagerecht</string>
+    <string name="camp_level_hint">Auf ebenem Boden parken und „Als eben setzen“ tippen.</string>
+    <string name="camp_level_set">Als eben setzen</string>
+    <string name="camp_level_reset">Zurücksetzen</string>
+    <string name="camp_battery_at_sunrise">~%1$s um %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Niedrig vor %1$s</string>
+    <string name="camp_weather_here">Hier</string>
+    <string name="camp_weather_loading">Vorhersage wird geladen…</string>
+    <string name="camp_weather_pick_spot">Wetter heute Nacht in</string>
+    <string name="camp_data">Sicherung und Import</string>
+    <string name="camp_import_places">GPX / KML importieren</string>
+    <string name="camp_import_places_done">%1$s Orte importiert.</string>
+    <string name="camp_import_failed">Orte konnten nicht aus der Datei gelesen werden.</string>
+    <string name="camp_backup_export">Sicherung exportieren</string>
+    <string name="camp_backup_import">Sicherung importieren</string>
+    <string name="camp_backup_exported">Camp-Sicherung gespeichert.</string>
+    <string name="camp_backup_imported">Camp-Sicherung wiederhergestellt.</string>
+    <string name="camp_backup_failed">Sicherung konnte nicht gelesen oder gespeichert werden.</string>
+    <string name="camp_no_file_picker">Dieses Gerät hat keine Dateiauswahl.</string>
 </resources>

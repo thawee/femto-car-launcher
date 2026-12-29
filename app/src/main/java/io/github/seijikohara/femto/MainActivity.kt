@@ -26,6 +26,7 @@ import io.github.seijikohara.femto.data.display.FullscreenSetting
 import io.github.seijikohara.femto.data.display.ThemeMode
 import io.github.seijikohara.femto.data.dock.DockPreferences
 import io.github.seijikohara.femto.data.fonts.FontRepository
+import io.github.seijikohara.femto.data.goodmiles.notifyGoodmilesLauncherForeground
 import io.github.seijikohara.femto.data.system.SystemPermissionSignals
 import io.github.seijikohara.femto.data.update.dismissUpdateNotification
 import io.github.seijikohara.femto.ui.common.FullscreenHost
@@ -46,6 +47,7 @@ import io.github.seijikohara.femto.ui.locale.resolved
 import io.github.seijikohara.femto.ui.settings.SettingsDestinations
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
 import io.github.seijikohara.femto.ui.theme.buildFontFamily
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -277,6 +279,16 @@ class MainActivity :
     // the "Updated to …" notification has done its job. onResume, not onCreate,
     // because a return that reuses the running launcher resumes it without
     // creating it; the call is one cancel, so a cold start stays lean.
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launch(Dispatchers.IO) { notifyGoodmilesLauncherForeground(contentResolver, inFront = true) }
+    }
+
+    override fun onStop() {
+        lifecycleScope.launch(Dispatchers.IO) { notifyGoodmilesLauncherForeground(contentResolver, inFront = false) }
+        super.onStop()
+    }
+
     override fun onResume() {
         super.onResume()
         dismissUpdateNotification()

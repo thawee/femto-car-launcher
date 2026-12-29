@@ -77,6 +77,21 @@ class CampMapTest {
     }
 
     @Test
+    fun `readPlacesFile reads GPX waypoints and KML placemarks`() {
+        val gpx =
+            """<?xml version="1.0" encoding="UTF-8"?>
+            <gpx version="1.1">
+              <wpt lat="18.7883" lon="98.9817"><name>Chiang Mai Camp</name></wpt>
+              <wpt lat="999" lon="98.0"><name>Bad</name></wpt>
+            </gpx>"""
+        assertEquals(
+            listOf(CampMapPlace("Chiang Mai Camp", latitude = 18.7883, longitude = 98.9817)),
+            readPlacesFile(gpx.byteInputStream()),
+        )
+        assertEquals(2, readPlacesFile(CAMPS_KML.byteInputStream()).size)
+    }
+
+    @Test
     fun `a sign-in page or a cut file is no map`() {
         listOf("<html><body>Sign in</body></html>", CAMPS_KML.dropLast(200)).forEach { body ->
             assertFailsWith<XmlPullParserException> { readCampMap(body.byteInputStream(), readAtMs = 7) }

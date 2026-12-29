@@ -90,6 +90,100 @@ internal fun readCampMap(
 }
 
 private const val PLACEMARK = "Placemark"
+private const val WAYPOINT = "wpt"
+
+/**
+ * Read places from either a KML (`<kml>`) or GPX (`<gpx>`) file, such as one exported from a maps app or copied onto
+ * a USB stick. Throws [XmlPullParserException] for any other XML or truncated file.
+ */
+internal fun readPlacesFile(input: InputStream): List<CampMapPlace> {
+    val parser = Xml.newPullParser().apply { setInput(input, null) }
+    parser.nextTag()
+    return when (parser.name) {
+        "kml" -> readKmlPlaces(parser)
+        "gpx" -> readGpxPlaces(parser)
+        else -> throw XmlPullParserException("Expected <kml> or <gpx>, got <${parser.name}>")
+    }
+}
+
+private fun readKmlPlaces(parser: XmlPullParser): List<CampMapPlace> {
+    val path = ArrayDeque<String>()
+    val places = mutableListOf<CampMapPlace>()
+    var placeName = ""
+    var coordinates = ""
+    var point: Pair<Double, Double>? = null
+    while (parser.next() != XmlPullParser.END_DOCUMENT) {
+        when (parser.eventType) {
+            XmlPullParser.START_TAG -> {
+                path.addLast(parser.name)
+                if (parser.name == PLACEMARK) {
+                    placeName = ""
+                    point = null
+                } else if (path.takeLast(2) == listOf("Point", "coordinates")) {
+                    coordinates = ""
+                }
+            }
+
+            XmlPullParser.TEXT -> {
+                when (path.takeLast(2)) {
+                    listOf(PLACEMARK, "name") -> placeName += parser.text
+                    listOf("Point", "coordinates") -> coordinates += parser.text
+                }
+            }
+
+            XmlPullParser.END_TAG -> {
+                if (path.takeLast(2) == listOf("Point", "coordinates")) {
+                    point = point ?: pointOrNull(coordinates)
+                    coordinates = ""
+                }
+                path.removeLastOrNull()
+                val (latitude, longitude) = point.takeIf { parser.name == PLACEMARK } ?: continue
+                if (places.size < MAX_CAMP_MAP_PLACES) {
+                    places += CampMapPlace(capPlaceName(placeName.trim()), latitude, longitude)
+                }
+            }
+        }
+    }
+    return places
+}
+
+private fun readGpxPlaces(parser: XmlPullParser): List<CampMapPlace> {
+    val path = ArrayDeque<String>()
+    val places = mutableListOf<CampMapPlace>()
+    var point: Pair<Double, Double>? = null
+    var placeName = ""
+    while (parser.next() != XmlPullParser.END_DOCUMENT) {
+        when (parser.eventType) {
+            XmlPullParser.START_TAG -> {
+                path.addLast(parser.name)
+                if (parser.name == WAYPOINT) {
+                    placeName = ""
+                    val lat = parser.getAttributeValue(null, "lat")?.toDoubleOrNull()
+                    val lon = parser.getAttributeValue(null, "lon")?.toDoubleOrNull()
+                    point =
+                        if (lat != null && lon != null && isRealCoordinate(lat, lon)) {
+                            lat to lon
+                        } else {
+                            null
+                        }
+                }
+            }
+
+            XmlPullParser.TEXT -> {
+                if (path.takeLast(2) == listOf(WAYPOINT, "name")) placeName += parser.text
+            }
+
+            XmlPullParser.END_TAG -> {
+                path.removeLastOrNull()
+                val (latitude, longitude) = point.takeIf { parser.name == WAYPOINT } ?: continue
+                if (places.size < MAX_CAMP_MAP_PLACES) {
+                    places += CampMapPlace(capPlaceName(placeName.trim()), latitude, longitude)
+                }
+            }
+        }
+    }
+    return places
+}
 
 // KML writes the longitude first, with an optional height after the latitude.
 private fun pointOrNull(text: String): Pair<Double, Double>? =

@@ -898,4 +898,27 @@
     <string name="volume_unmute">Rétablir le son</string>
     <string name="volume_muted">Son coupé</string>
     <string name="volume_fixed">Cet autoradio règle lui-même le volume. Utilisez sa propre commande.</string>
+    <string name="camp_level_title">Niveau du van</string>
+    <string name="camp_level_no_sensor">Cet appareil n\'a pas de capteur d\'inclinaison.</string>
+    <string name="camp_level_front_back">Avant – arrière</string>
+    <string name="camp_level_left_right">Gauche – droite</string>
+    <string name="camp_level_flat">À niveau</string>
+    <string name="camp_level_hint">Garez-vous à plat puis appuyez sur Définir le niveau.</string>
+    <string name="camp_level_set">Définir le niveau</string>
+    <string name="camp_level_reset">Réinitialiser</string>
+    <string name="camp_battery_at_sunrise">~%1$s à %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Faible avant %1$s</string>
+    <string name="camp_weather_here">Ici</string>
+    <string name="camp_weather_loading">Chargement des prévisions…</string>
+    <string name="camp_weather_pick_spot">Météo de cette nuit à</string>
+    <string name="camp_data">Sauvegarde et import</string>
+    <string name="camp_import_places">Importer GPX / KML</string>
+    <string name="camp_import_places_done">%1$s lieux importés.</string>
+    <string name="camp_import_failed">Impossible de lire les lieux depuis ce fichier.</string>
+    <string name="camp_backup_export">Exporter la sauvegarde</string>
+    <string name="camp_backup_import">Importer la sauvegarde</string>
+    <string name="camp_backup_exported">Sauvegarde camp enregistrée.</string>
+    <string name="camp_backup_imported">Sauvegarde camp restaurée.</string>
+    <string name="camp_backup_failed">Impossible de lire ou d\'enregistrer la sauvegarde.</string>
+    <string name="camp_no_file_picker">Cet appareil n\'a pas de sélecteur de fichiers.</string>
 </resources>

@@ -886,4 +886,27 @@
     <string name="volume_unmute">เปิดเสียง</string>
     <string name="volume_muted">ปิดเสียงอยู่</string>
     <string name="volume_fixed">จอรถเครื่องนี้ควบคุมระดับเสียงเอง ใช้ปุ่มปรับเสียงของตัวเครื่อง</string>
+    <string name="camp_level_title">ระดับน้ำรถ</string>
+    <string name="camp_level_no_sensor">อุปกรณ์นี้ไม่มีเซ็นเซอร์วัดความเอียง</string>
+    <string name="camp_level_front_back">หน้า – หลัง</string>
+    <string name="camp_level_left_right">ซ้าย – ขวา</string>
+    <string name="camp_level_flat">ได้ระดับ</string>
+    <string name="camp_level_hint">จอดบนพื้นราบแล้วแตะ ตั้งระดับ เพื่อปรับศูนย์</string>
+    <string name="camp_level_set">ตั้งระดับ</string>
+    <string name="camp_level_reset">รีเซ็ต</string>
+    <string name="camp_battery_at_sunrise">~%1$s เวลา %2$s</string>
+    <string name="camp_battery_low_by_sunrise">ต่ำก่อน %1$s</string>
+    <string name="camp_weather_here">ที่นี่</string>
+    <string name="camp_weather_loading">กำลังโหลดพยากรณ์อากาศ…</string>
+    <string name="camp_weather_pick_spot">อากาศคืนนี้ที่</string>
+    <string name="camp_data">สำรองและนำเข้า</string>
+    <string name="camp_import_places">นำเข้า GPX / KML</string>
+    <string name="camp_import_places_done">นำเข้า %1$s สถานที่แล้ว</string>
+    <string name="camp_import_failed">ไม่สามารถอ่านสถานที่จากไฟล์นั้นได้</string>
+    <string name="camp_backup_export">ส่งออกข้อมูลสำรอง</string>
+    <string name="camp_backup_import">นำเข้าข้อมูลสำรอง</string>
+    <string name="camp_backup_exported">บันทึกข้อมูลสำรองแล้ว</string>
+    <string name="camp_backup_imported">กู้คืนข้อมูลสำรองแล้ว</string>
+    <string name="camp_backup_failed">ไม่สามารถอ่านหรือบันทึกข้อมูลสำรองได้</string>
+    <string name="camp_no_file_picker">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์</string>
 </resources>

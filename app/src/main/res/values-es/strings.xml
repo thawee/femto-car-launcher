@@ -898,4 +898,27 @@
     <string name="volume_unmute">Activar sonido</string>
     <string name="volume_muted">Silenciado</string>
     <string name="volume_fixed">Este equipo ajusta el volumen por sí mismo. Usa su propio control.</string>
+    <string name="camp_level_title">Nivel del vehículo</string>
+    <string name="camp_level_no_sensor">Este dispositivo no tiene sensor de inclinación.</string>
+    <string name="camp_level_front_back">Delante – detrás</string>
+    <string name="camp_level_left_right">Izquierda – derecha</string>
+    <string name="camp_level_flat">Nivelado</string>
+    <string name="camp_level_hint">Estaciona en plano y pulsa Fijar nivel para calibrar.</string>
+    <string name="camp_level_set">Fijar nivel</string>
+    <string name="camp_level_reset">Restablecer</string>
+    <string name="camp_battery_at_sunrise">~%1$s a las %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Baja antes de %1$s</string>
+    <string name="camp_weather_here">Aquí</string>
+    <string name="camp_weather_loading">Cargando pronóstico…</string>
+    <string name="camp_weather_pick_spot">Clima de esta noche en</string>
+    <string name="camp_data">Copia e importación</string>
+    <string name="camp_import_places">Importar GPX / KML</string>
+    <string name="camp_import_places_done">Se importaron %1$s lugares.</string>
+    <string name="camp_import_failed">No se pudieron leer lugares de ese archivo.</string>
+    <string name="camp_backup_export">Exportar copia</string>
+    <string name="camp_backup_import">Importar copia</string>
+    <string name="camp_backup_exported">Copia de campamento guardada.</string>
+    <string name="camp_backup_imported">Copia de campamento restaurada.</string>
+    <string name="camp_backup_failed">No se pudo leer ni guardar la copia.</string>
+    <string name="camp_no_file_picker">Este dispositivo no tiene selector de archivos.</string>
 </resources>

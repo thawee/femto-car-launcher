@@ -1,5 +1,9 @@
 package io.github.seijikohara.femto.ui.camp
 
+import android.content.ActivityNotFoundException
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,22 +14,37 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.Compass
+import com.composables.icons.lucide.Download
+import com.composables.icons.lucide.FolderOpen
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MoonStar
 import com.composables.icons.lucide.Pencil
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.camp.CampBackup
+import io.github.seijikohara.femto.data.camp.decodeCampBackup
+import io.github.seijikohara.femto.data.camp.encodeCampBackup
+import io.github.seijikohara.femto.data.camp.readPlacesFile
+import io.github.seijikohara.femto.data.camp.toBackupSpot
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
+import io.github.seijikohara.femto.ui.camp.components.ButtonGrid
+import io.github.seijikohara.femto.ui.camp.components.CampButton
 import io.github.seijikohara.femto.ui.camp.components.CampDevices
+import io.github.seijikohara.femto.ui.camp.components.CampLevelDialog
 import io.github.seijikohara.femto.ui.camp.components.CampPlaces
+import io.github.seijikohara.femto.ui.camp.components.CampSectionTitle
 import io.github.seijikohara.femto.ui.camp.components.LeavingChecklist
 import io.github.seijikohara.femto.ui.camp.components.NightClock
 import io.github.seijikohara.femto.ui.camp.components.TonightCard
@@ -36,6 +55,10 @@ import io.github.seijikohara.femto.ui.common.PanelIconButton
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.time.LocalDate
 
 /** How the camp panel writes its readings. */
 internal data class CampFormats(
@@ -72,11 +95,103 @@ internal fun CampPanel(
     glassConfig: GlassConfig = GlassConfig(),
 ) {
     var nightClock by rememberSaveable { mutableStateOf(false) }
-    if (nightClock) NightClock(is24Hour = formats.is24Hour, onClose = { nightClock = false })
+    var leveler by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val scope = rememberCoroutineScope()
+    val importPlaces =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            scope.launch {
+                val imported =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            context.contentResolver.openInputStream(uri)?.use(::readPlacesFile)
+                        }.getOrNull()
+                    }
+                if (imported.isNullOrEmpty()) {
+                    Toast.makeText(context, R.string.camp_import_failed, Toast.LENGTH_LONG).show()
+                } else {
+                    onAction(CampAction.ImportPlaces(imported))
+                    Toast
+                        .makeText(
+                            context,
+                            resources.getString(R.string.camp_import_places_done, "${imported.size}"),
+                            Toast.LENGTH_LONG,
+                        ).show()
+                }
+            }
+        }
+    val exportBackup =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            val backup =
+                CampBackup(
+                    links = uiState.links,
+                    checklist = uiState.checklist,
+                    devices = uiState.devices.added,
+                    levelZero = uiState.levelZero,
+                    spots = uiState.spots.map { it.toBackupSpot() },
+                )
+            scope.launch {
+                val ok =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                                out.write(encodeCampBackup(backup))
+                            } != null
+                        }.getOrDefault(false)
+                    }
+                Toast
+                    .makeText(
+                        context,
+                        if (ok) R.string.camp_backup_exported else R.string.camp_backup_failed,
+                        Toast.LENGTH_LONG,
+                    ).show()
+            }
+        }
+    val importBackup =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@rememberLauncherForActivityResult
+            scope.launch {
+                val backup =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            context.contentResolver.openInputStream(uri)?.use(::decodeCampBackup)
+                        }.getOrNull()
+                    }
+                if (backup == null) {
+                    Toast.makeText(context, R.string.camp_backup_failed, Toast.LENGTH_LONG).show()
+                } else {
+                    onAction(CampAction.RestoreBackup(backup))
+                    Toast.makeText(context, R.string.camp_backup_imported, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+    if (nightClock) {
+        NightClock(
+            is24Hour = formats.is24Hour,
+            devices = uiState.devices.views,
+            temperatureUnit = formats.temperatureUnit,
+            onClose = { nightClock = false },
+        )
+    }
+    if (leveler) {
+        CampLevelDialog(
+            zero = uiState.levelZero,
+            onSetZero = { onAction(CampAction.SetLevelZero(it)) },
+            onDismiss = { leveler = false },
+        )
+    }
     MaximizePanel(
         title = stringResource(R.string.nav_camp),
         onClose = onClose,
         actions = {
+            PanelIconButton(
+                icon = Lucide.Compass,
+                description = stringResource(R.string.camp_level_title),
+                onClick = { leveler = true },
+            )
             PanelIconButton(
                 icon = Lucide.MoonStar,
                 description = stringResource(R.string.camp_night_clock),
@@ -100,9 +215,18 @@ internal fun CampPanel(
                 else -> 3
             }
         val scroll = rememberScrollState()
+        val shownWeather = if (uiState.selectedWeatherSpotId != null) uiState.spotWeather else weather
         val stay: @Composable (Modifier) -> Unit = { part ->
             Column(modifier = part, verticalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter)) {
-                TonightCard(weather = weather, formats = formats, onOpenWeather = links.onOpenWeather)
+                TonightCard(
+                    weather = shownWeather,
+                    formats = formats,
+                    onOpenWeather = links.onOpenWeather,
+                    spots = uiState.spots,
+                    selectedSpotId = uiState.selectedWeatherSpotId,
+                    loading = uiState.spotWeatherLoading,
+                    onSelectSpot = { onAction(CampAction.SelectWeatherSpot(it)) },
+                )
                 CampDevices(
                     state = uiState.devices,
                     editing = uiState.editing,
@@ -110,6 +234,8 @@ internal fun CampPanel(
                     temperatureUnit = formats.temperatureUnit,
                     onOpenGoodmiles = links.onOpenGoodmiles,
                     onAction = onAction,
+                    sunrise = weather?.sunrise,
+                    is24Hour = formats.is24Hour,
                 )
                 CampPlaces(
                     uiState = uiState,
@@ -119,6 +245,55 @@ internal fun CampPanel(
                     links = links,
                     onAction = onAction,
                 )
+                if (uiState.editing) {
+                    Column(verticalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap)) {
+                        CampSectionTitle(text = stringResource(R.string.camp_data))
+                        val openPicker: (() -> Unit) -> Unit = { launch ->
+                            try {
+                                launch()
+                            } catch (_: ActivityNotFoundException) {
+                                Toast.makeText(context, R.string.camp_no_file_picker, Toast.LENGTH_LONG).show()
+                            }
+                        }
+                        ButtonGrid(
+                            listOf(
+                                { cell ->
+                                    CampButton(
+                                        icon = Lucide.FolderOpen,
+                                        label = stringResource(R.string.camp_import_places),
+                                        onClick = { openPicker { importPlaces.launch(arrayOf("*/*")) } },
+                                        modifier = cell,
+                                    )
+                                },
+                                { cell ->
+                                    CampButton(
+                                        icon = Lucide.Download,
+                                        label = stringResource(R.string.camp_backup_export),
+                                        onClick = {
+                                            openPicker {
+                                                exportBackup.launch("femto-camp-${LocalDate.now()}.json")
+                                            }
+                                        },
+                                        modifier = cell,
+                                    )
+                                },
+                                { cell ->
+                                    CampButton(
+                                        icon = Lucide.FolderOpen,
+                                        label = stringResource(R.string.camp_backup_import),
+                                        onClick = {
+                                            openPicker {
+                                                importBackup.launch(arrayOf("application/json", "text/plain", "*/*"))
+                                            }
+                                        },
+                                        modifier = cell,
+                                    )
+                                },
+                            ),
+                            columns,
+                        )
+                    }
+                }
             }
         }
         val leave: @Composable (Modifier) -> Unit = { part ->

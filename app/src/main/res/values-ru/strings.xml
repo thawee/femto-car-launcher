@@ -925,4 +925,27 @@
     <string name="volume_unmute">Включить звук</string>
     <string name="volume_muted">Без звука</string>
     <string name="volume_fixed">Это устройство само управляет громкостью. Используйте его регулятор.</string>
+    <string name="camp_level_title">Уровень</string>
+    <string name="camp_level_no_sensor">На этом устройстве нет датчика наклона.</string>
+    <string name="camp_level_front_back">Перед – зад</string>
+    <string name="camp_level_left_right">Лево – право</string>
+    <string name="camp_level_flat">Ровно</string>
+    <string name="camp_level_hint">Припаркуйтесь ровно и нажмите «Задать ноль» для калибровки.</string>
+    <string name="camp_level_set">Задать ноль</string>
+    <string name="camp_level_reset">Сбросить</string>
+    <string name="camp_battery_at_sunrise">~%1$s в %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Разрядится до %1$s</string>
+    <string name="camp_weather_here">Здесь</string>
+    <string name="camp_weather_loading">Загрузка прогноза…</string>
+    <string name="camp_weather_pick_spot">Погода сегодня ночью</string>
+    <string name="camp_data">Резервная копия и импорт</string>
+    <string name="camp_import_places">Импорт GPX / KML</string>
+    <string name="camp_import_places_done">Импортировано мест: %1$s.</string>
+    <string name="camp_import_failed">Не удалось прочитать места из этого файла.</string>
+    <string name="camp_backup_export">Экспорт копии</string>
+    <string name="camp_backup_import">Импорт копии</string>
+    <string name="camp_backup_exported">Резервная копия сохранена.</string>
+    <string name="camp_backup_imported">Резервная копия восстановлена.</string>
+    <string name="camp_backup_failed">Не удалось прочитать или сохранить копию.</string>
+    <string name="camp_no_file_picker">На этом устройстве нет выбора файлов.</string>
 </resources>

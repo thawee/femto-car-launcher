@@ -4,7 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,13 +21,18 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.ui.common.ImmersiveSheetEffect
 import io.github.seijikohara.femto.ui.common.dialogWindowOrNull
 import io.github.seijikohara.femto.ui.home.components.clockTimeFormatter
+import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.locale.bidiIsolated
 import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.LocalTime
@@ -34,6 +42,7 @@ private const val NIGHT_BRIGHTNESS = 0.01f
 
 // Red keeps eyes used to the dark. Dim on its own, for a head unit whose screen ignores an app's brightness.
 private val NightInk = Color(0xFF8A2318)
+private val NightAlertInk = Color(0xFFC93B2B)
 private const val MINUTE_MS = 60_000L
 
 /** A dim clock over the whole screen, which stays on. A tap anywhere closes it. */
@@ -41,6 +50,8 @@ private const val MINUTE_MS = 60_000L
 internal fun NightClock(
     is24Hour: Boolean,
     onClose: () -> Unit,
+    devices: List<CampDeviceView> = emptyList(),
+    temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
     clock: Clock = Clock.systemDefaultZone(),
 ) = Dialog(
     onDismissRequest = onClose,
@@ -55,7 +66,13 @@ internal fun NightClock(
         }
         onDispose { view.keepScreenOn = false }
     }
-    NightClockFace(is24Hour = is24Hour, onClose = onClose, clock = clock)
+    NightClockFace(
+        is24Hour = is24Hour,
+        onClose = onClose,
+        clock = clock,
+        devices = devices,
+        temperatureUnit = temperatureUnit,
+    )
 }
 
 @Composable
@@ -64,6 +81,8 @@ internal fun NightClockFace(
     onClose: () -> Unit,
     clock: Clock,
     modifier: Modifier = Modifier,
+    devices: List<CampDeviceView> = emptyList(),
+    temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
 ) {
     val now by produceState(initialValue = LocalTime.now(clock), clock) {
         while (true) {
@@ -72,6 +91,8 @@ internal fun NightClockFace(
         }
     }
     val closeLabel = stringResource(R.string.camp_night_close)
+    val readings = nightClockReadingsOrNull(devices, temperatureUnit)
+    val hasWarning = devices.any { it.hasWarning }
     Column(
         modifier =
             modifier
@@ -83,7 +104,7 @@ internal fun NightClockFace(
                     onClickLabel = closeLabel,
                     role = Role.Button,
                     onClick = onClose,
-                ),
+                ).padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -93,6 +114,28 @@ internal fun NightClockFace(
             color = NightInk,
             maxLines = 1,
         )
+        readings?.let { summary ->
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.headlineSmall,
+                color = if (hasWarning) NightAlertInk else NightInk,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+        }
         Text(text = closeLabel, style = MaterialTheme.typography.bodyLarge, color = NightInk)
     }
 }
+
+/** One dim status line for the night clock from live camp devices, or null when none have a reading. */
+internal fun nightClockReadingsOrNull(
+    devices: List<CampDeviceView>,
+    temperatureUnit: TemperatureUnit,
+): String? =
+    devices
+        .mapNotNull { view ->
+            view.headline(temperatureUnit)?.let { value -> "${view.name.bidiIsolated()} $value" }
+        }.takeIf { it.isNotEmpty() }
+        ?.joinToString(" · ")

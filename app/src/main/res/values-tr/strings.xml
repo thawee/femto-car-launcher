@@ -892,4 +892,27 @@
     <string name="volume_unmute">Sesi aç</string>
     <string name="volume_muted">Sessiz</string>
     <string name="volume_fixed">Bu ünite sesi kendisi ayarlar. Kendi ses kontrolünü kullanın.</string>
+    <string name="camp_level_title">Araç terazisi</string>
+    <string name="camp_level_no_sensor">Bu cihazda eğim sensörü yok.</string>
+    <string name="camp_level_front_back">Ön – arka</string>
+    <string name="camp_level_left_right">Sol – sağ</string>
+    <string name="camp_level_flat">Düz</string>
+    <string name="camp_level_hint">Düz zeminde park edin ve kalibre etmek için Düz ayarla\'ya dokunun.</string>
+    <string name="camp_level_set">Düz ayarla</string>
+    <string name="camp_level_reset">Sıfırla</string>
+    <string name="camp_battery_at_sunrise">%2$s saatinde ~%1$s</string>
+    <string name="camp_battery_low_by_sunrise">%1$s öncesi düşük</string>
+    <string name="camp_weather_here">Burada</string>
+    <string name="camp_weather_loading">Tahmin yükleniyor…</string>
+    <string name="camp_weather_pick_spot">Bu geceki hava durumu</string>
+    <string name="camp_data">Yedekleme ve içe aktarma</string>
+    <string name="camp_import_places">GPX / KML içe aktar</string>
+    <string name="camp_import_places_done">%1$s yer içe aktarıldı.</string>
+    <string name="camp_import_failed">Bu dosyadan yerler okunamadı.</string>
+    <string name="camp_backup_export">Yedeği dışa aktar</string>
+    <string name="camp_backup_import">Yedeği içe aktar</string>
+    <string name="camp_backup_exported">Kamp yedeği kaydedildi.</string>
+    <string name="camp_backup_imported">Kamp yedeği geri yüklendi.</string>
+    <string name="camp_backup_failed">Yedek okunamadı veya kaydedilemedi.</string>
+    <string name="camp_no_file_picker">Bu cihazda dosya seçici yok.</string>
 </resources>

@@ -2,6 +2,8 @@ package io.github.seijikohara.femto.ui.camp
 
 import android.location.Location
 import androidx.compose.runtime.Immutable
+import io.github.seijikohara.femto.data.camp.CampBackup
+import io.github.seijikohara.femto.data.camp.CampLevelZero
 import io.github.seijikohara.femto.data.camp.CampLink
 import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampMapStatus
@@ -13,6 +15,7 @@ import io.github.seijikohara.femto.data.devices.NearbyDevice
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
+import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 
 /** What the camp panel shows of the user's own: links, spots and the leaving checklist. */
 @Immutable
@@ -26,6 +29,10 @@ internal data class CampUiState(
     val checklist: List<String>? = null,
     val ticked: Set<String> = emptySet(),
     val editing: Boolean = false,
+    val levelZero: CampLevelZero = CampLevelZero(),
+    val selectedWeatherSpotId: Long? = null,
+    val spotWeather: WeatherSnapshot? = null,
+    val spotWeatherLoading: Boolean = false,
 )
 
 /** The batteries and fridges of the panel, and the search for another one. */
@@ -101,6 +108,23 @@ internal sealed interface CampAction {
 
     data class SetChecklist(
         val items: List<String>,
+    ) : CampAction
+
+    data class SetLevelZero(
+        val zero: CampLevelZero,
+    ) : CampAction
+
+    /** Choose a saved camp spot to show its tonight forecast, or null to show weather here. */
+    data class SelectWeatherSpot(
+        val placeId: Long?,
+    ) : CampAction
+
+    data class ImportPlaces(
+        val places: List<CampMapPlace>,
+    ) : CampAction
+
+    data class RestoreBackup(
+        val backup: CampBackup,
     ) : CampAction
 }
 

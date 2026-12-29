@@ -886,4 +886,27 @@
     <string name="volume_unmute">Bunyikan</string>
     <string name="volume_muted">Dibisukan</string>
     <string name="volume_fixed">Head unit ini mengatur volumenya sendiri. Gunakan kontrol volumenya.</string>
+    <string name="camp_level_title">Waterpas kendaraan</string>
+    <string name="camp_level_no_sensor">Perangkat ini tidak memiliki sensor kemiringan.</string>
+    <string name="camp_level_front_back">Depan – belakang</string>
+    <string name="camp_level_left_right">Kiri – kanan</string>
+    <string name="camp_level_flat">Rata</string>
+    <string name="camp_level_hint">Parkir di permukaan datar lalu ketuk Atur rata untuk kalibrasi.</string>
+    <string name="camp_level_set">Atur rata</string>
+    <string name="camp_level_reset">Setel ulang</string>
+    <string name="camp_battery_at_sunrise">~%1$s pukul %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Rendah sebelum %1$s</string>
+    <string name="camp_weather_here">Di sini</string>
+    <string name="camp_weather_loading">Memuat prakiraan…</string>
+    <string name="camp_weather_pick_spot">Cuaca malam ini di</string>
+    <string name="camp_data">Cadangan dan impor</string>
+    <string name="camp_import_places">Impor GPX / KML</string>
+    <string name="camp_import_places_done">%1$s tempat diimpor.</string>
+    <string name="camp_import_failed">Tidak dapat membaca tempat dari file tersebut.</string>
+    <string name="camp_backup_export">Ekspor cadangan</string>
+    <string name="camp_backup_import">Impor cadangan</string>
+    <string name="camp_backup_exported">Cadangan kemah disimpan.</string>
+    <string name="camp_backup_imported">Cadangan kemah dipulihkan.</string>
+    <string name="camp_backup_failed">Tidak dapat membaca atau menyimpan cadangan.</string>
+    <string name="camp_no_file_picker">Perangkat ini tidak memiliki pemilih file.</string>
 </resources>

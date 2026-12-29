@@ -898,4 +898,27 @@
     <string name="volume_unmute">Ativar som</string>
     <string name="volume_muted">Sem som</string>
     <string name="volume_fixed">Esta central controla o volume por conta própria. Use o controle dela.</string>
+    <string name="camp_level_title">Nível da van</string>
+    <string name="camp_level_no_sensor">Este dispositivo não tem sensor de inclinação.</string>
+    <string name="camp_level_front_back">Frente – trás</string>
+    <string name="camp_level_left_right">Esquerda – direita</string>
+    <string name="camp_level_flat">Nivelado</string>
+    <string name="camp_level_hint">Estacione no plano e toque em Definir nível para calibrar.</string>
+    <string name="camp_level_set">Definir nível</string>
+    <string name="camp_level_reset">Redefinir</string>
+    <string name="camp_battery_at_sunrise">~%1$s às %2$s</string>
+    <string name="camp_battery_low_by_sunrise">Baixa antes de %1$s</string>
+    <string name="camp_weather_here">Aqui</string>
+    <string name="camp_weather_loading">Carregando previsão…</string>
+    <string name="camp_weather_pick_spot">Tempo hoje à noite em</string>
+    <string name="camp_data">Backup e importação</string>
+    <string name="camp_import_places">Importar GPX / KML</string>
+    <string name="camp_import_places_done">%1$s locais importados.</string>
+    <string name="camp_import_failed">Não foi possível ler os locais desse arquivo.</string>
+    <string name="camp_backup_export">Exportar backup</string>
+    <string name="camp_backup_import">Importar backup</string>
+    <string name="camp_backup_exported">Backup do acampamento salvo.</string>
+    <string name="camp_backup_imported">Backup do acampamento restaurado.</string>
+    <string name="camp_backup_failed">Não foi possível ler ou salvar o backup.</string>
+    <string name="camp_no_file_picker">Este dispositivo não tem seletor de arquivos.</string>
 </resources>
