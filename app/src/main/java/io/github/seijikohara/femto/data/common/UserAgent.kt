@@ -12,4 +12,4 @@ import io.github.seijikohara.femto.BuildConfig
  * between clients.
  */
 internal val femtoUserAgent: String =
-    "GoodmilesCabin/" + BuildConfig.VERSION_NAME + " (+https://github.com/thawee/femto-car-launcher)"
+    "GoodmilesCabin/" + BuildConfig.VERSION_NAME + " (+https://github.com/thawee/goodmiles-cabin)"

@@ -47,4 +47,4 @@ These terms may change with any release. The effective date above marks the curr
 
 ## Contact
 
-Open an issue at <https://github.com/thawee/femto-car-launcher/issues>.
+Open an issue at <https://github.com/thawee/goodmiles-cabin/issues>.

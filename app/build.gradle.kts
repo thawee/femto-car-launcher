@@ -97,7 +97,7 @@ val endpointDefaults =
         "FONTS_METADATA_BASE_URL" to "https://fonts.google.com/",
         "MAP_TILE_HOST" to "https://tiles.openfreemap.org",
         "MAP_TERRAIN_TILEJSON_URL" to "https://tiles.mapterhorn.com/tilejson.json",
-        "UPDATE_FEED_BASE_URL" to "https://github.com/thawee/femto-car-launcher/releases",
+        "UPDATE_FEED_BASE_URL" to "https://github.com/thawee/goodmiles-cabin/releases",
     )
 
 // Release signing is driven entirely by environment variables so CI can sign

@@ -12,8 +12,8 @@ description: Get the latest build onto an Android head unit, an AI box or a car-
 
 Goodmiles Cabin publishes two channels as release-signed Android packages (APKs), both built from the repository by continuous integration. There is no app-store listing at present, and sideloading is the supported installation path for both.
 
-- **Stable**: a numbered release that changes only when the maintainer pushes a version tag, published as a [GitHub release](https://github.com/thawee/femto-car-launcher/releases/latest). Download `goodmiles-cabin.apk`. This build leaves out the music card, because some devices block a sideloaded app that asks for notification access.
-- **Nightly**: a nightly build that changes often and may break, published as a rolling [`nightly`](https://github.com/thawee/femto-car-launcher/releases/tag/nightly) prerelease that replaces itself on every push that changes the APK. Download `goodmiles-cabin-nightly.apk`. Its launcher icon carries an "N" badge and its app name reads "Goodmiles Cabin Nightly", so the two channels are distinguishable on the device.
+- **Stable**: a numbered release that changes only when the maintainer pushes a version tag, published as a [GitHub release](https://github.com/thawee/goodmiles-cabin/releases/latest). Download `goodmiles-cabin.apk`. This build leaves out the music card, because some devices block a sideloaded app that asks for notification access.
+- **Nightly**: a nightly build that changes often and may break, published as a rolling [`nightly`](https://github.com/thawee/goodmiles-cabin/releases/tag/nightly) prerelease that replaces itself on every push that changes the APK. Download `goodmiles-cabin-nightly.apk`. Its launcher icon carries an "N" badge and its app name reads "Goodmiles Cabin Nightly", so the two channels are distinguishable on the device.
 
 The two channels use different application IDs and install side by side, so a nightly build installs without removing the stable build.
 
@@ -67,8 +67,8 @@ The **Settings → Map → Rendering** setting (Automatic, Raster, or Vector) ch
 The build needs Git, a Java Development Kit (JDK) 25, the Android software development kit (SDK), and an Android 10+ device or emulator. The Gradle build provisions Node.js and pnpm on demand for the bundled map page.
 
 ```bash
-git clone https://github.com/thawee/femto-car-launcher.git
-cd femto-car-launcher
+git clone https://github.com/thawee/goodmiles-cabin.git
+cd goodmiles-cabin
 ./gradlew assembleStableDebug   # debug APK at app/build/outputs/apk/stable/debug/
 ./gradlew test lint             # unit tests and Android Lint
 ```

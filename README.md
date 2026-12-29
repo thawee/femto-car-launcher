@@ -6,7 +6,7 @@
 
 **A campervan & road-trip Android home launcher for in-car displays.**
 
-[![CI](https://github.com/thawee/femto-car-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/thawee/femto-car-launcher/actions/workflows/ci.yml) [![Download APK](https://img.shields.io/badge/download-APK-3B82F6?logo=android&logoColor=white)](https://github.com/thawee/femto-car-launcher/releases/latest) [![Android 10+](https://img.shields.io/badge/Android-10%2B_(API_29)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
+[![CI](https://github.com/thawee/goodmiles-cabin/actions/workflows/ci.yml/badge.svg)](https://github.com/thawee/goodmiles-cabin/actions/workflows/ci.yml) [![Download APK](https://img.shields.io/badge/download-APK-3B82F6?logo=android&logoColor=white)](https://github.com/thawee/goodmiles-cabin/releases/latest) [![Android 10+](https://img.shields.io/badge/Android-10%2B_(API_29)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
 
 </div>
 
@@ -42,7 +42,7 @@ Nightly builds also carry features that are still being checked on in-car hardwa
 
 ## Road trip & weekend camping quick start
 
-1. **Install Goodmiles Cabin** from the [latest release](https://github.com/thawee/femto-car-launcher/releases/latest) (and optionally [Goodmiles](https://github.com/thawee/Goodmiles/releases/latest) for live OBD2 engine readings).
+1. **Install Goodmiles Cabin** from the [latest release](https://github.com/thawee/goodmiles-cabin/releases/latest) (and optionally [Goodmiles](https://github.com/thawee/Goodmiles/releases/latest) for live OBD2 engine readings).
 2. **Enable the Goodmiles card** under **Settings → Panels → Goodmiles**. Goodmiles automatically hides its floating dial while Goodmiles Cabin is in front and shows it again over Maps and other apps.
 3. **Open Camp from the dock** while parked: tap **Add device** for your Bluetooth camping battery, fridge, temperature sensor, or water tank (close the device's own phone app first).
 4. **Load your camp spots**: tap the pencil in **Camp** to import a `.gpx` or `.kml` file, or share a public Google My Maps link to **Add to Camp** for an offline spot list. Tap **Here** in **Tonight** to check overnight weather at any saved spot before you drive.
@@ -57,7 +57,7 @@ Nightly builds also carry features that are still being checked on in-car hardwa
 
 ## Installation
 
-Download the signed `goodmiles-cabin.apk` from the [latest release](https://github.com/thawee/femto-car-launcher/releases/latest). Open the APK on the device or install it from a computer using `adb install -r goodmiles-cabin.apk`. The app checks this repository's releases for updates.
+Download the signed `goodmiles-cabin.apk` from the [latest release](https://github.com/thawee/goodmiles-cabin/releases/latest). Open the APK on the device or install it from a computer using `adb install -r goodmiles-cabin.apk`. The app checks this repository's releases for updates.
 
 ## Building from source
 

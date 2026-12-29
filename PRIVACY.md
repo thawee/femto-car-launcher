@@ -90,4 +90,4 @@ This policy may be updated; the effective date above will change accordingly.
 
 ## Contact
 
-Questions: open an issue at <https://github.com/thawee/femto-car-launcher/issues>.
+Questions: open an issue at <https://github.com/thawee/goodmiles-cabin/issues>.
