@@ -10,10 +10,10 @@ description: Get the latest build onto an Android head unit, an AI box or a car-
 
 ## Download a build
 
-Femto Car Launcher publishes two channels as release-signed Android packages (APKs), both built from the repository by continuous integration. There is no app-store listing at present, and sideloading is the supported installation path for both.
+Goodmiles Cabin publishes two channels as release-signed Android packages (APKs), both built from the repository by continuous integration. There is no app-store listing at present, and sideloading is the supported installation path for both.
 
-- **Stable**: a numbered release that changes only when the maintainer pushes a version tag, published as a [GitHub release](https://github.com/thawee/femto-car-launcher/releases/latest). Download `femto-car-launcher.apk`. This build leaves out the music card, because some devices block a sideloaded app that asks for notification access.
-- **Nightly**: a nightly build that changes often and may break, published as a rolling [`nightly`](https://github.com/thawee/femto-car-launcher/releases/tag/nightly) prerelease that replaces itself on every push that changes the APK. Download `femto-car-launcher-nightly.apk`. Its launcher icon carries an "N" badge and its app name reads "Femto Nightly", so the two channels are distinguishable on the device.
+- **Stable**: a numbered release that changes only when the maintainer pushes a version tag, published as a [GitHub release](https://github.com/thawee/femto-car-launcher/releases/latest). Download `goodmiles-cabin.apk`. This build leaves out the music card, because some devices block a sideloaded app that asks for notification access.
+- **Nightly**: a nightly build that changes often and may break, published as a rolling [`nightly`](https://github.com/thawee/femto-car-launcher/releases/tag/nightly) prerelease that replaces itself on every push that changes the APK. Download `goodmiles-cabin-nightly.apk`. Its launcher icon carries an "N" badge and its app name reads "Goodmiles Cabin Nightly", so the two channels are distinguishable on the device.
 
 The two channels use different application IDs and install side by side, so a nightly build installs without removing the stable build.
 
@@ -30,8 +30,8 @@ The in-app diagnostics report (**Settings → System → Diagnostics**) names th
 
 ## Make it the home screen
 
-- **Android head units and car-mounted phones:** open Android's default-apps settings and choose Femto Car Launcher (or Femto Nightly, on the nightly channel) as the home app. On a phone this step is optional, because the launcher also runs as a regular app.
-- **Aftermarket AI boxes:** most boxes lock the choice of default launcher. Use the box's own "boot-up app" or auto-start setting to launch Femto Car Launcher (or Femto Nightly) when the box starts.
+- **Android head units and car-mounted phones:** open Android's default-apps settings and choose Goodmiles Cabin (or Goodmiles Cabin Nightly, on the nightly channel) as the home app. On a phone this step is optional, because the launcher also runs as a regular app.
+- **Aftermarket AI boxes:** most boxes lock the choice of default launcher. Use the box's own "boot-up app" or auto-start setting to launch Goodmiles Cabin (or Goodmiles Cabin Nightly) when the box starts.
 
 ## Update the app
 
@@ -41,7 +41,7 @@ The app checks its own channel for a newer build: stable checks the latest stabl
 - **Manual check.** Tap **Check for updates** under **Settings → Updates** at any time. The **Available version** row shows what the check found: the newer version and its download size, or "Up to date".
 - **Update.** When a newer build is available, tap **Update to …** under **Settings → Updates**. One tap downloads the update (about 45 MB) and checks it. Android then asks you to confirm the install. Some devices add a security-scan prompt of their own; continue past it to finish the install. Leaving that prompt cancels the install. **Settings → Updates** then shows **Show the install dialog again**, and one tap on it brings the confirmation back.
 
-    The first time, Android asks you to allow installs from Femto Car Launcher (or Femto Nightly) before anything downloads. While the vehicle is moving, Android asks for this permission when you install instead. If you leave **Settings → Updates** before Android asks you to confirm, switch to another app, or the screen turns off, the downloaded update waits there: tap **Update to …** again to install it.
+    The first time, Android asks you to allow installs from Goodmiles Cabin (or Goodmiles Cabin Nightly) before anything downloads. While the vehicle is moving, Android asks for this permission when you install instead. If you leave **Settings → Updates** before Android asks you to confirm, switch to another app, or the screen turns off, the downloaded update waits there: tap **Update to …** again to install it.
 
     After the install, the launcher comes back on its own when Android allows it. Otherwise, tap the "Updated to …" notification or open the launcher again; press Home if the launcher is your home screen.
 

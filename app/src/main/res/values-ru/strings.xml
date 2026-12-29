@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Femto: отслеживание музыкальных сеансов</string>
+    <string name="music_listener_label">Goodmiles Cabin: отслеживание музыкальных сеансов</string>
     <string name="map_unavailable">Карта недоступна</string>
     <string name="map_permission_cta">Предоставьте доступ к местоположению, чтобы включить карту и наложения.</string>
     <string name="map_waiting_for_fix">Определение местоположения</string>
@@ -948,4 +948,12 @@
     <string name="camp_backup_imported">Резервная копия восстановлена.</string>
     <string name="camp_backup_failed">Не удалось прочитать или сохранить копию.</string>
     <string name="camp_no_file_picker">На этом устройстве нет выбора файлов.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">Хорошо</string>
+    <string name="weather_aqi_moderate">Умеренно</string>
+    <string name="weather_aqi_poor">Плохо</string>
+    <string name="weather_aqi_very_poor">Очень плохо</string>
+    <string name="camp_night_blackout">Чёрный экран</string>
+    <string name="camp_night_wake">Нажмите, чтобы пробудить</string>
 </resources>

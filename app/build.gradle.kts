@@ -93,10 +93,11 @@ val endpointDefaults =
         "GEOCODER_BASE_URL" to "",
         "GEOCODER_API_KEY" to "",
         "WEATHER_BASE_URL" to "https://api.met.no/",
+        "AIR_QUALITY_BASE_URL" to "https://air-quality-api.open-meteo.com",
         "FONTS_METADATA_BASE_URL" to "https://fonts.google.com/",
         "MAP_TILE_HOST" to "https://tiles.openfreemap.org",
         "MAP_TERRAIN_TILEJSON_URL" to "https://tiles.mapterhorn.com/tilejson.json",
-        "UPDATE_FEED_BASE_URL" to "https://github.com/seijikohara/femto-car-launcher/releases",
+        "UPDATE_FEED_BASE_URL" to "https://github.com/thawee/femto-car-launcher/releases",
     )
 
 // Release signing is driven entirely by environment variables so CI can sign
@@ -141,7 +142,7 @@ android {
     ndkVersion = libs.versions.ndk.get()
 
     defaultConfig {
-        applicationId = "io.github.seijikohara.femto"
+        applicationId = "io.github.thawee.goodmiles.cabin"
         minSdk = 29
         targetSdk = 36
         // CI injects versionCode/versionName: .github/actions/app-version

@@ -28,6 +28,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
+import io.github.seijikohara.femto.data.weather.airQualityBand
 import io.github.seijikohara.femto.ui.camp.CampFormats
 import io.github.seijikohara.femto.ui.camp.tonightOrNull
 import io.github.seijikohara.femto.ui.common.DialogButton
@@ -43,6 +44,7 @@ import io.github.seijikohara.femto.ui.locale.precipitationValueLabel
 import io.github.seijikohara.femto.ui.locale.windLabel
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import java.time.LocalTime
+import kotlin.math.roundToInt
 
 private const val CARD_FILL_ALPHA = 0.06f
 
@@ -134,6 +136,14 @@ internal fun TonightCard(
             tonight.windMs?.let { Reading(stringResource(R.string.camp_wind), windLabel(it, formats.speedUnit)) }
             weather.sunset?.let { Reading(stringResource(R.string.camp_sunset), time(it)) }
             weather.sunrise?.let { Reading(stringResource(R.string.camp_sunrise), time(it)) }
+            weather.pm25UgM3?.let { pm25 ->
+                val band = airQualityBand(pm25)
+                Reading(
+                    label = stringResource(R.string.weather_pm25),
+                    value = stringResource(R.string.weather_pm25_value, pm25.roundToInt()),
+                    warning = band.isWarning,
+                )
+            }
         }
     }
 }
@@ -178,11 +188,12 @@ private fun Reading(
     label: String,
     value: String,
     modifier: Modifier = Modifier,
+    warning: Boolean = false,
 ) = Column(modifier = modifier.semantics(mergeDescendants = true) {}) {
     Text(
         text = value,
         style = MaterialTheme.typography.headlineSmall,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = if (warning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
         maxLines = 1,
     )
     Text(

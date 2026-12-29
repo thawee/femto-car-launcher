@@ -34,6 +34,7 @@ import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
 import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
+import io.github.seijikohara.femto.data.weather.AirQualityApi
 import io.github.seijikohara.femto.data.weather.ForecastResult
 import io.github.seijikohara.femto.data.weather.MetNorwayApi
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
@@ -375,10 +376,17 @@ internal val CampViewModelFactory =
     viewModelFactory {
         initializer {
             val application = application()
+            val httpClient = HttpClients.cached(application)
             val weatherApi =
                 MetNorwayApi(
-                    client = HttpClients.cached(application),
+                    client = httpClient,
                     baseUrl = BuildConfig.WEATHER_BASE_URL,
+                    userAgent = femtoUserAgent,
+                )
+            val airQualityApi =
+                AirQualityApi(
+                    client = httpClient,
+                    baseUrl = BuildConfig.AIR_QUALITY_BASE_URL,
                     userAgent = femtoUserAgent,
                 )
             CampViewModel(
@@ -396,13 +404,15 @@ internal val CampViewModelFactory =
                                     this.latitude = latitude
                                     this.longitude = longitude
                                 }
+                            val pm25 = airQualityApi.pm25(latitude, longitude)
                             runCatching {
-                                result.forecast.toSnapshot(
-                                    location = location,
-                                    zone = ZoneId.systemDefault(),
-                                    now = now,
-                                    fetchedAt = result.cachedAtMs?.let(Instant::ofEpochMilli) ?: now,
-                                )
+                                result.forecast
+                                    .toSnapshot(
+                                        location = location,
+                                        zone = ZoneId.systemDefault(),
+                                        now = now,
+                                        fetchedAt = result.cachedAtMs?.let(Instant::ofEpochMilli) ?: now,
+                                    )?.copy(pm25UgM3 = pm25)
                             }.getOrNull()
                         }
 

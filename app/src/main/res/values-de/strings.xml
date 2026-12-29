@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Femto-Musiksitzungs-Listener</string>
+    <string name="music_listener_label">Goodmiles Cabin-Musiksitzungs-Listener</string>
     <string name="map_unavailable">Karte nicht verfügbar</string>
     <string name="map_permission_cta">Erteilen Sie den Standortzugriff, um die Karte und die Einblendungen zu aktivieren.</string>
     <string name="map_waiting_for_fix">Warten auf Standortbestimmung</string>
@@ -915,4 +915,12 @@
     <string name="camp_backup_imported">Camp-Sicherung wiederhergestellt.</string>
     <string name="camp_backup_failed">Sicherung konnte nicht gelesen oder gespeichert werden.</string>
     <string name="camp_no_file_picker">Dieses Gerät hat keine Dateiauswahl.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">Gut</string>
+    <string name="weather_aqi_moderate">Mäßig</string>
+    <string name="weather_aqi_poor">Schlecht</string>
+    <string name="weather_aqi_very_poor">Sehr schlecht</string>
+    <string name="camp_night_blackout">Abdunkeln</string>
+    <string name="camp_night_wake">Zum Aufwecken tippen</string>
 </resources>

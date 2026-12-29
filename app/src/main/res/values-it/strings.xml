@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Listener sessioni musicali Femto</string>
+    <string name="music_listener_label">Listener sessioni musicali Goodmiles Cabin</string>
     <string name="map_unavailable">Mappa non disponibile</string>
     <string name="map_permission_cta">Concedi l’accesso alla posizione per attivare la mappa e le sovrapposizioni.</string>
     <string name="map_waiting_for_fix">In attesa della posizione</string>
@@ -921,4 +921,12 @@
     <string name="camp_backup_imported">Backup campeggio ripristinato.</string>
     <string name="camp_backup_failed">Impossibile leggere o salvare il backup.</string>
     <string name="camp_no_file_picker">Questo dispositivo non ha un selettore file.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">Buona</string>
+    <string name="weather_aqi_moderate">Moderata</string>
+    <string name="weather_aqi_poor">Scarsa</string>
+    <string name="weather_aqi_very_poor">Molto scarsa</string>
+    <string name="camp_night_blackout">Schermo nero</string>
+    <string name="camp_night_wake">Tocca per riattivare</string>
 </resources>

@@ -32,7 +32,7 @@ class DiagnosticsReportTest {
     @Test
     fun `report opens with the title, timestamp, and privacy note`() {
         val report = diagnosticsReport(sections(), generatedAt)
-        assertTrue(report.startsWith("# Femto Car Launcher diagnostics"))
+        assertTrue(report.startsWith("# Goodmiles Cabin diagnostics"))
         assertTrue(report.contains("- Generated: "))
         assertTrue(report.contains("review the log section for personal data before pasting publicly"))
     }
@@ -259,7 +259,7 @@ class DiagnosticsReportTest {
             )
         val expected =
             listOf(
-                "# Femto Car Launcher diagnostics",
+                "# Goodmiles Cabin diagnostics",
                 "",
                 "- Generated: 2026-06-22 03:04 +00:00",
                 "- Note: review the log section for personal data before pasting publicly.",

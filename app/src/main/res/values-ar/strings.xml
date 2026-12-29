@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">مستمع جلسات الموسيقى في Femto</string>
+    <string name="music_listener_label">مستمع جلسات الموسيقى في Goodmiles Cabin</string>
     <string name="map_unavailable">الخريطة غير متاحة</string>
     <string name="map_permission_cta">امنح إذن الوصول إلى الموقع لتفعيل الخريطة والطبقات المعروضة فوقها.</string>
     <string name="map_waiting_for_fix">في انتظار تحديد الموقع</string>
@@ -939,4 +939,12 @@
     <string name="camp_backup_imported">تمت استعادة نسخة التخييم الاحتياطية.</string>
     <string name="camp_backup_failed">تعذرت قراءة النسخة الاحتياطية أو حفظها.</string>
     <string name="camp_no_file_picker">لا يوجد منتقي ملفات في هذا الجهاز.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">جيد</string>
+    <string name="weather_aqi_moderate">متوسط</string>
+    <string name="weather_aqi_poor">سيئ</string>
+    <string name="weather_aqi_very_poor">سيئ جدًا</string>
+    <string name="camp_night_blackout">تعتيم كامل</string>
+    <string name="camp_night_wake">انقر للإيقاظ</string>
 </resources>

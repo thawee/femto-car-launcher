@@ -1,8 +1,8 @@
 # Terms of Service
 
-**Effective date: 2026-11-22**
+**Effective date: 2026-12-29**
 
-These terms apply to Femto Car Launcher ("the app"), an Android home launcher distributed as a signed Android package (APK) from this repository's releases. Installing or using the app means accepting these terms. The app is provided free of charge, requires no account, and carries no advertising software development kit (SDK) and no analytics SDK of its own. The one exception is the optional Google Maps provider, whose Maps JavaScript application programming interface (API) collects usage data for Google when you enable the provider; the [Privacy Policy](PRIVACY.md) describes that collection and everything else the app does with data.
+These terms apply to Goodmiles Cabin ("the app"), an Android home launcher for campervans and road-trip vehicles (originally forked from Femto Car Launcher) distributed as a signed Android package (APK) from this repository's releases. Installing or using the app means accepting these terms. The app is provided free of charge, requires no account, and carries no advertising software development kit (SDK) and no analytics SDK of its own. The one exception is the optional Google Maps provider, whose Maps JavaScript application programming interface (API) collects usage data for Google when you enable the provider; the [Privacy Policy](PRIVACY.md) describes that collection and everything else the app does with data.
 
 ## The app is provided as-is
 
@@ -18,7 +18,7 @@ The app renders maps from a provider you select in **Settings → Map**.
 
 - **OpenStreetMap (default).** Map data © OpenStreetMap contributors, available under the [Open Database License](https://opendatacommons.org/licenses/odbl/). Tiles and the style derive from OpenMapTiles and are served by OpenFreeMap; terrain elevation comes from Mapterhorn. The full credits and license texts are in the app under **Settings → System → Open source licenses**.
 - **Custom style URL.** If you point the OpenStreetMap provider at a hosted map style of your own choosing (**Settings → Appearance → Map color → Custom style URL**), the map loads that style as its publisher serves it and shows the credits the style declares in place of the app's own. Your use of that style and its tiles is between you and its publisher, under their terms.
-- **Weather.** Forecast data from MET Norway, the Norwegian Meteorological Institute, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Weather and air quality.** Forecast data from MET Norway, the Norwegian Meteorological Institute, and PM2.5 air quality from Open-Meteo, both under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ### Google Maps
 
@@ -47,4 +47,4 @@ These terms may change with any release. The effective date above marks the curr
 
 ## Contact
 
-Open an issue at <https://github.com/seijikohara/femto-car-launcher/issues>.
+Open an issue at <https://github.com/thawee/femto-car-launcher/issues>.

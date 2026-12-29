@@ -271,7 +271,7 @@ internal fun CampPanel(
                                         label = stringResource(R.string.camp_backup_export),
                                         onClick = {
                                             openPicker {
-                                                exportBackup.launch("femto-camp-${LocalDate.now()}.json")
+                                                exportBackup.launch("goodmiles-cabin-camp-${LocalDate.now()}.json")
                                             }
                                         },
                                         modifier = cell,

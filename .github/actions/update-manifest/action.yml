@@ -1,6 +1,6 @@
 name: Update manifest
 description: >-
-  Build the femto-car-launcher-update.json manifest published beside every
+  Build the goodmiles-cabin-update.json manifest published beside every
   release APK, so the in-app updater can discover the latest version and
   verify a download without scraping the GitHub release page. A missing
   manifest must read as "no update information", never an error, so its
@@ -18,7 +18,7 @@ inputs:
     description: 'versionName, e.g. 2026.09.24-1'
     required: true
   apk-path:
-    description: 'Path to the APK as uploaded, staged under its published asset name (e.g. femto-car-launcher-v2026.09.24-1.apk): its size, sha256 and file name go into the manifest'
+    description: 'Path to the APK as uploaded, staged under its published asset name (e.g. goodmiles-cabin-v2026.09.24-1.apk): its size, sha256 and file name go into the manifest'
     required: true
   release-tag:
     description: 'Tag of the release the APK is published under (e.g. v2026.09.24-1, or nightly), for its download URL'
@@ -52,7 +52,7 @@ runs:
         url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag_path/$name"
         size="$(stat -c %s "$APK_PATH")"
         sha256="$(sha256sum "$APK_PATH" | awk '{print $1}')"
-        manifest="$RUNNER_TEMP/femto-car-launcher-update.json"
+        manifest="$RUNNER_TEMP/goodmiles-cabin-update.json"
         # jq -n assembles the object field by field so every value is escaped
         # by jq itself; string concatenation could not guarantee valid JSON
         # even for values that look safe, like a versionName.

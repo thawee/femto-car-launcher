@@ -4,7 +4,7 @@ summary: No account, no advertising and no analytics; calendar and media data st
 order: 7
 ---
 
-Femto Car Launcher is a home screen, not a service. It requires no account, contains no advertising and no analytics, and has no server of its own.
+Goodmiles Cabin is a home screen, not a service. It requires no account, contains no advertising and no analytics, and has no server of its own.
 
 ## What stays on the device
 
@@ -17,6 +17,7 @@ The app contacts the services below. The [Privacy Policy](/privacy/) has the ful
 - **Map tiles and styles** from the chosen map provider: the keyless OpenStreetMap provider by default, the hosts a custom style URL names, or Google Maps once you enter your own key.
 - **Terrain tiles** from Mapterhorn, only while **Settings → Map → Terrain** is on. Terrain is off by default.
 - **Weather** from MET Norway (for your current location, or for a saved camp spot you select in **Camp → Tonight**).
+- **Air quality (PM2.5)** from Open-Meteo (`air-quality-api.open-meteo.com`), fetched with 4-decimal rounded coordinates alongside weather for your current location or a selected camp spot.
 - **Camp maps** from Google (`www.google.com`), only when you add a public Google My Maps link in **Camp** so the app can cache its points offline.
 - **Reverse-geocoding queries**, only when you configure a self-hosted geocoding host. The default reverse geocoder runs on the device; on devices with Google services, Google provides that geocoder.
 - **Fonts** from Google Fonts: the list of font families (`fonts.google.com`) when you open the font picker, and the files of a family you pick under **Settings → Appearance**.

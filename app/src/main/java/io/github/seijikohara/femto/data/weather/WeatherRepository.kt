@@ -33,6 +33,7 @@ internal class WeatherRepository(
     // by the old zone until the process dies (mirrors ClockRepository).
     private val zoneProvider: () -> ZoneId = ZoneId::systemDefault,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val airQuality: (suspend (Double, Double) -> Double?)? = null,
     // Where each refresh's outcome goes: the process-wide record the
     // diagnostics report reads; a test passes its own.
     private val record: (WeatherAttempt) -> Unit = WeatherAttempts::record,
@@ -107,12 +108,18 @@ internal class WeatherRepository(
         // when the cache was read.
         val now = clock.instant()
         val fetchedAt = received.cachedAtMs?.let(Instant::ofEpochMilli) ?: now
-        cached = runCatchingExceptionsUnlessCancelled {
-            received.forecast.toSnapshot(location, zone = zoneProvider(), now = now, fetchedAt = fetchedAt)
-        }.getOrElse { error ->
-            Log.w(TAG, "forecast mapping failed: ${error.javaClass.simpleName}")
-            return cached.also { recordOutcome(WeatherOutcome.Failed(error.javaClass.simpleName), attemptAt) }
-        } ?: return cached.also { recordOutcome(WeatherOutcome.Failed(NO_USABLE_ENTRY), attemptAt) }
+        val mapped =
+            runCatchingExceptionsUnlessCancelled {
+                received.forecast.toSnapshot(location, zone = zoneProvider(), now = now, fetchedAt = fetchedAt)
+            }.getOrElse { error ->
+                Log.w(TAG, "forecast mapping failed: ${error.javaClass.simpleName}")
+                return cached.also { recordOutcome(WeatherOutcome.Failed(error.javaClass.simpleName), attemptAt) }
+            } ?: return cached.also { recordOutcome(WeatherOutcome.Failed(NO_USABLE_ENTRY), attemptAt) }
+        val pm25 =
+            airQuality?.let { fetch ->
+                runCatchingExceptionsUnlessCancelled { fetch(location.latitude, location.longitude) }.getOrNull()
+            }
+        cached = mapped.copy(pm25UgM3 = pm25)
         lastFetchLocation = location
         lastFetchAt = attemptAt
         recordOutcome(if (received.cachedAtMs != null) WeatherOutcome.Cached else WeatherOutcome.Fetched, attemptAt)

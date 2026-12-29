@@ -12,7 +12,8 @@ import kotlinx.serialization.Serializable
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 
-private const val CAMP_BACKUP_FORMAT = "femto-camp-backup"
+private const val CAMP_BACKUP_FORMAT = "goodmiles-cabin-camp-backup"
+private const val LEGACY_CAMP_BACKUP_FORMAT = "femto-camp-backup"
 private const val CAMP_BACKUP_VERSION = 1
 private const val MAX_BACKUP_BYTES = 2 * 1024 * 1024
 private const val MAX_ITEMS = 1_000
@@ -96,7 +97,10 @@ internal fun decodeCampBackup(input: InputStream): CampBackup {
 }
 
 private fun validateCampBackup(backup: CampBackup): CampBackup {
-    require(backup.format == CAMP_BACKUP_FORMAT && backup.version == CAMP_BACKUP_VERSION) {
+    require(
+        (backup.format == CAMP_BACKUP_FORMAT || backup.format == LEGACY_CAMP_BACKUP_FORMAT) &&
+            backup.version == CAMP_BACKUP_VERSION,
+    ) {
         "Unsupported backup format or version"
     }
     require(

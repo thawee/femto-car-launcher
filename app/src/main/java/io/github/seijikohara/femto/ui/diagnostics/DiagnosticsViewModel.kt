@@ -208,7 +208,7 @@ internal val DiagnosticsViewModelFactory: ViewModelProvider.Factory =
                     withContext(Dispatchers.Main) {
                         application
                             .getSystemService<ClipboardManager>()
-                            ?.setPrimaryClip(ClipData.newPlainText("Femto diagnostics", text))
+                            ?.setPrimaryClip(ClipData.newPlainText("Goodmiles Cabin diagnostics", text))
                     }
                 },
                 tileBenchmarkAvailable = {

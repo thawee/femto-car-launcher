@@ -136,8 +136,10 @@ string/camp_map_unreachable 7a791965
 string/camp_moving a6bdbf15
 string/camp_near_me 661eec71
 string/camp_near_me_query 63371516
+string/camp_night_blackout af78beca
 string/camp_night_clock 11c27e51
 string/camp_night_close e263da9d
+string/camp_night_wake 47530ebf
 string/camp_no_file_picker 2f6f9873
 string/camp_paste f3380f7b
 string/camp_rain a6d20aa6
@@ -359,7 +361,7 @@ string/music_expand_player 6b6a8ca7
 string/music_expand_player_header be619ba8
 string/music_forward 19190cce
 string/music_last_played 63abe4ec
-string/music_listener_label 16c5f531
+string/music_listener_label 37e0c46d
 string/music_nothing_hint dbdec59c
 string/music_nothing_playing 6f851a75
 string/music_now_playing 0906bc70
@@ -869,6 +871,10 @@ string/volume_mute 8dd6857b
 string/volume_muted 2346f214
 string/volume_unmute ce4ee4ef
 string/volume_up 81233d97
+string/weather_aqi_good c939327c
+string/weather_aqi_moderate 5c42afc7
+string/weather_aqi_poor 94dfd46d
+string/weather_aqi_very_poor 600df681
 string/weather_as_of 478cea40
 string/weather_attribution 2ea7e87f
 string/weather_cond_cloudy c63401ab
@@ -897,6 +903,8 @@ string/weather_nowcast_rain_now 7a7addcc
 string/weather_nowcast_snow_at ce6f0dee
 string/weather_nowcast_snow_now 1e0c5a2c
 string/weather_open_app cae7ce0e
+string/weather_pm25 7d02b735
+string/weather_pm25_value 3c9cec11
 string/weather_precip_none dc937b59
 string/weather_tile_sun d44fa953
 string/weather_title a0bba638

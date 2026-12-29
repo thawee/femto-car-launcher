@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Trình nghe phiên nhạc Femto</string>
+    <string name="music_listener_label">Trình nghe phiên nhạc Goodmiles Cabin</string>
     <string name="map_unavailable">Bản đồ không khả dụng</string>
     <string name="map_permission_cta">Cấp quyền truy cập vị trí để bật bản đồ và lớp phủ.</string>
     <string name="map_waiting_for_fix">Đang chờ xác định vị trí</string>
@@ -909,4 +909,12 @@
     <string name="camp_backup_imported">Đã khôi phục bản sao lưu cắm trại.</string>
     <string name="camp_backup_failed">Không thể đọc hoặc lưu bản sao lưu.</string>
     <string name="camp_no_file_picker">Thiết bị này không có trình chọn tệp.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">Tốt</string>
+    <string name="weather_aqi_moderate">Trung bình</string>
+    <string name="weather_aqi_poor">Kém</string>
+    <string name="weather_aqi_very_poor">Rất kém</string>
+    <string name="camp_night_blackout">Màn hình đen</string>
+    <string name="camp_night_wake">Chạm để đánh thức</string>
 </resources>

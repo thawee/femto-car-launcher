@@ -2,7 +2,7 @@
 
 **Effective date: 2026-12-29**
 
-Femto Car Launcher ("the app") is an Android home launcher. This policy explains what data the app accesses, why, and who receives it. The app does **not** contain advertising or analytics software development kits (SDKs), and does **not** sell personal data.
+Goodmiles Cabin ("the app") is an Android home launcher for campervans and road-trip vehicles (originally forked from Femto Car Launcher). This policy explains what data the app accesses, why, and who receives it. The app does **not** contain advertising or analytics software development kits (SDKs), and does **not** sell personal data.
 
 ## Data the app accesses
 
@@ -49,6 +49,7 @@ So that the music card can offer to resume what played before the app restarted,
 The app contacts the following services, each governed by its own privacy policy. Map, weather, and address requests carry your location coordinates; font downloads, update checks, and the requests for saved map regions and routing data carry none, though a request for routing data names the 5° × 5° area it covers:
 
 - **Weather** — MET Norway (the Norwegian Meteorological Institute, `api.met.no`).
+- **Air quality (PM2.5)** — Open-Meteo (`air-quality-api.open-meteo.com`), queried with coordinates rounded to four decimal places alongside weather forecasts for your position and any saved camp spot you select in **Camp → Tonight**.
 - **Map tiles (default OpenStreetMap provider)** — OpenFreeMap and Mapterhorn (OpenStreetMap-based map data).
 - **Map tiles (custom style URL)** — if you enter your own style URL in **Settings → Appearance → Map color → Custom style URL**, the map fetches that style, then its tiles, sprites and glyphs from whichever hosts the style names. Your location determines which tiles the map requests. Those hosts are your choice and governed by their own policies. The URL, which may carry a key you hold with that provider, is stored with the app settings and included in your own account's backup and device transfer, like the Google Maps key below.
 - **Map tiles (optional Google Maps provider)** — if you enter your own Google Maps Platform application programming interface (API) key in **Settings → Map** to enable the Google Maps provider, the app sends location coordinates to Google (`maps.googleapis.com`) to render the map, satellite imagery, and traffic through the Google Maps JavaScript API. The app stores your API key in its settings on the device. Like the rest of those settings, the key is included in Android's backup and device transfer for your own account (see "Backup"). The app sends the key to no one but Google: the Google Maps JavaScript API, loaded in the WebView, uses the key to fetch map data directly from Google. The [Google Privacy Policy](https://policies.google.com/privacy) governs this data, and your use of your own key is subject to the [Google Maps Platform Terms of Service](https://cloud.google.com/maps-platform/terms).
@@ -89,4 +90,4 @@ This policy may be updated; the effective date above will change accordingly.
 
 ## Contact
 
-Questions: open an issue at <https://github.com/seijikohara/femto-car-launcher/issues>.
+Questions: open an issue at <https://github.com/thawee/femto-car-launcher/issues>.

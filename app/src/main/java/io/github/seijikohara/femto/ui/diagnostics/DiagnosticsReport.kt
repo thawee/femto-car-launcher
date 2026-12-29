@@ -51,7 +51,7 @@ internal fun diagnosticsReport(
     generatedAtEpochMs: Long,
 ): String =
     buildString {
-        appendLine("# Femto Car Launcher diagnostics")
+        appendLine("# Goodmiles Cabin diagnostics")
         appendLine()
         val generatedAt = OffsetDateTime.ofInstant(Instant.ofEpochMilli(generatedAtEpochMs), ZoneId.systemDefault())
         appendLine("- Generated: ${GeneratedAtFormat.format(generatedAt)}")

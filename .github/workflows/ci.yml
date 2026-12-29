@@ -214,7 +214,7 @@ jobs:
     # The staged copy, the manifest and the upload must name one file; a miss
     # would fail the upload after the old nightly is already deleted.
     env:
-      APK_ASSET: femto-car-launcher-nightly.apk
+      APK_ASSET: goodmiles-cabin-nightly.apk
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -523,7 +523,7 @@ jobs:
           # The steps below name the asset and the release after the tag, so
           # they must see the resolved one rather than the recomputed one.
           echo "TAG=$TAG" >> "$GITHUB_ENV"
-          echo "APK_ASSET=femto-car-launcher-$TAG.apk" >> "$GITHUB_ENV"
+          echo "APK_ASSET=goodmiles-cabin-$TAG.apk" >> "$GITHUB_ENV"
 
       - name: Stage the artifact with a meaningful asset name
         if: steps.apk.outputs.unchanged != 'true' && steps.tag.outputs.superseded != 'true'

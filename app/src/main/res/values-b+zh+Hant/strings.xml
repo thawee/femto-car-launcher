@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Femto 音樂工作階段監聽器</string>
+    <string name="music_listener_label">Goodmiles Cabin 音樂工作階段監聽器</string>
     <string name="map_unavailable">無法使用地圖</string>
     <string name="map_permission_cta">授予位置存取權，即可啟用地圖和疊加資訊。</string>
     <string name="map_waiting_for_fix">正在等待定位</string>
@@ -909,4 +909,12 @@
     <string name="camp_backup_imported">露營備份已還原。</string>
     <string name="camp_backup_failed">無法讀取或儲存備份。</string>
     <string name="camp_no_file_picker">此裝置沒有檔案選擇器。</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">良好</string>
+    <string name="weather_aqi_moderate">普通</string>
+    <string name="weather_aqi_poor">不良</string>
+    <string name="weather_aqi_very_poor">極差</string>
+    <string name="camp_night_blackout">全黑模式</string>
+    <string name="camp_night_wake">輕觸喚醒</string>
 </resources>

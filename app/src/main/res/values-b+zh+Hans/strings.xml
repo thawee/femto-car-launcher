@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Femto 音乐会话监听器</string>
+    <string name="music_listener_label">Goodmiles Cabin 音乐会话监听器</string>
     <string name="map_unavailable">地图不可用</string>
     <string name="map_permission_cta">授予位置信息权限以启用地图和叠加信息。</string>
     <string name="map_waiting_for_fix">正在等待定位</string>
@@ -909,4 +909,12 @@
     <string name="camp_backup_imported">露营备份已恢复。</string>
     <string name="camp_backup_failed">无法读取或保存备份。</string>
     <string name="camp_no_file_picker">此设备没有文件选择器。</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">优</string>
+    <string name="weather_aqi_moderate">良</string>
+    <string name="weather_aqi_poor">差</string>
+    <string name="weather_aqi_very_poor">极差</string>
+    <string name="camp_night_blackout">息屏黑屏</string>
+    <string name="camp_night_wake">轻触唤醒</string>
 </resources>

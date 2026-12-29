@@ -28,7 +28,9 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.weather.AirQualityBand
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
+import io.github.seijikohara.femto.data.weather.airQualityBand
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import io.github.seijikohara.femto.ui.locale.windLabel
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
@@ -80,6 +82,43 @@ internal fun WeatherTileGrid(
             UvTile(snapshot, Modifier.weight(1f))
             HumidityTile(snapshot, Modifier.weight(1f))
         }
+        snapshot.pm25UgM3?.let { pm25 ->
+            AirQualityTile(pm25, Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+private fun AirQualityTile(
+    pm25UgM3: Double,
+    modifier: Modifier = Modifier,
+) = Tile(label = stringResource(R.string.weather_pm25), modifier = modifier) {
+    val band = airQualityBand(pm25UgM3)
+    val bandLabel =
+        stringResource(
+            when (band) {
+                AirQualityBand.GOOD -> R.string.weather_aqi_good
+                AirQualityBand.MODERATE -> R.string.weather_aqi_moderate
+                AirQualityBand.POOR -> R.string.weather_aqi_poor
+                AirQualityBand.VERY_POOR -> R.string.weather_aqi_very_poor
+            },
+        )
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.weather_pm25_value, pm25UgM3.roundToInt()),
+            style = MaterialTheme.typography.panelMetric(),
+            color = if (band.isWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+        )
+        Text(
+            text = bandLabel,
+            style = MaterialTheme.typography.cardMeta(),
+            color = if (band.isWarning) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+        )
     }
 }
 

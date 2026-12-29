@@ -1,7 +1,7 @@
 <resources>
     <!-- Not translated: the product name. -->
-    <string name="app_name" translatable="false">Femto Car Launcher</string>
-    <string name="music_listener_label">Femto music session listener</string>
+    <string name="app_name" translatable="false">Goodmiles Cabin</string>
+    <string name="music_listener_label">Goodmiles Cabin music session listener</string>
 
     <!-- Map panel -->
     <string name="map_unavailable">Map unavailable</string>
@@ -1191,4 +1191,12 @@
     <string name="camp_backup_imported">Camp backup restored.</string>
     <string name="camp_backup_failed">Could not read or save backup.</string>
     <string name="camp_no_file_picker">This device has no file picker.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">Good</string>
+    <string name="weather_aqi_moderate">Moderate</string>
+    <string name="weather_aqi_poor">Poor</string>
+    <string name="weather_aqi_very_poor">Very poor</string>
+    <string name="camp_night_blackout">Blackout</string>
+    <string name="camp_night_wake">Tap to wake</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Pemantau sesi musik Femto</string>
+    <string name="music_listener_label">Pemantau sesi musik Goodmiles Cabin</string>
     <string name="map_unavailable">Peta tidak tersedia</string>
     <string name="map_permission_cta">Berikan akses lokasi untuk mengaktifkan peta dan overlay.</string>
     <string name="map_waiting_for_fix">Menunggu sinyal lokasi</string>
@@ -909,4 +909,12 @@
     <string name="camp_backup_imported">Cadangan kemah dipulihkan.</string>
     <string name="camp_backup_failed">Tidak dapat membaca atau menyimpan cadangan.</string>
     <string name="camp_no_file_picker">Perangkat ini tidak memiliki pemilih file.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">Baik</string>
+    <string name="weather_aqi_moderate">Sedang</string>
+    <string name="weather_aqi_poor">Buruk</string>
+    <string name="weather_aqi_very_poor">Sangat buruk</string>
+    <string name="camp_night_blackout">Layar hitam</string>
+    <string name="camp_night_wake">Ketuk untuk membangunkan</string>
 </resources>

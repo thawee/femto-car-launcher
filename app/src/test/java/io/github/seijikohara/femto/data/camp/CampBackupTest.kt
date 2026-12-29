@@ -31,11 +31,21 @@ class CampBackupTest {
     }
 
     @Test
+    fun `imports legacy femto camp backup format`() {
+        val legacy =
+            """{"format":"femto-camp-backup","version":1,"links":[{"id":1,"name":"Camp","url":"https://example.com/c"}]}"""
+                .byteInputStream()
+        val decoded = decodeCampBackup(legacy)
+        assertEquals(1, decoded.links.size)
+        assertEquals("Camp", decoded.links.first().name)
+    }
+
+    @Test
     fun `rejects bad version or invalid link`() {
         val badLink =
             CampBackup(links = listOf(CampLink(1, "Bad", "http://insecure.example")))
         assertFailsWith<IllegalArgumentException> { encodeCampBackup(badLink) }
-        val badVersion = """{"format":"femto-camp-backup","version":99}""".byteInputStream()
+        val badVersion = """{"format":"goodmiles-cabin-camp-backup","version":99}""".byteInputStream()
         assertFailsWith<IllegalArgumentException> { decodeCampBackup(badVersion) }
     }
 }

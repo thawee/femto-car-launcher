@@ -74,6 +74,6 @@ internal class GpxWriter(
     }
 
     private companion object {
-        const val CREATOR = "Femto Car Launcher"
+        const val CREATOR = "Goodmiles Cabin"
     }
 }

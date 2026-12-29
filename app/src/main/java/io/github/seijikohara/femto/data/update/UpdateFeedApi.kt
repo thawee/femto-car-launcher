@@ -22,7 +22,7 @@ private const val TAG = "UpdateFeedApi"
 
 // The manifest's fixed asset name: every release of both channels publishes it
 // beside its APK (.github/actions/update-manifest), so its URL is a permalink.
-private const val MANIFEST_ASSET_NAME = "femto-car-launcher-update.json"
+private const val MANIFEST_ASSET_NAME = "goodmiles-cabin-update.json"
 
 // Without a usable Retry-After (absent, negative, or the HTTP-date form GitHub
 // does not send), wait a minute: GitHub's rate-limit guidance asks for at

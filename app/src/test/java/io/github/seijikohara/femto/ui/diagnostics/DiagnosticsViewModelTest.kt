@@ -121,7 +121,7 @@ class DiagnosticsViewModelTest {
                 assertFalse(awaitItem().copyConfirmed)
                 cancelAndIgnoreRemainingEvents()
             }
-            assertTrue(checkNotNull(copied).startsWith("# Femto Car Launcher diagnostics"))
+            assertTrue(checkNotNull(copied).startsWith("# Goodmiles Cabin diagnostics"))
         }
     }
 

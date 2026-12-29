@@ -129,17 +129,17 @@ jobs:
         run: |
           printf 'UPDATE_FEED_BASE_URL=%s/%s/releases\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> local.properties
           ./gradlew :app:assembleStableRelease --stacktrace
-          cp app/build/outputs/apk/stable/release/app-stable-release.apk "$RUNNER_TEMP/femto-car-launcher.apk"
+          cp app/build/outputs/apk/stable/release/app-stable-release.apk "$RUNNER_TEMP/goodmiles-cabin.apk"
 
       - name: Check the sideload APK manifest
         if: steps.release.outputs.exists == 'false'
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$RUNNER_TEMP/femto-car-launcher.apk" \
-            > "$RUNNER_TEMP/femto-manifest.xml"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$RUNNER_TEMP/goodmiles-cabin.apk" \
+            > "$RUNNER_TEMP/goodmiles-cabin-manifest.xml"
           if grep -F -e android.permission.BIND_NOTIFICATION_LISTENER_SERVICE \
             -e android.service.notification.NotificationListenerService \
             -e android.permission.BIND_ACCESSIBILITY_SERVICE \
-            -e android.permission.READ_SMS -e android.permission.RECEIVE_SMS "$RUNNER_TEMP/femto-manifest.xml"; then
+            -e android.permission.READ_SMS -e android.permission.RECEIVE_SMS "$RUNNER_TEMP/goodmiles-cabin-manifest.xml"; then
             echo 'The sideload APK declares access flagged by Play Protect.'
             exit 1
           fi
@@ -152,7 +152,7 @@ jobs:
           channel: stable
           version-code: ${{ steps.version.outputs.code }}
           version-name: ${{ steps.version.outputs.name }}
-          apk-path: ${{ runner.temp }}/femto-car-launcher.apk
+          apk-path: ${{ runner.temp }}/goodmiles-cabin.apk
           release-tag: ${{ env.RELEASE_TAG }}
 
       - name: Publish the release and APK
@@ -163,4 +163,4 @@ jobs:
         run: |
           # The stable updater reads the latest release, including non-semver tags.
           gh release create --repo "$GITHUB_REPOSITORY" --verify-tag --title "$RELEASE_TAG" --generate-notes --latest \
-            -- "$RELEASE_TAG" "$RUNNER_TEMP/femto-car-launcher.apk" "$MANIFEST_PATH"
+            -- "$RELEASE_TAG" "$RUNNER_TEMP/goodmiles-cabin.apk" "$MANIFEST_PATH"

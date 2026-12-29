@@ -1,19 +1,27 @@
 package io.github.seijikohara.femto.ui.camp.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,6 +41,7 @@ import io.github.seijikohara.femto.ui.common.dialogWindowOrNull
 import io.github.seijikohara.femto.ui.home.components.clockTimeFormatter
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.bidiIsolated
+import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.LocalTime
@@ -90,7 +99,25 @@ internal fun NightClockFace(
             delay(MINUTE_MS - clock.millis() % MINUTE_MS)
         }
     }
+    var blackout by rememberSaveable { mutableStateOf(false) }
     val closeLabel = stringResource(R.string.camp_night_close)
+    val wakeLabel = stringResource(R.string.camp_night_wake)
+    if (blackout) {
+        Box(
+            modifier =
+                modifier
+                    .fillMaxSize()
+                    .background(Color.Black)
+                    .clickable(
+                        interactionSource = null,
+                        indication = null,
+                        onClickLabel = wakeLabel,
+                        role = Role.Button,
+                        onClick = { blackout = false },
+                    ),
+        )
+        return
+    }
     val readings = nightClockReadingsOrNull(devices, temperatureUnit)
     val hasWarning = devices.any { it.hasWarning }
     Column(
@@ -126,6 +153,15 @@ internal fun NightClockFace(
             Spacer(modifier = Modifier.height(16.dp))
         }
         Text(text = closeLabel, style = MaterialTheme.typography.bodyLarge, color = NightInk)
+        Spacer(modifier = Modifier.height(24.dp))
+        OutlinedButton(
+            onClick = { blackout = true },
+            modifier = Modifier.heightIn(min = FemtoDimens.MinTouchTarget),
+            border = BorderStroke(1.dp, NightInk),
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = NightInk),
+        ) {
+            Text(text = stringResource(R.string.camp_night_blackout), style = MaterialTheme.typography.bodyLarge)
+        }
     }
 }
 

@@ -44,7 +44,7 @@ class UpdateFeedApiTest {
 
             newApi().latest(UpdateChannel.STABLE)
 
-            assertEquals("/releases/latest/download/femto-car-launcher-update.json", server.takeRequest().path)
+            assertEquals("/releases/latest/download/goodmiles-cabin-update.json", server.takeRequest().path)
         }
 
     @Test
@@ -54,7 +54,7 @@ class UpdateFeedApiTest {
 
             newApi().latest(UpdateChannel.NIGHTLY)
 
-            assertEquals("/releases/download/nightly/femto-car-launcher-update.json", server.takeRequest().path)
+            assertEquals("/releases/download/nightly/goodmiles-cabin-update.json", server.takeRequest().path)
         }
 
     @Test

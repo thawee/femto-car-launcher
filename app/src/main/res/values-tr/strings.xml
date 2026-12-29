@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">Femto müzik oturumu dinleyicisi</string>
+    <string name="music_listener_label">Goodmiles Cabin müzik oturumu dinleyicisi</string>
     <string name="map_unavailable">Harita kullanılamıyor</string>
     <string name="map_permission_cta">Haritayı ve katmanları etkinleştirmek için konum erişimi verin.</string>
     <string name="map_waiting_for_fix">Konum bekleniyor</string>
@@ -915,4 +915,12 @@
     <string name="camp_backup_imported">Kamp yedeği geri yüklendi.</string>
     <string name="camp_backup_failed">Yedek okunamadı veya kaydedilemedi.</string>
     <string name="camp_no_file_picker">Bu cihazda dosya seçici yok.</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">İyi</string>
+    <string name="weather_aqi_moderate">Orta</string>
+    <string name="weather_aqi_poor">Kötü</string>
+    <string name="weather_aqi_very_poor">Çok kötü</string>
+    <string name="camp_night_blackout">Karartma</string>
+    <string name="camp_night_wake">Uyandırmak için dokunun</string>
 </resources>

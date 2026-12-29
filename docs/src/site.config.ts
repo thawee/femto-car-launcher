@@ -37,10 +37,10 @@ const { repository } = siteBase;
 const nightlyRelease = `${repository}/releases/tag/nightly`;
 
 const siteConfig: SiteConfig = {
-    name: "Femto Car Launcher",
-    title: "Femto Car Launcher — a glanceable Android home launcher for in-car displays",
+    name: "Goodmiles Cabin",
+    title: "Goodmiles Cabin — a campervan & road-trip Android home launcher",
     description:
-        "A glanceable Android home launcher for in-car displays: live map, driving data, weather, calendar and media on one screen, built for aftermarket AI boxes, Android head units and car-mounted phones.",
+        "A campervan & road-trip Android home launcher for in-car displays: live map, driving data, weather, calendar, media, overnight Camp cockpit, and Goodmiles OBD integration on one screen.",
     // The committed screenshot-test golden is the canonical dashboard look, so
     // it doubles as the social card; CI verifies the PNG against the code on
     // every pull request.

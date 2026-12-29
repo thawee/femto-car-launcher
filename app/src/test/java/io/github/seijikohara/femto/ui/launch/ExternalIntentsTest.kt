@@ -113,8 +113,8 @@ class ExternalIntentsTest {
 
         assertEquals(
             listOf(
-                "https://github.com/seijikohara/femto-car-launcher/blob/main/PRIVACY.md",
-                "https://github.com/seijikohara/femto-car-launcher/blob/main/TERMS.md",
+                "https://github.com/thawee/femto-car-launcher/blob/develop/PRIVACY.md",
+                "https://github.com/thawee/femto-car-launcher/blob/develop/TERMS.md",
                 "https://cloud.google.com/maps-platform/terms",
                 releasePageUrl(BuildConfig.UPDATE_FEED_BASE_URL, UpdateChannel.ofThisBuildOrNull),
             ).map { url -> StartedIntent(Intent.ACTION_VIEW, data = url, flags = Intent.FLAG_ACTIVITY_NEW_TASK) },

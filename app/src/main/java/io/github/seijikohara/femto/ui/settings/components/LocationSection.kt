@@ -27,7 +27,7 @@ import io.github.seijikohara.femto.ui.settings.components.SettingRanges.MIN_LOCA
 // recorder genre shares files as); the suggested name carries the extension
 // because Android's MimeTypeMap cannot derive one from this type.
 private const val GPX_EXPORT_MIME_TYPE = "application/gpx+xml"
-private const val GPX_EXPORT_SUGGESTED_NAME = "femto-track-log.gpx"
+private const val GPX_EXPORT_SUGGESTED_NAME = "goodmiles-cabin-track-log.gpx"
 
 // The Location category's rows; see AppearanceSection's header comment on why
 // there is no title / reset wiring here.

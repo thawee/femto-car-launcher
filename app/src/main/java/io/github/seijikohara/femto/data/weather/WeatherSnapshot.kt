@@ -23,6 +23,7 @@ internal data class WeatherSnapshot(
     // the card can actually show everywhere.
     val precipitationMm: Double? = null,
     val uvIndex: Double?,
+    val pm25UgM3: Double? = null,
     val isDay: Boolean,
     val sunrise: LocalTime?,
     val sunset: LocalTime?,

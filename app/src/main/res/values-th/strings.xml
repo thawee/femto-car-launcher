@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_listener_label">ตัวรับฟังเซสชันเพลงของ Femto</string>
+    <string name="music_listener_label">ตัวรับฟังเซสชันเพลงของ Goodmiles Cabin</string>
     <string name="map_unavailable">แผนที่ใช้ไม่ได้</string>
     <string name="map_permission_cta">อนุญาตการเข้าถึงตำแหน่งเพื่อเปิดใช้แผนที่และโอเวอร์เลย์</string>
     <string name="map_waiting_for_fix">กำลังรอระบุตำแหน่ง</string>
@@ -909,4 +909,12 @@
     <string name="camp_backup_imported">กู้คืนข้อมูลสำรองแล้ว</string>
     <string name="camp_backup_failed">ไม่สามารถอ่านหรือบันทึกข้อมูลสำรองได้</string>
     <string name="camp_no_file_picker">อุปกรณ์นี้ไม่มีตัวเลือกไฟล์</string>
+    <string name="weather_pm25">PM2.5</string>
+    <string name="weather_pm25_value">%1$d µg/m³</string>
+    <string name="weather_aqi_good">ดี</string>
+    <string name="weather_aqi_moderate">ปานกลาง</string>
+    <string name="weather_aqi_poor">แย่</string>
+    <string name="weather_aqi_very_poor">แย่มาก</string>
+    <string name="camp_night_blackout">ปิดแสงหน้าจอ</string>
+    <string name="camp_night_wake">แตะเพื่อปลุกหน้าจอ</string>
 </resources>

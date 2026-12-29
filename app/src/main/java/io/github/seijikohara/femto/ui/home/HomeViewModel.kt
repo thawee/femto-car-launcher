@@ -71,6 +71,7 @@ import io.github.seijikohara.femto.data.update.UpdateRepository
 import io.github.seijikohara.femto.data.voice.TurnSpeaker
 import io.github.seijikohara.femto.data.volume.MediaVolume
 import io.github.seijikohara.femto.data.volume.MediaVolumeRepository
+import io.github.seijikohara.femto.data.weather.AirQualityApi
 import io.github.seijikohara.femto.data.weather.MetNorwayApi
 import io.github.seijikohara.femto.data.weather.WeatherRepository
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
@@ -628,7 +629,13 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                     baseUrl = BuildConfig.WEATHER_BASE_URL,
                     userAgent = femtoUserAgent,
                 )
-            val weather = WeatherRepository(weatherApi, locationFlow, clockFlow)
+            val airQualityApi =
+                AirQualityApi(
+                    client = httpClient,
+                    baseUrl = BuildConfig.AIR_QUALITY_BASE_URL,
+                    userAgent = femtoUserAgent,
+                )
+            val weather = WeatherRepository(weatherApi, locationFlow, clockFlow, airQuality = airQualityApi::pm25)
             // One keeper for the card's memory and the resume chain, so an app the
             // chain finds gone is forgotten in the store the card reads.
             val lastPlayed = LastPlayedKeeper.of(application)
