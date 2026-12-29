@@ -65,7 +65,7 @@ internal fun GoodmilesCard(
             }
             if (snapshot.connection == GoodmilesConnection.INACTIVE) {
                 Text(
-                    text = stringResource(R.string.notification_update_text),
+                    text = stringResource(R.string.goodmiles_tap_to_open),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )

@@ -54,6 +54,29 @@ class CampMapTest {
         )
 
     @Test
+    fun `coordinates split across XML text events still parse`() {
+        val kml =
+            """<?xml version="1.0" encoding="UTF-8"?>
+            <kml xmlns="http://www.opengis.net/kml/2.2">
+              <Document>
+                <name>Split</name>
+                <Placemark>
+                  <name>Camp</name>
+                  <Point><coordinates>98.98<!-- split -->17,18.7883,0</coordinates></Point>
+                </Placemark>
+              </Document>
+            </kml>"""
+        assertEquals(
+            CampMap(
+                name = "Split",
+                places = listOf(CampMapPlace("Camp", latitude = 18.7883, longitude = 98.9817)),
+                readAtMs = 9,
+            ),
+            readCampMap(kml.byteInputStream(), readAtMs = 9),
+        )
+    }
+
+    @Test
     fun `a sign-in page or a cut file is no map`() {
         listOf("<html><body>Sign in</body></html>", CAMPS_KML.dropLast(200)).forEach { body ->
             assertFailsWith<XmlPullParserException> { readCampMap(body.byteInputStream(), readAtMs = 7) }

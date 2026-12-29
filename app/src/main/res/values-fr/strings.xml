@@ -716,6 +716,7 @@
 
     <string name="goodmiles_setting_summary">Affiche l’état OBD et les températures en direct si une version compatible de Goodmiles est installée.</string>
     <string name="goodmiles_inactive">OBD inactif</string>
+    <string name="goodmiles_tap_to_open">Appuyez pour ouvrir.</string>
     <string name="goodmiles_connecting">Connexion à OBD</string>
     <string name="goodmiles_connected">OBD connecté</string>
     <string name="goodmiles_lost">Connexion OBD perdue</string>

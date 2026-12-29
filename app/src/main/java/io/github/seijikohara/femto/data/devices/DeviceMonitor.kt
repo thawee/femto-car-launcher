@@ -19,11 +19,12 @@ private const val ABOUT_MS = 2_000L
 private const val QUIET_MS = 8_000L
 private const val MAX_SILENT = 2
 private const val IDENTIFY_MS = 12_000L
+private const val MAX_FRIDGE_BYTES = 128
 
 /**
  * Follows every one of [devices], by address. Each keeps its own connection. A head unit may not hold them all beside
- * its other Bluetooth devices, so when one cannot connect while another is connected, they are read in turn from
- * then on.
+ * its other Bluetooth devices, so when one cannot connect while another is connected, they are read in turn to check;
+ * if the failing device still cannot connect with the radio free, normal concurrent connections resume.
  */
 internal class DeviceMonitor(
     private val devices: Map<String, CampDeviceKind>,
@@ -32,7 +33,11 @@ internal class DeviceMonitor(
     private val failed: (address: String, problem: DeviceProblem) -> Unit,
 ) {
     private val inTurn = MutableStateFlow(false)
+    private val inTurnProbers = MutableStateFlow(emptySet<String>())
     private val connected = MutableStateFlow(emptySet<String>())
+
+    @Volatile
+    private var confirmedInTurn = false
 
     // Android connects to one Bluetooth device at a time, and reading in turn keeps the whole visit to one.
     private val radio = Mutex()
@@ -48,9 +53,18 @@ internal class DeviceMonitor(
     ) {
         var failures = 0
         while (true) {
+            val probing = inTurn.value && address in inTurnProbers.value
             val answered = visit(address, kind)
+            if (probing) {
+                if (answered) confirmedInTurn = true
+                inTurnProbers.update { it - address }
+                if (!confirmedInTurn && inTurnProbers.value.isEmpty()) inTurn.value = false
+            }
             failures = if (answered) 0 else failures + 1
-            if (failures >= CROWDED_AFTER && (connected.value - address).isNotEmpty()) inTurn.value = true
+            if (failures == CROWDED_AFTER && (connected.value - address).isNotEmpty() && !confirmedInTurn) {
+                inTurnProbers.update { it + address }
+                inTurn.value = true
+            }
             delay(
                 when {
                     !answered -> (RETRY_MS * failures).coerceAtMost(MAX_RETRY_MS)
@@ -171,7 +185,16 @@ private suspend fun DeviceLink.converseWithFridge(more: (DeviceReply) -> Boolean
         val reading =
             withTimeoutOrNull(QUIET_MS) {
                 var held = read()
-                while (fridgeReadingOrNull(held) == null) held += read()
+                while (fridgeReadingOrNull(held) == null) {
+                    held =
+                        (held + read()).let { combined ->
+                            if (combined.size > MAX_FRIDGE_BYTES) {
+                                combined.copyOfRange(combined.size - MAX_FRIDGE_BYTES, combined.size)
+                            } else {
+                                combined
+                            }
+                        }
+                }
                 fridgeReadingOrNull(held)
             }
         if (reading == null) {

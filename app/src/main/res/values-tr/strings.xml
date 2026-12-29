@@ -711,6 +711,7 @@
 
     <string name="goodmiles_setting_summary">Uyumlu bir Goodmiles sürümü yüklüyse canlı OBD durumunu ve sıcaklıkları gösterir.</string>
     <string name="goodmiles_inactive">OBD etkin değil</string>
+    <string name="goodmiles_tap_to_open">Açmak için dokunun.</string>
     <string name="goodmiles_connecting">OBD’ye bağlanıyor</string>
     <string name="goodmiles_connected">OBD bağlı</string>
     <string name="goodmiles_lost">OBD bağlantısı kesildi</string>

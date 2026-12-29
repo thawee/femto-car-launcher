@@ -11,6 +11,7 @@ import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampBatteryWarning
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,10 +58,19 @@ class CampBatteriesTest {
         }
 
     @Test
-    fun `an older Goodmiles gives no batteries`() =
+    fun `an older Goodmiles gives no batteries and stops polling`() =
         runTest {
-            answer { throw IllegalArgumentException("Unknown telemetry URI") }
-            assertEquals(emptyList(), first())
+            var queries = 0
+            answer {
+                queries++
+                throw IllegalArgumentException("Unknown telemetry URI")
+            }
+            val emitted =
+                campBatteries(
+                    ApplicationProvider.getApplicationContext<Application>().contentResolver,
+                ).toList()
+            assertEquals(listOf(emptyList<CampBattery>()), emitted)
+            assertEquals(1, queries)
         }
 
     @Test

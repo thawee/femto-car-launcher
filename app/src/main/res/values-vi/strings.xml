@@ -706,6 +706,7 @@
 
     <string name="goodmiles_setting_summary">Hiển thị trạng thái OBD và nhiệt độ trực tiếp khi đã cài phiên bản Goodmiles tương thích.</string>
     <string name="goodmiles_inactive">OBD không hoạt động</string>
+    <string name="goodmiles_tap_to_open">Nhấn để mở.</string>
     <string name="goodmiles_connecting">Đang kết nối OBD</string>
     <string name="goodmiles_connected">Đã kết nối OBD</string>
     <string name="goodmiles_lost">Mất kết nối OBD</string>

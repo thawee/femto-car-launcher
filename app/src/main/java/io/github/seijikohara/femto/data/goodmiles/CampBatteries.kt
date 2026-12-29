@@ -20,12 +20,15 @@ private const val POLL_MS = 5_000L
 internal fun campBatteries(resolver: ContentResolver): Flow<List<CampBattery>> =
     flow {
         while (true) {
-            emit(readBatteries(resolver))
+            val batteries = readBatteriesOrNull(resolver)
+            emit(batteries.orEmpty())
+            // A build without /v1/batteries will not gain it while this flow stays open, so stop polling.
+            if (batteries == null) break
             delay(POLL_MS)
         }
     }.distinctUntilChanged().flowOn(Dispatchers.IO)
 
-private fun readBatteries(resolver: ContentResolver): List<CampBattery> =
+private fun readBatteriesOrNull(resolver: ContentResolver): List<CampBattery>? =
     try {
         resolver
             .query(BatteriesUri, null, null, null, null)
@@ -33,7 +36,7 @@ private fun readBatteries(resolver: ContentResolver): List<CampBattery> =
             .orEmpty()
     } catch (_: IllegalArgumentException) {
         // A build without this address or one of its columns.
-        emptyList()
+        null
     } catch (_: SecurityException) {
         emptyList()
     }

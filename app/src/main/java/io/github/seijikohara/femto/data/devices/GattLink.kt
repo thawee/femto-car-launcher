@@ -36,6 +36,8 @@ internal class GattLink(
 
     // The status of the operation in progress.
     private val done = Channel<Int>(Channel.UNLIMITED)
+
+    @Volatile
     private var gatt: BluetoothGatt? = null
     private var writer: BluetoothGattCharacteristic? = null
 
@@ -114,12 +116,12 @@ internal class GattLink(
             }
         val port = pick(services) ?: throw DeviceException(DeviceProblem.UNSUPPORTED)
 
+        val service = client.getService(port.service) ?: throw IOException("service disappeared")
+
         // By properties too, because a battery board can give two characteristics the same UUID.
         fun find(wanted: GattCharacteristicInfo) =
-            client
-                .getService(port.service)
-                .characteristics
-                .first { it.uuid == wanted.uuid && it.properties == wanted.properties }
+            service.characteristics.firstOrNull { it.uuid == wanted.uuid && it.properties == wanted.properties }
+                ?: throw IOException("characteristic disappeared")
         val notifier = find(port.notify)
         writer =
             find(port.write).apply {

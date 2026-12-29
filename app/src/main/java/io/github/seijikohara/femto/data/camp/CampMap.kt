@@ -51,6 +51,7 @@ internal fun readCampMap(
     val places = mutableListOf<CampMapPlace>()
     var mapName = ""
     var placeName = ""
+    var coordinates = ""
     var point: Pair<Double, Double>? = null
     while (parser.next() != XmlPullParser.END_DOCUMENT) {
         when (parser.eventType) {
@@ -59,6 +60,8 @@ internal fun readCampMap(
                 if (parser.name == PLACEMARK) {
                     placeName = ""
                     point = null
+                } else if (path.takeLast(2) == listOf("Point", "coordinates")) {
+                    coordinates = ""
                 }
             }
 
@@ -66,11 +69,15 @@ internal fun readCampMap(
                 when (path.takeLast(2)) {
                     listOf("Document", "name") -> mapName += parser.text
                     listOf(PLACEMARK, "name") -> placeName += parser.text
-                    listOf("Point", "coordinates") -> point = point ?: pointOrNull(parser.text)
+                    listOf("Point", "coordinates") -> coordinates += parser.text
                 }
             }
 
             XmlPullParser.END_TAG -> {
+                if (path.takeLast(2) == listOf("Point", "coordinates")) {
+                    point = point ?: pointOrNull(coordinates)
+                    coordinates = ""
+                }
                 path.removeLastOrNull()
                 val (latitude, longitude) = point.takeIf { parser.name == PLACEMARK } ?: continue
                 if (places.size < MAX_CAMP_MAP_PLACES) {

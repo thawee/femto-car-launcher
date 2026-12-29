@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalCoroutinesApi::class)
+
 package io.github.seijikohara.femto.ui.camp
 
 import androidx.lifecycle.ViewModel
@@ -23,13 +25,17 @@ import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlacesPreferences
 import io.github.seijikohara.femto.data.places.SavedPlacesStore
 import io.github.seijikohara.femto.ui.common.application
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -56,9 +62,15 @@ internal class CampViewModel(
     private val search = MutableStateFlow<DeviceSearch?>(null)
     private var searching: Job? = null
 
-    // Goodmiles read the batteries before the launcher did. Its own show until the user adds a device here.
+    // Goodmiles read the batteries before the launcher did. Only poll it while no device is added here.
+    private val legacyBatteries: Flow<List<CampBattery>> =
+        devices.devices
+            .map { it.isEmpty() }
+            .distinctUntilChanged()
+            .flatMapLatest { empty -> if (empty) goodmilesBatteries else flowOf(emptyList()) }
+
     private val devicesState: Flow<CampDevicesUiState> =
-        combine(devices.views, devices.devices, devices.paused, search, goodmilesBatteries) {
+        combine(devices.views, devices.devices, devices.paused, search, legacyBatteries) {
             views,
             added,
             paused,

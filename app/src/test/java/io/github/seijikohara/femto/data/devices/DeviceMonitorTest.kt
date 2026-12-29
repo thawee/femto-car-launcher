@@ -37,6 +37,7 @@ private val JkServices = listOf(service(0xFFE0, 0xFFE1 to (WRITE or NOTIFY)))
 private class Radio(
     private val room: Int,
     private val answers: Boolean = true,
+    private val unreachable: Set<String> = emptySet(),
 ) {
     val open = mutableSetOf<String>()
     var most = 0
@@ -54,7 +55,7 @@ private class Radio(
         override suspend fun open() {
             delay(500)
             ready()
-            if (open.size >= room) throw IOException("too many connections")
+            if (address in unreachable || open.size >= room) throw IOException("too many connections")
             open += address
             most = maxOf(most, open.size)
         }
@@ -138,6 +139,18 @@ class DeviceMonitorTest {
             radio.follow(this, "a")
             advanceTimeBy(60_000)
             assertTrue(radio.problems.size in 3..6, "${radio.problems.size} tries")
+        }
+
+    @Test
+    fun `a device that is away does not keep a healthy device taking turns`() =
+        runTest {
+            val radio = Radio(room = 2, unreachable = setOf(FRIDGE))
+            radio.follow(this, "a", FRIDGE)
+            advanceTimeBy(120_000)
+            radio.replies.clear()
+            advanceTimeBy(60_000)
+            // Continuous streaming gives ~1 reply per second; in-turn polling would drop to ~3 per minute.
+            assertTrue(radio.replies.count { it == "a" } > 45, "got ${radio.replies.count { it == "a" }} replies")
         }
 
     @Test

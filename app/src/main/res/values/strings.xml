@@ -955,6 +955,7 @@
     <string name="goodmiles_name" translatable="false">Goodmiles</string>
     <string name="goodmiles_setting_summary">Shows live OBD status and temperatures when a compatible Goodmiles app is installed.</string>
     <string name="goodmiles_inactive">OBD inactive</string>
+    <string name="goodmiles_tap_to_open">Tap to open.</string>
     <string name="goodmiles_connecting">Connecting to OBD</string>
     <string name="goodmiles_connected">OBD connected</string>
     <string name="goodmiles_lost">OBD connection lost</string>

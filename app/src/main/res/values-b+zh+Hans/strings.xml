@@ -706,6 +706,7 @@
 
     <string name="goodmiles_setting_summary">安装兼容版本的 Goodmiles 后，显示实时 OBD 状态与温度。</string>
     <string name="goodmiles_inactive">OBD 未启用</string>
+    <string name="goodmiles_tap_to_open">点按即可打开。</string>
     <string name="goodmiles_connecting">正在连接 OBD</string>
     <string name="goodmiles_connected">OBD 已连接</string>
     <string name="goodmiles_lost">OBD 连接已断开</string>
