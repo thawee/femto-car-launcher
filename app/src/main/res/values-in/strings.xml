@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">Hentikan remote</string>
     <string name="camp_remote_reset_key">Reset kunci</string>
     <string name="camp_remote_running_banner">Remote ponsel aktif · Ketuk untuk QR atau hentikan</string>
+    <string name="settings_group_panel_trip_plan">Panel rencana perjalanan</string>
+    <string name="settings_panel_trip_plan_desc">Menampilkan rencana perjalanan multi-perhentian dengan progres kunjungan dan navigasi ke tujuan berikutnya.</string>
+    <string name="trip_plan_progress">%1$s / %2$s dikunjungi</string>
+    <string name="trip_plan_next_stop">Berikutnya: %1$s</string>
+    <string name="trip_plan_upcoming">Perhentian berikutnya</string>
+    <string name="trip_plan_visited_section">Sudah dikunjungi</string>
+    <string name="trip_plan_all_visited">Semua perhentian telah dikunjungi</string>
+    <string name="trip_plan_navigate">Navigasi</string>
+    <string name="trip_plan_mark_visited">Tandai dikunjungi</string>
+    <string name="trip_plan_skip">Lewati</string>
+    <string name="trip_plan_reset">Reset progres</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

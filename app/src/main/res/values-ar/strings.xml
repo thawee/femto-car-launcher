@@ -978,4 +978,16 @@
     <string name="camp_remote_stop">إيقاف التحكم</string>
     <string name="camp_remote_reset_key">إعادة تعيين المفتاح</string>
     <string name="camp_remote_running_banner">تحكم الهاتف نشط · اضغط لرمز QR أو للإيقاف</string>
+    <string name="settings_group_panel_trip_plan">لوحة خطة الرحلة</string>
+    <string name="settings_panel_trip_plan_desc">تعرض خطة الرحلة متعددة المحطات مع التقدم والمحطة التالية على لوحة القيادة.</string>
+    <string name="trip_plan_progress">تمت زيارة %1$s / %2$s</string>
+    <string name="trip_plan_next_stop">التالي: %1$s</string>
+    <string name="trip_plan_upcoming">المحطات القادمة</string>
+    <string name="trip_plan_visited_section">تمت زيارتها</string>
+    <string name="trip_plan_all_visited">تمت زيارة جميع المحطات المخططة</string>
+    <string name="trip_plan_navigate">ملاحة</string>
+    <string name="trip_plan_mark_visited">تحديد كمزار</string>
+    <string name="trip_plan_skip">تخطي</string>
+    <string name="trip_plan_reset">إعادة تعيين التقدم</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

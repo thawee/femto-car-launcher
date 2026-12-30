@@ -960,4 +960,16 @@
     <string name="camp_remote_stop">Detener remoto</string>
     <string name="camp_remote_reset_key">Restablecer clave</string>
     <string name="camp_remote_running_banner">Control móvil activo · Toca para ver QR o detener</string>
+    <string name="settings_group_panel_trip_plan">Panel de plan de viaje</string>
+    <string name="settings_panel_trip_plan_desc">Muestra tu ruta activa con varias paradas, progreso visitado y navegación a la siguiente parada en el panel.</string>
+    <string name="trip_plan_progress">%1$s / %2$s visitadas</string>
+    <string name="trip_plan_next_stop">Siguiente: %1$s</string>
+    <string name="trip_plan_upcoming">Próximas paradas</string>
+    <string name="trip_plan_visited_section">Ya visitadas</string>
+    <string name="trip_plan_all_visited">Todas las paradas planificadas visitadas</string>
+    <string name="trip_plan_navigate">Navegar</string>
+    <string name="trip_plan_mark_visited">Marcar visitada</string>
+    <string name="trip_plan_skip">Omitir</string>
+    <string name="trip_plan_reset">Reiniciar progreso</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

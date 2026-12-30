@@ -960,4 +960,16 @@
     <string name="camp_remote_stop">Ferma remoto</string>
     <string name="camp_remote_reset_key">Reimposta chiave</string>
     <string name="camp_remote_running_banner">Controllo telefono attivo · Tocca per QR o ferma</string>
+    <string name="settings_group_panel_trip_plan">Pannello piano di viaggio</string>
+    <string name="settings_panel_trip_plan_desc">Mostra il piano di viaggio a più tappe con l’avanzamento e la navigazione verso la prossima tappa.</string>
+    <string name="trip_plan_progress">%1$s / %2$s visitate</string>
+    <string name="trip_plan_next_stop">Prossima: %1$s</string>
+    <string name="trip_plan_upcoming">Prossime tappe</string>
+    <string name="trip_plan_visited_section">Già visitate</string>
+    <string name="trip_plan_all_visited">Tutte le tappe pianificate visitate</string>
+    <string name="trip_plan_navigate">Naviga</string>
+    <string name="trip_plan_mark_visited">Segna visitata</string>
+    <string name="trip_plan_skip">Salta</string>
+    <string name="trip_plan_reset">Azzera progresso</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

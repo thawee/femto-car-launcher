@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">หยุดรีโมท</string>
     <string name="camp_remote_reset_key">รีเซ็ตรหัสเชื่อมต่อ</string>
     <string name="camp_remote_running_banner">รีโมทมือถือทำงานอยู่ · แตะเพื่อดู QR หรือหยุด</string>
+    <string name="settings_group_panel_trip_plan">แผงแผนทริปเดินทาง</string>
+    <string name="settings_panel_trip_plan_desc">แสดงแผนทริปหลายจุดแวะ ความคืบหน้าจุดที่แวะแล้ว และปุ่มนำทางไปจุดถัดไปบนแดชบอร์ด</string>
+    <string name="trip_plan_progress">แวะแล้ว %1$s / %2$s</string>
+    <string name="trip_plan_next_stop">ถัดไป: %1$s</string>
+    <string name="trip_plan_upcoming">จุดแวะถัดไป</string>
+    <string name="trip_plan_visited_section">แวะแล้ว</string>
+    <string name="trip_plan_all_visited">แวะครบทุกจุดตามแผนแล้ว</string>
+    <string name="trip_plan_navigate">นำทาง</string>
+    <string name="trip_plan_mark_visited">ทำเครื่องหมายว่าแวะแล้ว</string>
+    <string name="trip_plan_skip">ข้าม</string>
+    <string name="trip_plan_reset">รีเซ็ตความคืบหน้า</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

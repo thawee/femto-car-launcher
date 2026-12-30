@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">リモートを停止</string>
     <string name="camp_remote_reset_key">キーを再発行</string>
     <string name="camp_remote_running_banner">スマホ連携が有効 · タップでQR表示または停止</string>
+    <string name="settings_group_panel_trip_plan">旅程プランパネル</string>
+    <string name="settings_panel_trip_plan_desc">複数スポットの旅程プラン、訪問済み進捗、次の目的地へのワンタップ案内をダッシュボードに表示します。</string>
+    <string name="trip_plan_progress">%1$s / %2$s 訪問済み</string>
+    <string name="trip_plan_next_stop">次へ: %1$s</string>
+    <string name="trip_plan_upcoming">これからの立ち寄り先</string>
+    <string name="trip_plan_visited_section">訪問済み</string>
+    <string name="trip_plan_all_visited">すべての予定スポットを訪問しました</string>
+    <string name="trip_plan_navigate">案内開始</string>
+    <string name="trip_plan_mark_visited">訪問済みにする</string>
+    <string name="trip_plan_skip">スキップ</string>
+    <string name="trip_plan_reset">進捗をリセット</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

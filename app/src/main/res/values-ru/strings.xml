@@ -987,4 +987,16 @@
     <string name="camp_remote_stop">Остановить пульт</string>
     <string name="camp_remote_reset_key">Сбросить ключ</string>
     <string name="camp_remote_running_banner">Пульт активен · Нажмите для QR-кода или остановки</string>
+    <string name="settings_group_panel_trip_plan">Панель маршрута поездки</string>
+    <string name="settings_panel_trip_plan_desc">Показывает план поездки с несколькими остановками, прогресс посещения и навигацию к следующей точке.</string>
+    <string name="trip_plan_progress">Посещено %1$s из %2$s</string>
+    <string name="trip_plan_next_stop">Далее: %1$s</string>
+    <string name="trip_plan_upcoming">Следующие точки</string>
+    <string name="trip_plan_visited_section">Уже посещено</string>
+    <string name="trip_plan_all_visited">Все запланированные точки посещены</string>
+    <string name="trip_plan_navigate">Маршрут</string>
+    <string name="trip_plan_mark_visited">Отметить посещённой</string>
+    <string name="trip_plan_skip">Пропустить</string>
+    <string name="trip_plan_reset">Сбросить прогресс</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

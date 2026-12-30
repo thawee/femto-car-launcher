@@ -620,6 +620,7 @@ string/settings_group_panel_music_album 91d7aac2
 string/settings_group_panel_music_art aff791fb
 string/settings_group_panel_music_spectrum d1438ac3
 string/settings_group_panel_tonight a912d8bd
+string/settings_group_panel_trip_plan 5cb5ee32
 string/settings_group_panel_video d3ac9c0f
 string/settings_group_panel_weather f5323a53
 string/settings_group_speed 457071e2
@@ -709,6 +710,7 @@ string/settings_panel_music_album_desc 2b93c04d
 string/settings_panel_music_art_desc 93534db4
 string/settings_panel_music_spectrum_desc 6f319add
 string/settings_panel_tonight_desc e06a6bca
+string/settings_panel_trip_plan_desc 9feffb1f
 string/settings_panel_video_desc f7f8d4d1
 string/settings_reset_confirm daee7606
 string/settings_reset_dialog_title d33a83aa
@@ -843,6 +845,16 @@ string/status_gps_fixed 46a477a0
 string/status_gps_searching 5f0e4a32
 string/status_wifi_connected 60554adc
 string/status_wifi_disconnected 85fb4079
+string/trip_plan_all_visited 688909a5
+string/trip_plan_gps_badge 176c7866
+string/trip_plan_mark_visited c19f13ea
+string/trip_plan_navigate 5ea5fbe8
+string/trip_plan_next_stop 44cece6f
+string/trip_plan_progress dc51b7a9
+string/trip_plan_reset 0b026c02
+string/trip_plan_skip 28d03596
+string/trip_plan_upcoming b3840ee5
+string/trip_plan_visited_section 8aabcca4
 string/trip_viz_altitude c8b33fbc
 string/trip_viz_current 04c099fb
 string/trip_viz_duration ebd293e0

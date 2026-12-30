@@ -1,6 +1,8 @@
 package io.github.seijikohara.femto.data.camp
 
 import io.github.seijikohara.femto.data.common.LenientJson
+import io.github.seijikohara.femto.data.copilot.RemoteTripStopUpdate
+import io.github.seijikohara.femto.data.copilot.TripPlan
 import io.github.seijikohara.femto.data.location.isRealCoordinate
 import kotlinx.serialization.Serializable
 import java.io.ByteArrayInputStream
@@ -34,6 +36,7 @@ internal data class CampRemoteStatus(
     val checklist: List<RemoteChecklistItem> = emptyList(),
     val spotsCount: Int = 0,
     val parked: RemoteParked? = null,
+    val trip: TripPlan? = null,
 )
 
 @Serializable
@@ -127,6 +130,12 @@ internal interface CampRemoteBridge {
     fun backupBytes(): ByteArray
 
     fun goodmilesBackupBytes(): ByteArray? = null
+
+    fun tripPlan(): TripPlan? = null
+
+    fun saveTripPlan(plan: TripPlan) = Unit
+
+    fun updateTripStop(update: RemoteTripStopUpdate) = Unit
 
     fun toggleChecklist(item: String)
 
@@ -241,6 +250,32 @@ internal class CampRemoteServer(
             method == "GET" && route == "/api/status" -> {
                 val body = LenientJson.encodeToString(bridge.status()).toByteArray(Charsets.UTF_8)
                 client.send("200 OK", APP_JSON, body)
+            }
+
+            method == "GET" && route == "/api/trip" -> {
+                val plan = bridge.tripPlan() ?: TripPlan()
+                val body = LenientJson.encodeToString(plan).toByteArray(Charsets.UTF_8)
+                client.send("200 OK", APP_JSON, body)
+            }
+
+            method == "POST" && route == "/api/trip" -> {
+                handleJsonPost(client, input, contentLength) { body ->
+                    val plan = LenientJson.decodeFromString<TripPlan>(body)
+                    bridge.saveTripPlan(plan)
+                    RemoteActionReply(
+                        ok = true,
+                        message = "Synced ${plan.stops.size} trip stop(s)",
+                        count = plan.stops.size,
+                    )
+                }
+            }
+
+            method == "POST" && route == "/api/trip/stop" -> {
+                handleJsonPost(client, input, contentLength) { body ->
+                    val req = LenientJson.decodeFromString<RemoteTripStopUpdate>(body)
+                    bridge.updateTripStop(req)
+                    RemoteActionReply(ok = true, message = "Trip stop updated")
+                }
             }
 
             method == "GET" && route == "/api/backup" -> {
@@ -464,6 +499,7 @@ button.sec,a.sec{background:#1f2e4d;border:1px solid var(--line)}
 <h1>Goodmiles Cabin Remote</h1>
 <div class="sub" id="conn">Connecting to head unit…</div>
 <div id="obd"></div>
+<div id="trip"></div>
 <div id="parked"></div>
 <div id="lvl"></div>
 <div id="tonight"></div>
@@ -492,6 +528,7 @@ async function poll(){
     const d=await r.json();
     document.getElementById('conn').textContent='Connected · '+d.app+' '+d.version+' · '+d.spotsCount+' saved camp spots';
     document.getElementById('obd').innerHTML=d.goodmiles?'<div class="card"><h2>'+esc(d.goodmiles.carName||'Goodmiles OBD')+'</h2><div class="grid"><div class="metric"><b>'+esc(d.goodmiles.connection)+'</b><span>Connection</span></div>'+(d.goodmiles.coolantC!=null?'<div class="metric"><b>'+d.goodmiles.coolantC+'°C</b><span>Coolant</span></div>':'')+(d.goodmiles.rpm!=null?'<div class="metric"><b>'+d.goodmiles.rpm+'</b><span>RPM</span></div>':'')+(d.goodmiles.batteryV!=null?'<div class="metric"><b>'+d.goodmiles.batteryV.toFixed(1)+' V</b><span>Battery</span></div>':'')+(d.goodmiles.boostKpa!=null?'<div class="metric"><b>'+d.goodmiles.boostKpa+' kPa</b><span>Boost</span></div>':'')+(d.goodmiles.rangeKm!=null?'<div class="metric"><b>~'+d.goodmiles.rangeKm+' km</b><span>Est. Range</span></div>':'')+'</div>'+(d.goodmiles.nextService?'<div class="sub" style="margin:8px 0 0">'+(d.goodmiles.nextServiceOverdue?'<span class="warn">Service: ':'Service: ')+esc(d.goodmiles.nextService)+(d.goodmiles.nextServiceOverdue?'</span>':'')+'</div>':'')+(d.goodmiles.dtcCodes&&d.goodmiles.dtcCodes.length?'<div class="err" style="font-size:14px;margin-top:6px">DTCs: '+esc(d.goodmiles.dtcCodes.join(', '))+'</div>':'')+'</div>':'';
+    document.getElementById('trip').innerHTML=(d.trip&&d.trip.stops&&d.trip.stops.length)?(()=>{const vis=d.trip.stops.filter(s=>s.visitedAtMs!=null).length;return '<div class="card"><h2>'+esc(d.trip.title||'Road Trip')+' · '+vis+'/'+d.trip.stops.length+' visited</h2>'+d.trip.stops.map((s,idx)=>'<label class="chk"><input type="checkbox" '+(s.visitedAtMs!=null?'checked':'')+' onchange="toggleTripStop('+s.id+',this.checked)"><span><b>#'+(idx+1)+' '+esc(s.name)+'</b>'+(s.dayLabel?' · '+esc(s.dayLabel):'')+(s.visitedAtMs!=null?' <span class="ok">(Visited)</span>':s.skipped?' <span class="warn">(Skipped)</span>':'')+'</span></label>').join('')+'</div>'})():'';
     document.getElementById('parked').innerHTML=d.parked?'<div class="card"><h2>Parked Van Pin</h2><div class="sub" style="margin:0 0 8px">'+esc(d.parked.label||(d.parked.latitude.toFixed(5)+', '+d.parked.longitude.toFixed(5)))+'</div><a class="btn" href="https://maps.google.com/?q='+d.parked.latitude+','+d.parked.longitude+'" target="_blank">Walk Back to Van</a></div>':'';
     document.getElementById('lvl').innerHTML=d.level?(()=>{const x=Math.max(-36,Math.min(36,d.level.rollDeg*3.6)),y=Math.max(-36,Math.min(36,d.level.pitchDeg*3.6)),c=d.level.isLevel?'#22c55e':'#f59e0b';return '<div class="card"><h2>Van Leveler</h2><div class="lvl"><svg width="96" height="96" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="#31466d" stroke-width="2"/><circle r="12" fill="none" stroke="#31466d" stroke-width="1.5"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#243454"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#243454"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="'+c+'"/></svg><div class="grid" style="flex:1"><div class="metric"><b>'+d.level.pitchDeg.toFixed(1)+'°</b><span>Pitch</span></div><div class="metric"><b>'+d.level.rollDeg.toFixed(1)+'°</b><span>Roll</span></div><div class="metric"><b class="'+(d.level.isLevel?'ok':'warn')+'">'+(d.level.isLevel?'Level':'Adjust')+'</b><span>Status</span></div></div></div></div>'})():'';
     document.getElementById('tonight').innerHTML=d.tonight?'<div class="card"><h2>Tonight · '+esc(d.tonight.spotName)+'</h2><div class="grid"><div class="metric"><b>'+Math.round(d.tonight.lowC)+'°</b><span>Lowest</span></div><div class="metric"><b>'+(d.tonight.rainMm>0?d.tonight.rainMm.toFixed(1)+' mm':'Dry')+'</b><span>'+(d.tonight.rainFrom?'Rain '+esc(d.tonight.rainFrom):'Rain')+'</span></div>'+(d.tonight.sunrise?'<div class="metric"><b>'+esc(d.tonight.sunrise)+'</b><span>Sunrise</span></div>':'')+(d.tonight.pm25UgM3!=null?'<div class="metric"><b class="'+(d.tonight.pm25UgM3>35?'err':'')+'">'+Math.round(d.tonight.pm25UgM3)+' µg/m³</b><span>PM2.5</span></div>':'')+'</div></div>':'';
@@ -500,6 +537,7 @@ async function poll(){
   }catch(e){document.getElementById('conn').textContent='Disconnected — keep Phone Remote open on head unit';}
 }
 async function toggleChk(item){await fetch('api/checklist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item})});poll();}
+async function toggleTripStop(id,visited){await fetch('api/trip/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,visited})});poll();}
 async function sendLink(){const name=document.getElementById('lname').value,url=document.getElementById('lurl').value;const r=await fetch('api/link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,url})});const j=await r.json();document.getElementById('msg').textContent=j.message;if(j.ok){document.getElementById('lname').value='';document.getElementById('lurl').value='';poll();}}
 async function uploadFile(){const f=document.getElementById('up').files[0];if(!f)return;const ep=f.name.toLowerCase().endsWith('.json')?'api/backup':'api/places';const r=await fetch(ep,{method:'POST',body:await f.arrayBuffer()});const j=await r.json();document.getElementById('msg').textContent=j.message;poll();}
 poll();setInterval(poll,1000);

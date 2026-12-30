@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
+import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.ui.video.VideoAction
 import io.github.seijikohara.femto.ui.video.VideoHost
 import io.github.seijikohara.femto.ui.video.VideoSurface
@@ -38,6 +39,7 @@ internal fun HomeRoute(
     val updatePrompt by viewModel.updatePrompt.collectAsStateWithLifecycle()
     val receivedPlace by viewModel.receivedPlace.collectAsStateWithLifecycle()
     val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
+    val tripPlan by TripPlanStore.plan.collectAsStateWithLifecycle()
     val currentOnReceivePlace by rememberUpdatedState(onReceivePlace)
     // Keyed on the value the dashboard opens the panel on, so the sheets close as the panel opens; once the panel
     // holds the place the inbox is empty, and a recreated dashboard closes nothing.
@@ -78,6 +80,7 @@ internal fun HomeRoute(
                         goodmiles = goodmiles != null,
                         campDevices = campDevices.isNotEmpty(),
                         tonight = coPilot.showTonightCard && uiState.weather != null,
+                        tripPlan = coPilot.showTripPlanCard && tripPlan?.stops?.isNotEmpty() == true,
                     ),
             ),
         onAction = viewModel::onAction,

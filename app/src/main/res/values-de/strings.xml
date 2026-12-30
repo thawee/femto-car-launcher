@@ -954,4 +954,16 @@
     <string name="camp_remote_stop">Fernzugriff stoppen</string>
     <string name="camp_remote_reset_key">Schlüssel zurücksetzen</string>
     <string name="camp_remote_running_banner">Handy-Fernzugriff aktiv · Tippen für QR oder Stopp</string>
+    <string name="settings_group_panel_trip_plan">Reiseplan-Karte</string>
+    <string name="settings_panel_trip_plan_desc">Zeigt die aktive Route mit mehreren Stopps, besuchten Orten und Navigation zum nächsten Ziel im Cockpit.</string>
+    <string name="trip_plan_progress">%1$s / %2$s besucht</string>
+    <string name="trip_plan_next_stop">Nächster Halt: %1$s</string>
+    <string name="trip_plan_upcoming">Weitere Stopps</string>
+    <string name="trip_plan_visited_section">Bereits besucht</string>
+    <string name="trip_plan_all_visited">Alle geplanten Stopps besucht</string>
+    <string name="trip_plan_navigate">Navigieren</string>
+    <string name="trip_plan_mark_visited">Als besucht markieren</string>
+    <string name="trip_plan_skip">Überspringen</string>
+    <string name="trip_plan_reset">Fortschritt zurücksetzen</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

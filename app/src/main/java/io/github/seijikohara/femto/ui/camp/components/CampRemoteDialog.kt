@@ -58,6 +58,10 @@ import io.github.seijikohara.femto.data.camp.encodeQrMatrix
 import io.github.seijikohara.femto.data.camp.localWifiAddressOrNull
 import io.github.seijikohara.femto.data.camp.toBackupSpot
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
+import io.github.seijikohara.femto.data.copilot.RemoteTripStopUpdate
+import io.github.seijikohara.femto.data.copilot.TripPlan
+import io.github.seijikohara.femto.data.copilot.TripPlanStore
+import io.github.seijikohara.femto.data.copilot.TripProgressTracker
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
@@ -204,6 +208,25 @@ internal fun CampRemoteDialog(
 
                 override fun goodmilesBackupBytes(): ByteArray? =
                     readGoodmilesMaintenanceBackup(context.contentResolver)
+
+                override fun tripPlan(): TripPlan? = TripPlanStore.plan.value
+
+                override fun saveTripPlan(plan: TripPlan) {
+                    val merged = TripProgressTracker.mergeIncomingPlan(TripPlanStore.plan.value, plan)
+                    mainHandler.post {
+                        if (merged.stops.isEmpty()) TripPlanStore.save(null) else TripPlanStore.save(merged)
+                    }
+                }
+
+                override fun updateTripStop(update: RemoteTripStopUpdate) {
+                    mainHandler.post {
+                        TripPlanStore.updateStop(
+                            stopId = update.id,
+                            visited = update.visited,
+                            skipped = update.skipped,
+                        )
+                    }
+                }
 
                 override fun toggleChecklist(item: String) {
                     mainHandler.post { latestAction(CampAction.Tick(item, latestHere)) }
@@ -463,6 +486,7 @@ private fun buildRemoteStatus(
                     label = p.label,
                 )
             },
+        trip = TripPlanStore.plan.value,
     )
 }
 

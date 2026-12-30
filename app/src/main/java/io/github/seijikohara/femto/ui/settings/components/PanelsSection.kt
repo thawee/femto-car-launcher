@@ -138,6 +138,15 @@ internal fun PanelsSection(
                 summary = stringResource(R.string.settings_panel_tonight_desc),
             )
         }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_panel_trip_plan),
+                checked = coPilot.showTripPlanCard,
+                onCheckedChange = { enabled -> CoPilotStore.update { it.copy(showTripPlanCard = enabled) } },
+                shapes = shapes,
+                summary = stringResource(R.string.settings_panel_trip_plan_desc),
+            )
+        }
         if (BuildConfig.MUSIC_CARD_AVAILABLE) {
             item { shapes ->
                 SwitchRow(

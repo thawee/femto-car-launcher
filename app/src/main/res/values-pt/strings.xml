@@ -960,4 +960,16 @@
     <string name="camp_remote_stop">Parar acesso</string>
     <string name="camp_remote_reset_key">Redefinir chave</string>
     <string name="camp_remote_running_banner">Controlo remoto ativo · Toque para QR ou parar</string>
+    <string name="settings_group_panel_trip_plan">Painel de plano de viagem</string>
+    <string name="settings_panel_trip_plan_desc">Mostra o plano de viagem com várias paragens, progresso visitado e navegação para a próxima paragem.</string>
+    <string name="trip_plan_progress">%1$s / %2$s visitadas</string>
+    <string name="trip_plan_next_stop">Seguinte: %1$s</string>
+    <string name="trip_plan_upcoming">Próximas paragens</string>
+    <string name="trip_plan_visited_section">Já visitadas</string>
+    <string name="trip_plan_all_visited">Todas as paragens planeadas visitadas</string>
+    <string name="trip_plan_navigate">Navegar</string>
+    <string name="trip_plan_mark_visited">Marcar visitada</string>
+    <string name="trip_plan_skip">Ignorar</string>
+    <string name="trip_plan_reset">Repor progresso</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

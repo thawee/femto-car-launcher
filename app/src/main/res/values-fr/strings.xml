@@ -960,4 +960,16 @@
     <string name="camp_remote_stop">Arrêter l’accès</string>
     <string name="camp_remote_reset_key">Réinitialiser la clé</string>
     <string name="camp_remote_running_banner">Accès mobile actif · Toucher pour le QR ou arrêter</string>
+    <string name="settings_group_panel_trip_plan">Panneau d’itinéraire</string>
+    <string name="settings_panel_trip_plan_desc">Affiche votre itinéraire à plusieurs étapes avec les étapes visitées et la navigation vers la prochaine étape.</string>
+    <string name="trip_plan_progress">%1$s / %2$s visitées</string>
+    <string name="trip_plan_next_stop">Suivant : %1$s</string>
+    <string name="trip_plan_upcoming">Prochaines étapes</string>
+    <string name="trip_plan_visited_section">Déjà visitées</string>
+    <string name="trip_plan_all_visited">Toutes les étapes prévues ont été visitées</string>
+    <string name="trip_plan_navigate">Naviguer</string>
+    <string name="trip_plan_mark_visited">Marquer visitée</string>
+    <string name="trip_plan_skip">Ignorer</string>
+    <string name="trip_plan_reset">Réinitialiser la progression</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

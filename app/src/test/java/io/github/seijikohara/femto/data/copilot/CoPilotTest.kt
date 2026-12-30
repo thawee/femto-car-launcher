@@ -80,4 +80,64 @@ class CoPilotTest {
         val generic = DtcCatalog.describe("U0401")
         assertTrue(generic.title.contains("CAN", ignoreCase = true))
     }
+
+    @Test
+    fun tripProgressTrackerMarksArrivalOnSlowApproachOrDirectPassAndPreservesGpsVisits() {
+        val plan =
+            TripPlan(
+                title = "Chiang Mai Loop",
+                updatedAtMs = 1_000L,
+                stops =
+                    listOf(
+                        TripStop(id = 1L, name = "Doi Suthep", latitude = 18.8048, longitude = 98.9216),
+                        TripStop(id = 2L, name = "Doi Inthanon", latitude = 18.5880, longitude = 98.4871),
+                    ),
+            )
+        // Driving past at 80 km/h ~250 m away must NOT mark visited
+        assertNull(
+            TripProgressTracker.onLocationUpdate(
+                plan = plan,
+                latitude = 18.8068,
+                longitude = 98.9216,
+                speedKmh = 80f,
+                nowMs = 2_000L,
+            ),
+        )
+        // Slowing down (10 km/h) ~220 m from Doi Suthep marks Stop 1 visited and advances nextStop to Doi Inthanon
+        val arrived1 =
+            TripProgressTracker.onLocationUpdate(
+                plan = plan,
+                latitude = 18.8068,
+                longitude = 98.9216,
+                speedKmh = 10f,
+                nowMs = 3_000L,
+            )!!
+        assertTrue(arrived1.stops[0].isVisited)
+        assertTrue(arrived1.stops[0].visitedByGps)
+        assertEquals("Doi Inthanon", arrived1.nextStop?.name)
+
+        // Direct pass within 120 m marks Stop 2 visited even at 50 km/h
+        val arrived2 =
+            TripProgressTracker.onLocationUpdate(
+                plan = arrived1,
+                latitude = 18.5885,
+                longitude = 98.4871,
+                speedKmh = 50f,
+                nowMs = 5_000L,
+            )!!
+        assertEquals(2, arrived2.visitedStops.size)
+        assertNull(arrived2.nextStop)
+
+        // Re-syncing an older phone edit preserves Cabin's newer GPS visit timestamp
+        val olderPhoneEdit =
+            TripPlan(
+                title = "Chiang Mai Loop",
+                updatedAtMs = 2_500L,
+                stops = plan.stops + TripStop(id = 3L, name = "Mae Kampong", latitude = 18.8654, longitude = 99.3512),
+            )
+        val merged = TripProgressTracker.mergeIncomingPlan(local = arrived1, remote = olderPhoneEdit, nowMs = 6_000L)
+        assertEquals(3_000L, merged.stops[0].visitedAtMs)
+        assertEquals(3, merged.stops.size)
+        assertEquals("Doi Inthanon", merged.nextStop?.name)
+    }
 }

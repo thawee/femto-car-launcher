@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">停止远程</string>
     <string name="camp_remote_reset_key">重置密钥</string>
     <string name="camp_remote_running_banner">手机远程已开启 · 点按查看二维码或停止</string>
+    <string name="settings_group_panel_trip_plan">行程计划面板</string>
+    <string name="settings_panel_trip_plan_desc">在仪表盘上显示多站公路旅行计划、已到访进度与下一站一键导航。</string>
+    <string name="trip_plan_progress">已到访 %1$s / %2$s</string>
+    <string name="trip_plan_next_stop">下一站：%1$s</string>
+    <string name="trip_plan_upcoming">后续站点</string>
+    <string name="trip_plan_visited_section">已到访站点</string>
+    <string name="trip_plan_all_visited">所有计划站点均已到访</string>
+    <string name="trip_plan_navigate">导航</string>
+    <string name="trip_plan_mark_visited">标记已到访</string>
+    <string name="trip_plan_skip">跳过</string>
+    <string name="trip_plan_reset">重置进度</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

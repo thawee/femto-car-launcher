@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import io.github.seijikohara.femto.data.apps.AppsRepository
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
+import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.ClockSetting
@@ -108,6 +109,7 @@ class MainActivity :
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         CoPilotStore.init(this)
+        TripPlanStore.init(this)
         // Without this the splash dismisses on the first drawn frame — which the
         // settings gate in setContent leaves intentionally empty — flashing the
         // bare window background until the first DataStore emission lands. The

@@ -1230,4 +1230,16 @@
     <string name="camp_remote_stop">Stop remote</string>
     <string name="camp_remote_reset_key">Reset key</string>
     <string name="camp_remote_running_banner">Phone remote active · Tap for QR or stop</string>
+    <string name="settings_group_panel_trip_plan">Trip plan panel</string>
+    <string name="settings_panel_trip_plan_desc">Shows your active multi-stop road-trip plan with visited progress and next-stop navigation on the dashboard.</string>
+    <string name="trip_plan_progress">%1$s / %2$s visited</string>
+    <string name="trip_plan_next_stop">Next: %1$s</string>
+    <string name="trip_plan_upcoming">Upcoming stops</string>
+    <string name="trip_plan_visited_section">Already visited</string>
+    <string name="trip_plan_all_visited">All planned stops visited</string>
+    <string name="trip_plan_navigate">Navigate</string>
+    <string name="trip_plan_mark_visited">Mark visited</string>
+    <string name="trip_plan_skip">Skip</string>
+    <string name="trip_plan_reset">Reset progress</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

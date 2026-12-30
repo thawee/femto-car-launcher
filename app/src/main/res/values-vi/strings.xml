@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">Dừng điều khiển</string>
     <string name="camp_remote_reset_key">Đặt lại khóa</string>
     <string name="camp_remote_running_banner">Điều khiển điện thoại đang bật · Chạm để xem QR hoặc dừng</string>
+    <string name="settings_group_panel_trip_plan">Bảng kế hoạch chuyến đi</string>
+    <string name="settings_panel_trip_plan_desc">Hiển thị kế hoạch chuyến đi nhiều điểm dừng, tiến độ đã ghé và chỉ đường tới điểm tiếp theo trên màn hình chính.</string>
+    <string name="trip_plan_progress">Đã ghé %1$s / %2$s</string>
+    <string name="trip_plan_next_stop">Tiếp theo: %1$s</string>
+    <string name="trip_plan_upcoming">Điểm dừng sắp tới</string>
+    <string name="trip_plan_visited_section">Đã ghé thăm</string>
+    <string name="trip_plan_all_visited">Đã ghé tất cả điểm trong kế hoạch</string>
+    <string name="trip_plan_navigate">Chỉ đường</string>
+    <string name="trip_plan_mark_visited">Đánh dấu đã ghé</string>
+    <string name="trip_plan_skip">Bỏ qua</string>
+    <string name="trip_plan_reset">Đặt lại tiến độ</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

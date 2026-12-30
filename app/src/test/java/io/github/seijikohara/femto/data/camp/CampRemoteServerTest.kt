@@ -1,6 +1,9 @@
 package io.github.seijikohara.femto.data.camp
 
 import io.github.seijikohara.femto.data.common.LenientJson
+import io.github.seijikohara.femto.data.copilot.RemoteTripStopUpdate
+import io.github.seijikohara.femto.data.copilot.TripPlan
+import io.github.seijikohara.femto.data.copilot.TripStop
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -18,6 +21,7 @@ class CampRemoteServerTest {
         val links = mutableListOf<Pair<String, String>>()
         val imported = mutableListOf<CampMapPlace>()
         var restored: CampBackup? = null
+        var storedTrip: TripPlan? = null
         val bridge =
             object : CampRemoteBridge {
                 override fun status() =
@@ -55,6 +59,27 @@ class CampRemoteServerTest {
 
                 override fun restoreBackup(backup: CampBackup) {
                     restored = backup
+                }
+
+                override fun tripPlan(): TripPlan? = storedTrip
+
+                override fun saveTripPlan(plan: TripPlan) {
+                    storedTrip = plan
+                }
+
+                override fun updateTripStop(update: RemoteTripStopUpdate) {
+                    val cur = storedTrip ?: return
+                    storedTrip =
+                        cur.copy(
+                            stops =
+                                cur.stops.map { s ->
+                                    if (s.id == update.id) {
+                                        s.copy(visitedAtMs = if (update.visited == true) 999L else null)
+                                    } else {
+                                        s
+                                    }
+                                },
+                        )
                 }
             }
 
@@ -100,6 +125,22 @@ class CampRemoteServerTest {
             val gmBackupResp = get("${server.url}api/goodmiles-backup")
             assertEquals(200, gmBackupResp.first)
             assertTrue(gmBackupResp.second.contains("Hyundai H-1"))
+
+            val tripJson =
+                LenientJson.encodeToString(
+                    TripPlan(
+                        title = "North Loop",
+                        updatedAtMs = 100L,
+                        stops = listOf(TripStop(id = 7L, name = "Pai Canyon", latitude = 19.308, longitude = 98.448)),
+                    ),
+                )
+            assertEquals(200, post("${server.url}api/trip", tripJson).first)
+            assertEquals(200, post("${server.url}api/trip/stop", """{"id":7,"visited":true}""").first)
+            val tripResp = get("${server.url}api/trip")
+            assertEquals(200, tripResp.first)
+            val fetchedTrip = LenientJson.decodeFromString<TripPlan>(tripResp.second)
+            assertEquals("North Loop", fetchedTrip.title)
+            assertTrue(fetchedTrip.stops.first().isVisited)
         }
     }
 

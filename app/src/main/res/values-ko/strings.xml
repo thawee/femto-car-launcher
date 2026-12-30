@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">원격 중지</string>
     <string name="camp_remote_reset_key">키 재설정</string>
     <string name="camp_remote_running_banner">휴대폰 원격 활성 · 탭하여 QR 보기 또는 중지</string>
+    <string name="settings_group_panel_trip_plan">여행 계획 패널</string>
+    <string name="settings_panel_trip_plan_desc">여러 경유지가 있는 여행 계획과 방문 진행률, 다음 목적지 내비게이션을 대시보드에 표시합니다.</string>
+    <string name="trip_plan_progress">%1$s / %2$s 방문함</string>
+    <string name="trip_plan_next_stop">다음: %1$s</string>
+    <string name="trip_plan_upcoming">예정된 경유지</string>
+    <string name="trip_plan_visited_section">방문 완료</string>
+    <string name="trip_plan_all_visited">계획된 모든 경유지를 방문했습니다</string>
+    <string name="trip_plan_navigate">길안내</string>
+    <string name="trip_plan_mark_visited">방문 완료 표시</string>
+    <string name="trip_plan_skip">건너뛰기</string>
+    <string name="trip_plan_reset">진행률 초기화</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

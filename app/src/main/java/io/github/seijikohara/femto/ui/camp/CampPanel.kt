@@ -22,11 +22,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Compass
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.FolderOpen
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.MapPin
 import com.composables.icons.lucide.MoonStar
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Smartphone
@@ -39,6 +41,7 @@ import io.github.seijikohara.femto.data.camp.encodeCampBackup
 import io.github.seijikohara.femto.data.camp.readPlacesFile
 import io.github.seijikohara.femto.data.camp.toBackupSpot
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
+import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.camp.components.ButtonGrid
@@ -51,6 +54,8 @@ import io.github.seijikohara.femto.ui.camp.components.CampSectionTitle
 import io.github.seijikohara.femto.ui.camp.components.LeavingChecklist
 import io.github.seijikohara.femto.ui.camp.components.NightClock
 import io.github.seijikohara.femto.ui.camp.components.TonightCard
+import io.github.seijikohara.femto.ui.camp.components.TripPlanDialog
+import io.github.seijikohara.femto.ui.camp.components.formatStopDistance
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.MaximizePanel
 import io.github.seijikohara.femto.ui.common.PageButtonsFrame
@@ -101,6 +106,8 @@ internal fun CampPanel(
     var leveler by rememberSaveable { mutableStateOf(false) }
     var remoteRunning by rememberSaveable { mutableStateOf(CoPilotStore.settings.value.keepPhoneRemoteOn) }
     var showRemoteQr by rememberSaveable { mutableStateOf(false) }
+    var showTripDialog by rememberSaveable { mutableStateOf(false) }
+    val tripPlan by TripPlanStore.plan.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -188,6 +195,18 @@ internal fun CampPanel(
             onDismiss = { leveler = false },
         )
     }
+    val activeTrip = tripPlan?.takeIf { it.stops.isNotEmpty() }
+    if (showTripDialog && activeTrip != null) {
+        TripPlanDialog(
+            plan = activeTrip,
+            hereLat = here?.latitude,
+            hereLon = here?.longitude,
+            speedUnit = formats.speedUnit,
+            is24Hour = formats.is24Hour,
+            onNavigate = links.onNavigate,
+            onDismiss = { showTripDialog = false },
+        )
+    }
     if (remoteRunning) {
         CampRemoteDialog(
             uiState = uiState,
@@ -255,6 +274,33 @@ internal fun CampPanel(
                         icon = Lucide.Smartphone,
                         label = stringResource(R.string.camp_remote_running_banner),
                         onClick = { showRemoteQr = true },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (activeTrip != null) {
+                    val next = activeTrip.nextStop
+                    val dist = next?.let { formatStopDistance(it, here?.latitude, here?.longitude, formats.speedUnit) }
+                    val progress =
+                        stringResource(
+                            R.string.trip_plan_progress,
+                            "${activeTrip.visitedStops.size}",
+                            "${activeTrip.stops.size}",
+                        )
+                    val detail =
+                        if (next != null) {
+                            listOfNotNull(
+                                progress,
+                                stringResource(R.string.trip_plan_next_stop, next.name),
+                                dist,
+                            ).joinToString(" · ")
+                        } else {
+                            "$progress · ${stringResource(R.string.trip_plan_all_visited)}"
+                        }
+                    CampButton(
+                        icon = Lucide.MapPin,
+                        label = activeTrip.title,
+                        detail = detail,
+                        onClick = { showTripDialog = true },
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }

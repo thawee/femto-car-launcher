@@ -14,6 +14,7 @@ internal data class CoPilotSettings(
     val lockEditWhileMoving: Boolean = true,
     val wayBackBubble: Boolean = false,
     val showTonightCard: Boolean = false,
+    val showTripPlanCard: Boolean = true,
     val keepPhoneRemoteOn: Boolean = false,
 )
 
@@ -38,6 +39,7 @@ internal object CoPilotStore {
     private const val KEY_LOCK_EDIT = "lock_edit_while_moving"
     private const val KEY_WAY_BACK_BUBBLE = "way_back_bubble"
     private const val KEY_SHOW_TONIGHT_CARD = "show_tonight_card"
+    private const val KEY_SHOW_TRIP_PLAN_CARD = "show_trip_plan_card"
     private const val KEY_KEEP_PHONE_REMOTE = "keep_phone_remote_on"
     private const val KEY_PARKED_LAT = "parked_lat"
     private const val KEY_PARKED_LON = "parked_lon"
@@ -67,6 +69,7 @@ internal object CoPilotStore {
                 lockEditWhileMoving = sp.getBoolean(KEY_LOCK_EDIT, true),
                 wayBackBubble = sp.getBoolean(KEY_WAY_BACK_BUBBLE, false),
                 showTonightCard = sp.getBoolean(KEY_SHOW_TONIGHT_CARD, false),
+                showTripPlanCard = sp.getBoolean(KEY_SHOW_TRIP_PLAN_CARD, true),
                 keepPhoneRemoteOn = sp.getBoolean(KEY_KEEP_PHONE_REMOTE, false),
             )
         val savedAt = sp.getLong(KEY_PARKED_AT, 0L)
@@ -90,6 +93,7 @@ internal object CoPilotStore {
             putBoolean(KEY_LOCK_EDIT, next.lockEditWhileMoving)
             putBoolean(KEY_WAY_BACK_BUBBLE, next.wayBackBubble)
             putBoolean(KEY_SHOW_TONIGHT_CARD, next.showTonightCard)
+            putBoolean(KEY_SHOW_TRIP_PLAN_CARD, next.showTripPlanCard)
             putBoolean(KEY_KEEP_PHONE_REMOTE, next.keepPhoneRemoteOn)
             apply()
         }

@@ -948,4 +948,16 @@
     <string name="camp_remote_stop">停止遠端</string>
     <string name="camp_remote_reset_key">重設金鑰</string>
     <string name="camp_remote_running_banner">手機遠端運作中 · 點按顯示 QR 碼或停止</string>
+    <string name="settings_group_panel_trip_plan">行程計畫面板</string>
+    <string name="settings_panel_trip_plan_desc">在儀表板上顯示多站公路旅行計畫、已造訪進度與下一站一鍵導航。</string>
+    <string name="trip_plan_progress">已造訪 %1$s / %2$s</string>
+    <string name="trip_plan_next_stop">下一站：%1$s</string>
+    <string name="trip_plan_upcoming">後續站點</string>
+    <string name="trip_plan_visited_section">已造訪站點</string>
+    <string name="trip_plan_all_visited">所有計畫站點均已造訪</string>
+    <string name="trip_plan_navigate">導航</string>
+    <string name="trip_plan_mark_visited">標記已造訪</string>
+    <string name="trip_plan_skip">略過</string>
+    <string name="trip_plan_reset">重設進度</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>

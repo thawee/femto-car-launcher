@@ -10,7 +10,9 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
+import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.home.HomeUiState
@@ -29,10 +31,12 @@ internal data class PanelVisibility(
     val goodmiles: Boolean = false,
     val campDevices: Boolean = false,
     val tonight: Boolean = false,
+    val tripPlan: Boolean = false,
 ) {
     // True while at least one info card is shown. When false the floating card
     // overlay is dropped entirely so the map shows uncovered.
-    val anyInfoPanel: Boolean get() = calendar || weather || music || goodmiles || campDevices || tonight
+    val anyInfoPanel: Boolean
+        get() = calendar || weather || music || goodmiles || campDevices || tonight || tripPlan
 }
 
 // The floating info cards, hosted in the landscape right column or the portrait bottom
@@ -112,6 +116,7 @@ internal fun FloatingCardColumn(
     val weatherSample: @Composable () -> Unit = {
         WeatherHeightSample(temperatureUnit = temperatureUnit, speedUnit = speedUnit, is24Hour = is24Hour)
     }
+    val tripPlan = TripPlanStore.plan.collectAsStateWithLifecycle().value
     val statusCards: @Composable () -> Unit = {
         uiState.goodmiles?.let { snapshot ->
             GoodmilesCard(
@@ -128,6 +133,19 @@ internal fun FloatingCardColumn(
                 devices = uiState.campDevices,
                 temperatureUnit = temperatureUnit,
                 onOpen = { onAction(HomeAction.OpenCamp) },
+                hazeState = hazeState,
+                glassConfig = glassConfig,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        if (panels.tripPlan && tripPlan != null && tripPlan.stops.isNotEmpty()) {
+            DashboardTripPlanCard(
+                plan = tripPlan,
+                hereLat = uiState.location?.latitude,
+                hereLon = uiState.location?.longitude,
+                speedUnit = speedUnit,
+                is24Hour = is24Hour,
+                onNavigate = { target, label -> onAction(HomeAction.Navigate(target, label)) },
                 hazeState = hazeState,
                 glassConfig = glassConfig,
                 modifier = Modifier.fillMaxWidth(),

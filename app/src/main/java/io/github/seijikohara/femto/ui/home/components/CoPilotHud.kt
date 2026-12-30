@@ -36,6 +36,7 @@ import io.github.seijikohara.femto.data.copilot.FatigueReminderTracker
 import io.github.seijikohara.femto.data.copilot.ParkedLocation
 import io.github.seijikohara.femto.data.copilot.SpeedLimitApi
 import io.github.seijikohara.femto.data.copilot.SpeedVolumeController
+import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
 import io.github.seijikohara.femto.ui.home.HomeUiState
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
@@ -106,6 +107,9 @@ internal fun CoPilotHud(
                 null
             }
         val loc = uiState.location
+        if (loc != null) {
+            TripPlanStore.onGpsFix(loc.latitude, loc.longitude, speedKmh, now)
+        }
         if (loc != null && parkDetector.shouldRecordPark(speedKmh, now)) {
             CoPilotStore.saveParked(
                 ParkedLocation(

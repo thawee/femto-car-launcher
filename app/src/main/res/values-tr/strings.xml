@@ -954,4 +954,16 @@
     <string name="camp_remote_stop">Uzaktan erişimi durdur</string>
     <string name="camp_remote_reset_key">Anahtarı sıfırla</string>
     <string name="camp_remote_running_banner">Telefon kumandası etkin · QR veya durdurmak için dokunun</string>
+    <string name="settings_group_panel_trip_plan">Gezi planı paneli</string>
+    <string name="settings_panel_trip_plan_desc">Çok duraklı gezi planını, ziyaret ilerlemesini ve sıradaki durağa navigasyonu gösterge panelinde gösterir.</string>
+    <string name="trip_plan_progress">%1$s / %2$s ziyaret edildi</string>
+    <string name="trip_plan_next_stop">Sıradaki: %1$s</string>
+    <string name="trip_plan_upcoming">Sıradaki duraklar</string>
+    <string name="trip_plan_visited_section">Ziyaret edilenler</string>
+    <string name="trip_plan_all_visited">Planlanan tüm duraklar ziyaret edildi</string>
+    <string name="trip_plan_navigate">Yol tarifi</string>
+    <string name="trip_plan_mark_visited">Ziyaret edildi işaretle</string>
+    <string name="trip_plan_skip">Atla</string>
+    <string name="trip_plan_reset">İlerlemeyi sıfırla</string>
+    <string name="trip_plan_gps_badge">GPS</string>
 </resources>
