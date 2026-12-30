@@ -921,4 +921,25 @@
     <string name="camp_remote_hint">Pindai dengan ponsel di Wi-Fi atau hotspot yang sama, atau buka Goodmiles Companion untuk memantau Camp dan perata van.</string>
     <string name="camp_remote_no_wifi">Hubungkan ke Wi-Fi atau hotspot terlebih dahulu untuk berbagi Camp dengan ponsel.</string>
     <string name="camp_remote_active">Ponsel terhubung</string>
+    <string name="settings_subheader_cockpit_themes">Tema kokpit campervan</string>
+    <string name="settings_group_cockpit_presets">Preset kokpit</string>
+    <string name="cockpit_theme_overland_emerald">Zamrud Overland</string>
+    <string name="cockpit_theme_night_highway">Tol Malam</string>
+    <string name="cockpit_theme_desert_sand">Pasir Gurun</string>
+    <string name="cockpit_theme_alpine_slate">Batu Alpen</string>
+    <string name="cockpit_theme_tangerine_rally">Oranye Reli</string>
+    <string name="cockpit_theme_daylight_paper">Kertas Siang</string>
+    <string name="settings_ignore_system_font_scale">Abaikan skala font sistem</string>
+    <string name="settings_ignore_system_font_scale_desc">Menjaga ukuran teks kokpit tetap stabil meski ROM head unit memaksa skala font besar.</string>
+    <string name="settings_subheader_copilot">Ko-Pilot Perjalanan</string>
+    <string name="settings_copilot_speed_volume">Volume peka kecepatan</string>
+    <string name="settings_copilot_speed_volume_desc">Menaikkan volume media sedikit di jalan tol dan mengembalikannya saat melambat.</string>
+    <string name="settings_copilot_fatigue">Pengingat istirahat 2 jam</string>
+    <string name="settings_copilot_fatigue_desc">Tampilkan pengingat rehat kopi setelah 2 jam mengemudi terus-menerus.</string>
+    <string name="settings_copilot_speed_limit">Rambu batas kecepatan</string>
+    <string name="settings_copilot_speed_limit_desc">Tampilkan lencana batas kecepatan OpenStreetMap yang di-cache saat berkendara.</string>
+    <string name="settings_copilot_lock_edit">Kunci edit dock saat melaju</string>
+    <string name="settings_copilot_lock_edit_desc">Mencegah perubahan tata letak dock tanpa sengaja saat mengemudi.</string>
+    <string name="settings_copilot_way_back">Tombol mengambang kembali</string>
+    <string name="settings_copilot_way_back_desc">Tampilkan gelembung kecil di atas aplikasi lain untuk kembali ke Goodmiles Cabin dalam satu ketukan.</string>
 </resources>

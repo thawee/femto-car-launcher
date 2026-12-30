@@ -921,4 +921,25 @@
     <string name="camp_remote_hint">같은 Wi-Fi 또는 핫스팟의 휴대폰으로 스캔하거나 Goodmiles Companion을 열어 캠프와 수평계를 확인하세요.</string>
     <string name="camp_remote_no_wifi">휴대폰과 공유하려면 먼저 Wi-Fi 또는 핫스팟에 연결하세요.</string>
     <string name="camp_remote_active">휴대폰 연결됨</string>
+    <string name="settings_subheader_cockpit_themes">캠퍼밴 콕핏 테마</string>
+    <string name="settings_group_cockpit_presets">콕핏 프리셋</string>
+    <string name="cockpit_theme_overland_emerald">오버랜드 에메랄드</string>
+    <string name="cockpit_theme_night_highway">나이트 하이웨이</string>
+    <string name="cockpit_theme_desert_sand">데저트 샌드</string>
+    <string name="cockpit_theme_alpine_slate">알파인 슬레이트</string>
+    <string name="cockpit_theme_tangerine_rally">탠저린 랠리</string>
+    <string name="cockpit_theme_daylight_paper">데이라이트 페이퍼</string>
+    <string name="settings_ignore_system_font_scale">시스템 글꼴 배율 무시</string>
+    <string name="settings_ignore_system_font_scale_desc">헤드유닛 ROM이 큰 글꼴 배율을 강제해도 콕핏 글자 크기를 유지합니다.</string>
+    <string name="settings_subheader_copilot">로드트립 코파일럿</string>
+    <string name="settings_copilot_speed_volume">속도 연동 볼륨</string>
+    <string name="settings_copilot_speed_volume_desc">고속 주행 시 미디어 볼륨을 약간 높이고 감속 시 복원합니다.</string>
+    <string name="settings_copilot_fatigue">2시간 휴식 알림</string>
+    <string name="settings_copilot_fatigue_desc">2시간 연속 주행 후 휴식 알림을 표시합니다.</string>
+    <string name="settings_copilot_speed_limit">도로 제한속도 표지</string>
+    <string name="settings_copilot_speed_limit_desc">주행 중 캐시된 OpenStreetMap 제한속도 배지를 표시합니다.</string>
+    <string name="settings_copilot_lock_edit">주행 중 독 편집 잠금</string>
+    <string name="settings_copilot_lock_edit_desc">주행 중 실수로 독 레이아웃을 편집하지 않도록 잠급니다.</string>
+    <string name="settings_copilot_way_back">플로팅 홈 복귀 버튼</string>
+    <string name="settings_copilot_way_back_desc">다른 앱 위에 작은 홈 버튼을 띄워 한 번에 Goodmiles Cabin으로 돌아옵니다.</string>
 </resources>

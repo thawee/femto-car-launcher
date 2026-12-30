@@ -927,4 +927,25 @@
     <string name="camp_remote_hint">Mit dem Handy im selben WLAN oder Hotspot scannen oder Goodmiles Companion öffnen, um Camp und Wasserwaage zu überwachen.</string>
     <string name="camp_remote_no_wifi">Verbinde dich zuerst mit einem WLAN oder Hotspot, um Camp mit dem Handy zu teilen.</string>
     <string name="camp_remote_active">Handy verbunden</string>
+    <string name="settings_subheader_cockpit_themes">Camper-Cockpit-Themes</string>
+    <string name="settings_group_cockpit_presets">Cockpit-Vorlagen</string>
+    <string name="cockpit_theme_overland_emerald">Overland Smaragd</string>
+    <string name="cockpit_theme_night_highway">Nachtautobahn</string>
+    <string name="cockpit_theme_desert_sand">Wüstensand</string>
+    <string name="cockpit_theme_alpine_slate">Alpenschiefer</string>
+    <string name="cockpit_theme_tangerine_rally">Mandarinen-Rallye</string>
+    <string name="cockpit_theme_daylight_paper">Tageslicht-Papier</string>
+    <string name="settings_ignore_system_font_scale">System-Schriftgröße ignorieren</string>
+    <string name="settings_ignore_system_font_scale_desc">Hält die Cockpit-Schriftgröße stabil, auch wenn die Head-Unit-ROM sie vergrößert.</string>
+    <string name="settings_subheader_copilot">Roadtrip-Co-Pilot</string>
+    <string name="settings_copilot_speed_volume">Geschwindigkeitsabhängige Lautstärke</string>
+    <string name="settings_copilot_speed_volume_desc">Erhöht die Medienlautstärke auf der Autobahn leicht und senkt sie beim Abbremsen.</string>
+    <string name="settings_copilot_fatigue">2-Stunden-Pausenerinnerung</string>
+    <string name="settings_copilot_fatigue_desc">Zeigt nach 2 Stunden ununterbrochener Fahrt eine sanfte Pausenerinnerung.</string>
+    <string name="settings_copilot_speed_limit">Tempolimit-Schild</string>
+    <string name="settings_copilot_speed_limit_desc">Zeigt zwischengespeicherte OpenStreetMap-Tempolimits während der Fahrt.</string>
+    <string name="settings_copilot_lock_edit">Dock-Bearbeitung während Fahrt sperren</string>
+    <string name="settings_copilot_lock_edit_desc">Verhindert versehentliches Bearbeiten des Docks während der Fahrt.</string>
+    <string name="settings_copilot_way_back">Schwebender Zurück-Knopf</string>
+    <string name="settings_copilot_way_back_desc">Zeigt eine kleine Home-Blase über anderen Apps für die Rückkehr per Tipp.</string>
 </resources>

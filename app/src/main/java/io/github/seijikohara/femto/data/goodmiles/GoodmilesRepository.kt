@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.data.goodmiles
 
 import android.content.ContentResolver
+import android.database.Cursor
 import androidx.core.net.toUri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -15,7 +16,31 @@ internal data class GoodmilesSnapshot(
     val connection: GoodmilesConnection,
     val coolantC: Int?,
     val atfC: Int?,
-)
+    val rpm: Int? = null,
+    val speedKmh: Int? = null,
+    val batteryV: Double? = null,
+    val boostKpa: Int? = null,
+    val loadPct: Int? = null,
+    val intakeC: Int? = null,
+    val milOn: Boolean = false,
+    val dtcCodes: List<String> = emptyList(),
+    val odometerKm: Int? = null,
+    val rangeKm: Int? = null,
+    val nextService: String? = null,
+    val nextServiceOverdue: Boolean = false,
+    val carName: String? = null,
+    val fuelRailMpa: Double? = null,
+    val expiringPaper: String? = null,
+) {
+    val hasRichDetails: Boolean
+        get() =
+            connection == GoodmilesConnection.CONNECTED ||
+                odometerKm != null ||
+                rangeKm != null ||
+                nextService != null ||
+                expiringPaper != null ||
+                dtcCodes.isNotEmpty()
+}
 
 internal class GoodmilesRepository(
     private val resolver: ContentResolver,
@@ -48,10 +73,30 @@ internal class GoodmilesRepository(
                 val coolant = cursor.getColumnIndexOrThrow("coolant_c")
                 val atf = cursor.getColumnIndexOrThrow("atf_c")
                 val connected = connection == GoodmilesConnection.CONNECTED
+                val dtcRaw = if (connected) cursor.optionalString("dtc_codes") else null
                 GoodmilesSnapshot(
                     connection = connection,
                     coolantC = if (connected && !cursor.isNull(coolant)) cursor.getInt(coolant) else null,
                     atfC = if (connected && !cursor.isNull(atf)) cursor.getInt(atf) else null,
+                    rpm = if (connected) cursor.optionalInt("rpm") else null,
+                    speedKmh = if (connected) cursor.optionalInt("speed_kmh") else null,
+                    batteryV = if (connected) cursor.optionalDouble("battery_v") else null,
+                    boostKpa = if (connected) cursor.optionalInt("boost_kpa") else null,
+                    loadPct = if (connected) cursor.optionalInt("load_pct") else null,
+                    intakeC = if (connected) cursor.optionalInt("intake_c") else null,
+                    milOn = connected && (cursor.optionalInt("mil_on") ?: 0) != 0,
+                    dtcCodes = dtcRaw
+                        ?.split(",")
+                        ?.map { it.trim() }
+                        ?.filter { it.isNotEmpty() }
+                        .orEmpty(),
+                    odometerKm = cursor.optionalInt("odometer_km"),
+                    rangeKm = cursor.optionalInt("range_km"),
+                    nextService = cursor.optionalString("next_service"),
+                    nextServiceOverdue = (cursor.optionalInt("next_service_overdue") ?: 0) != 0,
+                    carName = cursor.optionalString("car_name"),
+                    fuelRailMpa = if (connected) cursor.optionalDouble("fuel_rail_mpa") else null,
+                    expiringPaper = cursor.optionalString("expiring_paper"),
                 )
             }
         } catch (_: IllegalArgumentException) {
@@ -64,6 +109,21 @@ internal class GoodmilesRepository(
     private fun notRunningOrNull(): GoodmilesSnapshot? =
         GoodmilesSnapshot(GoodmilesConnection.INACTIVE, coolantC = null, atfC = null).takeIf { isInstalled() }
 
+    private fun Cursor.optionalInt(column: String): Int? {
+        val index = getColumnIndex(column)
+        return if (index >= 0 && !isNull(index)) getInt(index) else null
+    }
+
+    private fun Cursor.optionalDouble(column: String): Double? {
+        val index = getColumnIndex(column)
+        return if (index >= 0 && !isNull(index)) getDouble(index) else null
+    }
+
+    private fun Cursor.optionalString(column: String): String? {
+        val index = getColumnIndex(column)
+        return if (index >= 0 && !isNull(index)) getString(index)?.takeIf { it.isNotBlank() } else null
+    }
+
     companion object {
         const val PACKAGE_NAME = "apincer.android.dashboard"
         const val ACTION_SHOW_STRIP = "apincer.android.dashboard.action.SHOW_STRIP"
@@ -72,7 +132,7 @@ internal class GoodmilesRepository(
     }
 }
 
-/** Tells Goodmiles whether Femto is currently in front so its floating dial can step aside when configured. */
+/** Tells Goodmiles whether Goodmiles Cabin is currently in front so its floating dial can step aside when configured. */
 internal fun notifyGoodmilesLauncherForeground(
     resolver: ContentResolver,
     inFront: Boolean,

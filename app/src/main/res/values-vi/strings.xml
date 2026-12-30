@@ -921,4 +921,25 @@
     <string name="camp_remote_hint">Quét bằng điện thoại trên cùng Wi-Fi hoặc điểm phát sóng, hoặc mở Goodmiles Companion để theo dõi Cắm trại và cân bằng xe.</string>
     <string name="camp_remote_no_wifi">Hãy kết nối Wi-Fi hoặc điểm phát sóng trước khi chia sẻ Cắm trại sang điện thoại.</string>
     <string name="camp_remote_active">Đã kết nối điện thoại</string>
+    <string name="settings_subheader_cockpit_themes">Chủ đề khoang lái xe cắm trại</string>
+    <string name="settings_group_cockpit_presets">Bộ chủ đề khoang lái</string>
+    <string name="cockpit_theme_overland_emerald">Ngọc lục bảo Overland</string>
+    <string name="cockpit_theme_night_highway">Cao tốc đêm</string>
+    <string name="cockpit_theme_desert_sand">Cát sa mạc</string>
+    <string name="cockpit_theme_alpine_slate">Đá phiến Alpine</string>
+    <string name="cockpit_theme_tangerine_rally">Cam Rally</string>
+    <string name="cockpit_theme_daylight_paper">Giấy ban ngày</string>
+    <string name="settings_ignore_system_font_scale">Bỏ qua tỷ lệ chữ hệ thống</string>
+    <string name="settings_ignore_system_font_scale_desc">Giữ cỡ chữ ổn định ngay cả khi ROM màn hình xe ép phóng to chữ hệ thống.</string>
+    <string name="settings_subheader_copilot">Trợ lái đường dài</string>
+    <string name="settings_copilot_speed_volume">Âm lượng theo tốc độ</string>
+    <string name="settings_copilot_speed_volume_desc">Tăng nhẹ âm lượng khi chạy cao tốc và khôi phục khi giảm tốc.</string>
+    <string name="settings_copilot_fatigue">Nhắc nghỉ mỗi 2 giờ</string>
+    <string name="settings_copilot_fatigue_desc">Hiển thị lời nhắc nghỉ giải lao sau 2 giờ lái xe liên tục.</string>
+    <string name="settings_copilot_speed_limit">Biển giới hạn tốc độ</string>
+    <string name="settings_copilot_speed_limit_desc">Hiển thị giới hạn tốc độ OpenStreetMap đã lưu đệm khi lái xe.</string>
+    <string name="settings_copilot_lock_edit">Khóa sửa thanh dock khi đang chạy</string>
+    <string name="settings_copilot_lock_edit_desc">Tránh chạm nhầm làm đổi bố cục khi xe đang di chuyển.</string>
+    <string name="settings_copilot_way_back">Nút nổi quay về màn hình chính</string>
+    <string name="settings_copilot_way_back_desc">Hiện nút nổi nhỏ trên ứng dụng khác để quay lại Goodmiles Cabin trong một chạm.</string>
 </resources>

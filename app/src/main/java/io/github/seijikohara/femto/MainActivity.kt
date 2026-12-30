@@ -17,6 +17,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import io.github.seijikohara.femto.data.apps.AppsRepository
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.ClockSetting
@@ -67,6 +68,7 @@ class MainActivity :
     private val dockPreferences by lazy { DockPreferences(this) }
     private val fontRepository by lazy { FontRepository.get(this) }
     private val intents by lazy { ExternalIntents(this, lifecycleScope) }
+    private val wayBackBubble by lazy { WayBackBubbleController(this) }
 
     // Backs the splash keep-on-screen condition: stays false while the settings
     // gate in setContent renders nothing, so the splash covers those empty frames
@@ -105,6 +107,7 @@ class MainActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
+        CoPilotStore.init(this)
         // Without this the splash dismisses on the first drawn frame — which the
         // settings gate in setContent leaves intentionally empty — flashing the
         // bare window background until the first DataStore emission lands. The
@@ -179,6 +182,7 @@ class MainActivity :
             // effect, whereas this gate skips composing the tree at all.
             val settings = display ?: return@setContent
             val dock = dockConfig ?: return@setContent
+            val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
             // Composition passed the gate, so real settings render this frame —
             // let the splash lift. SideEffect so only an applied composition
             // publishes readiness; one-way, never reset.
@@ -203,6 +207,7 @@ class MainActivity :
                 fontWeightStep = settings.fontWeightStep,
                 fontLetterSpacingCentiEm = settings.fontLetterSpacingCentiEm,
                 motionTier = settings.motionTier,
+                ignoreSystemFontScale = coPilot.ignoreSystemFontScale,
             ) {
                 val sheets = rememberSaveable(saver = LauncherSheetsState.Saver) { LauncherSheetsState() }
                 // The modal sheets and the update prompt render in their own windows,
@@ -281,12 +286,21 @@ class MainActivity :
     // creating it; the call is one cancel, so a cold start stays lean.
     override fun onStart() {
         super.onStart()
+        wayBackBubble.hide()
         lifecycleScope.launch(Dispatchers.IO) { notifyGoodmilesLauncherForeground(contentResolver, inFront = true) }
     }
 
     override fun onStop() {
+        if (CoPilotStore.settings.value.wayBackBubble) {
+            wayBackBubble.showIfAllowed()
+        }
         lifecycleScope.launch(Dispatchers.IO) { notifyGoodmilesLauncherForeground(contentResolver, inFront = false) }
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        wayBackBubble.hide()
+        super.onDestroy()
     }
 
     override fun onResume() {

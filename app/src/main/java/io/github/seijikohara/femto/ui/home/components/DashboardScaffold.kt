@@ -23,8 +23,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.MapBackend
@@ -157,6 +159,13 @@ internal fun DashboardScaffold(
     LaunchedEffect(uiState.moving) {
         if (uiState.moving) panelsState.close(DashboardPanel.CAMP)
     }
+    val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
+    // Driving motion lock: exit dock edit mode automatically when the van starts moving.
+    LaunchedEffect(uiState.moving, coPilot.lockEditWhileMoving, panelsState.dockEdit.editing) {
+        if (uiState.moving && coPilot.lockEditWhileMoving && panelsState.dockEdit.editing) {
+            panelsState.dockEdit.editing = false
+        }
+    }
     // A tap outside an open panel's body dismisses it, matching the modal
     // sheets' scrim-tap behavior. One definition shared by both catchers: the
     // open panel, which also keys their gesture detectors.
@@ -255,6 +264,15 @@ internal fun DashboardScaffold(
 
     // Give panels and turn guidance the full area again. Keep the map itself at its original size.
     val dockInset = dockEdgePadding(settings.dockPosition, layout.dockExtent)
+    CoPilotHud(
+        uiState = uiState,
+        speedUnit = settings.speedUnit,
+        modifier =
+            Modifier
+                .align(Alignment.TopCenter)
+                .padding(dockInset)
+                .padding(layout.outerPad),
+    )
     val shortcuts = uiState.pinnedPlaces.takeIf { it.isNotEmpty() && openPanel == null && uiState.activeRoute == null }
     Motion.PresenceOf(
         value = shortcuts,

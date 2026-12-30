@@ -32,6 +32,7 @@ internal data class CampRemoteStatus(
     val devices: List<RemoteDevice> = emptyList(),
     val checklist: List<RemoteChecklistItem> = emptyList(),
     val spotsCount: Int = 0,
+    val parked: RemoteParked? = null,
 )
 
 @Serializable
@@ -39,6 +40,23 @@ internal data class RemoteGoodmiles(
     val connection: String,
     val coolantC: Int? = null,
     val atfC: Int? = null,
+    val rpm: Int? = null,
+    val batteryV: Double? = null,
+    val boostKpa: Int? = null,
+    val rangeKm: Int? = null,
+    val nextService: String? = null,
+    val nextServiceOverdue: Boolean = false,
+    val carName: String? = null,
+    val dtcCodes: List<String> = emptyList(),
+    val expiringPaper: String? = null,
+)
+
+@Serializable
+internal data class RemoteParked(
+    val latitude: Double,
+    val longitude: Double,
+    val savedAtMs: Long,
+    val label: String? = null,
 )
 
 @Serializable
@@ -409,6 +427,7 @@ button.sec,a.sec{background:#1f2e4d;border:1px solid var(--line)}
 <h1>Goodmiles Cabin Remote</h1>
 <div class="sub" id="conn">Connecting to head unit…</div>
 <div id="obd"></div>
+<div id="parked"></div>
 <div id="lvl"></div>
 <div id="tonight"></div>
 <div id="devs"></div>
@@ -434,7 +453,8 @@ async function poll(){
     if(!r.ok)throw new Error(r.status);
     const d=await r.json();
     document.getElementById('conn').textContent='Connected · '+d.app+' '+d.version+' · '+d.spotsCount+' saved camp spots';
-    document.getElementById('obd').innerHTML=d.goodmiles?'<div class="card"><h2>Goodmiles OBD</h2><div class="grid"><div class="metric"><b>'+esc(d.goodmiles.connection)+'</b><span>Connection</span></div>'+(d.goodmiles.coolantC!=null?'<div class="metric"><b>'+d.goodmiles.coolantC+'°C</b><span>Coolant</span></div>':'')+'</div></div>':'';
+    document.getElementById('obd').innerHTML=d.goodmiles?'<div class="card"><h2>'+esc(d.goodmiles.carName||'Goodmiles OBD')+'</h2><div class="grid"><div class="metric"><b>'+esc(d.goodmiles.connection)+'</b><span>Connection</span></div>'+(d.goodmiles.coolantC!=null?'<div class="metric"><b>'+d.goodmiles.coolantC+'°C</b><span>Coolant</span></div>':'')+(d.goodmiles.rpm!=null?'<div class="metric"><b>'+d.goodmiles.rpm+'</b><span>RPM</span></div>':'')+(d.goodmiles.batteryV!=null?'<div class="metric"><b>'+d.goodmiles.batteryV.toFixed(1)+' V</b><span>Battery</span></div>':'')+(d.goodmiles.boostKpa!=null?'<div class="metric"><b>'+d.goodmiles.boostKpa+' kPa</b><span>Boost</span></div>':'')+(d.goodmiles.rangeKm!=null?'<div class="metric"><b>~'+d.goodmiles.rangeKm+' km</b><span>Est. Range</span></div>':'')+'</div>'+(d.goodmiles.nextService?'<div class="sub" style="margin:8px 0 0">'+(d.goodmiles.nextServiceOverdue?'<span class="warn">Service: ':'Service: ')+esc(d.goodmiles.nextService)+(d.goodmiles.nextServiceOverdue?'</span>':'')+'</div>':'')+(d.goodmiles.dtcCodes&&d.goodmiles.dtcCodes.length?'<div class="err" style="font-size:14px;margin-top:6px">DTCs: '+esc(d.goodmiles.dtcCodes.join(', '))+'</div>':'')+'</div>':'';
+    document.getElementById('parked').innerHTML=d.parked?'<div class="card"><h2>Parked Van Pin</h2><div class="sub" style="margin:0 0 8px">'+esc(d.parked.label||(d.parked.latitude.toFixed(5)+', '+d.parked.longitude.toFixed(5)))+'</div><a class="btn" href="https://maps.google.com/?q='+d.parked.latitude+','+d.parked.longitude+'" target="_blank">Walk Back to Van</a></div>':'';
     document.getElementById('lvl').innerHTML=d.level?(()=>{const x=Math.max(-36,Math.min(36,d.level.rollDeg*3.6)),y=Math.max(-36,Math.min(36,d.level.pitchDeg*3.6)),c=d.level.isLevel?'#22c55e':'#f59e0b';return '<div class="card"><h2>Van Leveler</h2><div class="lvl"><svg width="96" height="96" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="#31466d" stroke-width="2"/><circle r="12" fill="none" stroke="#31466d" stroke-width="1.5"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#243454"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#243454"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="'+c+'"/></svg><div class="grid" style="flex:1"><div class="metric"><b>'+d.level.pitchDeg.toFixed(1)+'°</b><span>Pitch</span></div><div class="metric"><b>'+d.level.rollDeg.toFixed(1)+'°</b><span>Roll</span></div><div class="metric"><b class="'+(d.level.isLevel?'ok':'warn')+'">'+(d.level.isLevel?'Level':'Adjust')+'</b><span>Status</span></div></div></div></div>'})():'';
     document.getElementById('tonight').innerHTML=d.tonight?'<div class="card"><h2>Tonight · '+esc(d.tonight.spotName)+'</h2><div class="grid"><div class="metric"><b>'+Math.round(d.tonight.lowC)+'°</b><span>Lowest</span></div><div class="metric"><b>'+(d.tonight.rainMm>0?d.tonight.rainMm.toFixed(1)+' mm':'Dry')+'</b><span>'+(d.tonight.rainFrom?'Rain '+esc(d.tonight.rainFrom):'Rain')+'</span></div>'+(d.tonight.sunrise?'<div class="metric"><b>'+esc(d.tonight.sunrise)+'</b><span>Sunrise</span></div>':'')+(d.tonight.pm25UgM3!=null?'<div class="metric"><b class="'+(d.tonight.pm25UgM3>35?'err':'')+'">'+Math.round(d.tonight.pm25UgM3)+' µg/m³</b><span>PM2.5</span></div>':'')+'</div></div>':'';
     document.getElementById('devs').innerHTML=d.devices.length?'<div class="card"><h2>Camp Devices</h2>'+d.devices.map(v=>'<div class="dev"><div><b>'+esc(v.name)+'</b><div class="sub" style="margin:0">'+esc(v.detail||'')+(v.sunriseChargePercent!=null?' · ~'+v.sunriseChargePercent+'% at sunrise':'')+'</div>'+(v.warning?'<div class="err" style="font-size:13px">'+esc(v.warning)+'</div>':'')+'</div><b class="'+(v.warning?'err':'')+'" style="font-size:22px">'+esc(v.headline||'--')+'</b></div>').join('')+'</div>':'';

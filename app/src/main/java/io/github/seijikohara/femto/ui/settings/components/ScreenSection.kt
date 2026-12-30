@@ -1,9 +1,17 @@
 package io.github.seijikohara.femto.ui.settings.components
 
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.display.DockSize
@@ -26,166 +34,230 @@ internal fun ScreenSection(
     onAction: (SettingsAction) -> Unit,
     modifier: Modifier = Modifier,
     offersDockSize: Boolean = largeDockHasRoom(windowSize()),
-) = SettingsGroup(modifier = modifier) {
-    item { shapes ->
-        SliderRow(
-            title = stringResource(R.string.settings_group_ui_scale),
-            valueLabel = stringResource(uiState.display.uiScale.labelRes()),
-            value = UiScale.entries.indexOf(uiState.display.uiScale),
-            range = 0..UiScale.entries.lastIndex,
-            onValueChange = { onAction(SettingsAction.SetUiScale(UiScale.entries[it])) },
-            shapes = shapes,
-        )
+) = Column(modifier = modifier) {
+    val context = LocalContext.current
+    val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
+    SettingsGroup {
+        item { shapes ->
+            SliderRow(
+                title = stringResource(R.string.settings_group_ui_scale),
+                valueLabel = stringResource(uiState.display.uiScale.labelRes()),
+                value = UiScale.entries.indexOf(uiState.display.uiScale),
+                range = 0..UiScale.entries.lastIndex,
+                onValueChange = { onAction(SettingsAction.SetUiScale(UiScale.entries[it])) },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_orientation),
+                options =
+                    listOf(
+                        OrientationSetting.AUTO to stringResource(R.string.settings_option_auto),
+                        OrientationSetting.LANDSCAPE to stringResource(R.string.settings_orientation_landscape),
+                        OrientationSetting.PORTRAIT to stringResource(R.string.settings_orientation_portrait),
+                    ),
+                selected = uiState.display.orientation,
+                onSelect = { onAction(SettingsAction.SetOrientation(it)) },
+                shapes = shapes,
+            )
+        }
+        // The whole dashboard layout (floating cards, clock, speed reserve, self-marker)
+        // anchors to the driver's side, and the map controls go opposite the cards, so
+        // the row sits with the other whole-screen layout choices.
+        item { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_driver_side),
+                options =
+                    listOf(
+                        DriverSide.RIGHT to stringResource(R.string.settings_driver_side_right),
+                        DriverSide.LEFT to stringResource(R.string.settings_driver_side_left),
+                    ),
+                selected = uiState.display.driverSide,
+                onSelect = { onAction(SettingsAction.SetDriverSide(it)) },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_fullscreen),
+                checked = uiState.display.fullscreen == FullscreenSetting.ON,
+                onCheckedChange = { onAction(SettingsAction.SetFullscreen(it.toFullscreen())) },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_keep_screen_on),
+                checked = uiState.display.keepScreenOn,
+                onCheckedChange = { onAction(SettingsAction.SetKeepScreenOn(it)) },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_dock_position),
+                options =
+                    listOf(
+                        DockPosition.BOTTOM to stringResource(R.string.settings_dock_bottom),
+                        DockPosition.TOP to stringResource(R.string.settings_dock_top),
+                        DockPosition.LEFT to stringResource(R.string.settings_dock_left),
+                        DockPosition.RIGHT to stringResource(R.string.settings_dock_right),
+                    ),
+                selected = uiState.display.dockPosition,
+                onSelect = { onAction(SettingsAction.SetDockPosition(it)) },
+                shapes = shapes,
+            )
+        }
+        // Only the horizontal bar has two widths; a rail is a fixed thickness and
+        // ignores the setting, so the row is hidden there rather than left as a
+        // control that does nothing — the same gating MapSection gives its
+        // backend-specific rows. The stored choice is untouched meanwhile, so moving
+        // the dock back to a bar edge restores it.
+        //
+        // Compact means "pill where it fits" — a bar too narrow for the pill still
+        // draws extended, since the pill would clip its end buttons (see DockWidth).
+        animatedItem(visible = uiState.display.dockPosition.hostsHorizontalBar) { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_dock_width),
+                options =
+                    listOf(
+                        DockWidth.COMPACT to stringResource(R.string.settings_dock_width_compact),
+                        DockWidth.EXTENDED to stringResource(R.string.settings_dock_width_extended),
+                    ),
+                selected = uiState.display.dockWidth,
+                onSelect = { onAction(SettingsAction.SetDockWidth(it)) },
+                shapes = shapes,
+            )
+        }
+        // A screen without the room draws the standard dock either way, so the row shows only where it changes something.
+        animatedItem(visible = offersDockSize) { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_dock_size),
+                options =
+                    listOf(
+                        DockSize.STANDARD to stringResource(R.string.settings_dock_size_standard),
+                        DockSize.LARGE to stringResource(R.string.settings_dock_size_large),
+                    ),
+                selected = uiState.display.dockSize,
+                onSelect = { onAction(SettingsAction.SetDockSize(it)) },
+                shapes = shapes,
+            )
+        }
+        // The whole read-only cluster, in one switch. Per-indicator visibility stays
+        // on the dock's own long-press menu — a second surface for it here could
+        // disagree with the hidden set both of them write. This row is also the only
+        // way back once every indicator is hidden and there is nothing left to
+        // long-press, which is why it sits beside Reset dock.
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_dock_status),
+                checked = uiState.dockStatusVisible,
+                onCheckedChange = { onAction(SettingsAction.SetDockStatusVisible(it)) },
+                shapes = shapes,
+                summary = stringResource(R.string.settings_dock_status_summary),
+            )
+        }
+        // Restores the dock's own nav/status order + hidden sets (a separate
+        // DockPreferences store, not this section's DisplaySettings fields), so it
+        // is a standalone action rather than folded into the Screen category's
+        // whole-section reset — see SettingsAction.ResetDock.
+        item { shapes ->
+            ResetRow(
+                onConfirm = { onAction(SettingsAction.ResetDock) },
+                shapes = shapes,
+                title = stringResource(R.string.settings_reset_dock),
+                confirmTitle = stringResource(R.string.settings_reset_dock_confirm_title),
+                confirmMessage = stringResource(R.string.settings_reset_dock_confirm_message),
+            )
+        }
+        item { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_assistant),
+                options =
+                    listOf(
+                        AssistantLaunchSetting.SYSTEM to stringResource(R.string.settings_assistant_system),
+                        AssistantLaunchSetting.IN_APP to stringResource(R.string.settings_assistant_in_app),
+                    ),
+                selected = uiState.display.assistantLaunch,
+                onSelect = { onAction(SettingsAction.SetAssistantLaunch(it)) },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            ChoiceRow(
+                title = stringResource(R.string.settings_group_motion),
+                options =
+                    listOf(
+                        MotionTier.STANDARD to stringResource(R.string.settings_motion_standard),
+                        MotionTier.REDUCED to stringResource(R.string.settings_motion_reduced),
+                        MotionTier.OFF to stringResource(R.string.settings_motion_off),
+                    ),
+                selected = uiState.display.motionTier,
+                onSelect = { onAction(SettingsAction.SetMotionTier(it)) },
+                shapes = shapes,
+            )
+        }
     }
-    item { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_orientation),
-            options =
-                listOf(
-                    OrientationSetting.AUTO to stringResource(R.string.settings_option_auto),
-                    OrientationSetting.LANDSCAPE to stringResource(R.string.settings_orientation_landscape),
-                    OrientationSetting.PORTRAIT to stringResource(R.string.settings_orientation_portrait),
-                ),
-            selected = uiState.display.orientation,
-            onSelect = { onAction(SettingsAction.SetOrientation(it)) },
-            shapes = shapes,
-        )
-    }
-    // The whole dashboard layout (floating cards, clock, speed reserve, self-marker)
-    // anchors to the driver's side, and the map controls go opposite the cards, so
-    // the row sits with the other whole-screen layout choices.
-    item { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_driver_side),
-            options =
-                listOf(
-                    DriverSide.RIGHT to stringResource(R.string.settings_driver_side_right),
-                    DriverSide.LEFT to stringResource(R.string.settings_driver_side_left),
-                ),
-            selected = uiState.display.driverSide,
-            onSelect = { onAction(SettingsAction.SetDriverSide(it)) },
-            shapes = shapes,
-        )
-    }
-    item { shapes ->
-        SwitchRow(
-            title = stringResource(R.string.settings_group_fullscreen),
-            checked = uiState.display.fullscreen == FullscreenSetting.ON,
-            onCheckedChange = { onAction(SettingsAction.SetFullscreen(it.toFullscreen())) },
-            shapes = shapes,
-        )
-    }
-    item { shapes ->
-        SwitchRow(
-            title = stringResource(R.string.settings_keep_screen_on),
-            checked = uiState.display.keepScreenOn,
-            onCheckedChange = { onAction(SettingsAction.SetKeepScreenOn(it)) },
-            shapes = shapes,
-        )
-    }
-    item { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_dock_position),
-            options =
-                listOf(
-                    DockPosition.BOTTOM to stringResource(R.string.settings_dock_bottom),
-                    DockPosition.TOP to stringResource(R.string.settings_dock_top),
-                    DockPosition.LEFT to stringResource(R.string.settings_dock_left),
-                    DockPosition.RIGHT to stringResource(R.string.settings_dock_right),
-                ),
-            selected = uiState.display.dockPosition,
-            onSelect = { onAction(SettingsAction.SetDockPosition(it)) },
-            shapes = shapes,
-        )
-    }
-    // Only the horizontal bar has two widths; a rail is a fixed thickness and
-    // ignores the setting, so the row is hidden there rather than left as a
-    // control that does nothing — the same gating MapSection gives its
-    // backend-specific rows. The stored choice is untouched meanwhile, so moving
-    // the dock back to a bar edge restores it.
-    //
-    // Compact means "pill where it fits" — a bar too narrow for the pill still
-    // draws extended, since the pill would clip its end buttons (see DockWidth).
-    animatedItem(visible = uiState.display.dockPosition.hostsHorizontalBar) { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_dock_width),
-            options =
-                listOf(
-                    DockWidth.COMPACT to stringResource(R.string.settings_dock_width_compact),
-                    DockWidth.EXTENDED to stringResource(R.string.settings_dock_width_extended),
-                ),
-            selected = uiState.display.dockWidth,
-            onSelect = { onAction(SettingsAction.SetDockWidth(it)) },
-            shapes = shapes,
-        )
-    }
-    // A screen without the room draws the standard dock either way, so the row shows only where it changes something.
-    animatedItem(visible = offersDockSize) { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_dock_size),
-            options =
-                listOf(
-                    DockSize.STANDARD to stringResource(R.string.settings_dock_size_standard),
-                    DockSize.LARGE to stringResource(R.string.settings_dock_size_large),
-                ),
-            selected = uiState.display.dockSize,
-            onSelect = { onAction(SettingsAction.SetDockSize(it)) },
-            shapes = shapes,
-        )
-    }
-    // The whole read-only cluster, in one switch. Per-indicator visibility stays
-    // on the dock's own long-press menu — a second surface for it here could
-    // disagree with the hidden set both of them write. This row is also the only
-    // way back once every indicator is hidden and there is nothing left to
-    // long-press, which is why it sits beside Reset dock.
-    item { shapes ->
-        SwitchRow(
-            title = stringResource(R.string.settings_group_dock_status),
-            checked = uiState.dockStatusVisible,
-            onCheckedChange = { onAction(SettingsAction.SetDockStatusVisible(it)) },
-            shapes = shapes,
-            summary = stringResource(R.string.settings_dock_status_summary),
-        )
-    }
-    // Restores the dock's own nav/status order + hidden sets (a separate
-    // DockPreferences store, not this section's DisplaySettings fields), so it
-    // is a standalone action rather than folded into the Screen category's
-    // whole-section reset — see SettingsAction.ResetDock.
-    item { shapes ->
-        ResetRow(
-            onConfirm = { onAction(SettingsAction.ResetDock) },
-            shapes = shapes,
-            title = stringResource(R.string.settings_reset_dock),
-            confirmTitle = stringResource(R.string.settings_reset_dock_confirm_title),
-            confirmMessage = stringResource(R.string.settings_reset_dock_confirm_message),
-        )
-    }
-    item { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_assistant),
-            options =
-                listOf(
-                    AssistantLaunchSetting.SYSTEM to stringResource(R.string.settings_assistant_system),
-                    AssistantLaunchSetting.IN_APP to stringResource(R.string.settings_assistant_in_app),
-                ),
-            selected = uiState.display.assistantLaunch,
-            onSelect = { onAction(SettingsAction.SetAssistantLaunch(it)) },
-            shapes = shapes,
-        )
-    }
-    item { shapes ->
-        ChoiceRow(
-            title = stringResource(R.string.settings_group_motion),
-            options =
-                listOf(
-                    MotionTier.STANDARD to stringResource(R.string.settings_motion_standard),
-                    MotionTier.REDUCED to stringResource(R.string.settings_motion_reduced),
-                    MotionTier.OFF to stringResource(R.string.settings_motion_off),
-                ),
-            selected = uiState.display.motionTier,
-            onSelect = { onAction(SettingsAction.SetMotionTier(it)) },
-            shapes = shapes,
-        )
+    SettingsGroup(header = stringResource(R.string.settings_subheader_copilot)) {
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_copilot_speed_volume),
+                summary = stringResource(R.string.settings_copilot_speed_volume_desc),
+                checked = coPilot.speedSensitiveVolume,
+                onCheckedChange = { enabled -> CoPilotStore.update { it.copy(speedSensitiveVolume = enabled) } },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_copilot_fatigue),
+                summary = stringResource(R.string.settings_copilot_fatigue_desc),
+                checked = coPilot.fatigueReminder,
+                onCheckedChange = { enabled -> CoPilotStore.update { it.copy(fatigueReminder = enabled) } },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_copilot_speed_limit),
+                summary = stringResource(R.string.settings_copilot_speed_limit_desc),
+                checked = coPilot.speedLimitBadge,
+                onCheckedChange = { enabled -> CoPilotStore.update { it.copy(speedLimitBadge = enabled) } },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_copilot_lock_edit),
+                summary = stringResource(R.string.settings_copilot_lock_edit_desc),
+                checked = coPilot.lockEditWhileMoving,
+                onCheckedChange = { enabled -> CoPilotStore.update { it.copy(lockEditWhileMoving = enabled) } },
+                shapes = shapes,
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_copilot_way_back),
+                summary = stringResource(R.string.settings_copilot_way_back_desc),
+                checked = coPilot.wayBackBubble,
+                onCheckedChange = { enabled ->
+                    if (enabled && !Settings.canDrawOverlays(context)) {
+                        val intent =
+                            Intent(
+                                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                "package:${context.packageName}".toUri(),
+                            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        try {
+                            context.startActivity(intent)
+                        } catch (_: Exception) {
+                        }
+                    }
+                    CoPilotStore.update { it.copy(wayBackBubble = enabled) }
+                },
+                shapes = shapes,
+            )
+        }
     }
 }
 

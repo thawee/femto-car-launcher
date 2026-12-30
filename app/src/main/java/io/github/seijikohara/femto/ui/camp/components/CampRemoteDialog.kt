@@ -49,11 +49,13 @@ import io.github.seijikohara.femto.data.camp.RemoteChecklistItem
 import io.github.seijikohara.femto.data.camp.RemoteDevice
 import io.github.seijikohara.femto.data.camp.RemoteGoodmiles
 import io.github.seijikohara.femto.data.camp.RemoteLevel
+import io.github.seijikohara.femto.data.camp.RemoteParked
 import io.github.seijikohara.femto.data.camp.RemoteTonight
 import io.github.seijikohara.femto.data.camp.encodeCampBackup
 import io.github.seijikohara.femto.data.camp.encodeQrMatrix
 import io.github.seijikohara.femto.data.camp.localWifiAddressOrNull
 import io.github.seijikohara.femto.data.camp.toBackupSpot
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
@@ -391,6 +393,15 @@ private fun buildRemoteStatus(
                     connection = it.connection.name.lowercase(),
                     coolantC = it.coolantC,
                     atfC = it.atfC,
+                    rpm = it.rpm,
+                    batteryV = it.batteryV,
+                    boostKpa = it.boostKpa,
+                    rangeKm = it.rangeKm,
+                    nextService = it.nextService,
+                    nextServiceOverdue = it.nextServiceOverdue,
+                    carName = it.carName,
+                    dtcCodes = it.dtcCodes,
+                    expiringPaper = it.expiringPaper,
                 )
             },
         tonight = tonight,
@@ -398,6 +409,15 @@ private fun buildRemoteStatus(
         devices = uiState.devices.views.map { it.toRemoteDevice(formats.temperatureUnit, weather?.sunrise, now) },
         checklist = items.map { RemoteChecklistItem(item = it, ticked = it in uiState.ticked) },
         spotsCount = uiState.spots.size,
+        parked =
+            CoPilotStore.parked.value?.let { p ->
+                RemoteParked(
+                    latitude = p.latitude,
+                    longitude = p.longitude,
+                    savedAtMs = p.savedAtMs,
+                    label = p.label,
+                )
+            },
     )
 }
 

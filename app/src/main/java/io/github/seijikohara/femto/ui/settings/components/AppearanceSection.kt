@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +29,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.display.AccentColor
 import io.github.seijikohara.femto.data.display.MapBackend
 import io.github.seijikohara.femto.data.display.MapColorScheme
@@ -88,6 +92,7 @@ internal fun AppearanceSection(
     val customSelected =
         (lightSchemeShown && uiState.display.mapSchemeLight == MapColorScheme.CUSTOM) ||
             (darkSchemeShown && uiState.display.mapSchemeDark == MapColorScheme.CUSTOM)
+    val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
     SettingsGroup {
         item { shapes ->
             ChoiceRow(
@@ -107,6 +112,21 @@ internal fun AppearanceSection(
             AccentRow(
                 selected = uiState.display.accentColor,
                 onSelect = { onAction(SettingsAction.SetAccentColor(it)) },
+                shapes = shapes,
+            )
+        }
+    }
+    SettingsGroup(header = stringResource(R.string.settings_subheader_cockpit_themes)) {
+        item { shapes ->
+            CockpitPresetRow(
+                display = uiState.display,
+                onApply = { preset ->
+                    onAction(SettingsAction.SetThemeMode(preset.themeMode))
+                    onAction(SettingsAction.SetAccentColor(preset.accentColor))
+                    onAction(SettingsAction.SetMapStyle(preset.mapStyle))
+                    onAction(SettingsAction.SetMapSchemeLight(preset.mapSchemeLight))
+                    onAction(SettingsAction.SetMapSchemeDark(preset.mapSchemeDark))
+                },
                 shapes = shapes,
             )
         }
@@ -319,6 +339,67 @@ internal fun AppearanceSection(
                 onValueChange = { onAction(SettingsAction.SetFontLetterSpacingCentiEm(it)) },
                 shapes = shapes,
             )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_ignore_system_font_scale),
+                summary = stringResource(R.string.settings_ignore_system_font_scale_desc),
+                checked = coPilot.ignoreSystemFontScale,
+                onCheckedChange = { checked -> CoPilotStore.update { it.copy(ignoreSystemFontScale = checked) } },
+                shapes = shapes,
+            )
+        }
+    }
+}
+
+@Composable
+private fun CockpitPresetRow(
+    display: io.github.seijikohara.femto.data.display.DisplaySettings,
+    onApply: (CockpitThemePreset) -> Unit,
+    shapes: ListItemShapes,
+    modifier: Modifier = Modifier,
+) = SettingsSegment(shapes = shapes, modifier = modifier) {
+    SegmentTitle(title = stringResource(R.string.settings_group_cockpit_presets))
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        CockpitThemePresets.forEach { preset ->
+            val selected = preset.matches(display)
+            Row(
+                modifier =
+                    Modifier
+                        .clip(MaterialTheme.shapes.medium)
+                        .background(preset.surfacePreview)
+                        .border(
+                            width = if (selected) 2.5.dp else 1.dp,
+                            color = if (selected) preset.accentPreview else MaterialTheme.colorScheme.outlineVariant,
+                            shape = MaterialTheme.shapes.medium,
+                        ).clickable { onApply(preset) }
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .size(16.dp)
+                            .clip(CircleShape)
+                            .background(preset.accentPreview),
+                )
+                Text(
+                    text = stringResource(preset.labelRes),
+                    style = MaterialTheme.typography.labelLarge,
+                    color =
+                        if (preset.themeMode == ThemeMode.LIGHT) {
+                            androidx.compose.ui.graphics
+                                .Color(0xFF111827)
+                        } else {
+                            androidx.compose.ui.graphics
+                                .Color(0xFFEEF3FB)
+                        },
+                )
+            }
         }
     }
 }

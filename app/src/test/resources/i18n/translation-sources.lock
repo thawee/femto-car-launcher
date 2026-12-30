@@ -180,6 +180,12 @@ string/camp_weather_here aa3b1760
 string/camp_weather_loading b4e821d9
 string/camp_weather_pick_spot e3b56106
 string/camp_wind 1d6500a0
+string/cockpit_theme_alpine_slate 51b3b142
+string/cockpit_theme_daylight_paper 6942d32c
+string/cockpit_theme_desert_sand 5fe91f65
+string/cockpit_theme_night_highway 2b442ad5
+string/cockpit_theme_overland_emerald 56bf65e0
+string/cockpit_theme_tangerine_rally 9734d6fe
 string/dashboard_more_places d47d7cb0
 string/destination_avoid_motorways 423891c8
 string/destination_avoid_tolls 2076842a
@@ -518,6 +524,16 @@ string/settings_category_back d60f38c8
 string/settings_category_select 28330e70
 string/settings_clock_12 c3a5f141
 string/settings_clock_24 0a56a0dd
+string/settings_copilot_fatigue bc90e21d
+string/settings_copilot_fatigue_desc 8a8698d0
+string/settings_copilot_lock_edit dcee396e
+string/settings_copilot_lock_edit_desc 23289954
+string/settings_copilot_speed_limit 850f4672
+string/settings_copilot_speed_limit_desc 880a6a11
+string/settings_copilot_speed_volume a1dccc22
+string/settings_copilot_speed_volume_desc 8af995e1
+string/settings_copilot_way_back 0f54cda3
+string/settings_copilot_way_back_desc e9b742f9
 string/settings_dialog_close 7d9eb7ac
 string/settings_dock_bottom 479ad21a
 string/settings_dock_left 58eb9032
@@ -561,6 +577,7 @@ string/settings_group_assistant 391e4051
 string/settings_group_background_ranging d79a6118
 string/settings_group_clock 93ff9273
 string/settings_group_clock_seconds f516b99a
+string/settings_group_cockpit_presets dfed58ef
 string/settings_group_dock_position 160e8227
 string/settings_group_dock_size 4fce4b07
 string/settings_group_dock_status f00324f4
@@ -608,6 +625,8 @@ string/settings_group_track_recording cc9915b7
 string/settings_group_track_retention 95da88f0
 string/settings_group_trip_auto_reset f366e5bd
 string/settings_group_ui_scale 10ab50e9
+string/settings_ignore_system_font_scale dbc6c382
+string/settings_ignore_system_font_scale_desc 59d3c815
 string/settings_keep_screen_on 177d4076
 string/settings_location_interval_desc 24a3b829
 string/settings_location_min_distance_desc de3663d6
@@ -707,6 +726,8 @@ string/settings_section_units 9fb6669a
 string/settings_section_updates 22e2bada
 string/settings_slider_decrease 29e04f77
 string/settings_slider_increase 284e32b0
+string/settings_subheader_cockpit_themes 99489630
+string/settings_subheader_copilot 75cd3c89
 string/settings_subheader_fonts 3680fcad
 string/settings_subheader_glass 82c26818
 string/settings_subheader_map_camera 03494b0d

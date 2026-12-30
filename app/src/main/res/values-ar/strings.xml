@@ -951,4 +951,25 @@
     <string name="camp_remote_hint">امسح الرمز بهاتفك على نفس شبكة Wi-Fi أو نقطة الاتصال، أو افتح Goodmiles Companion لمراقبة المخيم وميزان الشاحنة.</string>
     <string name="camp_remote_no_wifi">اتصل بشبكة Wi-Fi أو نقطة اتصال أولاً لمشاركة المخيم مع هاتفك.</string>
     <string name="camp_remote_active">الهاتف متصل</string>
+    <string name="settings_subheader_cockpit_themes">سمات قمرة التخييم</string>
+    <string name="settings_group_cockpit_presets">إعدادات القمرة المسبقة</string>
+    <string name="cockpit_theme_overland_emerald">زمرد أوفرلاند</string>
+    <string name="cockpit_theme_night_highway">الطريق السريع الليلي</string>
+    <string name="cockpit_theme_desert_sand">رمال الصحراء</string>
+    <string name="cockpit_theme_alpine_slate">رمادي الألب</string>
+    <string name="cockpit_theme_tangerine_rally">رالي يوسفي</string>
+    <string name="cockpit_theme_daylight_paper">ورق النهار</string>
+    <string name="settings_ignore_system_font_scale">تجاهل مقياس خط النظام</string>
+    <string name="settings_ignore_system_font_scale_desc">يحافظ على ثبات حجم نص القمرة حتى لو فرض نظام الشاشة تكبير الخط.</string>
+    <string name="settings_subheader_copilot">مساعد الرحلات الطويلة</string>
+    <string name="settings_copilot_speed_volume">مستوى الصوت حسب السرعة</string>
+    <string name="settings_copilot_speed_volume_desc">يرفع صوت الوسائط قليلاً على الطرق السريعة ويعيده عند التباطؤ.</string>
+    <string name="settings_copilot_fatigue">تذكير بالاستراحة كل ساعتين</string>
+    <string name="settings_copilot_fatigue_desc">يعرض تذكيراً لطيفاً بالاستراحة بعد ساعتين من القيادة المتواصلة.</string>
+    <string name="settings_copilot_speed_limit">علامة الحد الأقصى للسرعة</string>
+    <string name="settings_copilot_speed_limit_desc">يعرض شارة سرعة OpenStreetMap المخزنة مؤقتاً أثناء القيادة.</string>
+    <string name="settings_copilot_lock_edit">قفل تعديل الشريط أثناء الحركة</string>
+    <string name="settings_copilot_lock_edit_desc">يمنع تعديل تخطيط الشريط عن طريق الخطأ أثناء القيادة.</string>
+    <string name="settings_copilot_way_back">زر العودة العائم</string>
+    <string name="settings_copilot_way_back_desc">يعرض فقاعة صغيرة فوق التطبيقات الأخرى للعودة إلى Goodmiles Cabin بنقرة واحدة.</string>
 </resources>

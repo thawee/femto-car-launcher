@@ -76,6 +76,7 @@ fun FemtoTheme(
     fontWeightStep: Int = DEFAULT_FONT_WEIGHT_STEP,
     fontLetterSpacingCentiEm: Int = DEFAULT_FONT_LETTER_SPACING_CENTI_EM,
     motionTier: MotionTier = DisplaySettings.Default.motionTier,
+    ignoreSystemFontScale: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
@@ -114,10 +115,11 @@ fun FemtoTheme(
     // top. MEDIUM UI scale at the 16sp default base is a no-op.
     val baseDensity = LocalDensity.current
     val scaledDensity =
-        remember(baseDensity, uiScale, fontBaseSizeSp) {
+        remember(baseDensity, uiScale, fontBaseSizeSp, ignoreSystemFontScale) {
+            val baseFontScale = if (ignoreSystemFontScale) 1f else baseDensity.fontScale
             Density(
                 baseDensity.density * uiScale.factor,
-                baseDensity.fontScale * (fontBaseSizeSp / FemtoDimens.BaseTextSize.value),
+                baseFontScale * (fontBaseSizeSp / FemtoDimens.BaseTextSize.value),
             )
         }
     CompositionLocalProvider(

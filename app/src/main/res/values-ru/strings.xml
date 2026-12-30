@@ -960,4 +960,25 @@
     <string name="camp_remote_hint">Отсканируйте телефоном в той же сети Wi-Fi или точке доступа либо откройте Goodmiles Companion для контроля лагеря и уровня.</string>
     <string name="camp_remote_no_wifi">Сначала подключитесь к Wi-Fi или точке доступа, чтобы подключить телефон.</string>
     <string name="camp_remote_active">Телефон подключён</string>
+    <string name="settings_subheader_cockpit_themes">Темы кокпита кемпера</string>
+    <string name="settings_group_cockpit_presets">Наборы кокпита</string>
+    <string name="cockpit_theme_overland_emerald">Изумрудный оверленд</string>
+    <string name="cockpit_theme_night_highway">Ночная трасса</string>
+    <string name="cockpit_theme_desert_sand">Песок пустыни</string>
+    <string name="cockpit_theme_alpine_slate">Альпийский сланец</string>
+    <string name="cockpit_theme_tangerine_rally">Ралли мандарин</string>
+    <string name="cockpit_theme_daylight_paper">Дневная бумага</string>
+    <string name="settings_ignore_system_font_scale">Игнорировать масштаб шрифта системы</string>
+    <string name="settings_ignore_system_font_scale_desc">Сохраняет стабильный размер шрифта, даже если прошивка ГУ увеличивает масштаб.</string>
+    <string name="settings_subheader_copilot">Помощник в дороге</string>
+    <string name="settings_copilot_speed_volume">Громкость от скорости</string>
+    <string name="settings_copilot_speed_volume_desc">Плавно повышает громкость на трассе и возвращает при замедлении.</string>
+    <string name="settings_copilot_fatigue">Напоминание об отдыхе (2 ч)</string>
+    <string name="settings_copilot_fatigue_desc">Показывает напоминание о перерыве после 2 часов непрерывной езды.</string>
+    <string name="settings_copilot_speed_limit">Знак ограничения скорости</string>
+    <string name="settings_copilot_speed_limit_desc">Показывает кэшированное ограничение OpenStreetMap в пути.</string>
+    <string name="settings_copilot_lock_edit">Блокировать правку дока в пути</string>
+    <string name="settings_copilot_lock_edit_desc">Защищает панель от случайного редактирования во время движения.</string>
+    <string name="settings_copilot_way_back">Плавающая кнопка возврата</string>
+    <string name="settings_copilot_way_back_desc">Показывает кнопку поверх других приложений для возврата в Goodmiles Cabin.</string>
 </resources>

@@ -1203,4 +1203,25 @@
     <string name="camp_remote_hint">Scan with your phone on the same Wi-Fi or hotspot, or open Goodmiles Companion to monitor Camp and the van leveler.</string>
     <string name="camp_remote_no_wifi">Connect to a Wi-Fi network or hotspot first to share Camp with your phone.</string>
     <string name="camp_remote_active">Phone connected</string>
+    <string name="settings_subheader_cockpit_themes">Campervan cockpit themes</string>
+    <string name="settings_group_cockpit_presets">Cockpit presets</string>
+    <string name="cockpit_theme_overland_emerald">Overland Emerald</string>
+    <string name="cockpit_theme_night_highway">Night Highway</string>
+    <string name="cockpit_theme_desert_sand">Desert Sand</string>
+    <string name="cockpit_theme_alpine_slate">Alpine Slate</string>
+    <string name="cockpit_theme_tangerine_rally">Tangerine Rally</string>
+    <string name="cockpit_theme_daylight_paper">Daylight Paper</string>
+    <string name="settings_ignore_system_font_scale">Ignore system font scale</string>
+    <string name="settings_ignore_system_font_scale_desc">Keep cockpit text sizing steady even if the head-unit ROM forces a large system font scale.</string>
+    <string name="settings_subheader_copilot">Road-Trip Co-Pilot</string>
+    <string name="settings_copilot_speed_volume">Speed-sensitive volume</string>
+    <string name="settings_copilot_speed_volume_desc">Gently raise media volume at highway speeds and restore it when slowing down.</string>
+    <string name="settings_copilot_fatigue">2-hour break reminder</string>
+    <string name="settings_copilot_fatigue_desc">Show a gentle coffee-break reminder after 2 hours of continuous driving.</string>
+    <string name="settings_copilot_speed_limit">Road speed limit sign</string>
+    <string name="settings_copilot_speed_limit_desc">Show a cached OpenStreetMap speed limit badge while driving.</string>
+    <string name="settings_copilot_lock_edit">Lock dock edits while moving</string>
+    <string name="settings_copilot_lock_edit_desc">Prevent accidental dock layout edits while driving.</string>
+    <string name="settings_copilot_way_back">Floating Way-Back button</string>
+    <string name="settings_copilot_way_back_desc">Show a small home bubble over other apps to return to Goodmiles Cabin in one tap.</string>
 </resources>

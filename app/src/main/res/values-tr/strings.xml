@@ -927,4 +927,25 @@
     <string name="camp_remote_hint">Aynı Wi-Fi veya erişim noktasındaki telefonla tarayın ya da Kamp ve terazi için Goodmiles Companion uygulamasını açın.</string>
     <string name="camp_remote_no_wifi">Kamp ekranını telefonla paylaşmak için önce bir Wi-Fi ağına veya erişim noktasına bağlanın.</string>
     <string name="camp_remote_active">Telefon bağlandı</string>
+    <string name="settings_subheader_cockpit_themes">Karavan kokpit temaları</string>
+    <string name="settings_group_cockpit_presets">Kokpit ön ayarları</string>
+    <string name="cockpit_theme_overland_emerald">Overland Zümrüt</string>
+    <string name="cockpit_theme_night_highway">Gece Otoyolu</string>
+    <string name="cockpit_theme_desert_sand">Çöl Kumu</string>
+    <string name="cockpit_theme_alpine_slate">Alp Kayrağı</string>
+    <string name="cockpit_theme_tangerine_rally">Mandalina Ralli</string>
+    <string name="cockpit_theme_daylight_paper">Gündüz Kağıdı</string>
+    <string name="settings_ignore_system_font_scale">Sistem yazı ölçeğini yoksay</string>
+    <string name="settings_ignore_system_font_scale_desc">Ünite ROM’u büyük yazı ölçeği zorlasa bile kokpit metin boyutunu sabit tutar.</string>
+    <string name="settings_subheader_copilot">Yolculuk Yardımcı Pilotu</string>
+    <string name="settings_copilot_speed_volume">Hıza duyarlı ses</string>
+    <string name="settings_copilot_speed_volume_desc">Otoyol hızlarında medya sesini hafifçe artırır, yavaşlayınca geri alır.</string>
+    <string name="settings_copilot_fatigue">2 saatlik mola hatırlatıcısı</string>
+    <string name="settings_copilot_fatigue_desc">2 saat kesintisiz sürüşten sonra nazik bir mola hatırlatıcısı gösterir.</string>
+    <string name="settings_copilot_speed_limit">Yol hız sınırı işareti</string>
+    <string name="settings_copilot_speed_limit_desc">Sürüş sırasında önbelleğe alınmış OpenStreetMap hız sınırını gösterir.</string>
+    <string name="settings_copilot_lock_edit">Hareket halinde dock düzenlemeyi kilitle</string>
+    <string name="settings_copilot_lock_edit_desc">Sürüş sırasında yanlışlıkla dock düzenini değiştirmeyi önler.</string>
+    <string name="settings_copilot_way_back">Yüzen geri dönüş düğmesi</string>
+    <string name="settings_copilot_way_back_desc">Tek dokunuşla Goodmiles Cabin’e dönmek için diğer uygulamaların üstünde küçük bir düğme gösterir.</string>
 </resources>

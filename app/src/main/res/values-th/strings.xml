@@ -921,4 +921,25 @@
     <string name="camp_remote_hint">สแกนด้วยมือถือใน Wi-Fi หรือฮอตสปอตเดียวกัน หรือเปิดแอป Goodmiles Companion เพื่อดูสถานะแคมป์และระดับรถ</string>
     <string name="camp_remote_no_wifi">เชื่อมต่อ Wi-Fi หรือฮอตสปอตก่อนจึงจะแชร์หน้าแคมป์ไปยังมือถือได้</string>
     <string name="camp_remote_active">เชื่อมต่อมือถือแล้ว</string>
+    <string name="settings_subheader_cockpit_themes">ธีมห้องโดยสารรถแคมเปอร์</string>
+    <string name="settings_group_cockpit_presets">ชุดธีมห้องโดยสาร</string>
+    <string name="cockpit_theme_overland_emerald">โอเวอร์แลนด์มรกต</string>
+    <string name="cockpit_theme_night_highway">ทางหลวงยามค่ำ</string>
+    <string name="cockpit_theme_desert_sand">ทรายทะเลทราย</string>
+    <string name="cockpit_theme_alpine_slate">หินชนวนอัลไพน์</string>
+    <string name="cockpit_theme_tangerine_rally">ส้มแรลลี่</string>
+    <string name="cockpit_theme_daylight_paper">กลางวันสว่าง</string>
+    <string name="settings_ignore_system_font_scale">ไม่ใช้การขยายฟอนต์ของระบบ</string>
+    <string name="settings_ignore_system_font_scale_desc">คงขนาดตัวอักษรให้พอดีแม้รอมจอรถจะบังคับขยายขนาดฟอนต์ระบบ</string>
+    <string name="settings_subheader_copilot">ผู้ช่วยเดินทางไกล</string>
+    <string name="settings_copilot_speed_volume">ปรับเสียงตามความเร็ว</string>
+    <string name="settings_copilot_speed_volume_desc">เพิ่มระดับเสียงสื่อเล็กน้อยเมื่อขับเร็วบนทางหลวงและลดกลับเมื่อชะลอตัว</string>
+    <string name="settings_copilot_fatigue">เตือนพักทุก 2 ชั่วโมง</string>
+    <string name="settings_copilot_fatigue_desc">แสดงคำเตือนให้พักดื่มกาแฟหลังขับต่อเนื่องครบ 2 ชั่วโมง</string>
+    <string name="settings_copilot_speed_limit">ป้ายจำกัดความเร็วถนน</string>
+    <string name="settings_copilot_speed_limit_desc">แสดงป้ายจำกัดความเร็วจาก OpenStreetMap แบบแคชขณะขับรถ</string>
+    <string name="settings_copilot_lock_edit">ล็อกการแก้ไขแถบด็อกขณะขับรถ</string>
+    <string name="settings_copilot_lock_edit_desc">ป้องกันการเผลอแตะแก้ไขเลย์เอาต์ขณะรถเคลื่อนที่</string>
+    <string name="settings_copilot_way_back">ปุ่มลอยกลับหน้าจอหลัก</string>
+    <string name="settings_copilot_way_back_desc">แสดงปุ่มลอยขนาดเล็กเหนือแอปอื่นเพื่อแตะกลับ Goodmiles Cabin ในครั้งเดียว</string>
 </resources>

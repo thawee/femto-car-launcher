@@ -933,4 +933,25 @@
     <string name="camp_remote_hint">Scannez avec votre téléphone sur le même Wi-Fi ou partage de connexion, ou ouvrez Goodmiles Companion pour suivre Camp et le niveau.</string>
     <string name="camp_remote_no_wifi">Connectez-vous d’abord à un réseau Wi-Fi ou un partage de connexion pour partager Camp avec votre téléphone.</string>
     <string name="camp_remote_active">Téléphone connecté</string>
+    <string name="settings_subheader_cockpit_themes">Thèmes de cockpit van</string>
+    <string name="settings_group_cockpit_presets">Préréglages du cockpit</string>
+    <string name="cockpit_theme_overland_emerald">Émeraude Overland</string>
+    <string name="cockpit_theme_night_highway">Autoroute de nuit</string>
+    <string name="cockpit_theme_desert_sand">Sable du désert</string>
+    <string name="cockpit_theme_alpine_slate">Ardoise alpine</string>
+    <string name="cockpit_theme_tangerine_rally">Rallye mandarine</string>
+    <string name="cockpit_theme_daylight_paper">Papier de jour</string>
+    <string name="settings_ignore_system_font_scale">Ignorer l’échelle de police système</string>
+    <string name="settings_ignore_system_font_scale_desc">Garde la taille du texte stable même si la ROM force une grande police système.</string>
+    <string name="settings_subheader_copilot">Copilote de route</string>
+    <string name="settings_copilot_speed_volume">Volume lié à la vitesse</string>
+    <string name="settings_copilot_speed_volume_desc">Augmente légèrement le volume sur autoroute et le rétablit en ralentissant.</string>
+    <string name="settings_copilot_fatigue">Rappel de pause 2 heures</string>
+    <string name="settings_copilot_fatigue_desc">Affiche un rappel de pause café après 2 heures de conduite continue.</string>
+    <string name="settings_copilot_speed_limit">Panneau de limitation de vitesse</string>
+    <string name="settings_copilot_speed_limit_desc">Affiche la limite OpenStreetMap en cache pendant la conduite.</string>
+    <string name="settings_copilot_lock_edit">Verrouiller le dock en roulant</string>
+    <string name="settings_copilot_lock_edit_desc">Empêche les modifications accidentelles du dock pendant la conduite.</string>
+    <string name="settings_copilot_way_back">Bouton flottant de retour</string>
+    <string name="settings_copilot_way_back_desc">Affiche une petite bulle d’accueil au-dessus des autres applis.</string>
 </resources>

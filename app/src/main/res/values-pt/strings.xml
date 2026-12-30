@@ -933,4 +933,25 @@
     <string name="camp_remote_hint">Escaneie com o telefone no mesmo Wi-Fi ou roteador, ou abra o Goodmiles Companion para acompanhar o Camp e o nível.</string>
     <string name="camp_remote_no_wifi">Conecte-se primeiro a um Wi-Fi ou roteador para compartilhar o Camp com o telefone.</string>
     <string name="camp_remote_active">Telefone conectado</string>
+    <string name="settings_subheader_cockpit_themes">Temas de painel camper</string>
+    <string name="settings_group_cockpit_presets">Predefinições do painel</string>
+    <string name="cockpit_theme_overland_emerald">Esmeralda Overland</string>
+    <string name="cockpit_theme_night_highway">Rodovia noturna</string>
+    <string name="cockpit_theme_desert_sand">Areia do deserto</string>
+    <string name="cockpit_theme_alpine_slate">Ardósia alpina</string>
+    <string name="cockpit_theme_tangerine_rally">Rally tangerina</string>
+    <string name="cockpit_theme_daylight_paper">Papel diurno</string>
+    <string name="settings_ignore_system_font_scale">Ignorar escala de fonte do sistema</string>
+    <string name="settings_ignore_system_font_scale_desc">Mantém o tamanho do texto estável mesmo que a ROM force uma fonte grande.</string>
+    <string name="settings_subheader_copilot">Copiloto de estrada</string>
+    <string name="settings_copilot_speed_volume">Volume por velocidade</string>
+    <string name="settings_copilot_speed_volume_desc">Aumenta suavemente o volume na estrada e restaura ao desacelerar.</string>
+    <string name="settings_copilot_fatigue">Lembrete de pausa de 2 horas</string>
+    <string name="settings_copilot_fatigue_desc">Mostra um lembrete de pausa após 2 horas de direção contínua.</string>
+    <string name="settings_copilot_speed_limit">Placa de limite de velocidade</string>
+    <string name="settings_copilot_speed_limit_desc">Mostra o limite de velocidade em cache do OpenStreetMap ao dirigir.</string>
+    <string name="settings_copilot_lock_edit">Bloquear edição do dock em movimento</string>
+    <string name="settings_copilot_lock_edit_desc">Evita edições acidentais no dock enquanto dirige.</string>
+    <string name="settings_copilot_way_back">Botão flutuante de retorno</string>
+    <string name="settings_copilot_way_back_desc">Mostra uma pequena bolha inicial sobre outros apps para voltar com um toque.</string>
 </resources>

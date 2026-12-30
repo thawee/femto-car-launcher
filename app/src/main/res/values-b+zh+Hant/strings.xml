@@ -921,4 +921,25 @@
     <string name="camp_remote_hint">使用同一 Wi-Fi 或熱點上的手機掃描，或開啟 Goodmiles Companion 檢視露營狀態與水平儀。</string>
     <string name="camp_remote_no_wifi">請先連線至 Wi-Fi 或熱點後再與手機分享露營資訊。</string>
     <string name="camp_remote_active">手機已連線</string>
+    <string name="settings_subheader_cockpit_themes">露營車座艙主題</string>
+    <string name="settings_group_cockpit_presets">座艙預設</string>
+    <string name="cockpit_theme_overland_emerald">越野翡翠</string>
+    <string name="cockpit_theme_night_highway">夜行高速</string>
+    <string name="cockpit_theme_desert_sand">沙漠金沙</string>
+    <string name="cockpit_theme_alpine_slate">高山岩灰</string>
+    <string name="cockpit_theme_tangerine_rally">拉力橘焰</string>
+    <string name="cockpit_theme_daylight_paper">日間素紙</string>
+    <string name="settings_ignore_system_font_scale">忽略系統字體縮放</string>
+    <string name="settings_ignore_system_font_scale_desc">即使車機系統強制放大字體，仍維持座艙文字大小穩定。</string>
+    <string name="settings_subheader_copilot">長途副駕助手</string>
+    <string name="settings_copilot_speed_volume">隨速音量調整</string>
+    <string name="settings_copilot_speed_volume_desc">高速行駛時微幅提高媒體音量，減速時自動恢復。</string>
+    <string name="settings_copilot_fatigue">2 小時休息提醒</string>
+    <string name="settings_copilot_fatigue_desc">連續駕駛滿 2 小時後顯示溫和的休息提醒。</string>
+    <string name="settings_copilot_speed_limit">道路速限標誌</string>
+    <string name="settings_copilot_speed_limit_desc">行駛時顯示快取的 OpenStreetMap 速限標誌。</string>
+    <string name="settings_copilot_lock_edit">行車時鎖定列編輯</string>
+    <string name="settings_copilot_lock_edit_desc">避免行駛途中誤觸更改底部列配置。</string>
+    <string name="settings_copilot_way_back">懸浮返回主頁鈕</string>
+    <string name="settings_copilot_way_back_desc">在其他應用程式上方顯示小圓鈕，一鍵返回 Goodmiles Cabin。</string>
 </resources>

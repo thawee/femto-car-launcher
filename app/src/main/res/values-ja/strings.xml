@@ -921,4 +921,25 @@
     <string name="camp_remote_hint">同じ Wi-Fi またはテザリング上のスマホで読み取るか、Goodmiles Companion を開いてキャンプ状況と水準器を確認します。</string>
     <string name="camp_remote_no_wifi">スマホと共有するには、先に Wi-Fi またはテザリングに接続してください。</string>
     <string name="camp_remote_active">スマホ接続済み</string>
+    <string name="settings_subheader_cockpit_themes">キャンパーコックピットテーマ</string>
+    <string name="settings_group_cockpit_presets">コックピットプリセット</string>
+    <string name="cockpit_theme_overland_emerald">オーバーランド・エメラルド</string>
+    <string name="cockpit_theme_night_highway">ナイトハイウェイ</string>
+    <string name="cockpit_theme_desert_sand">デザートサンド</string>
+    <string name="cockpit_theme_alpine_slate">アルパインスレート</string>
+    <string name="cockpit_theme_tangerine_rally">タンジェリンラリー</string>
+    <string name="cockpit_theme_daylight_paper">デイライトペーパー</string>
+    <string name="settings_ignore_system_font_scale">システムの文字サイズ倍率を無視</string>
+    <string name="settings_ignore_system_font_scale_desc">ヘッドユニットROMが大きな文字倍率を強制しても表示サイズを安定させます。</string>
+    <string name="settings_subheader_copilot">ロードトリップ・コパイロット</string>
+    <string name="settings_copilot_speed_volume">車速連動ボリューム</string>
+    <string name="settings_copilot_speed_volume_desc">高速走行時にメディア音量を少し上げ、減速時に元に戻します。</string>
+    <string name="settings_copilot_fatigue">2時間休憩リマインダー</string>
+    <string name="settings_copilot_fatigue_desc">2時間連続運転すると休憩の案内を表示します。</string>
+    <string name="settings_copilot_speed_limit">制限速度標識</string>
+    <string name="settings_copilot_speed_limit_desc">キャッシュしたOpenStreetMapの制限速度を走行中に表示します。</string>
+    <string name="settings_copilot_lock_edit">走行中のドック編集をロック</string>
+    <string name="settings_copilot_lock_edit_desc">走行中の誤操作によるレイアウト変更を防ぎます。</string>
+    <string name="settings_copilot_way_back">フローティングホームボタン</string>
+    <string name="settings_copilot_way_back_desc">他のアプリ上に小さなボタンを表示し、1タップでGoodmiles Cabinへ戻ります。</string>
 </resources>
