@@ -1,75 +1,110 @@
 <div align="center">
 
-<img src="logo.svg" alt="Goodmiles Cabin logo" width="128">
+<img src="logo.svg" alt="Goodmiles Cabin logo" width="120">
 
 # Goodmiles Cabin
 
-**A campervan & road-trip Android home launcher for in-car displays.**
+**The open-source Android cockpit for campervans, motorhomes, and long road trips.**
 
-[![CI](https://github.com/thawee/goodmiles-cabin/actions/workflows/ci.yml/badge.svg)](https://github.com/thawee/goodmiles-cabin/actions/workflows/ci.yml) [![Download APK](https://img.shields.io/badge/download-APK-3B82F6?logo=android&logoColor=white)](https://github.com/thawee/goodmiles-cabin/releases/latest) [![Android 10+](https://img.shields.io/badge/Android-10%2B_(API_29)-3DDC84?logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
+[![CI](https://github.com/thawee/goodmiles-cabin/actions/workflows/ci.yml/badge.svg)](https://github.com/thawee/goodmiles-cabin/actions/workflows/ci.yml) [![Download APK](https://img.shields.io/badge/Download-Latest_APK-2a5db0?logo=android&logoColor=white)](https://github.com/thawee/goodmiles-cabin/releases/latest) [![Camp Guide](https://img.shields.io/badge/Read-Camp_Guide-0f766e)](docs/src/content/features/camp.mdx) [![Hardware & Tech](https://img.shields.io/badge/Hardware_%26_Tech-TECHNICAL.md-475569)](TECHNICAL.md) [![Android 10+](https://img.shields.io/badge/Android-10%2B_(API_29)-3DDC84?logo=android&logoColor=white)](TECHNICAL.md#hardware--component-requirements)
 
-</div>
-
-Goodmiles Cabin replaces the Android home screen with a single fixed dashboard built for campervans, motorhomes, and long road trips. Designed for automotive viewing distances and touch accuracy, it combines a live map, driving data, weather, calendar, media control, an overnight **Camp** cockpit (Bluetooth batteries, compressor fridges, sensors, water tanks, van leveler, Night Clock, and offline camp maps), and live **Goodmiles** OBD2 integration on one screen.
-
-Goodmiles Cabin targets three hardware classes: aftermarket CarPlay / Android Auto AI boxes that inject Android into a factory display, Android head units (aftermarket units installed in the dashboard), and car-mounted phones. On a phone the launcher also runs as a regular app; making it the default home screen stays optional. It supports Android 10 (API 29) and later. The OpenStreetMap backend requires WebGL 2. No single market is privileged: language, units, and locale-specific behavior adapt per device.
-
-Originally forked from [Femto Car Launcher](https://github.com/seijikohara/femto-car-launcher) by Seiji Kohara under the Apache License 2.0.
-
-<div align="center">
-
-<img src="app/src/test/screenshots/dashboard-head-unit-853x512.png" alt="The dashboard on a head unit in the light theme: a map with the vehicle position marker, clock, calendar and weather cards, media controls, trip readout and the dock" width="820">
-
-<img src="app/src/test/screenshots/dashboard-head-unit-853x512-dark.png" alt="The same dashboard in the dark theme, with the map switched to its dark style" width="820">
-
-<sub>The dashboard on a head-unit display, light and dark. The map style follows the theme. These images are the project's own screenshot-test references. Continuous integration compares them with the current code on every pull request, so a mismatch blocks the merge. The map behind the interface is a still capture of the OpenStreetMap provider: the live map renders in a WebView, which the screenshot harness cannot run (see <a href="app/src/test/resources/README.md">app/src/test/resources</a>).</sub>
+*Part of the **Goodmiles Campervan Suite** — pairs seamlessly with [**Goodmiles**](https://github.com/thawee/Goodmiles) for live OBD2 engine monitoring.*
 
 </div>
 
-## Features
+---
 
-Each feature page in [`docs/src/content/features/`](docs/src/content/features/) covers the details, the settings behind it, and what happens when a permission or a data source is missing.
+[![Goodmiles Cabin overview: live map dashboard, Camp off-grid cockpit, BTHome sensors, Night Clock with Blackout, and Goodmiles OBD integration](infographic/goodmiles-cabin-features.png)](docs/src/content/features/camp.mdx)
 
-- **[Live map](docs/src/content/features/live-map.mdx).** The dashboard background is a map that fills the display, follows the vehicle, and keeps the direction of travel pointing up. OpenStreetMap data works without an account or a key; Google Maps is available with your own API key.
-- **[Driving data and trips](docs/src/content/features/driving-data.mdx).** Current speed, trip distance, average speed, altitude, and the address of the current position in high-contrast numerals. The launcher records trips on the device, exports the track history as a GPS Exchange Format (GPX) file, and replays a trip as a three-dimensional flythrough.
-- **[Glanceable panels](docs/src/content/features/panels.mdx).** Weather, calendar, now-playing controls for any media app, an optional video window, a **Goodmiles** OBD status card, a **Camp devices** card, a clock, and connectivity and battery status, as floating cards over the map.
-- **[Apps and voice](docs/src/content/features/apps-and-voice.mdx).** A dock on any screen edge, a full-screen app panel with search and pinned apps, a destination panel with camping categories that hands places to your navigation app, and a microphone button for the device's assistant.
-- **[Camp and road trips](docs/src/content/features/camp.mdx).** A parked-only overnight panel with Tonight weather and PM2.5 air quality (for your current spot or any saved camp spot), Bluetooth camping devices (JK BMS batteries with sunrise charge projection, compressor fridges, BTHome v2 temperature sensors and water tanks), offline Google My Maps spots, GPX/KML waypoint import, a persisted departure checklist, a calibrated van leveler, a dim Night Clock with one-tap Blackout mode and live device readings, and local Camp JSON backup.
-- **[Automotive defaults and adjustments](docs/src/content/features/made-for-the-car.mdx).** Text and touch targets sized for the car by default, a layout anchored on the driver's side, landscape and portrait orientations, and settings for display size, colors, fonts, motion, and units. The launcher has no global driving lockout; a few features pause themselves while the vehicle moves.
-- **[Privacy and data](docs/src/content/features/privacy.mdx).** No account, no advertising, and no analytics of its own. Calendar, media, camp, Goodmiles, and trip data stay on the device, and location leaves it only inside requests to the services you use.
+---
 
-Nightly builds also carry features that are still being checked on in-car hardware; at present, a route to a destination drawn on the launcher's own map and computed on the device, and saving map regions on the device.
+## Designed for the highway by day and off-grid camp by night
 
-## Road trip & weekend camping quick start
+Most car launchers only think about the commute. **Goodmiles Cabin** replaces your Android head unit's home screen with one calm, automotive-grade dashboard built for road trips and overnight camping — with **no account, no ads, no subscriptions, and zero telemetry**.
 
-1. **Install Goodmiles Cabin** from the [latest release](https://github.com/thawee/goodmiles-cabin/releases/latest) (and optionally [Goodmiles](https://github.com/thawee/Goodmiles/releases/latest) for live OBD2 engine readings).
-2. **Enable the Goodmiles card** under **Settings → Panels → Goodmiles**. Goodmiles automatically hides its floating dial while Goodmiles Cabin is in front and shows it again over Maps and other apps.
-3. **Open Camp from the dock** while parked: tap **Add device** for your Bluetooth camping battery, fridge, temperature sensor, or water tank (close the device's own phone app first).
-4. **Load your camp spots**: tap the pencil in **Camp** to import a `.gpx` or `.kml` file, or share a public Google My Maps link to **Add to Camp** for an offline spot list. Tap **Here** in **Tonight** to check overnight weather at any saved spot before you drive.
-5. **Calibrate once & back up**: tap the compass icon on flat ground to zero the van leveler, and use **Export backup** in **Camp** edit mode to save a local JSON backup (legacy Femto camp backups import seamlessly too).
+### On the road
+- **Live full-screen map without an API key.** Heading-up OpenStreetMap background (with 3D buildings, optional terrain, and day/night themes) works out of the box; Google Maps is also supported with your own key. Nightly builds add on-device offline routing and saved map regions.
+- **Glanceable driving cards.** Large, high-contrast speed, trip distance, average speed, altitude, current address, weather + **PM2.5 air quality**, calendar, now-playing media controls, optional parked video window, and a **3D trip flythrough** replay with GPX export.
+- **Automotive ergonomics by default.** Minimum 64 dp touch targets, 16 sp readable body text, left- and right-hand drive layouts, landscape and portrait support, 16 languages (including Thai and RTL Arabic), and Android 10–16 compatibility.
 
-## Documentation
+### At camp (parked-only cockpit)
+- **House power & fridge at a glance.** Reads **JK BMS** lithium batteries over Bluetooth (charge %, power, voltage, temperature, time remaining, and **projected charge by sunrise** while discharging overnight) and **Bluetooth compressor fridges** (current temp, setpoint, power mode, supply voltage) — plus a one-tap **Pause 15 min** button in the header whenever you need the manufacturer's phone app.
+- **Passive BTHome v2 sensors & water tanks.** Listens to indoor/outdoor temperature & humidity sensors (with optional Android status-bar temperature icon) and fresh/grey water tank sensors with zero Bluetooth pairing required.
+- **Tonight weather & PM2.5 — here or at your destination.** Check tonight's low temperature, rain start time, peak wind, sunset, sunrise, and **PM2.5 air quality** for your current location or **any saved camp spot** before you drive there.
+- **Offline camp spots & maps.** Save campsites, water, dump points, cooking gas, and laundry spots; bulk-import **GPX or KML** waypoint files; or link a public **Google My Maps** map for automatic offline sync.
+- **Van leveler, departure checklist & Night Clock.** Calibrate the pitch-and-roll **van leveler** once on flat ground; tick off your **Before leaving** checklist (ticks survive head-unit restarts and auto-clear at the next camp); and switch to the dim red **Night Clock** with live device readings and one-tap pure-black **Blackout** mode so alarms stay awake with zero cabin glare.
+- **Local JSON backup.** Export and restore your camp links, checklist, devices, spots, and leveler calibration to a USB stick or local storage (also imports legacy Femto camp backups).
 
-- **[Install guide](docs/src/content/pages/install.mdx)**: downloading a build, making the launcher the home screen, the update flow, the optional Google Maps provider, and building from source.
-- **[Settings reference](docs/src/content/pages/settings.mdx)**: every Settings row, its choices, and its default value.
-- **[Camp and road trips guide](docs/src/content/features/camp.mdx)**: full walkthrough of camping devices, destination weather, offline maps, leveler, Night Clock, and backups.
-- **[Privacy Policy](PRIVACY.md)** and **[Terms of Service](TERMS.md)**: what the app does with data, and the terms of use. Both are also reachable in the app.
+---
 
-## Installation
+## Real screenshots
 
-Download the signed `goodmiles-cabin.apk` from the [latest release](https://github.com/thawee/goodmiles-cabin/releases/latest). Open the APK on the device or install it from a computer using `adb install -r goodmiles-cabin.apk`. The app checks this repository's releases for updates.
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="app/src/test/screenshots/dashboard-head-unit-853x512-camp-devices-dark.png" alt="Goodmiles Cabin dark dashboard with Goodmiles OBD card and Camp device warnings" width="100%" /><br/>
+      <b>Dark dashboard</b> — Live map, Goodmiles OBD card, Camp alerts &amp; media
+    </td>
+    <td align="center" width="50%">
+      <img src="app/src/test/screenshots/dashboard-head-unit-853x512.png" alt="Goodmiles Cabin light dashboard on head unit" width="100%" /><br/>
+      <b>Day dashboard</b> — High-contrast speed, weather, calendar &amp; dock
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="app/src/test/screenshots/camp-panel-mainstream-1280x720-devices.png" alt="Camp panel with Tonight weather, JK BMS battery, compressor fridge, and Before leaving checklist" width="100%" /><br/>
+      <b>Camp cockpit</b> — Tonight forecast, power, fridge, links &amp; checklist
+    </td>
+    <td align="center" width="50%">
+      <img src="app/src/test/screenshots/camp-panel-mainstream-1280x720-sensors.png" alt="Camp panel with indoor and outdoor BTHome temperature sensors and fresh and grey water tanks" width="100%" /><br/>
+      <b>Sensors &amp; water tanks</b> — Indoor/outdoor temp, fresh water &amp; grey tank alerts
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="app/src/test/screenshots/camp-night-clock-mainstream-1280x720.png" alt="Dim red Night Clock with one-tap Blackout button" width="100%" /><br/>
+      <b>Night Clock &amp; Blackout</b> — Night-vision red clock + zero-glare Blackout mode
+    </td>
+    <td align="center" width="50%">
+      <img src="app/src/test/screenshots/camp-panel-portrait-412x915.png" alt="Camp panel on a portrait car-mounted phone" width="46%" /><br/>
+      <b>Phone mount ready</b> — Adapts cleanly from wide head units to portrait phones
+    </td>
+  </tr>
+</table>
 
-## Building from source
+<sub>All screenshots above are generated directly from the project's automated screenshot regression suite.</sub>
 
-The build needs a Java Development Kit (JDK) 25, the Android software development kit (SDK), and an Android 10+ device or emulator. The Gradle build provisions Node.js and pnpm on demand for the bundled map page.
+---
 
-```bash
-./gradlew assembleStableDebug   # debug APK at app/build/outputs/apk/stable/debug/
-./gradlew test lint             # unit tests and Android Lint
-```
+## Better together: pair with Goodmiles (OBD2)
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to report bugs, propose features, and submit changes; the coding rules and verification commands live in [`AGENTS.md`](AGENTS.md) and `.claude/rules/`.
+Install [**Goodmiles**](https://github.com/thawee/Goodmiles) alongside **Goodmiles Cabin** for a complete vehicle + campervan head-unit system:
 
-## License
+1. Turn on **Settings → Panels → Goodmiles** in Goodmiles Cabin to see live OBD2 connection status and coolant temperature directly on the home screen.
+2. Goodmiles automatically hides its floating speed dial while Goodmiles Cabin is in front, and pops it back over Google Maps or video when you switch apps.
+3. Tap the Goodmiles card anytime for full engine gauges, boost, offline OBD2/diesel fault code explanations, fuel range, and service reminders.
 
-Goodmiles Cabin is licensed under the Apache License, Version 2.0 ([`LICENSE`](LICENSE)), originally forked from [Femto Car Launcher](https://github.com/seijikohara/femto-car-launcher). Bundled third-party components keep their own licenses, listed in the app under **Settings → System → Open source licenses**.
+---
+
+## Quick start (5 minutes while parked)
+
+1. **Install the APK:** download `goodmiles-cabin.apk` from the [latest release](https://github.com/thawee/goodmiles-cabin/releases/latest) (or run `adb install -r goodmiles-cabin.apk`) and set Goodmiles Cabin as your home app (or boot-up app on an AI box).
+2. **Optional — pair with Goodmiles:** install [Goodmiles](https://github.com/thawee/Goodmiles/releases/latest) and enable **Settings → Panels → Goodmiles**.
+3. **Add your camp devices:** open **Camp** from the dock while parked, close each device's own phone app first, and tap **Add device** to detect your battery, fridge, temperature sensor, or water tank automatically.
+4. **Load your camp spots:** tap the pencil in **Camp** to import a `.gpx` or `.kml` file, or share a public Google My Maps link to **Add to Camp** for offline access. Tap **Here** in **Tonight** to check overnight weather and PM2.5 at any saved spot.
+5. **Calibrate & back up:** tap the compass icon on flat ground to zero the van leveler, and tap **Export backup** in edit mode to save a local JSON backup.
+
+---
+
+## Documentation & hardware
+
+- **[Technical & Hardware Guide](TECHNICAL.md)** — compatible head units, JK BMS batteries, Bluetooth fridges, BTHome v2 temp & water tank sensors, architecture, and build/test commands.
+- **[Camp & Road-Trips Guide](docs/src/content/features/camp.mdx)** — full walkthrough of camping devices, destination weather & PM2.5, offline maps, leveler, Night Clock, and backups.
+- **[Feature Guides](docs/src/content/features/)** — [Live map](docs/src/content/features/live-map.mdx) · [Driving data & trips](docs/src/content/features/driving-data.mdx) · [Glanceable panels](docs/src/content/features/panels.mdx) · [Apps & voice](docs/src/content/features/apps-and-voice.mdx) · [Automotive defaults](docs/src/content/features/made-for-the-car.mdx) · [Privacy & data](docs/src/content/features/privacy.mdx).
+- **[Install Guide](docs/src/content/pages/install.mdx)** · **[Settings Reference](docs/src/content/pages/settings.mdx)** · **[Privacy Policy](PRIVACY.md)** · **[Terms of Service](TERMS.md)**.
+
+---
+
+## License & attribution
+
+Goodmiles Cabin is open source under the Apache License, Version 2.0 ([`LICENSE`](LICENSE)), originally forked from [Femto Car Launcher](https://github.com/seijikohara/femto-car-launcher) by Seiji Kohara. Bundled third-party components keep their own licenses, viewable in the app under **Settings → System → Open source licenses**.
