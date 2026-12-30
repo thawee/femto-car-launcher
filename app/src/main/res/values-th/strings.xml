@@ -942,4 +942,6 @@
     <string name="settings_copilot_lock_edit_desc">ป้องกันการเผลอแตะแก้ไขเลย์เอาต์ขณะรถเคลื่อนที่</string>
     <string name="settings_copilot_way_back">ปุ่มลอยกลับหน้าจอหลัก</string>
     <string name="settings_copilot_way_back_desc">แสดงปุ่มลอยขนาดเล็กเหนือแอปอื่นเพื่อแตะกลับ Goodmiles Cabin ในครั้งเดียว</string>
+    <string name="settings_group_panel_tonight">การ์ดคืนนี้</string>
+    <string name="settings_panel_tonight_desc">แสดงอุณหภูมิต่ำสุดคืนนี้ โอกาสฝน เวลาพระอาทิตย์ตก/ขึ้น และ PM2.5 บนหน้าจอหลัก</string>
 </resources>

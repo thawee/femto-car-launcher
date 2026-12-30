@@ -942,4 +942,6 @@
     <string name="settings_copilot_lock_edit_desc">Mencegah perubahan tata letak dock tanpa sengaja saat mengemudi.</string>
     <string name="settings_copilot_way_back">Tombol mengambang kembali</string>
     <string name="settings_copilot_way_back_desc">Tampilkan gelembung kecil di atas aplikasi lain untuk kembali ke Goodmiles Cabin dalam satu ketukan.</string>
+    <string name="settings_group_panel_tonight">Panel Malam ini</string>
+    <string name="settings_panel_tonight_desc">Menampilkan suhu terendah malam ini, hujan, matahari terbenam/terbit, dan PM2.5.</string>
 </resources>

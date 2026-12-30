@@ -972,4 +972,6 @@
     <string name="settings_copilot_lock_edit_desc">يمنع تعديل تخطيط الشريط عن طريق الخطأ أثناء القيادة.</string>
     <string name="settings_copilot_way_back">زر العودة العائم</string>
     <string name="settings_copilot_way_back_desc">يعرض فقاعة صغيرة فوق التطبيقات الأخرى للعودة إلى Goodmiles Cabin بنقرة واحدة.</string>
+    <string name="settings_group_panel_tonight">لوحة الليلة</string>
+    <string name="settings_panel_tonight_desc">تعرض أدنى حرارة الليلة والأمطار والغروب/الشروق ومستوى PM2.5 على الشاشة الرئيسية.</string>
 </resources>

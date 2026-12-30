@@ -29,11 +29,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.FolderOpen
 import com.composables.icons.lucide.Lucide
 import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.calendar.CalendarInfo
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
 import io.github.seijikohara.femto.ui.common.MessageDialog
@@ -56,6 +58,7 @@ internal fun PanelsSection(
     // Registered here, outside the rows that come and go with the window
     // switch, so a pick the user is making survives the rows leaving.
     val pickVideo = rememberVideoPicker { uri -> onAction(SettingsAction.SetVideoFile(uri)) }
+    val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
     SettingsGroup {
         item { shapes ->
             SwitchRow(
@@ -124,6 +127,15 @@ internal fun PanelsSection(
                 onCheckedChange = { onAction(SettingsAction.SetShowCampDevices(it)) },
                 shapes = shapes,
                 summary = stringResource(R.string.camp_devices_setting_summary),
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_panel_tonight),
+                checked = coPilot.showTonightCard,
+                onCheckedChange = { enabled -> CoPilotStore.update { it.copy(showTonightCard = enabled) } },
+                shapes = shapes,
+                summary = stringResource(R.string.settings_panel_tonight_desc),
             )
         }
         if (BuildConfig.MUSIC_CARD_AVAILABLE) {

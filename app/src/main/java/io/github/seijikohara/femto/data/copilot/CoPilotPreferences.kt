@@ -13,6 +13,7 @@ internal data class CoPilotSettings(
     val speedLimitBadge: Boolean = false,
     val lockEditWhileMoving: Boolean = true,
     val wayBackBubble: Boolean = false,
+    val showTonightCard: Boolean = false,
 )
 
 internal data class ParkedLocation(
@@ -35,6 +36,7 @@ internal object CoPilotStore {
     private const val KEY_SPEED_LIMIT = "speed_limit_badge"
     private const val KEY_LOCK_EDIT = "lock_edit_while_moving"
     private const val KEY_WAY_BACK_BUBBLE = "way_back_bubble"
+    private const val KEY_SHOW_TONIGHT_CARD = "show_tonight_card"
     private const val KEY_PARKED_LAT = "parked_lat"
     private const val KEY_PARKED_LON = "parked_lon"
     private const val KEY_PARKED_AT = "parked_at_ms"
@@ -61,6 +63,7 @@ internal object CoPilotStore {
                 speedLimitBadge = sp.getBoolean(KEY_SPEED_LIMIT, false),
                 lockEditWhileMoving = sp.getBoolean(KEY_LOCK_EDIT, true),
                 wayBackBubble = sp.getBoolean(KEY_WAY_BACK_BUBBLE, false),
+                showTonightCard = sp.getBoolean(KEY_SHOW_TONIGHT_CARD, false),
             )
         val savedAt = sp.getLong(KEY_PARKED_AT, 0L)
         if (savedAt > 0L) {
@@ -82,6 +85,7 @@ internal object CoPilotStore {
             putBoolean(KEY_SPEED_LIMIT, next.speedLimitBadge)
             putBoolean(KEY_LOCK_EDIT, next.lockEditWhileMoving)
             putBoolean(KEY_WAY_BACK_BUBBLE, next.wayBackBubble)
+            putBoolean(KEY_SHOW_TONIGHT_CARD, next.showTonightCard)
             apply()
         }
     }

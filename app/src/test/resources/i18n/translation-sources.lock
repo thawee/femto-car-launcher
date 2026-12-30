@@ -615,6 +615,7 @@ string/settings_group_panel_music 8afd6168
 string/settings_group_panel_music_album 91d7aac2
 string/settings_group_panel_music_art aff791fb
 string/settings_group_panel_music_spectrum d1438ac3
+string/settings_group_panel_tonight a912d8bd
 string/settings_group_panel_video d3ac9c0f
 string/settings_group_panel_weather f5323a53
 string/settings_group_speed 457071e2
@@ -703,6 +704,7 @@ string/settings_panel_calendar_date_only_desc 70da140b
 string/settings_panel_music_album_desc 2b93c04d
 string/settings_panel_music_art_desc 93534db4
 string/settings_panel_music_spectrum_desc 6f319add
+string/settings_panel_tonight_desc e06a6bca
 string/settings_panel_video_desc f7f8d4d1
 string/settings_reset_confirm daee7606
 string/settings_reset_dialog_title d33a83aa

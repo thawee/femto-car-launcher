@@ -948,4 +948,6 @@
     <string name="settings_copilot_lock_edit_desc">Sürüş sırasında yanlışlıkla dock düzenini değiştirmeyi önler.</string>
     <string name="settings_copilot_way_back">Yüzen geri dönüş düğmesi</string>
     <string name="settings_copilot_way_back_desc">Tek dokunuşla Goodmiles Cabin’e dönmek için diğer uygulamaların üstünde küçük bir düğme gösterir.</string>
+    <string name="settings_group_panel_tonight">Bu gece paneli</string>
+    <string name="settings_panel_tonight_desc">Gece en düşük sıcaklığı, yağmuru, gün batımı/doğumu ve PM2.5 değerini gösterir.</string>
 </resources>

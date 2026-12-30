@@ -942,4 +942,6 @@
     <string name="settings_copilot_lock_edit_desc">走行中の誤操作によるレイアウト変更を防ぎます。</string>
     <string name="settings_copilot_way_back">フローティングホームボタン</string>
     <string name="settings_copilot_way_back_desc">他のアプリ上に小さなボタンを表示し、1タップでGoodmiles Cabinへ戻ります。</string>
+    <string name="settings_group_panel_tonight">今夜パネル</string>
+    <string name="settings_panel_tonight_desc">今夜の最低気温・雨・日の入り／日の出・PM2.5をダッシュボードに表示します。</string>
 </resources>

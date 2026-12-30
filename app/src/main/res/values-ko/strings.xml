@@ -942,4 +942,6 @@
     <string name="settings_copilot_lock_edit_desc">주행 중 실수로 독 레이아웃을 편집하지 않도록 잠급니다.</string>
     <string name="settings_copilot_way_back">플로팅 홈 복귀 버튼</string>
     <string name="settings_copilot_way_back_desc">다른 앱 위에 작은 홈 버튼을 띄워 한 번에 Goodmiles Cabin으로 돌아옵니다.</string>
+    <string name="settings_group_panel_tonight">오늘 밤 패널</string>
+    <string name="settings_panel_tonight_desc">대시보드에 오늘 밤 최저 기온, 비, 일몰/일출 및 PM2.5를 표시합니다.</string>
 </resources>

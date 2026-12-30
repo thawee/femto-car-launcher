@@ -28,10 +28,11 @@ internal data class PanelVisibility(
     val music: Boolean = true,
     val goodmiles: Boolean = false,
     val campDevices: Boolean = false,
+    val tonight: Boolean = false,
 ) {
     // True while at least one info card is shown. When false the floating card
     // overlay is dropped entirely so the map shows uncovered.
-    val anyInfoPanel: Boolean get() = calendar || weather || music || goodmiles || campDevices
+    val anyInfoPanel: Boolean get() = calendar || weather || music || goodmiles || campDevices || tonight
 }
 
 // The floating info cards, hosted in the landscape right column or the portrait bottom
@@ -131,6 +132,20 @@ internal fun FloatingCardColumn(
                 glassConfig = glassConfig,
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+        if (panels.tonight) {
+            uiState.weather?.let { weatherSnap ->
+                DashboardTonightCard(
+                    weather = weatherSnap,
+                    temperatureUnit = temperatureUnit,
+                    speedUnit = speedUnit,
+                    is24Hour = is24Hour,
+                    onExpand = onExpandWeather,
+                    hazeState = hazeState,
+                    glassConfig = glassConfig,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
     val stacked: @Composable (Modifier) -> Unit = { columnModifier ->
