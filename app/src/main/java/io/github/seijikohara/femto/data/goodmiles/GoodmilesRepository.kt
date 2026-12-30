@@ -128,9 +128,26 @@ internal class GoodmilesRepository(
         const val PACKAGE_NAME = "apincer.android.dashboard"
         const val ACTION_SHOW_STRIP = "apincer.android.dashboard.action.SHOW_STRIP"
         internal const val METHOD_LAUNCHER_FOREGROUND = "launcher_foreground"
+        internal const val METHOD_MAINTENANCE_BACKUP = "maintenance_backup"
         internal val SNAPSHOT_URI = "content://apincer.android.dashboard.telemetry/v1/snapshot".toUri()
     }
 }
+
+/** Reads Goodmiles's full Maintenance & Vehicle Papers JSON backup over ContentProvider for 1-tap phone Wi-Fi sync. */
+internal fun readGoodmilesMaintenanceBackup(resolver: ContentResolver): ByteArray? =
+    try {
+        resolver
+            .call(
+                GoodmilesRepository.SNAPSHOT_URI,
+                GoodmilesRepository.METHOD_MAINTENANCE_BACKUP,
+                null,
+                null,
+            )?.getByteArray("json")
+    } catch (_: IllegalArgumentException) {
+        null
+    } catch (_: SecurityException) {
+        null
+    }
 
 /** Tells Goodmiles whether Goodmiles Cabin is currently in front so its floating dial can step aside when configured. */
 internal fun notifyGoodmilesLauncherForeground(

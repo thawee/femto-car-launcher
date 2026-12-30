@@ -944,4 +944,8 @@
     <string name="settings_copilot_way_back_desc">他のアプリ上に小さなボタンを表示し、1タップでGoodmiles Cabinへ戻ります。</string>
     <string name="settings_group_panel_tonight">今夜パネル</string>
     <string name="settings_panel_tonight_desc">今夜の最低気温・雨・日の入り／日の出・PM2.5をダッシュボードに表示します。</string>
+    <string name="camp_remote_keep_running">起動したまま閉じる</string>
+    <string name="camp_remote_stop">リモートを停止</string>
+    <string name="camp_remote_reset_key">キーを再発行</string>
+    <string name="camp_remote_running_banner">スマホ連携が有効 · タップでQR表示または停止</string>
 </resources>

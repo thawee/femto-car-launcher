@@ -38,6 +38,7 @@ import io.github.seijikohara.femto.data.camp.decodeCampBackup
 import io.github.seijikohara.femto.data.camp.encodeCampBackup
 import io.github.seijikohara.femto.data.camp.readPlacesFile
 import io.github.seijikohara.femto.data.camp.toBackupSpot
+import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.camp.components.ButtonGrid
@@ -98,7 +99,8 @@ internal fun CampPanel(
 ) {
     var nightClock by rememberSaveable { mutableStateOf(false) }
     var leveler by rememberSaveable { mutableStateOf(false) }
-    var phoneRemote by rememberSaveable { mutableStateOf(false) }
+    var remoteRunning by rememberSaveable { mutableStateOf(CoPilotStore.settings.value.keepPhoneRemoteOn) }
+    var showRemoteQr by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -186,14 +188,20 @@ internal fun CampPanel(
             onDismiss = { leveler = false },
         )
     }
-    if (phoneRemote) {
+    if (remoteRunning) {
         CampRemoteDialog(
             uiState = uiState,
             weather = weather,
             here = here,
             formats = formats,
             onAction = onAction,
-            onDismiss = { phoneRemote = false },
+            showDialog = showRemoteQr,
+            onDismiss = { showRemoteQr = false },
+            onStopRemote = {
+                remoteRunning = false
+                showRemoteQr = false
+                CoPilotStore.update { it.copy(keepPhoneRemoteOn = false) }
+            },
         )
     }
     MaximizePanel(
@@ -203,7 +211,13 @@ internal fun CampPanel(
             PanelIconButton(
                 icon = Lucide.Smartphone,
                 description = stringResource(R.string.camp_remote_title),
-                onClick = { phoneRemote = true },
+                onClick = {
+                    if (!remoteRunning) {
+                        CoPilotStore.update { it.copy(keepPhoneRemoteOn = true) }
+                        remoteRunning = true
+                    }
+                    showRemoteQr = true
+                },
             )
             PanelIconButton(
                 icon = Lucide.Compass,
@@ -236,6 +250,14 @@ internal fun CampPanel(
         val shownWeather = if (uiState.selectedWeatherSpotId != null) uiState.spotWeather else weather
         val stay: @Composable (Modifier) -> Unit = { part ->
             Column(modifier = part, verticalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter)) {
+                if (remoteRunning) {
+                    CampButton(
+                        icon = Lucide.Smartphone,
+                        label = stringResource(R.string.camp_remote_running_banner),
+                        onClick = { showRemoteQr = true },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
                 TonightCard(
                     weather = shownWeather,
                     formats = formats,

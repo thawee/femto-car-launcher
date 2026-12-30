@@ -1226,4 +1226,8 @@
     <string name="settings_copilot_way_back_desc">Show a small home bubble over other apps to return to Goodmiles Cabin in one tap.</string>
     <string name="settings_group_panel_tonight">Tonight panel</string>
     <string name="settings_panel_tonight_desc">Shows tonight’s overnight low, rain risk, sunset/sunrise and PM2.5 on the dashboard.</string>
+    <string name="camp_remote_keep_running">Keep running</string>
+    <string name="camp_remote_stop">Stop remote</string>
+    <string name="camp_remote_reset_key">Reset key</string>
+    <string name="camp_remote_running_banner">Phone remote active · Tap for QR or stop</string>
 </resources>

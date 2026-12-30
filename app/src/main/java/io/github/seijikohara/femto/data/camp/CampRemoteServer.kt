@@ -20,6 +20,7 @@ import kotlin.concurrent.thread
 private const val MAX_REQUEST_HEAD_BYTES = 16 * 1024
 private const val MAX_POST_BODY_BYTES = 2 * 1024 * 1024
 private const val SOCKET_TIMEOUT_MS = 5_000
+internal const val DEFAULT_CAMP_REMOTE_PORT = 51820
 
 @Serializable
 internal data class CampRemoteStatus(
@@ -125,6 +126,8 @@ internal interface CampRemoteBridge {
 
     fun backupBytes(): ByteArray
 
+    fun goodmilesBackupBytes(): ByteArray? = null
+
     fun toggleChecklist(item: String)
 
     fun addLink(
@@ -147,12 +150,24 @@ internal class CampRemoteServer(
     address: InetAddress,
     private val bridge: CampRemoteBridge,
     private val onClientSeen: () -> Unit = {},
+    preferredPort: Int = 0,
+    explicitToken: String? = null,
 ) : Closeable {
     val token: String =
-        ByteArray(10)
-            .also { SecureRandom().nextBytes(it) }
-            .joinToString("") { "%02x".format(it) }
-    private val socket = ServerSocket(0, 16, address)
+        explicitToken?.takeIf { it.isNotBlank() }
+            ?: ByteArray(10)
+                .also { SecureRandom().nextBytes(it) }
+                .joinToString("") { "%02x".format(it) }
+    private val socket =
+        if (preferredPort > 0) {
+            try {
+                ServerSocket(preferredPort, 16, address)
+            } catch (_: IOException) {
+                ServerSocket(0, 16, address)
+            }
+        } else {
+            ServerSocket(0, 16, address)
+        }
     private val workers = Executors.newFixedThreadPool(4)
 
     val host: String = address.hostAddress.orEmpty()
@@ -235,6 +250,28 @@ internal class CampRemoteServer(
                     bridge.backupBytes(),
                     "Content-Disposition: attachment; filename=\"goodmiles-cabin-camp-backup.json\"\r\n",
                 )
+            }
+
+            method == "GET" && route == "/api/goodmiles-backup" -> {
+                val bytes = bridge.goodmilesBackupBytes()
+                if (bytes != null) {
+                    client.send(
+                        "200 OK",
+                        APP_JSON,
+                        bytes,
+                        "Content-Disposition: attachment; filename=\"goodmiles-maintenance-backup.json\"\r\n",
+                    )
+                } else {
+                    val err =
+                        LenientJson
+                            .encodeToString(
+                                RemoteActionReply(
+                                    ok = false,
+                                    message = "Goodmiles backup unavailable — open Goodmiles once on the head unit",
+                                ),
+                            ).toByteArray(Charsets.UTF_8)
+                    client.send("404 Not Found", APP_JSON, err)
+                }
             }
 
             method == "POST" && route == "/api/checklist" -> {
@@ -438,6 +475,7 @@ button.sec,a.sec{background:#1f2e4d;border:1px solid var(--line)}
   <input id="lurl" type="url" placeholder="https://maps.app.goo.gl/... or Google My Maps URL">
   <button onclick="sendLink()">Add link to Camp</button>
   <a class="btn sec" href="api/backup">Download Camp backup</a>
+  <a class="btn sec" href="api/goodmiles-backup">Download Goodmiles van backup</a>
   <div style="margin-top:10px">
     <label style="font-size:14px;color:var(--soft)">Upload GPX / KML spots or Camp backup JSON:</label><br>
     <input id="up" type="file" accept=".gpx,.kml,.json" style="margin-top:6px;color:var(--soft)">

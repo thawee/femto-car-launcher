@@ -14,6 +14,7 @@ internal data class CoPilotSettings(
     val lockEditWhileMoving: Boolean = true,
     val wayBackBubble: Boolean = false,
     val showTonightCard: Boolean = false,
+    val keepPhoneRemoteOn: Boolean = false,
 )
 
 internal data class ParkedLocation(
@@ -37,10 +38,12 @@ internal object CoPilotStore {
     private const val KEY_LOCK_EDIT = "lock_edit_while_moving"
     private const val KEY_WAY_BACK_BUBBLE = "way_back_bubble"
     private const val KEY_SHOW_TONIGHT_CARD = "show_tonight_card"
+    private const val KEY_KEEP_PHONE_REMOTE = "keep_phone_remote_on"
     private const val KEY_PARKED_LAT = "parked_lat"
     private const val KEY_PARKED_LON = "parked_lon"
     private const val KEY_PARKED_AT = "parked_at_ms"
     private const val KEY_PARKED_LABEL = "parked_label"
+    private const val KEY_REMOTE_TOKEN = "remote_token"
 
     @Volatile
     private var prefs: SharedPreferences? = null
@@ -64,6 +67,7 @@ internal object CoPilotStore {
                 lockEditWhileMoving = sp.getBoolean(KEY_LOCK_EDIT, true),
                 wayBackBubble = sp.getBoolean(KEY_WAY_BACK_BUBBLE, false),
                 showTonightCard = sp.getBoolean(KEY_SHOW_TONIGHT_CARD, false),
+                keepPhoneRemoteOn = sp.getBoolean(KEY_KEEP_PHONE_REMOTE, false),
             )
         val savedAt = sp.getLong(KEY_PARKED_AT, 0L)
         if (savedAt > 0L) {
@@ -86,6 +90,7 @@ internal object CoPilotStore {
             putBoolean(KEY_LOCK_EDIT, next.lockEditWhileMoving)
             putBoolean(KEY_WAY_BACK_BUBBLE, next.wayBackBubble)
             putBoolean(KEY_SHOW_TONIGHT_CARD, next.showTonightCard)
+            putBoolean(KEY_KEEP_PHONE_REMOTE, next.keepPhoneRemoteOn)
             apply()
         }
     }
@@ -110,5 +115,25 @@ internal object CoPilotStore {
             remove(KEY_PARKED_LABEL)
             apply()
         }
+    }
+
+    /** Returns the persistent 80-bit Phone Remote pairing token, creating one on first use. */
+    fun remoteToken(): String {
+        val existing = prefs?.getString(KEY_REMOTE_TOKEN, null)
+        if (!existing.isNullOrBlank() && existing.length >= 16) return existing
+        return resetRemoteToken()
+    }
+
+    /** Rotates the Phone Remote pairing token so previously scanned QR links are revoked. */
+    fun resetRemoteToken(): String {
+        val fresh =
+            ByteArray(10)
+                .also { java.security.SecureRandom().nextBytes(it) }
+                .joinToString("") { "%02x".format(it) }
+        prefs?.edit()?.apply {
+            putString(KEY_REMOTE_TOKEN, fresh)
+            apply()
+        }
+        return fresh
     }
 }

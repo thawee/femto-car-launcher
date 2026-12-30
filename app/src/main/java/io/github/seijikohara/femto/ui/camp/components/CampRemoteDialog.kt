@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -44,6 +45,7 @@ import io.github.seijikohara.femto.data.camp.CampMapPlace
 import io.github.seijikohara.femto.data.camp.CampRemoteBridge
 import io.github.seijikohara.femto.data.camp.CampRemoteServer
 import io.github.seijikohara.femto.data.camp.CampRemoteStatus
+import io.github.seijikohara.femto.data.camp.DEFAULT_CAMP_REMOTE_PORT
 import io.github.seijikohara.femto.data.camp.QrMatrix
 import io.github.seijikohara.femto.data.camp.RemoteChecklistItem
 import io.github.seijikohara.femto.data.camp.RemoteDevice
@@ -64,6 +66,7 @@ import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
+import io.github.seijikohara.femto.data.goodmiles.readGoodmilesMaintenanceBackup
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.camp.CampAction
@@ -86,9 +89,9 @@ private const val LEVEL_OK_DEG = 1.5
 private const val QR_QUIET_MODULES = 2
 
 /**
- * Hosts a temporary local-Wi-Fi remote monitor & sync server while open, showing a QR code and
- * advertising `_goodmiles-cabin._tcp.` over mDNS/NSD so a phone browser or Goodmiles Companion
- * can monitor live Camp devices, Van Leveler pitch/roll, Tonight weather + PM2.5, and sync spots.
+ * Hosts a local-Wi-Fi remote monitor & sync server while Phone Remote is active in Camp, optionally
+ * showing the pairing QR dialog and advertising `_goodmiles-cabin._tcp.` over mDNS/NSD so a phone
+ * browser or Goodmiles Companion stays connected even when the QR dialog is closed or Night Clock opens.
  */
 @Composable
 internal fun CampRemoteDialog(
@@ -98,6 +101,8 @@ internal fun CampRemoteDialog(
     formats: CampFormats,
     onAction: (CampAction) -> Unit,
     onDismiss: () -> Unit,
+    showDialog: Boolean = true,
+    onStopRemote: () -> Unit = onDismiss,
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -116,6 +121,8 @@ internal fun CampRemoteDialog(
     val levelRef = remember { AtomicReference<RemoteLevel?>(null) }
     val goodmilesRef = remember { AtomicReference<GoodmilesSnapshot?>(null) }
     var clientConnected by remember { mutableStateOf(false) }
+    var tokenVersion by remember { mutableIntStateOf(0) }
+    var server by remember { mutableStateOf<CampRemoteServer?>(null) }
 
     val latestState by rememberUpdatedState(uiState)
     val latestWeather by rememberUpdatedState(weather)
@@ -167,67 +174,72 @@ internal fun CampRemoteDialog(
         onDispose { sensorManager.unregisterListener(listener) }
     }
 
-    val server =
-        remember {
-            val address = localWifiAddressOrNull() ?: return@remember null
-            val bridge =
-                object : CampRemoteBridge {
-                    override fun status(): CampRemoteStatus =
-                        buildRemoteStatus(
-                            uiState = latestState,
-                            weather = latestWeather,
-                            formats = latestFormats,
-                            defaultChecklist = defaultChecklist,
-                            hereLabel = hereLabel,
-                            level = levelRef.get(),
-                            goodmiles = goodmilesRef.get(),
-                        )
+    DisposableEffect(tokenVersion, context) {
+        val address = localWifiAddressOrNull()
+        val bridge =
+            object : CampRemoteBridge {
+                override fun status(): CampRemoteStatus =
+                    buildRemoteStatus(
+                        uiState = latestState,
+                        weather = latestWeather,
+                        formats = latestFormats,
+                        defaultChecklist = defaultChecklist,
+                        hereLabel = hereLabel,
+                        level = levelRef.get(),
+                        goodmiles = goodmilesRef.get(),
+                    )
 
-                    override fun backupBytes(): ByteArray {
-                        val s = latestState
-                        return encodeCampBackup(
-                            CampBackup(
-                                links = s.links,
-                                checklist = s.checklist,
-                                devices = s.devices.added,
-                                levelZero = s.levelZero,
-                                spots = s.spots.map { it.toBackupSpot() },
-                            ),
-                        )
-                    }
-
-                    override fun toggleChecklist(item: String) {
-                        mainHandler.post { latestAction(CampAction.Tick(item, latestHere)) }
-                    }
-
-                    override fun addLink(
-                        name: String,
-                        url: String,
-                    ) {
-                        mainHandler.post { latestAction(CampAction.SaveLink(id = null, name = name, url = url)) }
-                    }
-
-                    override fun importPlaces(places: List<CampMapPlace>) {
-                        mainHandler.post { latestAction(CampAction.ImportPlaces(places)) }
-                    }
-
-                    override fun restoreBackup(backup: CampBackup) {
-                        mainHandler.post { latestAction(CampAction.RestoreBackup(backup)) }
-                    }
+                override fun backupBytes(): ByteArray {
+                    val s = latestState
+                    return encodeCampBackup(
+                        CampBackup(
+                            links = s.links,
+                            checklist = s.checklist,
+                            devices = s.devices.added,
+                            levelZero = s.levelZero,
+                            spots = s.spots.map { it.toBackupSpot() },
+                        ),
+                    )
                 }
-            runCatching {
-                CampRemoteServer(
-                    address = address,
-                    bridge = bridge,
-                    onClientSeen = { mainHandler.post { clientConnected = true } },
-                )
-            }.getOrNull()
-        }
 
-    val qr = remember(server?.url) { server?.url?.let { runCatching { encodeQrMatrix(it) }.getOrNull() } }
+                override fun goodmilesBackupBytes(): ByteArray? =
+                    readGoodmilesMaintenanceBackup(context.contentResolver)
 
-    DisposableEffect(server, context) {
-        val nsd = if (server != null) context.getSystemService(NsdManager::class.java) else null
+                override fun toggleChecklist(item: String) {
+                    mainHandler.post { latestAction(CampAction.Tick(item, latestHere)) }
+                }
+
+                override fun addLink(
+                    name: String,
+                    url: String,
+                ) {
+                    mainHandler.post { latestAction(CampAction.SaveLink(id = null, name = name, url = url)) }
+                }
+
+                override fun importPlaces(places: List<CampMapPlace>) {
+                    mainHandler.post { latestAction(CampAction.ImportPlaces(places)) }
+                }
+
+                override fun restoreBackup(backup: CampBackup) {
+                    mainHandler.post { latestAction(CampAction.RestoreBackup(backup)) }
+                }
+            }
+        val srv =
+            if (address != null) {
+                runCatching {
+                    CampRemoteServer(
+                        address = address,
+                        bridge = bridge,
+                        onClientSeen = { mainHandler.post { clientConnected = true } },
+                        preferredPort = DEFAULT_CAMP_REMOTE_PORT,
+                        explicitToken = CoPilotStore.remoteToken(),
+                    )
+                }.getOrNull()
+            } else {
+                null
+            }
+        server = srv
+        val nsd = if (srv != null) context.getSystemService(NsdManager::class.java) else null
         val listener =
             object : NsdManager.RegistrationListener {
                 override fun onServiceRegistered(info: NsdServiceInfo) = Unit
@@ -245,13 +257,13 @@ internal fun CampRemoteDialog(
                 ) = Unit
             }
         var registered = false
-        if (server != null && nsd != null) {
+        if (srv != null && nsd != null) {
             val info =
                 NsdServiceInfo().apply {
                     serviceName = NSD_SERVICE_NAME
                     serviceType = NSD_SERVICE_TYPE
-                    port = server.port
-                    setAttribute("token", server.token)
+                    port = srv.port
+                    setAttribute("token", srv.token)
                     setAttribute("ver", BuildConfig.VERSION_NAME)
                 }
             registered =
@@ -268,16 +280,25 @@ internal fun CampRemoteDialog(
                     // Already unregistered.
                 }
             }
-            server?.close()
+            srv?.close()
+            server = null
         }
     }
 
+    val activeServer = server
+    val qr =
+        remember(activeServer?.url) {
+            activeServer?.url?.let { runCatching { encodeQrMatrix(it) }.getOrNull() }
+        }
+
+    if (!showDialog) return
+
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = if (activeServer != null) onDismiss else onStopRemote,
         title = { Text(stringResource(R.string.camp_remote_title)) },
         text = {
             DialogFullscreenEffect()
-            if (server == null) {
+            if (activeServer == null) {
                 Text(
                     text = stringResource(R.string.camp_remote_no_wifi),
                     style = MaterialTheme.typography.bodyLarge,
@@ -308,7 +329,7 @@ internal fun CampRemoteDialog(
                             style = MaterialTheme.typography.bodyLarge,
                         )
                         Text(
-                            text = server.url,
+                            text = activeServer.url,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -323,8 +344,32 @@ internal fun CampRemoteDialog(
                 }
             }
         },
+        dismissButton = {
+            if (activeServer != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DialogButton(
+                        label = stringResource(R.string.camp_remote_reset_key),
+                        onClick = {
+                            CoPilotStore.resetRemoteToken()
+                            clientConnected = false
+                            tokenVersion++
+                        },
+                    )
+                    DialogButton(
+                        label = stringResource(R.string.camp_remote_stop),
+                        onClick = onStopRemote,
+                    )
+                }
+            }
+        },
         confirmButton = {
-            DialogButton(label = stringResource(R.string.settings_cancel), onClick = onDismiss)
+            DialogButton(
+                label =
+                    stringResource(
+                        if (activeServer != null) R.string.camp_remote_keep_running else R.string.settings_cancel,
+                    ),
+                onClick = if (activeServer != null) onDismiss else onStopRemote,
+            )
         },
     )
 }

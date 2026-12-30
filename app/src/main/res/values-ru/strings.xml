@@ -983,4 +983,8 @@
     <string name="settings_copilot_way_back_desc">Показывает кнопку поверх других приложений для возврата в Goodmiles Cabin.</string>
     <string name="settings_group_panel_tonight">Панель «Сегодня ночью»</string>
     <string name="settings_panel_tonight_desc">Показывает ночной минимум, дождь, закат/рассвет и PM2.5 на главном экране.</string>
+    <string name="camp_remote_keep_running">Оставить включённым</string>
+    <string name="camp_remote_stop">Остановить пульт</string>
+    <string name="camp_remote_reset_key">Сбросить ключ</string>
+    <string name="camp_remote_running_banner">Пульт активен · Нажмите для QR-кода или остановки</string>
 </resources>

@@ -944,4 +944,8 @@
     <string name="settings_copilot_way_back_desc">Hiện nút nổi nhỏ trên ứng dụng khác để quay lại Goodmiles Cabin trong một chạm.</string>
     <string name="settings_group_panel_tonight">Thẻ Đêm nay</string>
     <string name="settings_panel_tonight_desc">Hiển thị nhiệt độ thấp nhất đêm nay, mưa, hoàng hôn/bình minh và PM2.5 trên màn hình chính.</string>
+    <string name="camp_remote_keep_running">Giữ hoạt động</string>
+    <string name="camp_remote_stop">Dừng điều khiển</string>
+    <string name="camp_remote_reset_key">Đặt lại khóa</string>
+    <string name="camp_remote_running_banner">Điều khiển điện thoại đang bật · Chạm để xem QR hoặc dừng</string>
 </resources>

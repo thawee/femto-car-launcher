@@ -35,6 +35,9 @@ class CampRemoteServerTest {
                 override fun backupBytes() =
                     encodeCampBackup(CampBackup(links = listOf(CampLink(1, "Camp", "https://example.com"))))
 
+                override fun goodmilesBackupBytes(): ByteArray =
+                    """{"activeCarId":1,"cars":[{"id":1,"name":"Hyundai H-1"}]}""".toByteArray(Charsets.UTF_8)
+
                 override fun toggleChecklist(item: String) {
                     toggled.add(item)
                 }
@@ -93,6 +96,52 @@ class CampRemoteServerTest {
             val restoreResp = post("${server.url}api/backup", backupResp.second)
             assertEquals(200, restoreResp.first)
             assertEquals(1, restored?.links?.size)
+
+            val gmBackupResp = get("${server.url}api/goodmiles-backup")
+            assertEquals(200, gmBackupResp.first)
+            assertTrue(gmBackupResp.second.contains("Hyundai H-1"))
+        }
+    }
+
+    @Test
+    fun `supports explicit persistent token and falls back cleanly when preferred port is busy`() {
+        val bridge =
+            object : CampRemoteBridge {
+                override fun status() = CampRemoteStatus(version = "2.4.0", timestampMs = 1L)
+
+                override fun backupBytes() = ByteArray(0)
+
+                override fun toggleChecklist(item: String) = Unit
+
+                override fun addLink(
+                    name: String,
+                    url: String,
+                ) = Unit
+
+                override fun importPlaces(places: List<CampMapPlace>) = Unit
+
+                override fun restoreBackup(backup: CampBackup) = Unit
+            }
+        val loopback = InetAddress.getLoopbackAddress()
+        CampRemoteServer(
+            address = loopback,
+            bridge = bridge,
+            explicitToken = "fixedtoken0123456789",
+        ).use { first ->
+            assertEquals("fixedtoken0123456789", first.token)
+            val missingGm = get("${first.url}api/goodmiles-backup")
+            assertEquals(404, missingGm.first)
+
+            // Second server requesting first.port must fall back to an ephemeral port instead of crashing.
+            CampRemoteServer(
+                address = loopback,
+                bridge = bridge,
+                preferredPort = first.port,
+                explicitToken = "secondtoken012345678",
+            ).use { second ->
+                assertTrue(second.port > 0 && second.port != first.port)
+                assertEquals(200, get("${second.url}api/status").first)
+            }
         }
     }
 

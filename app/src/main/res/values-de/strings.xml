@@ -950,4 +950,8 @@
     <string name="settings_copilot_way_back_desc">Zeigt eine kleine Home-Blase über anderen Apps für die Rückkehr per Tipp.</string>
     <string name="settings_group_panel_tonight">Heute-Nacht-Panel</string>
     <string name="settings_panel_tonight_desc">Zeigt Tiefsttemperatur, Regen, Sonnenuntergang/-aufgang und PM2,5 auf dem Dashboard.</string>
+    <string name="camp_remote_keep_running">Weiterlaufen lassen</string>
+    <string name="camp_remote_stop">Fernzugriff stoppen</string>
+    <string name="camp_remote_reset_key">Schlüssel zurücksetzen</string>
+    <string name="camp_remote_running_banner">Handy-Fernzugriff aktiv · Tippen für QR oder Stopp</string>
 </resources>

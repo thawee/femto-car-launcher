@@ -944,4 +944,8 @@
     <string name="settings_copilot_way_back_desc">在其他应用上方显示悬浮按钮，一键返回 Goodmiles Cabin。</string>
     <string name="settings_group_panel_tonight">今夜面板</string>
     <string name="settings_panel_tonight_desc">在主仪表盘显示今夜最低温、降雨、日落/日出时间与 PM2.5。</string>
+    <string name="camp_remote_keep_running">保持运行</string>
+    <string name="camp_remote_stop">停止远程</string>
+    <string name="camp_remote_reset_key">重置密钥</string>
+    <string name="camp_remote_running_banner">手机远程已开启 · 点按查看二维码或停止</string>
 </resources>

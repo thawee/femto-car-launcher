@@ -956,4 +956,8 @@
     <string name="settings_copilot_way_back_desc">Muestra una burbuja de inicio sobre otras apps para volver con un toque.</string>
     <string name="settings_group_panel_tonight">Panel Esta noche</string>
     <string name="settings_panel_tonight_desc">Muestra la mínima nocturna, lluvia, amanecer/atardecer y PM2.5 en el panel.</string>
+    <string name="camp_remote_keep_running">Seguir activo</string>
+    <string name="camp_remote_stop">Detener remoto</string>
+    <string name="camp_remote_reset_key">Restablecer clave</string>
+    <string name="camp_remote_running_banner">Control móvil activo · Toca para ver QR o detener</string>
 </resources>

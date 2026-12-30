@@ -944,4 +944,8 @@
     <string name="settings_copilot_way_back_desc">Tampilkan gelembung kecil di atas aplikasi lain untuk kembali ke Goodmiles Cabin dalam satu ketukan.</string>
     <string name="settings_group_panel_tonight">Panel Malam ini</string>
     <string name="settings_panel_tonight_desc">Menampilkan suhu terendah malam ini, hujan, matahari terbenam/terbit, dan PM2.5.</string>
+    <string name="camp_remote_keep_running">Tetap aktif</string>
+    <string name="camp_remote_stop">Hentikan remote</string>
+    <string name="camp_remote_reset_key">Reset kunci</string>
+    <string name="camp_remote_running_banner">Remote ponsel aktif · Ketuk untuk QR atau hentikan</string>
 </resources>
