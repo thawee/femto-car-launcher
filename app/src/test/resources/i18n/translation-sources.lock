@@ -144,6 +144,10 @@ string/camp_no_file_picker 2f6f9873
 string/camp_paste f3380f7b
 string/camp_rain a6d20aa6
 string/camp_rain_from 86e5dd92
+string/camp_remote_active 1c18b624
+string/camp_remote_hint ccf0ee6f
+string/camp_remote_no_wifi 557fc927
+string/camp_remote_title 8cb73afe
 string/camp_save 1509f561
 string/camp_sensor_battery 6df6a0b7
 string/camp_sensor_cold 3aa92072

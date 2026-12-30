@@ -929,4 +929,8 @@
     <string name="weather_aqi_very_poor">Muito ruim</string>
     <string name="camp_night_blackout">Tela preta</string>
     <string name="camp_night_wake">Toque para acordar</string>
+    <string name="camp_remote_title">Controle pelo telefone</string>
+    <string name="camp_remote_hint">Escaneie com o telefone no mesmo Wi-Fi ou roteador, ou abra o Goodmiles Companion para acompanhar o Camp e o nível.</string>
+    <string name="camp_remote_no_wifi">Conecte-se primeiro a um Wi-Fi ou roteador para compartilhar o Camp com o telefone.</string>
+    <string name="camp_remote_active">Telefone conectado</string>
 </resources>

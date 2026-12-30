@@ -929,4 +929,8 @@
     <string name="weather_aqi_very_poor">Molto scarsa</string>
     <string name="camp_night_blackout">Schermo nero</string>
     <string name="camp_night_wake">Tocca per riattivare</string>
+    <string name="camp_remote_title">Controllo da telefono</string>
+    <string name="camp_remote_hint">Scansiona con il telefono sullo stesso Wi-Fi o hotspot, oppure apri Goodmiles Companion per monitorare Camp e livella.</string>
+    <string name="camp_remote_no_wifi">Connettiti prima a una rete Wi-Fi o hotspot per condividere Camp con il telefono.</string>
+    <string name="camp_remote_active">Telefono connesso</string>
 </resources>

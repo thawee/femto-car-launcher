@@ -917,4 +917,8 @@
     <string name="weather_aqi_very_poor">极差</string>
     <string name="camp_night_blackout">息屏黑屏</string>
     <string name="camp_night_wake">轻触唤醒</string>
+    <string name="camp_remote_title">手机远程</string>
+    <string name="camp_remote_hint">使用同一 Wi-Fi 或热点上的手机扫描，或打开 Goodmiles Companion 查看露营状态与水平仪。</string>
+    <string name="camp_remote_no_wifi">请先连接 Wi-Fi 或热点后再与手机共享露营信息。</string>
+    <string name="camp_remote_active">手机已连接</string>
 </resources>

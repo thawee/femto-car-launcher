@@ -923,4 +923,8 @@
     <string name="weather_aqi_very_poor">Sehr schlecht</string>
     <string name="camp_night_blackout">Abdunkeln</string>
     <string name="camp_night_wake">Zum Aufwecken tippen</string>
+    <string name="camp_remote_title">Handy-Fernzugriff</string>
+    <string name="camp_remote_hint">Mit dem Handy im selben WLAN oder Hotspot scannen oder Goodmiles Companion öffnen, um Camp und Wasserwaage zu überwachen.</string>
+    <string name="camp_remote_no_wifi">Verbinde dich zuerst mit einem WLAN oder Hotspot, um Camp mit dem Handy zu teilen.</string>
+    <string name="camp_remote_active">Handy verbunden</string>
 </resources>

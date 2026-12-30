@@ -917,4 +917,8 @@
     <string name="weather_aqi_very_poor">แย่มาก</string>
     <string name="camp_night_blackout">ปิดแสงหน้าจอ</string>
     <string name="camp_night_wake">แตะเพื่อปลุกหน้าจอ</string>
+    <string name="camp_remote_title">เชื่อมต่อมือถือ</string>
+    <string name="camp_remote_hint">สแกนด้วยมือถือใน Wi-Fi หรือฮอตสปอตเดียวกัน หรือเปิดแอป Goodmiles Companion เพื่อดูสถานะแคมป์และระดับรถ</string>
+    <string name="camp_remote_no_wifi">เชื่อมต่อ Wi-Fi หรือฮอตสปอตก่อนจึงจะแชร์หน้าแคมป์ไปยังมือถือได้</string>
+    <string name="camp_remote_active">เชื่อมต่อมือถือแล้ว</string>
 </resources>

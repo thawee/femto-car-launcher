@@ -1199,4 +1199,8 @@
     <string name="weather_aqi_very_poor">Very poor</string>
     <string name="camp_night_blackout">Blackout</string>
     <string name="camp_night_wake">Tap to wake</string>
+    <string name="camp_remote_title">Phone remote</string>
+    <string name="camp_remote_hint">Scan with your phone on the same Wi-Fi or hotspot, or open Goodmiles Companion to monitor Camp and the van leveler.</string>
+    <string name="camp_remote_no_wifi">Connect to a Wi-Fi network or hotspot first to share Camp with your phone.</string>
+    <string name="camp_remote_active">Phone connected</string>
 </resources>

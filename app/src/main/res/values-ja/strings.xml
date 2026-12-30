@@ -917,4 +917,8 @@
     <string name="weather_aqi_very_poor">非常に悪い</string>
     <string name="camp_night_blackout">ブラックアウト</string>
     <string name="camp_night_wake">タップで復帰</string>
+    <string name="camp_remote_title">スマホ連携</string>
+    <string name="camp_remote_hint">同じ Wi-Fi またはテザリング上のスマホで読み取るか、Goodmiles Companion を開いてキャンプ状況と水準器を確認します。</string>
+    <string name="camp_remote_no_wifi">スマホと共有するには、先に Wi-Fi またはテザリングに接続してください。</string>
+    <string name="camp_remote_active">スマホ接続済み</string>
 </resources>

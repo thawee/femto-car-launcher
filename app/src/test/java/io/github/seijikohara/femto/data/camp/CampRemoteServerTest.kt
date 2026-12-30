@@ -1,0 +1,137 @@
+package io.github.seijikohara.femto.data.camp
+
+import io.github.seijikohara.femto.data.common.LenientJson
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import java.net.HttpURLConnection
+import java.net.InetAddress
+import java.net.URI
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+@RunWith(RobolectricTestRunner::class)
+class CampRemoteServerTest {
+    @Test
+    fun `serves web page, status json, backup, checklist toggle, link, spot, and gpx upload`() {
+        val toggled = mutableListOf<String>()
+        val links = mutableListOf<Pair<String, String>>()
+        val imported = mutableListOf<CampMapPlace>()
+        var restored: CampBackup? = null
+        val bridge =
+            object : CampRemoteBridge {
+                override fun status() =
+                    CampRemoteStatus(
+                        version = "2.0.0",
+                        timestampMs = 1_700_000_000_000L,
+                        goodmiles = RemoteGoodmiles(connection = "connected", coolantC = 86),
+                        tonight = RemoteTonight(spotName = "Doi Inthanon", lowC = 11.0, rainMm = 0.0, pm25UgM3 = 18.0),
+                        level = RemoteLevel(pitchDeg = 0.4, rollDeg = -0.8, isLevel = true),
+                        devices = listOf(RemoteDevice("AA:BB", "House", "BATTERY", "88%", "-30 W", null, 76)),
+                        checklist = listOf(RemoteChecklistItem("Gas off", ticked = true)),
+                        spotsCount = 4,
+                    )
+
+                override fun backupBytes() =
+                    encodeCampBackup(CampBackup(links = listOf(CampLink(1, "Camp", "https://example.com"))))
+
+                override fun toggleChecklist(item: String) {
+                    toggled.add(item)
+                }
+
+                override fun addLink(
+                    name: String,
+                    url: String,
+                ) {
+                    links.add(name to url)
+                }
+
+                override fun importPlaces(places: List<CampMapPlace>) {
+                    imported.addAll(places)
+                }
+
+                override fun restoreBackup(backup: CampBackup) {
+                    restored = backup
+                }
+            }
+
+        CampRemoteServer(InetAddress.getLoopbackAddress(), bridge).use { server ->
+            val badToken = get("http://127.0.0.1:${server.port}/wrongtoken/api/status")
+            assertEquals(404, badToken.first)
+
+            val html = get(server.url)
+            assertEquals(200, html.first)
+            assertTrue(html.second.contains("Goodmiles Cabin Remote"))
+
+            val statusResp = get("${server.url}api/status")
+            assertEquals(200, statusResp.first)
+            val status = LenientJson.decodeFromString<CampRemoteStatus>(statusResp.second)
+            assertEquals("Doi Inthanon", status.tonight?.spotName)
+            assertEquals(86, status.goodmiles?.coolantC)
+            assertEquals(76, status.devices.first().sunriseChargePercent)
+
+            val chkResp = post("${server.url}api/checklist", """{"item":"Gas off"}""")
+            assertEquals(200, chkResp.first)
+            assertEquals(listOf("Gas off"), toggled)
+
+            val linkResp = post("${server.url}api/link", """{"name":"North","url":"https://maps.google.com/north"}""")
+            assertEquals(200, linkResp.first)
+            assertEquals(listOf("North" to "https://maps.google.com/north"), links)
+
+            val spotResp = post("${server.url}api/spot", """{"name":"River","latitude":18.8,"longitude":99.0}""")
+            assertEquals(200, spotResp.first)
+            assertEquals(1, imported.size)
+            assertEquals("River", imported.first().name)
+
+            val gpx = """<gpx><wpt lat="18.7" lon="98.9"><name>Hill</name></wpt></gpx>"""
+            val gpxResp = post("${server.url}api/places", gpx)
+            assertEquals(200, gpxResp.first)
+            assertEquals(2, imported.size)
+
+            val backupResp = get("${server.url}api/backup")
+            assertEquals(200, backupResp.first)
+            val restoreResp = post("${server.url}api/backup", backupResp.second)
+            assertEquals(200, restoreResp.first)
+            assertEquals(1, restored?.links?.size)
+        }
+    }
+
+    @Test
+    fun `encodes pairing url into valid qr matrix with finder patterns`() {
+        val matrix = encodeQrMatrix("http://192.168.43.1:54321/0123456789abcdef0123/")
+        assertTrue(matrix.size in 21..41)
+        // Top-left 7x7 finder corners must be dark.
+        assertTrue(matrix.get(0, 0))
+        assertTrue(matrix.get(6, 0))
+        assertTrue(matrix.get(0, 6))
+        assertTrue(matrix.get(3, 3))
+    }
+
+    private fun get(url: String): Pair<Int, String> {
+        val conn = (URI(url).toURL().openConnection() as HttpURLConnection)
+        conn.connectTimeout = 3_000
+        conn.readTimeout = 3_000
+        val code = conn.responseCode
+        val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+        val text = stream?.bufferedReader()?.readText().orEmpty()
+        conn.disconnect()
+        return code to text
+    }
+
+    private fun post(
+        url: String,
+        body: String,
+    ): Pair<Int, String> {
+        val conn = (URI(url).toURL().openConnection() as HttpURLConnection)
+        conn.requestMethod = "POST"
+        conn.doOutput = true
+        conn.connectTimeout = 3_000
+        conn.readTimeout = 3_000
+        conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
+        val code = conn.responseCode
+        val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+        val text = stream?.bufferedReader()?.readText().orEmpty()
+        conn.disconnect()
+        return code to text
+    }
+}

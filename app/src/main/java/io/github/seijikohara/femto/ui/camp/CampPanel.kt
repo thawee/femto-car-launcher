@@ -29,6 +29,7 @@ import com.composables.icons.lucide.FolderOpen
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MoonStar
 import com.composables.icons.lucide.Pencil
+import com.composables.icons.lucide.Smartphone
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.rememberHazeState
 import io.github.seijikohara.femto.R
@@ -44,6 +45,7 @@ import io.github.seijikohara.femto.ui.camp.components.CampButton
 import io.github.seijikohara.femto.ui.camp.components.CampDevices
 import io.github.seijikohara.femto.ui.camp.components.CampLevelDialog
 import io.github.seijikohara.femto.ui.camp.components.CampPlaces
+import io.github.seijikohara.femto.ui.camp.components.CampRemoteDialog
 import io.github.seijikohara.femto.ui.camp.components.CampSectionTitle
 import io.github.seijikohara.femto.ui.camp.components.LeavingChecklist
 import io.github.seijikohara.femto.ui.camp.components.NightClock
@@ -96,6 +98,7 @@ internal fun CampPanel(
 ) {
     var nightClock by rememberSaveable { mutableStateOf(false) }
     var leveler by rememberSaveable { mutableStateOf(false) }
+    var phoneRemote by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -183,10 +186,25 @@ internal fun CampPanel(
             onDismiss = { leveler = false },
         )
     }
+    if (phoneRemote) {
+        CampRemoteDialog(
+            uiState = uiState,
+            weather = weather,
+            here = here,
+            formats = formats,
+            onAction = onAction,
+            onDismiss = { phoneRemote = false },
+        )
+    }
     MaximizePanel(
         title = stringResource(R.string.nav_camp),
         onClose = onClose,
         actions = {
+            PanelIconButton(
+                icon = Lucide.Smartphone,
+                description = stringResource(R.string.camp_remote_title),
+                onClick = { phoneRemote = true },
+            )
             PanelIconButton(
                 icon = Lucide.Compass,
                 description = stringResource(R.string.camp_level_title),

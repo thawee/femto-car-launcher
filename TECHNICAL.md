@@ -50,6 +50,9 @@ Goodmiles Cabin is **strictly read-only** with every camping device — it never
 - **Goodmiles companion handshake:**
   - Reads `content://apincer.android.dashboard.telemetry/v1/snapshot` locally.
   - Notifies Goodmiles in `MainActivity.onStart` / `onStop` via `ContentResolver.call(..., "launcher_foreground", "true" | "false", null)` so Goodmiles auto-hides its floating mini-dial over Goodmiles Cabin.
+- **Phone Remote API (`CampRemoteServer.kt`):**
+  - Temporary local-network HTTP server bound to the Wi-Fi/hotspot IPv4 interface while the **Phone remote** dialog is open, gated by an 80-bit random URL token and advertised over mDNS/NSD as `_goodmiles-cabin._tcp.` (`token` TXT attribute).
+  - Serves an offline mobile web dashboard (`GET /<token>/`), live JSON status (`GET /<token>/api/status`), Camp backup download (`GET /<token>/api/backup`), and POST endpoints for checklist toggle (`/api/checklist`), camp links (`/api/link`), camp spots (`/api/spot`), GPX/KML uploads (`/api/places`), and backup restore (`/api/backup`).
 
 ---
 
