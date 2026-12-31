@@ -1025,6 +1025,18 @@
     <string name="camp_wind">Wind, up to</string>
     <string name="camp_sunset">Sunset</string>
     <string name="camp_sunrise">Sunrise</string>
+    <string name="camp_energy_ac">A/C · 24 V</string>
+    <string name="camp_energy_house">House · 12 V</string>
+    <string name="camp_energy_unmonitored">No monitor</string>
+    <string name="camp_energy_reserve" formatted="false">To 20% reserve</string>
+    <string name="camp_energy_comfort">Above reserve at sunrise</string>
+    <string name="camp_energy_conserve">Close to reserve · reduce use</string>
+    <string name="camp_energy_low">Reserve reached before sunrise</string>
+    <string name="camp_energy_charging">Charging</string>
+    <string name="camp_energy_estimating">Estimating runtime</string>
+    <string name="camp_energy_reserve_now">At or below reserve</string>
+    <string name="camp_energy_sunrise">Sunrise %1$s</string>
+    <string name="camp_energy_idle">Idle</string>
     <string name="camp_find">Find a place</string>
     <string name="camp_near_me">Campsites near me</string>
     <!-- What a maps app is asked to search for. -->

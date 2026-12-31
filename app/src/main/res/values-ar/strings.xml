@@ -795,6 +795,18 @@
     <string name="camp_wind">الرياح حتى</string>
     <string name="camp_sunset">الغروب</string>
     <string name="camp_sunrise">الشروق</string>
+    <string name="camp_energy_ac">المكيف · 24 فولت</string>
+    <string name="camp_energy_house">المعيشة · 12 فولت</string>
+    <string name="camp_energy_unmonitored">بلا مراقبة</string>
+    <string name="camp_energy_reserve" formatted="false">حتى احتياطي 20%</string>
+    <string name="camp_energy_comfort">فوق الاحتياطي عند الشروق</string>
+    <string name="camp_energy_conserve">قريب من الاحتياطي · قلّل الاستهلاك</string>
+    <string name="camp_energy_low">بلوغ الاحتياطي قبل الشروق</string>
+    <string name="camp_energy_charging">جارٍ الشحن</string>
+    <string name="camp_energy_estimating">جارٍ تقدير مدة التشغيل</string>
+    <string name="camp_energy_reserve_now">عند الاحتياطي أو دونه</string>
+    <string name="camp_energy_sunrise">الشروق %1$s</string>
+    <string name="camp_energy_idle">خامل</string>
     <string name="camp_find">البحث عن مكان</string>
     <string name="camp_near_me">مواقع تخييم بالقرب مني</string>
     <string name="camp_near_me_query">موقع تخييم</string>

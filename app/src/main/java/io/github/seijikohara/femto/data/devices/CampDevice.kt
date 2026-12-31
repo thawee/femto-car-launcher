@@ -91,6 +91,9 @@ internal data class CampBattery(
     val cycles: Long? = null,
     /** Whether a current sensor broadcasts the readings, rather than the battery itself. */
     val metered: Boolean = false,
+    val currentMa: Int? = null,
+    // Retain the pack class, never a stale measurement, when a radio goes silent.
+    val nominalVolts: Int? = null,
 ) : CampDeviceView {
     override val hasWarning: Boolean get() = warning != null
 }

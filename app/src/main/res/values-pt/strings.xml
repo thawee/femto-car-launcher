@@ -780,6 +780,18 @@
     <string name="camp_wind">Vento, até</string>
     <string name="camp_sunset">Pôr do sol</string>
     <string name="camp_sunrise">Nascer do sol</string>
+    <string name="camp_energy_ac">Ar-condicionado · 24 V</string>
+    <string name="camp_energy_house">Habitáculo · 12 V</string>
+    <string name="camp_energy_unmonitored">Sem monitor</string>
+    <string name="camp_energy_reserve" formatted="false">Até a reserva de 20%</string>
+    <string name="camp_energy_comfort">Acima da reserva ao amanhecer</string>
+    <string name="camp_energy_conserve">Perto da reserva · reduza o consumo</string>
+    <string name="camp_energy_low">Reserva atingida antes do amanhecer</string>
+    <string name="camp_energy_charging">Carregando</string>
+    <string name="camp_energy_estimating">Estimando a autonomia</string>
+    <string name="camp_energy_reserve_now">Na reserva ou abaixo</string>
+    <string name="camp_energy_sunrise">Nascer do sol %1$s</string>
+    <string name="camp_energy_idle">Em repouso</string>
     <string name="camp_find">Encontrar um lugar</string>
     <string name="camp_near_me">Campings perto de mim</string>
     <string name="camp_near_me_query">camping</string>

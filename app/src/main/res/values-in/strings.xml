@@ -770,6 +770,18 @@
     <string name="camp_wind">Angin, hingga</string>
     <string name="camp_sunset">Matahari terbenam</string>
     <string name="camp_sunrise">Matahari terbit</string>
+    <string name="camp_energy_ac">AC · 24 V</string>
+    <string name="camp_energy_house">Kabin · 12 V</string>
+    <string name="camp_energy_unmonitored">Tanpa pemantau</string>
+    <string name="camp_energy_reserve" formatted="false">Hingga cadangan 20%</string>
+    <string name="camp_energy_comfort">Di atas cadangan saat matahari terbit</string>
+    <string name="camp_energy_conserve">Mendekati cadangan · kurangi pemakaian</string>
+    <string name="camp_energy_low">Cadangan tercapai sebelum matahari terbit</string>
+    <string name="camp_energy_charging">Mengisi daya</string>
+    <string name="camp_energy_estimating">Memperkirakan waktu pemakaian</string>
+    <string name="camp_energy_reserve_now">Pada atau di bawah cadangan</string>
+    <string name="camp_energy_sunrise">Matahari terbit %1$s</string>
+    <string name="camp_energy_idle">Siaga</string>
     <string name="camp_find">Cari tempat</string>
     <string name="camp_near_me">Tempat kemah di dekat saya</string>
     <string name="camp_near_me_query">tempat kemah</string>

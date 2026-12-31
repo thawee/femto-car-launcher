@@ -770,6 +770,18 @@
     <string name="camp_wind">最大风速</string>
     <string name="camp_sunset">日落</string>
     <string name="camp_sunrise">日出</string>
+    <string name="camp_energy_ac">空调 · 24 V</string>
+    <string name="camp_energy_house">生活用电 · 12 V</string>
+    <string name="camp_energy_unmonitored">无监测设备</string>
+    <string name="camp_energy_reserve" formatted="false">距20%保留电量</string>
+    <string name="camp_energy_comfort">日出时高于保留电量</string>
+    <string name="camp_energy_conserve">接近保留电量 · 减少用电</string>
+    <string name="camp_energy_low">日出前达到保留电量</string>
+    <string name="camp_energy_charging">充电中</string>
+    <string name="camp_energy_estimating">正在估算续航时间</string>
+    <string name="camp_energy_reserve_now">已达到或低于保留电量</string>
+    <string name="camp_energy_sunrise">日出 %1$s</string>
+    <string name="camp_energy_idle">空闲</string>
     <string name="camp_find">查找地点</string>
     <string name="camp_near_me">附近的露营地</string>
     <string name="camp_near_me_query">露营地</string>

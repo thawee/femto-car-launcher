@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.composables.icons.lucide.BatteryMedium
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Compass
 import com.composables.icons.lucide.Download
@@ -46,6 +47,7 @@ import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.ui.camp.components.ButtonGrid
 import io.github.seijikohara.femto.ui.camp.components.CampButton
 import io.github.seijikohara.femto.ui.camp.components.CampDevices
+import io.github.seijikohara.femto.ui.camp.components.CampEnergyDialog
 import io.github.seijikohara.femto.ui.camp.components.CampLevelDialog
 import io.github.seijikohara.femto.ui.camp.components.CampPlaces
 import io.github.seijikohara.femto.ui.camp.components.CampSectionTitle
@@ -103,6 +105,7 @@ internal fun CampPanel(
     nightClock: Boolean = false,
     onNightClockChange: (Boolean) -> Unit = {},
 ) {
+    var energy by rememberSaveable { mutableStateOf(false) }
     var leveler by rememberSaveable { mutableStateOf(false) }
     var showTripDialog by rememberSaveable { mutableStateOf(false) }
     val tripPlan by TripPlanStore.plan.collectAsStateWithLifecycle()
@@ -178,6 +181,9 @@ internal fun CampPanel(
                 }
             }
         }
+    if (energy) {
+        CampEnergyDialog(uiState.devices.views, weather?.sunrise, formats, onClose = { energy = false })
+    }
     if (nightClock) {
         NightClock(
             is24Hour = formats.is24Hour,
@@ -245,12 +251,20 @@ internal fun CampPanel(
         val shownWeather = if (uiState.selectedWeatherSpotId != null) uiState.spotWeather else weather
         val stay: @Composable (Modifier) -> Unit = { part ->
             Column(modifier = part, verticalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter)) {
-                CampButton(
-                    icon = Lucide.MoonStar,
-                    label = stringResource(R.string.camp_night_clock),
-                    onClick = { onNightClockChange(true) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                Row(horizontalArrangement = Arrangement.spacedBy(FemtoDimens.CardSectionGap)) {
+                    CampButton(
+                        icon = Lucide.BatteryMedium,
+                        label = stringResource(R.string.status_battery),
+                        onClick = { energy = true },
+                        modifier = Modifier.weight(1f),
+                    )
+                    CampButton(
+                        icon = Lucide.MoonStar,
+                        label = stringResource(R.string.camp_night_clock),
+                        onClick = { onNightClockChange(true) },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
                 if (remoteRunning) {
                     CampButton(
                         icon = Lucide.Smartphone,

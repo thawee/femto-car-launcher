@@ -770,6 +770,18 @@
     <string name="camp_wind">ลมสูงสุด</string>
     <string name="camp_sunset">พระอาทิตย์ตก</string>
     <string name="camp_sunrise">พระอาทิตย์ขึ้น</string>
+    <string name="camp_energy_ac">แอร์ · 24 V</string>
+    <string name="camp_energy_house">ส่วนพักอาศัย · 12 V</string>
+    <string name="camp_energy_unmonitored">ไม่มีอุปกรณ์ตรวจวัด</string>
+    <string name="camp_energy_reserve" formatted="false">จนถึงไฟสำรอง 20%</string>
+    <string name="camp_energy_comfort">เหลือมากกว่าไฟสำรองตอนพระอาทิตย์ขึ้น</string>
+    <string name="camp_energy_conserve">ใกล้ถึงไฟสำรอง · ลดการใช้ไฟ</string>
+    <string name="camp_energy_low">ถึงไฟสำรองก่อนพระอาทิตย์ขึ้น</string>
+    <string name="camp_energy_charging">กำลังชาร์จ</string>
+    <string name="camp_energy_estimating">กำลังประเมินเวลาใช้งาน</string>
+    <string name="camp_energy_reserve_now">ถึงหรือต่ำกว่าไฟสำรอง</string>
+    <string name="camp_energy_sunrise">พระอาทิตย์ขึ้น %1$s</string>
+    <string name="camp_energy_idle">ไม่ได้ใช้งาน</string>
     <string name="camp_find">หาสถานที่</string>
     <string name="camp_near_me">ลานกางเต็นท์ใกล้ฉัน</string>
     <string name="camp_near_me_query">ลานกางเต็นท์</string>

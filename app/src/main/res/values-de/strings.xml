@@ -775,6 +775,18 @@
     <string name="camp_wind">Wind bis</string>
     <string name="camp_sunset">Sonnenuntergang</string>
     <string name="camp_sunrise">Sonnenaufgang</string>
+    <string name="camp_energy_ac">Klimaanlage · 24 V</string>
+    <string name="camp_energy_house">Wohnraum · 12 V</string>
+    <string name="camp_energy_unmonitored">Keine Überwachung</string>
+    <string name="camp_energy_reserve" formatted="false">Bis zur Reserve von 20%</string>
+    <string name="camp_energy_comfort">Bei Sonnenaufgang über Reserve</string>
+    <string name="camp_energy_conserve">Nahe der Reserve · Verbrauch senken</string>
+    <string name="camp_energy_low">Reserve vor Sonnenaufgang erreicht</string>
+    <string name="camp_energy_charging">Wird geladen</string>
+    <string name="camp_energy_estimating">Laufzeit wird geschätzt</string>
+    <string name="camp_energy_reserve_now">Reserve erreicht oder unterschritten</string>
+    <string name="camp_energy_sunrise">Sonnenaufgang %1$s</string>
+    <string name="camp_energy_idle">Leerlauf</string>
     <string name="camp_find">Ort finden</string>
     <string name="camp_near_me">Campingplätze in der Nähe</string>
     <string name="camp_near_me_query">Campingplatz</string>

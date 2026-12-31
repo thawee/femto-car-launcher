@@ -113,11 +113,11 @@ class CampViewModelTest {
                 state = CampDeviceState.CONNECTED,
                 chargePercent = 80,
                 powerWatts = -120,
-                minutesLeft = 840,
+                minutesLeft = 720,
                 remainingMah = 80_000,
                 fullMah = 100_000,
             )
-        // 8 hours (480 min) until 06:00 sunrise from 22:00: burns 480/840 of the 70% usable reserve = 40%, leaving 40%.
+        // 8 hours (480 min) until 06:00 sunrise from 22:00: burns 480/720 of the 60% usable reserve = 40%, leaving 40%.
         assertEquals(40, sunriseChargeOrNull(battery, LocalTime.of(6, 0), LocalTime.of(22, 0)))
         // Charging produces no discharge projection.
         assertNull(sunriseChargeOrNull(battery.copy(powerWatts = 200), LocalTime.of(6, 0), LocalTime.of(22, 0)))

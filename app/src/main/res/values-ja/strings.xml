@@ -770,6 +770,18 @@
     <string name="camp_wind">最大風速</string>
     <string name="camp_sunset">日の入り</string>
     <string name="camp_sunrise">日の出</string>
+    <string name="camp_energy_ac">エアコン · 24 V</string>
+    <string name="camp_energy_house">居住用 · 12 V</string>
+    <string name="camp_energy_unmonitored">モニターなし</string>
+    <string name="camp_energy_reserve" formatted="false">残量20%まで</string>
+    <string name="camp_energy_comfort">日の出時に予備残量を上回る</string>
+    <string name="camp_energy_conserve">予備残量に近い · 使用を控える</string>
+    <string name="camp_energy_low">日の出前に予備残量に到達</string>
+    <string name="camp_energy_charging">充電中</string>
+    <string name="camp_energy_estimating">稼働時間を推定中</string>
+    <string name="camp_energy_reserve_now">予備残量以下</string>
+    <string name="camp_energy_sunrise">日の出 %1$s</string>
+    <string name="camp_energy_idle">待機中</string>
     <string name="camp_find">場所を探す</string>
     <string name="camp_near_me">近くのキャンプ場</string>
     <string name="camp_near_me_query">キャンプ場</string>

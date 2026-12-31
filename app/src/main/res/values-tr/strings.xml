@@ -775,6 +775,18 @@
     <string name="camp_wind">Rüzgâr, en çok</string>
     <string name="camp_sunset">Gün batımı</string>
     <string name="camp_sunrise">Gün doğumu</string>
+    <string name="camp_energy_ac">Klima · 24 V</string>
+    <string name="camp_energy_house">Yaşam alanı · 12 V</string>
+    <string name="camp_energy_unmonitored">İzleme yok</string>
+    <string name="camp_energy_reserve" formatted="false">%20 yedeğe kadar</string>
+    <string name="camp_energy_comfort">Gün doğumunda yedeğin üzerinde</string>
+    <string name="camp_energy_conserve">Yedeğe yakın · tüketimi azaltın</string>
+    <string name="camp_energy_low">Gün doğmadan yedeğe ulaşılacak</string>
+    <string name="camp_energy_charging">Şarj oluyor</string>
+    <string name="camp_energy_estimating">Çalışma süresi hesaplanıyor</string>
+    <string name="camp_energy_reserve_now">Yedek seviyesinde veya altında</string>
+    <string name="camp_energy_sunrise">Gün doğumu %1$s</string>
+    <string name="camp_energy_idle">Boşta</string>
     <string name="camp_find">Yer bul</string>
     <string name="camp_near_me">Yakınımdaki kamp alanları</string>
     <string name="camp_near_me_query">kamp alanı</string>

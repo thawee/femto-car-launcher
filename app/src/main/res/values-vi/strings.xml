@@ -770,6 +770,18 @@
     <string name="camp_wind">Gió, tối đa</string>
     <string name="camp_sunset">Mặt trời lặn</string>
     <string name="camp_sunrise">Mặt trời mọc</string>
+    <string name="camp_energy_ac">Điều hòa · 24 V</string>
+    <string name="camp_energy_house">Sinh hoạt · 12 V</string>
+    <string name="camp_energy_unmonitored">Không có bộ giám sát</string>
+    <string name="camp_energy_reserve" formatted="false">Đến mức dự trữ 20%</string>
+    <string name="camp_energy_comfort">Trên mức dự trữ lúc bình minh</string>
+    <string name="camp_energy_conserve">Gần mức dự trữ · giảm sử dụng</string>
+    <string name="camp_energy_low">Chạm mức dự trữ trước bình minh</string>
+    <string name="camp_energy_charging">Đang sạc</string>
+    <string name="camp_energy_estimating">Đang ước tính thời gian sử dụng</string>
+    <string name="camp_energy_reserve_now">Bằng hoặc dưới mức dự trữ</string>
+    <string name="camp_energy_sunrise">Bình minh %1$s</string>
+    <string name="camp_energy_idle">Không hoạt động</string>
     <string name="camp_find">Tìm địa điểm</string>
     <string name="camp_near_me">Khu cắm trại gần tôi</string>
     <string name="camp_near_me_query">khu cắm trại</string>

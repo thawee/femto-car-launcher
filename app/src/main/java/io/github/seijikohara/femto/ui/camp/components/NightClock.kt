@@ -93,12 +93,7 @@ internal fun NightClockFace(
     devices: List<CampDeviceView> = emptyList(),
     temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS,
 ) {
-    val now by produceState(initialValue = LocalTime.now(clock), clock) {
-        while (true) {
-            value = LocalTime.now(clock)
-            delay(MINUTE_MS - clock.millis() % MINUTE_MS)
-        }
-    }
+    val now = currentCampTime(clock)
     var blackout by rememberSaveable { mutableStateOf(false) }
     val closeLabel = stringResource(R.string.camp_night_close)
     val wakeLabel = stringResource(R.string.camp_night_wake)
@@ -175,3 +170,14 @@ internal fun nightClockReadingsOrNull(
             view.headline(temperatureUnit)?.let { value -> "${view.name.bidiIsolated()} $value" }
         }.takeIf { it.isNotEmpty() }
         ?.joinToString(" · ")
+
+@Composable
+internal fun currentCampTime(clock: Clock): LocalTime {
+    val now by produceState(initialValue = LocalTime.now(clock), clock) {
+        while (true) {
+            value = LocalTime.now(clock)
+            delay(MINUTE_MS - clock.millis() % MINUTE_MS)
+        }
+    }
+    return now
+}

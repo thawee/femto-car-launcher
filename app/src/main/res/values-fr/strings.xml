@@ -780,6 +780,18 @@
     <string name="camp_wind">Vent, jusqu\'à</string>
     <string name="camp_sunset">Coucher du soleil</string>
     <string name="camp_sunrise">Lever du soleil</string>
+    <string name="camp_energy_ac">Climatisation · 24 V</string>
+    <string name="camp_energy_house">Cellule · 12 V</string>
+    <string name="camp_energy_unmonitored">Sans moniteur</string>
+    <string name="camp_energy_reserve" formatted="false">Avant la réserve de 20 %</string>
+    <string name="camp_energy_comfort">Au-dessus de la réserve à l’aube</string>
+    <string name="camp_energy_conserve">Proche de la réserve · réduire la consommation</string>
+    <string name="camp_energy_low">Réserve atteinte avant l’aube</string>
+    <string name="camp_energy_charging">En charge</string>
+    <string name="camp_energy_estimating">Estimation de l’autonomie</string>
+    <string name="camp_energy_reserve_now">Au niveau de la réserve ou en dessous</string>
+    <string name="camp_energy_sunrise">Lever du soleil %1$s</string>
+    <string name="camp_energy_idle">Au repos</string>
     <string name="camp_find">Trouver un lieu</string>
     <string name="camp_near_me">Campings à proximité</string>
     <string name="camp_near_me_query">camping</string>

@@ -806,6 +806,18 @@
     <string name="camp_wind">Ветер до</string>
     <string name="camp_sunset">Закат</string>
     <string name="camp_sunrise">Восход</string>
+    <string name="camp_energy_ac">Кондиционер · 24 В</string>
+    <string name="camp_energy_house">Жилой отсек · 12 В</string>
+    <string name="camp_energy_unmonitored">Нет монитора</string>
+    <string name="camp_energy_reserve" formatted="false">До резерва 20%</string>
+    <string name="camp_energy_comfort">Выше резерва к рассвету</string>
+    <string name="camp_energy_conserve">Близко к резерву · снизьте расход</string>
+    <string name="camp_energy_low">Резерв достигнут до рассвета</string>
+    <string name="camp_energy_charging">Зарядка</string>
+    <string name="camp_energy_estimating">Оценка времени работы</string>
+    <string name="camp_energy_reserve_now">На уровне резерва или ниже</string>
+    <string name="camp_energy_sunrise">Восход %1$s</string>
+    <string name="camp_energy_idle">Ожидание</string>
     <string name="camp_find">Найти место</string>
     <string name="camp_near_me">Кемпинги рядом</string>
     <string name="camp_near_me_query">кемпинг</string>

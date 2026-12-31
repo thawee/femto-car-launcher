@@ -67,7 +67,7 @@ private const val MINUTES_PER_HOUR = 60
 private const val MINUTE_STEP = 5
 private const val DAY_SECONDS = 24 * 3_600
 private const val MAX_SUNRISE_HOURS = 16
-private const val LOW_SUNRISE_PERCENT = 10
+private const val LOW_SUNRISE_PERCENT = UseWatch.RESERVE_PERCENT
 
 // Beyond four days the number says nothing more, and a nearly idle battery would show hundreds of hours.
 private const val MOST_HOURS = 96
@@ -274,7 +274,7 @@ internal fun CampGreyTank.fillTextOrNull(): String? =
 
 /** The warning first, then the time left, the set temperature or the connection. */
 @Composable
-private fun CampDeviceView.summary(temperatureUnit: TemperatureUnit): String =
+internal fun CampDeviceView.summary(temperatureUnit: TemperatureUnit): String =
     listOfNotNull(
         warningLabelOrNull()?.let { stringResource(it) },
         stateLabelOrNull()
@@ -296,10 +296,14 @@ private fun FridgeReading.targetText(temperatureUnit: TemperatureUnit): String =
     }
 
 @Composable
-private fun CampBattery.timeText(): String? =
+internal fun CampBattery.timeText(): String? =
     when {
         chargePercent == null && metered -> {
             stringResource(R.string.camp_battery_charge_first)
+        }
+
+        minutesLeft == 0 -> {
+            null
         }
 
         minutesLeft != null && minutesLeft > MOST_HOURS * MINUTES_PER_HOUR -> {
@@ -396,7 +400,9 @@ internal fun sunriseChargeOrNull(
     val minutesLeft = battery.minutesLeft?.takeIf { it > 0 } ?: return null
     val remaining = battery.remainingMah ?: return null
     val full = battery.fullMah?.takeIf { it > 0 } ?: return null
-    if ((battery.powerWatts ?: 0) >= 0) return null
+    // Compressor pauses are included in the rolling draw. A direction change ends the forecast.
+    if (battery.state != CampDeviceState.CONNECTED || (battery.powerWatts ?: return null) > 0) return null
+    if (remaining !in 1..full || remaining <= full * UseWatch.RESERVE) return null
     val minutesUntilSunrise =
         ((at.toSecondOfDay() - now.toSecondOfDay() + DAY_SECONDS) % DAY_SECONDS) / MINUTES_PER_HOUR
     if (minutesUntilSunrise !in 1..(MAX_SUNRISE_HOURS * MINUTES_PER_HOUR)) return null

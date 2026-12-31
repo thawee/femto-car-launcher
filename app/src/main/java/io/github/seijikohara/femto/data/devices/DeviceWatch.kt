@@ -93,7 +93,8 @@ internal data class UseWatch(
         val last = samples.lastOrNull()
         if (last != null && nowMs - last.first < STEP_MS) return this
         val turned = abs(currentMa) >= RESTING_MA && (averageMa ?: 0.0) * currentMa < 0
-        val kept = if (turned) emptyList() else samples.filter { nowMs - it.first <= WINDOW_MS }
+        val gap = last != null && nowMs - last.first > FRESH_MS
+        val kept = if (turned || gap) emptyList() else samples.filter { nowMs - it.first <= WINDOW_MS }
         return UseWatch(kept + (nowMs to currentMa))
     }
 
@@ -124,8 +125,9 @@ internal data class UseWatch(
         const val SETTLED_MS = 60_000L
         const val RESTING_MA = 300
 
-        /** Counted as empty at a tenth, since the board can cut the power before the count reaches zero. */
-        const val RESERVE = 0.1
+        // Planning margin only. The battery controller owns its physical cutoff.
+        const val RESERVE_PERCENT = 20
+        const val RESERVE = RESERVE_PERCENT / 100.0
     }
 }
 
@@ -189,7 +191,11 @@ internal data class DeviceTrack(
     private fun freshOrNull(
         kind: CampDeviceKind,
         nowMs: Long,
-    ): DeviceReply? = reply?.takeIf { nowMs - atMs <= if (kind.broadcasts) SENSOR_FRESH_MS else FRESH_MS }
+    ): DeviceReply? {
+        // Battery forecasts age much faster than temperature and tank readings.
+        val slowSensor = kind.broadcasts && kind != CampDeviceKind.METERED_BATTERY
+        return reply?.takeIf { nowMs - atMs <= if (slowSensor) SENSOR_FRESH_MS else FRESH_MS }
+    }
 
     fun watched(
         device: CampDevice,
@@ -254,7 +260,20 @@ internal data class DeviceTrack(
         val shown = problem.takeIf { state == CampDeviceState.LOST }
         return when (device.kind) {
             CampDeviceKind.BATTERY -> {
-                battery(now as? JkStatus, CampBattery(device.name, state, device.address, shown))
+                battery(
+                    now as? JkStatus,
+                    CampBattery(
+                        device.name,
+                        state,
+                        device.address,
+                        shown,
+                        nominalVolts = when ((reply as? JkStatus)?.cellsMv?.size) {
+                            8 -> 24
+                            4 -> 12
+                            else -> null
+                        },
+                    ),
+                )
             }
 
             CampDeviceKind.FRIDGE -> {
@@ -316,7 +335,18 @@ internal data class DeviceTrack(
                 metered(
                     now as? BatteryReading,
                     device.ampHours * 1_000L,
-                    CampBattery(device.name, state, device.address, shown, metered = true),
+                    CampBattery(
+                        device.name,
+                        state,
+                        device.address,
+                        shown,
+                        metered = true,
+                        nominalVolts = when ((reply as? BatteryReading)?.voltageMv) {
+                            in 10_000..15_000 -> 12
+                            in 20_000..30_000 -> 24
+                            else -> null
+                        },
+                    ),
                 )
             }
 
@@ -344,6 +374,7 @@ internal data class DeviceTrack(
         return silent.copy(
             chargePercent = now.chargePercent,
             powerWatts = now.powerWatts.roundToInt(),
+            currentMa = now.currentMa,
             voltageMillivolts = now.voltageMv,
             minutesLeft = remainingMah?.let { use.minutesLeft(it.toDouble(), fullMah.toDouble()) },
             minutesToFull = remainingMah?.let { use.minutesToFull(it.toDouble(), fullMah.toDouble()) },
@@ -363,6 +394,7 @@ internal data class DeviceTrack(
             silent.copy(
                 chargePercent = now.chargePercent,
                 powerWatts = now.powerWatts.roundToInt(),
+                currentMa = now.currentMa,
                 voltageMillivolts = now.voltageMv.toInt(),
                 temperatureC = now.hottestC,
                 minutesLeft = use.minutesLeft(now.remainingMah.toDouble(), now.fullMah.toDouble()),

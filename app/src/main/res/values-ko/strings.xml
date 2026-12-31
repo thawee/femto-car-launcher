@@ -770,6 +770,18 @@
     <string name="camp_wind">최대 풍속</string>
     <string name="camp_sunset">일몰</string>
     <string name="camp_sunrise">일출</string>
+    <string name="camp_energy_ac">에어컨 · 24 V</string>
+    <string name="camp_energy_house">생활용 · 12 V</string>
+    <string name="camp_energy_unmonitored">모니터 없음</string>
+    <string name="camp_energy_reserve" formatted="false">예비 잔량 20%까지</string>
+    <string name="camp_energy_comfort">일출 시 예비 잔량보다 높음</string>
+    <string name="camp_energy_conserve">예비 잔량에 근접 · 사용 줄이기</string>
+    <string name="camp_energy_low">일출 전에 예비 잔량 도달</string>
+    <string name="camp_energy_charging">충전 중</string>
+    <string name="camp_energy_estimating">사용 가능 시간 예상 중</string>
+    <string name="camp_energy_reserve_now">예비 잔량 이하</string>
+    <string name="camp_energy_sunrise">일출 %1$s</string>
+    <string name="camp_energy_idle">대기 중</string>
     <string name="camp_find">장소 찾기</string>
     <string name="camp_near_me">내 주변 캠핑장</string>
     <string name="camp_near_me_query">캠핑장</string>

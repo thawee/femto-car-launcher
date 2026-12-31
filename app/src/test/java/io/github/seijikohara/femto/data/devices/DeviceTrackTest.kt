@@ -86,9 +86,11 @@ class DeviceTrackTest {
     }
 
     @Test
-    fun `the time left follows the average and stops at a tenth`() {
+    fun `the time left follows the average and stops at twenty percent`() {
         val view = assertIs<CampBattery>(after(battery, List(3) { status(percent = 60, currentMa = -10_000) }))
-        assertEquals(300, view.minutesLeft)
+        assertEquals(240, view.minutesLeft)
+        assertEquals(24, view.nominalVolts)
+        assertEquals(-10_000, view.currentMa)
         assertNull(view.minutesToFull)
     }
 
@@ -193,13 +195,24 @@ class DeviceTrackTest {
     private val metered = CampDevice("m", CampDeviceKind.METERED_BATTERY, "Fridge battery", ampHours = 120)
 
     @Test
+    fun `stale house meter keeps only its identity`() {
+        val track = DeviceTrack().received(BatteryReading(80, voltageMv = 12900, powerWatts = -78.0), 0)
+        val stale = assertIs<CampBattery>(track.view(metered, paused = false, nowMs = FRESH_MS + 1))
+        assertEquals(CampDeviceState.LOST, stale.state)
+        assertEquals(12, stale.nominalVolts)
+        assertNull(stale.currentMa)
+        assertNull(stale.chargePercent)
+    }
+
+    @Test
     fun `a metered battery shows its charge and the time left at the present use`() {
         val inUse = BatteryReading(chargePercent = 60, voltageMv = 13_000, powerWatts = -78.0)
         val view = assertIs<CampBattery>(after(metered, List(3) { inUse }))
         assertEquals(60, view.chargePercent)
         assertEquals(-78, view.powerWatts)
-        // 72 Ah less the reserve of 12, at 6 A.
-        assertEquals(600, view.minutesLeft)
+        // 72 Ah less the reserve of 24, at 6 A.
+        assertEquals(480, view.minutesLeft)
+        assertEquals(12, view.nominalVolts)
         assertNull(view.warning)
         assertEquals(
             CampBatteryWarning.LOW,
