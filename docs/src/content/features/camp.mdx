@@ -31,6 +31,14 @@ When you have saved camp spots with coordinates, tap **Here** in the **Tonight**
 - **Temperature sensors (BTHome v2):** shows temperature, humidity and sensor battery. The launcher only listens to broadcasts, so the sensor's own app keeps working. Turning on **Show in the status bar** puts the reading in Android's status bar over other apps; **Sensor is inside** adds a roof icon to tell indoor and outdoor sensors apart.
 - **Water tanks (BTHome v2):** shows fresh water in litres and as a percentage of the tank size you set (object `55`, volume storage), or whether a grey tank is nearly full (object `20`, moisture).
 
+### Overnight battery dashboard
+
+Open **Camp → Battery** beside Night Clock. The dashboard groups 24 V packs under A/C and 12 V packs under House. Check the device name to confirm the pack. **No monitor** means Cabin has no matching readings. For a metered battery, set the actual capacity and let the monitor synchronise at full charge.
+
+After a minute of readings, Cabin uses up to 15 minutes of current data to estimate time to a 20% reserve. This planning margin leaves the battery controller's cutoff unchanged. With sunrise available, check whether the projected charge is close to reserve and reduce use if needed. Changing loads can change the forecast.
+
+When Goodmiles reports live OBD socket voltage, it appears separately. It cannot tell you the starter battery's charge percentage.
+
 ### Adding, pausing and warnings
 
 - **Add a device:** close its own phone app first (most Bluetooth devices talk to one app at a time), then tap **Add device** (behind the pencil once you have at least one device) and select it from the scan list. The launcher detects the device type automatically. A passive sensor can take a minute to appear; pressing its button makes it broadcast immediately. Encrypted sensors must have encryption turned off in their own app. Tap any saved device later to rename it, adjust its warnings or remove it.
