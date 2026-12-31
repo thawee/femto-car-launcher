@@ -3,10 +3,15 @@ package io.github.seijikohara.femto.data.common
 import android.app.Application
 import android.content.ContextWrapper
 import androidx.test.core.app.ApplicationProvider
+import okhttp3.Interceptor
+import okhttp3.Request
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.io.IOException
+import java.lang.reflect.Proxy
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
@@ -60,4 +65,20 @@ class HttpClientsTest {
         assertSame(cached, other)
         assertSame(cached.cache, other.cache)
     }
+
+    @Test
+    fun `only the local network client sends plain HTTP`() {
+        val request = Request.Builder().url("http://192.0.2.1/").build()
+        listOf(HttpClients.plain, HttpClients.download, HttpClients.cached(application)).forEach { client ->
+            assertEquals(1, client.networkInterceptors.size)
+            assertFailsWith<IOException> { client.networkInterceptors.single().intercept(chainOf(request)) }
+        }
+        assertTrue(HttpClients.lan.networkInterceptors.isEmpty())
+        assertFalse(HttpClients.lan.followRedirects)
+    }
+
+    private fun chainOf(request: Request): Interceptor.Chain =
+        Proxy.newProxyInstance(javaClass.classLoader, arrayOf(Interceptor.Chain::class.java)) { _, method, _ ->
+            if (method.name == "request") request else error("sent")
+        } as Interceptor.Chain
 }

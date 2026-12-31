@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.DpSize
@@ -26,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
+import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.display.DriverSide
@@ -170,14 +172,36 @@ internal fun DashboardScaffold(
     // sheets' scrim-tap behavior. One definition shared by both catchers: the
     // open panel, which also keys their gesture detectors.
     val openPanel = panelsState.open
+    val ownPackage = LocalContext.current.packageName
     val overlayAction =
-        remember(onAction, uiState.moving) {
+        remember(onAction, uiState.moving, ownPackage) {
             { action: HomeAction ->
                 when (action) {
-                    HomeAction.OpenAppDrawer -> panelsState.open(DashboardPanel.APPS)
-                    HomeAction.OpenDestinations -> panelsState.open(DashboardPanel.DESTINATION)
-                    HomeAction.OpenCamp if !uiState.moving -> panelsState.open(DashboardPanel.CAMP)
-                    else -> onAction(action)
+                    HomeAction.OpenAppDrawer -> {
+                        panelsState.open(DashboardPanel.APPS)
+                    }
+
+                    HomeAction.OpenDestinations -> {
+                        panelsState.open(DashboardPanel.DESTINATION)
+                    }
+
+                    HomeAction.OpenCamp if !uiState.moving -> {
+                        panelsState.open(DashboardPanel.CAMP)
+                    }
+
+                    // The launcher's own player is not an app to open: its library is a panel.
+                    is HomeAction.LaunchMusicSource if action.packageName == ownPackage -> {
+                        panelsState.open(DashboardPanel.MUSIC_LIBRARY)
+                    }
+
+                    // Without access to other apps' sessions there is none to resume.
+                    HomeAction.PlayDefaultMusic if !BuildConfig.MUSIC_SESSIONS_AVAILABLE -> {
+                        panelsState.open(DashboardPanel.MUSIC_LIBRARY)
+                    }
+
+                    else -> {
+                        onAction(action)
+                    }
                 }
             }
         }

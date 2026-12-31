@@ -125,6 +125,14 @@
     <string name="music_connect_hint">Bildirim erişimi verin; müziğiniz burada görünür ve ana ekrandan kontrol edilebilir.</string>
     <string name="music_nothing_playing">Çalan bir şey yok</string>
     <string name="music_nothing_hint">Oynatmayı sürdürmek için dokunun veya müzik uygulamanızı açın.</string>
+    <string name="music_library_searching">Müzik sunucuları aranıyor…</string>
+    <string name="music_library_none">Müzik sunucusu bulunamadı</string>
+    <string name="music_library_none_hint">Telefonunuzda medya sunucusunu başlatın ve iki cihazı da aynı Wi-Fi ağına veya hotspot\'a bağlayın.</string>
+    <string name="music_library_failed">Müzik sunucusu yanıt vermedi</string>
+    <string name="music_library_empty">Bu klasör boş</string>
+    <string name="music_library_play_all">Tümünü çal</string>
+    <string name="music_library_unplayable">Bu biçim burada çalınamıyor</string>
+    <string name="music_library_open_hint">Telefonunuzdan müzik seçmek için dokunun.</string>
     <string name="music_last_played">Son çalınan</string>
     <string name="music_resume">%1$s parçasını sürdür</string>
     <string name="music_skip_previous">Önceki parça</string>

@@ -24,7 +24,7 @@ Most car launchers only think about the commute. **Goodmiles Cabin** replaces yo
 
 ### On the road
 - **Live full-screen map without an API key.** Heading-up OpenStreetMap background (with 3D buildings, optional terrain, and day/night themes) works out of the box; Google Maps is also supported with your own key. Nightly builds add on-device offline routing and saved map regions.
-- **Glanceable driving cards.** Large, high-contrast speed, trip distance, average speed, altitude, current address, weather + **PM2.5 air quality**, calendar, now-playing media controls, and a **3D trip flythrough** replay with GPX export.
+- **Glanceable driving cards.** Large, high-contrast speed, trip distance, average speed, altitude, current address, weather + **PM2.5 air quality**, calendar, now-playing media controls, a built-in player for the music server on your phone, and a **3D trip flythrough** replay with GPX export.
 - **Automotive ergonomics by default.** Minimum 64 dp touch targets, 16 sp readable body text, left- and right-hand drive layouts, landscape and portrait support, 16 languages (including Thai and RTL Arabic), and Android 10–16 compatibility.
 
 ### At camp (parked-only cockpit)

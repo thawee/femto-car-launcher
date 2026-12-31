@@ -33,7 +33,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.FolderOpen
 import com.composables.icons.lucide.Lucide
-import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.calendar.CalendarInfo
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
@@ -103,15 +102,13 @@ internal fun PanelsSection(
                 shapes = shapes,
             )
         }
-        if (BuildConfig.MUSIC_CARD_AVAILABLE) {
-            item { shapes ->
-                SwitchRow(
-                    title = stringResource(R.string.settings_group_panel_music),
-                    checked = uiState.display.showMusic,
-                    onCheckedChange = { onAction(SettingsAction.SetShowMusic(it)) },
-                    shapes = shapes,
-                )
-            }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_panel_music),
+                checked = uiState.display.showMusic,
+                onCheckedChange = { onAction(SettingsAction.SetShowMusic(it)) },
+                shapes = shapes,
+            )
         }
         item { shapes ->
             SwitchRow(
@@ -149,34 +146,32 @@ internal fun PanelsSection(
                 summary = stringResource(R.string.settings_panel_trip_plan_desc),
             )
         }
-        if (BuildConfig.MUSIC_CARD_AVAILABLE) {
-            item { shapes ->
-                SwitchRow(
-                    title = stringResource(R.string.settings_group_panel_music_spectrum),
-                    checked = uiState.display.musicSpectrum,
-                    onCheckedChange = { onAction(SettingsAction.SetMusicSpectrum(it)) },
-                    shapes = shapes,
-                    summary = stringResource(R.string.settings_panel_music_spectrum_desc),
-                )
-            }
-            item { shapes ->
-                SwitchRow(
-                    title = stringResource(R.string.settings_group_panel_music_album),
-                    checked = uiState.display.musicShowAlbum,
-                    onCheckedChange = { onAction(SettingsAction.SetMusicShowAlbum(it)) },
-                    shapes = shapes,
-                    summary = stringResource(R.string.settings_panel_music_album_desc),
-                )
-            }
-            item { shapes ->
-                SwitchRow(
-                    title = stringResource(R.string.settings_group_panel_music_art),
-                    checked = uiState.display.musicShowArt,
-                    onCheckedChange = { onAction(SettingsAction.SetMusicShowArt(it)) },
-                    shapes = shapes,
-                    summary = stringResource(R.string.settings_panel_music_art_desc),
-                )
-            }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_panel_music_spectrum),
+                checked = uiState.display.musicSpectrum,
+                onCheckedChange = { onAction(SettingsAction.SetMusicSpectrum(it)) },
+                shapes = shapes,
+                summary = stringResource(R.string.settings_panel_music_spectrum_desc),
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_panel_music_album),
+                checked = uiState.display.musicShowAlbum,
+                onCheckedChange = { onAction(SettingsAction.SetMusicShowAlbum(it)) },
+                shapes = shapes,
+                summary = stringResource(R.string.settings_panel_music_album_desc),
+            )
+        }
+        item { shapes ->
+            SwitchRow(
+                title = stringResource(R.string.settings_group_panel_music_art),
+                checked = uiState.display.musicShowArt,
+                onCheckedChange = { onAction(SettingsAction.SetMusicShowArt(it)) },
+                shapes = shapes,
+                summary = stringResource(R.string.settings_panel_music_art_desc),
+            )
         }
         if (videoWindowOffered) {
             item { shapes ->

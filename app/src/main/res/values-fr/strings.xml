@@ -126,6 +126,14 @@
     <string name="music_connect_hint">Accordez l’accès aux notifications pour que votre musique s’affiche ici, contrôlable depuis le tableau de bord.</string>
     <string name="music_nothing_playing">Aucune lecture en cours</string>
     <string name="music_nothing_hint">Appuyez pour reprendre la lecture, ou ouvrez votre appli musicale.</string>
+    <string name="music_library_searching">Recherche de serveurs musicaux…</string>
+    <string name="music_library_none">Aucun serveur musical trouvé</string>
+    <string name="music_library_none_hint">Démarrez le serveur multimédia sur votre téléphone et connectez les deux appareils au même Wi-Fi ou point d\'accès.</string>
+    <string name="music_library_failed">Le serveur musical n\'a pas répondu</string>
+    <string name="music_library_empty">Ce dossier est vide</string>
+    <string name="music_library_play_all">Tout lire</string>
+    <string name="music_library_unplayable">Ce format ne peut pas être lu ici</string>
+    <string name="music_library_open_hint">Appuyez pour choisir de la musique sur votre téléphone.</string>
     <string name="music_last_played">Dernière écoute</string>
     <string name="music_resume">Reprendre %1$s</string>
     <string name="music_skip_previous">Précédent</string>

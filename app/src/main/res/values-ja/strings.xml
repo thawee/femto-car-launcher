@@ -124,6 +124,14 @@
     <string name="music_connect_hint">通知へのアクセスを許可すると、ここに音楽が表示され、ダッシュボードから操作できます。</string>
     <string name="music_nothing_playing">再生していません</string>
     <string name="music_nothing_hint">タップして再生を再開するか、音楽アプリを開きます。</string>
+    <string name="music_library_searching">音楽サーバーを探しています…</string>
+    <string name="music_library_none">音楽サーバーが見つかりません</string>
+    <string name="music_library_none_hint">スマートフォンでメディアサーバーを起動し、両方のデバイスを同じ Wi-Fi またはアクセスポイントに接続してください。</string>
+    <string name="music_library_failed">音楽サーバーが応答しませんでした</string>
+    <string name="music_library_empty">このフォルダは空です</string>
+    <string name="music_library_play_all">すべて再生</string>
+    <string name="music_library_unplayable">この形式はここでは再生できません</string>
+    <string name="music_library_open_hint">タップしてスマートフォンの音楽を選びます。</string>
     <string name="music_last_played">前回の再生</string>
     <string name="music_resume">%1$s を再開</string>
     <string name="music_skip_previous">前へ</string>

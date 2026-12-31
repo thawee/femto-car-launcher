@@ -6,6 +6,7 @@ import android.location.Location
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
+import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -53,6 +54,7 @@ import io.github.seijikohara.femto.data.music.MusicCardState
 import io.github.seijikohara.femto.data.music.MusicSessionRepository
 import io.github.seijikohara.femto.data.music.PlatformResumePort
 import io.github.seijikohara.femto.data.music.ResumeOutcome
+import io.github.seijikohara.femto.data.music.library.LibraryPlayer
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.ReceivedPlaceInbox
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -639,7 +641,10 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
             // One keeper for the card's memory and the resume chain, so an app the
             // chain finds gone is forgotten in the store the card reads.
             val lastPlayed = LastPlayedKeeper.of(application)
-            val music = MusicSessionRepository(application, lastPlayed)
+            val sessions = MusicSessionRepository(application, lastPlayed)
+            // One source for the card: the other apps' sessions where this build can have notification access, and the
+            // launcher's own player, which needs none, in the sideloaded stable build.
+            val libraryPlayer = LibraryPlayer.shared.get(application)
             val resumer = MediaResumer(port = PlatformResumePort(application), forget = lastPlayed::forget)
             val audioSpectrum = AudioSpectrumRepository(application)
             val calendarPreferences = CalendarPreferences(application)
@@ -662,7 +667,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                 addressFlow = geocoder.addressFlow(),
                 weatherFlow = weather.snapshotFlow(),
                 musicStateFlow =
-                    if (BuildConfig.MUSIC_CARD_AVAILABLE) music.stateFlow() else flowOf(MusicCardState.NeedsPermission),
+                    if (BuildConfig.MUSIC_SESSIONS_AVAILABLE) sessions.stateFlow() else libraryPlayer.cardState,
                 calendarFlow = calendar.snapshotFlow(),
                 systemStatusFlow = systemStatus.statusFlow(),
                 tripStateFlow = locationGraph.tripState,
@@ -689,9 +694,24 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
                     ),
                 musicPort =
                     MusicPort(
-                        send = music::send,
-                        resumeLastSession = music::dispatchPlayMediaKey,
-                        resumeLastPlayed = { packageName -> resumer.resume(packageName) is ResumeOutcome.Started },
+                        send = if (BuildConfig.MUSIC_SESSIONS_AVAILABLE) sessions::send else libraryPlayer::send,
+                        resumeLastSession = sessions::dispatchPlayMediaKey,
+                        resumeLastPlayed = { packageName ->
+                            if (packageName == application.packageName) {
+                                libraryPlayer.resume().also { resumed ->
+                                    if (!resumed) {
+                                        Toast
+                                            .makeText(
+                                                application,
+                                                R.string.music_library_none,
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                    }
+                                }
+                            } else {
+                                resumer.resume(packageName) is ResumeOutcome.Started
+                            }
+                        },
                         resolveSource = apps::launcherComponentFor,
                         spectrumEnabled =
                             displayPreferences.settings

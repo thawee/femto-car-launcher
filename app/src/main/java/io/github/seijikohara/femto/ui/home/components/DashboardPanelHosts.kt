@@ -23,12 +23,13 @@ import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.home.HomeUiState
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
+import io.github.seijikohara.femto.ui.musiclibrary.MusicLibraryRoute
 import io.github.seijikohara.femto.ui.theme.Motion
 import io.github.seijikohara.femto.ui.video.VideoHost
 import io.github.seijikohara.femto.ui.video.VideoUiState
 import kotlinx.coroutines.flow.StateFlow
 
-// The dashboard's eight maximize panels, each filling the overlay box inside
+// The dashboard's nine maximize panels, each filling the overlay box inside
 // outerPad. DashboardOverlays calls this after its inner outside-tap catcher,
 // so the panels draw over the catcher and every other overlay.
 @Composable
@@ -67,6 +68,8 @@ internal fun DashboardPanelHosts(
     campExpanded: Boolean,
     onCloseCamp: () -> Unit,
     onOpenWeather: () -> Unit,
+    musicLibraryExpanded: Boolean,
+    onCloseMusicLibrary: () -> Unit,
     spectrum: StateFlow<FloatArray?>?,
     musicShowAlbum: Boolean,
     musicShowArt: Boolean,
@@ -224,6 +227,20 @@ internal fun DashboardPanelHosts(
                     onOpenWeather = onOpenWeather,
                 ),
             onClose = onCloseCamp,
+            hazeState = hazeState,
+            glassConfig = glassConfig,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+
+    // The launcher's own music library, opened by the music card (see the parent's interception). It needs no "has
+    // data" gate: it says for itself when no server is there.
+    Motion.Presence(
+        visible = musicLibraryExpanded,
+        modifier = Modifier.fillMaxSize().padding(outerPad),
+    ) {
+        MusicLibraryRoute(
+            onClose = onCloseMusicLibrary,
             hazeState = hazeState,
             glassConfig = glassConfig,
             modifier = Modifier.fillMaxSize(),

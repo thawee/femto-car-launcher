@@ -124,6 +124,14 @@
     <string name="music_connect_hint">授予通知使用权后，您的音乐会显示在这里，并可在仪表板上控制。</string>
     <string name="music_nothing_playing">未在播放</string>
     <string name="music_nothing_hint">点按以继续播放，或打开您的音乐应用。</string>
+    <string name="music_library_searching">正在查找音乐服务器…</string>
+    <string name="music_library_none">未找到音乐服务器</string>
+    <string name="music_library_none_hint">请在手机上启动媒体服务器，并将两台设备连接到同一 Wi-Fi 或热点。</string>
+    <string name="music_library_failed">音乐服务器没有响应</string>
+    <string name="music_library_empty">此文件夹为空</string>
+    <string name="music_library_play_all">全部播放</string>
+    <string name="music_library_unplayable">此处无法播放该格式</string>
+    <string name="music_library_open_hint">点按以从手机选择音乐。</string>
     <string name="music_last_played">上次播放</string>
     <string name="music_resume">继续播放 %1$s</string>
     <string name="music_skip_previous">上一首</string>

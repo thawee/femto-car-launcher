@@ -1,7 +1,6 @@
 package io.github.seijikohara.femto.ui.home.components
 
 import androidx.compose.ui.unit.dp
-import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.data.display.DisplaySettings
 import io.github.seijikohara.femto.ui.common.GlassConfig
 
@@ -32,7 +31,7 @@ internal fun DisplaySettings.toPanelVisibility(): PanelVisibility =
     PanelVisibility(
         calendar = showCalendar,
         weather = showWeather,
-        music = BuildConfig.MUSIC_CARD_AVAILABLE && showMusic,
+        music = showMusic,
     )
 
 /** Return the glass panels' look held in these display settings. */

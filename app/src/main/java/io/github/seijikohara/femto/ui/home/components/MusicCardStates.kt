@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Music
 import com.composables.icons.lucide.Play
+import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.music.MusicCardState
 import io.github.seijikohara.femto.ui.common.glassChrome
@@ -88,10 +89,12 @@ internal fun MusicEmptyState(
     // Forwarded to the height sample: the album-line toggle changes the Playing
     // card's height, and the idle card must match it either way.
     showAlbum: Boolean,
+    // Whether a tap opens the launcher's own music library, as it does in a build that cannot reach other apps.
+    opensLibrary: Boolean = !BuildConfig.MUSIC_SESSIONS_AVAILABLE,
 ) = MusicIdleState(
     icon = Lucide.Play,
     title = stringResource(R.string.music_nothing_playing),
-    hint = stringResource(R.string.music_nothing_hint),
+    hint = stringResource(if (opensLibrary) R.string.music_library_open_hint else R.string.music_nothing_hint),
     onClick = onPlay,
     showAlbum = showAlbum,
     iconGap = NothingPlayingIconGap,

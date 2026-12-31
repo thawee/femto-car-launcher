@@ -126,6 +126,14 @@
     <string name="music_connect_hint">Concedi l’accesso alle notifiche e la tua musica comparirà qui, controllabile dalla dashboard.</string>
     <string name="music_nothing_playing">Nessuna riproduzione</string>
     <string name="music_nothing_hint">Tocca per riprendere la riproduzione o apri la tua app musicale.</string>
+    <string name="music_library_searching">Ricerca di server musicali…</string>
+    <string name="music_library_none">Nessun server musicale trovato</string>
+    <string name="music_library_none_hint">Avvia il server multimediale sul telefono e connetti entrambi i dispositivi alla stessa rete Wi-Fi o allo stesso hotspot.</string>
+    <string name="music_library_failed">Il server musicale non ha risposto</string>
+    <string name="music_library_empty">Questa cartella è vuota</string>
+    <string name="music_library_play_all">Riproduci tutto</string>
+    <string name="music_library_unplayable">Questo formato non può essere riprodotto qui</string>
+    <string name="music_library_open_hint">Tocca per scegliere la musica dal telefono.</string>
     <string name="music_last_played">Ultimo ascolto</string>
     <string name="music_resume">Riprendi %1$s</string>
     <string name="music_skip_previous">Precedente</string>

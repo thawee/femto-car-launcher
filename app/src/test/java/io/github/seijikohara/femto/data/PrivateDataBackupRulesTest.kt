@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.camp.CAMP_STORE_NAME
 import io.github.seijikohara.femto.data.location.LOCATION_STORE_NAME
 import io.github.seijikohara.femto.data.location.TRACK_LOG_DB_NAME
 import io.github.seijikohara.femto.data.music.LAST_PLAYED_STORE_NAME
+import io.github.seijikohara.femto.data.music.library.LAST_QUEUE_STORE_NAME
 import io.github.seijikohara.femto.data.places.SAVED_PLACES_STORE_NAME
 import io.github.seijikohara.femto.data.routing.ACTIVE_ROUTE_DIR
 import io.github.seijikohara.femto.data.update.UPDATE_STORE_NAME
@@ -58,6 +59,7 @@ class PrivateDataBackupRulesTest(
                 arrayOf("file", ACTIVE_ROUTE_DIR),
                 // The last played track names a title and an artist, personal data.
                 arrayOf("file", datastorePath(LAST_PLAYED_STORE_NAME)),
+                arrayOf("file", datastorePath(LAST_QUEUE_STORE_NAME)),
             )
 
         private fun datastorePath(storeName: String) = "datastore/$storeName.preferences_pb"

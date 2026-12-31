@@ -25,7 +25,7 @@ internal fun SystemSection(
     onOpenDocument: (SettingsDocument) -> Unit,
     modifier: Modifier = Modifier,
 ) = SettingsGroup(modifier = modifier) {
-    if (BuildConfig.MUSIC_CARD_AVAILABLE) {
+    if (BuildConfig.MUSIC_SESSIONS_AVAILABLE) {
         item { shapes ->
             ActionRow(
                 title = stringResource(R.string.settings_open_notification_access),

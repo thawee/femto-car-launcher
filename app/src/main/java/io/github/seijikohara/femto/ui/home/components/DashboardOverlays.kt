@@ -570,6 +570,8 @@ internal fun DashboardOverlays(
             campExpanded = panelsState.isOpen(DashboardPanel.CAMP),
             onCloseCamp = { panelsState.close(DashboardPanel.CAMP) },
             onOpenWeather = { panelsState.open(DashboardPanel.WEATHER) },
+            musicLibraryExpanded = panelsState.isOpen(DashboardPanel.MUSIC_LIBRARY),
+            onCloseMusicLibrary = { panelsState.close(DashboardPanel.MUSIC_LIBRARY) },
             destinationExpanded = panelsState.isOpen(DashboardPanel.DESTINATION),
             onCloseDestination = { panelsState.close(DashboardPanel.DESTINATION) },
             mapPick = panelsState.mapPick,

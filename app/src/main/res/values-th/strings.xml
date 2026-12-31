@@ -124,6 +124,14 @@
     <string name="music_connect_hint">อนุญาตสิทธิ์เข้าถึงการแจ้งเตือน แล้วเพลงของคุณจะปรากฏที่นี่และควบคุมได้จากแดชบอร์ด</string>
     <string name="music_nothing_playing">ไม่มีอะไรเล่นอยู่</string>
     <string name="music_nothing_hint">แตะเพื่อเล่นต่อ หรือเปิดแอปเพลงของคุณ</string>
+    <string name="music_library_searching">กำลังค้นหาเซิร์ฟเวอร์เพลง…</string>
+    <string name="music_library_none">ไม่พบเซิร์ฟเวอร์เพลง</string>
+    <string name="music_library_none_hint">เปิดเซิร์ฟเวอร์สื่อบนโทรศัพท์ แล้วเชื่อมต่ออุปกรณ์ทั้งสองเครื่องกับ Wi-Fi หรือฮอตสปอตเดียวกัน</string>
+    <string name="music_library_failed">เซิร์ฟเวอร์เพลงไม่ตอบสนอง</string>
+    <string name="music_library_empty">โฟลเดอร์นี้ว่างเปล่า</string>
+    <string name="music_library_play_all">เล่นทั้งหมด</string>
+    <string name="music_library_unplayable">เล่นไฟล์รูปแบบนี้ที่นี่ไม่ได้</string>
+    <string name="music_library_open_hint">แตะเพื่อเลือกเพลงจากโทรศัพท์ของคุณ</string>
     <string name="music_last_played">เล่นล่าสุด</string>
     <string name="music_resume">เล่น %1$s ต่อ</string>
     <string name="music_skip_previous">ก่อนหน้า</string>

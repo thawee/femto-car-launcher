@@ -224,6 +224,15 @@
     <string name="music_connect_hint">Grant notification access and your music appears here, controllable from the dashboard.</string>
     <string name="music_nothing_playing">Nothing is playing</string>
     <string name="music_nothing_hint">Tap to resume playback, or open your music app.</string>
+    <!-- The launcher's own player, for the media server on a phone. -->
+    <string name="music_library_searching">Looking for music servers…</string>
+    <string name="music_library_none">No music server found</string>
+    <string name="music_library_none_hint">Start the media server on your phone, and connect both devices to the same Wi-Fi or hotspot.</string>
+    <string name="music_library_failed">The music server did not answer</string>
+    <string name="music_library_empty">This folder is empty</string>
+    <string name="music_library_play_all">Play all</string>
+    <string name="music_library_unplayable">This format cannot be played here</string>
+    <string name="music_library_open_hint">Tap to choose music from your phone.</string>
     <!-- Caption on the track that played last, in the space the progress row takes while a track plays. -->
     <string name="music_last_played">Last played</string>
     <!-- Play button on the track that played last; %1$s is the track's title. -->

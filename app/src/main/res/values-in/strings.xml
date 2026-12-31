@@ -124,6 +124,14 @@
     <string name="music_connect_hint">Berikan akses notifikasi, lalu musik Anda akan muncul di sini dan dapat dikontrol dari dasbor.</string>
     <string name="music_nothing_playing">Tidak ada yang diputar</string>
     <string name="music_nothing_hint">Ketuk untuk melanjutkan pemutaran, atau buka aplikasi musik Anda.</string>
+    <string name="music_library_searching">Mencari server musik…</string>
+    <string name="music_library_none">Server musik tidak ditemukan</string>
+    <string name="music_library_none_hint">Jalankan server media di ponsel Anda, lalu hubungkan kedua perangkat ke Wi-Fi atau hotspot yang sama.</string>
+    <string name="music_library_failed">Server musik tidak merespons</string>
+    <string name="music_library_empty">Folder ini kosong</string>
+    <string name="music_library_play_all">Putar semua</string>
+    <string name="music_library_unplayable">Format ini tidak dapat diputar di sini</string>
+    <string name="music_library_open_hint">Ketuk untuk memilih musik dari ponsel Anda.</string>
     <string name="music_last_played">Terakhir diputar</string>
     <string name="music_resume">Lanjutkan %1$s</string>
     <string name="music_skip_previous">Sebelumnya</string>

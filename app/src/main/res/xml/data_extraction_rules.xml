@@ -25,6 +25,7 @@
         <exclude domain="file" path="active-route" />
         <!-- music_resume holds the track a media app played last (its app, title and artist), which the music card offers to resume after a restart. Titles and artists are personal data, and the privacy policy promises the record stays on the device. -->
         <exclude domain="file" path="datastore/music_resume.preferences_pb" />
+        <exclude domain="file" path="datastore/music_library_queue.preferences_pb" />
         <!-- camp holds the links the user looks for places with, which say where they go, the leaving checklist, and the names and Bluetooth addresses of the camping devices. The privacy policy promises all stay on the device. -->
         <exclude domain="file" path="datastore/camp.preferences_pb" />
     </cloud-backup>
@@ -42,6 +43,7 @@
         <exclude domain="file" path="active-route" />
         <!-- The last played track stays on this device (see cloud-backup). -->
         <exclude domain="file" path="datastore/music_resume.preferences_pb" />
+        <exclude domain="file" path="datastore/music_library_queue.preferences_pb" />
         <!-- The camp links, checklist and devices stay on this device (see cloud-backup). -->
         <exclude domain="file" path="datastore/camp.preferences_pb" />
     </device-transfer>

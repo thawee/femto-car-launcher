@@ -129,6 +129,14 @@
     <string name="music_connect_hint">امنح إذن الوصول إلى الإشعارات لتظهر موسيقاك هنا، ويمكنك التحكم فيها من لوحة القيادة.</string>
     <string name="music_nothing_playing">لا يتم تشغيل شيء</string>
     <string name="music_nothing_hint">انقر لاستئناف التشغيل، أو افتح تطبيق الموسيقى.</string>
+    <string name="music_library_searching">جارٍ البحث عن خوادم الموسيقى…</string>
+    <string name="music_library_none">لم يتم العثور على خادم موسيقى</string>
+    <string name="music_library_none_hint">شغّل خادم الوسائط على هاتفك، وصِل الجهازين بشبكة Wi-Fi نفسها أو بنقطة الاتصال نفسها.</string>
+    <string name="music_library_failed">لم يستجب خادم الموسيقى</string>
+    <string name="music_library_empty">هذا المجلد فارغ</string>
+    <string name="music_library_play_all">تشغيل الكل</string>
+    <string name="music_library_unplayable">لا يمكن تشغيل هذا التنسيق هنا</string>
+    <string name="music_library_open_hint">انقر لاختيار موسيقى من هاتفك.</string>
     <string name="music_last_played">آخر ما شُغّل</string>
     <string name="music_resume">استئناف %1$s</string>
     <string name="music_skip_previous">السابق</string>

@@ -170,7 +170,8 @@ internal class TripTrackingService : Service() {
             context.stopService(Intent(context, TripTrackingService::class.java))
         }
 
-        private const val NOTIFICATION_ID = 1001
+        // Not 1001: that is the number media3 gives the media notification of LibraryPlaybackService.
+        private const val NOTIFICATION_ID = 1003
         private const val CHANNEL_ID = "trip_tracking"
 
         // One notification refresh per second is plenty for a glance metric and

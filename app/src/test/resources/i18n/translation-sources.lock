@@ -375,6 +375,14 @@ string/music_expand_player 6b6a8ca7
 string/music_expand_player_header be619ba8
 string/music_forward 19190cce
 string/music_last_played 63abe4ec
+string/music_library_empty 3043f9fa
+string/music_library_failed 10673728
+string/music_library_none 163976fd
+string/music_library_none_hint 415b26d0
+string/music_library_open_hint 1c7b2954
+string/music_library_play_all 12e7b822
+string/music_library_searching 804b37b0
+string/music_library_unplayable 76f5e054
 string/music_listener_label 37e0c46d
 string/music_nothing_hint dbdec59c
 string/music_nothing_playing 6f851a75

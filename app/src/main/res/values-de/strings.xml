@@ -125,6 +125,14 @@
     <string name="music_connect_hint">Erteilen Sie den Benachrichtigungszugriff, dann erscheint Ihre Musik hier und lässt sich vom Dashboard aus steuern.</string>
     <string name="music_nothing_playing">Keine Wiedergabe</string>
     <string name="music_nothing_hint">Tippen, um die Wiedergabe fortzusetzen, oder Musik-App öffnen.</string>
+    <string name="music_library_searching">Musikserver werden gesucht…</string>
+    <string name="music_library_none">Kein Musikserver gefunden</string>
+    <string name="music_library_none_hint">Starten Sie den Medienserver auf Ihrem Smartphone und verbinden Sie beide Geräte mit demselben WLAN oder Hotspot.</string>
+    <string name="music_library_failed">Der Musikserver hat nicht geantwortet</string>
+    <string name="music_library_empty">Dieser Ordner ist leer</string>
+    <string name="music_library_play_all">Alle abspielen</string>
+    <string name="music_library_unplayable">Dieses Format kann hier nicht abgespielt werden</string>
+    <string name="music_library_open_hint">Tippen, um Musik von Ihrem Smartphone auszuwählen.</string>
     <string name="music_last_played">Zuletzt gespielt</string>
     <string name="music_resume">%1$s fortsetzen</string>
     <string name="music_skip_previous">Zurück</string>

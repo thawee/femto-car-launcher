@@ -134,6 +134,14 @@
     <string name="music_connect_hint">Предоставьте доступ к уведомлениям, и ваша музыка появится здесь с управлением прямо с рабочего экрана.</string>
     <string name="music_nothing_playing">Ничего не играет</string>
     <string name="music_nothing_hint">Нажмите, чтобы продолжить воспроизведение, или откройте музыкальное приложение.</string>
+    <string name="music_library_searching">Поиск музыкальных серверов…</string>
+    <string name="music_library_none">Музыкальный сервер не найден</string>
+    <string name="music_library_none_hint">Запустите медиасервер на телефоне и подключите оба устройства к одной сети Wi-Fi или точке доступа.</string>
+    <string name="music_library_failed">Музыкальный сервер не ответил</string>
+    <string name="music_library_empty">Эта папка пуста</string>
+    <string name="music_library_play_all">Воспроизвести все</string>
+    <string name="music_library_unplayable">Этот формат здесь не воспроизводится</string>
+    <string name="music_library_open_hint">Нажмите, чтобы выбрать музыку с телефона.</string>
     <string name="music_last_played">Недавнее</string>
     <string name="music_resume">Продолжить «%1$s»</string>
     <string name="music_skip_previous">Предыдущий трек</string>

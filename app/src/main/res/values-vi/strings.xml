@@ -124,6 +124,14 @@
     <string name="music_connect_hint">Cấp quyền truy cập thông báo để nhạc của bạn hiện ở đây và điều khiển được từ màn hình chính.</string>
     <string name="music_nothing_playing">Không phát gì</string>
     <string name="music_nothing_hint">Nhấn để tiếp tục phát hoặc mở ứng dụng nhạc của bạn.</string>
+    <string name="music_library_searching">Đang tìm máy chủ nhạc…</string>
+    <string name="music_library_none">Không tìm thấy máy chủ nhạc</string>
+    <string name="music_library_none_hint">Hãy bật máy chủ nội dung nghe nhìn trên điện thoại và kết nối cả hai thiết bị với cùng một Wi-Fi hoặc điểm phát sóng.</string>
+    <string name="music_library_failed">Máy chủ nhạc không phản hồi</string>
+    <string name="music_library_empty">Thư mục này trống</string>
+    <string name="music_library_play_all">Phát tất cả</string>
+    <string name="music_library_unplayable">Không thể phát định dạng này tại đây</string>
+    <string name="music_library_open_hint">Nhấn để chọn nhạc từ điện thoại của bạn.</string>
     <string name="music_last_played">Phát gần nhất</string>
     <string name="music_resume">Tiếp tục phát %1$s</string>
     <string name="music_skip_previous">Bài trước</string>

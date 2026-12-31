@@ -126,6 +126,14 @@
     <string name="music_connect_hint">Conceda acesso a notificações e sua música aparece aqui, com controles na tela principal.</string>
     <string name="music_nothing_playing">Nada tocando</string>
     <string name="music_nothing_hint">Toque para retomar a reprodução ou abra seu app de música.</string>
+    <string name="music_library_searching">Procurando servidores de música…</string>
+    <string name="music_library_none">Nenhum servidor de música encontrado</string>
+    <string name="music_library_none_hint">Inicie o servidor de mídia no seu telefone e conecte os dois dispositivos à mesma rede Wi-Fi ou ao mesmo ponto de acesso.</string>
+    <string name="music_library_failed">O servidor de música não respondeu</string>
+    <string name="music_library_empty">Esta pasta está vazia</string>
+    <string name="music_library_play_all">Reproduzir tudo</string>
+    <string name="music_library_unplayable">Este formato não pode ser reproduzido aqui</string>
+    <string name="music_library_open_hint">Toque para escolher músicas do seu telefone.</string>
     <string name="music_last_played">Última faixa</string>
     <string name="music_resume">Retomar %1$s</string>
     <string name="music_skip_previous">Anterior</string>

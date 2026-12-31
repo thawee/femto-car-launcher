@@ -124,6 +124,14 @@
     <string name="music_connect_hint">授予通知存取權後，你的音樂就會顯示在這裡，並可從儀表板控制。</string>
     <string name="music_nothing_playing">未在播放</string>
     <string name="music_nothing_hint">輕觸即可繼續播放，或開啟你的音樂應用程式。</string>
+    <string name="music_library_searching">正在尋找音樂伺服器…</string>
+    <string name="music_library_none">找不到音樂伺服器</string>
+    <string name="music_library_none_hint">請在手機上啟動媒體伺服器，並將兩部裝置連線至同一個 Wi-Fi 或熱點。</string>
+    <string name="music_library_failed">音樂伺服器沒有回應</string>
+    <string name="music_library_empty">此資料夾是空的</string>
+    <string name="music_library_play_all">全部播放</string>
+    <string name="music_library_unplayable">此處無法播放這種格式</string>
+    <string name="music_library_open_hint">輕觸即可從手機選擇音樂。</string>
     <string name="music_last_played">上次播放</string>
     <string name="music_resume">繼續播放「%1$s」</string>
     <string name="music_skip_previous">上一首</string>
