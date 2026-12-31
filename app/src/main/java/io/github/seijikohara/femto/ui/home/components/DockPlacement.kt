@@ -55,7 +55,8 @@ internal fun mapCreditClearsDock(
     // A bar wider than the content cap is clamped and centred (see
     // extendedDockMaxWidth), so it no longer reaches the bottom-start corner and
     // the credit belongs flush in it again.
-    return barWidth <= extendedDockMaxWidth(dockShowsStatus(barWidth, navCount, statusCount, metrics), metrics)
+    val showStatus = dockShowsStatus(barWidth, navCount, statusCount, metrics)
+    return barWidth <= extendedDockMaxWidth(if (showStatus) statusCount else 0, metrics)
 }
 
 // Margins that float the dock off its free edges by [margin] (a vertical rail's

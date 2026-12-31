@@ -52,11 +52,10 @@ class DockPreferencesTest {
         }
 
     @Test
-    fun `toggleStatusHidden hides then restores an id`() =
+    fun `Android battery starts hidden and can be restored`() =
         runTest {
             val store = freshStore()
 
-            store.toggleStatusHidden(DockStatusId.BATTERY)
             assertEquals(setOf(DockStatusId.BATTERY), store.statusHidden.first())
 
             store.toggleStatusHidden(DockStatusId.BATTERY)
@@ -68,6 +67,7 @@ class DockPreferencesTest {
         runTest {
             val store = freshStore()
 
+            store.setStatusClusterVisible(true)
             DockStatusId.entries.forEach { store.toggleStatusHidden(it) }
 
             // No keep-one floor here: the cluster is read-only, so an empty one
@@ -157,7 +157,7 @@ class DockPreferencesTest {
             assertEquals(DockNavId.entries, store.navOrder.first())
             assertEquals(emptySet(), store.navHidden.first())
             assertEquals(DockStatusId.entries, store.statusOrder.first())
-            assertEquals(emptySet(), store.statusHidden.first())
+            assertEquals(setOf(DockStatusId.BATTERY), store.statusHidden.first())
         }
 
     private suspend fun freshStore(): DockPreferences =

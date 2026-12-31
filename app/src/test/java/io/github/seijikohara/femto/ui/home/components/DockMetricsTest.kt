@@ -45,6 +45,17 @@ class DockMetricsTest {
         assertTrue(horizontalDockUsesPill(DockWidth.COMPACT, 1232.dp, NAV, STATUS, DockMetrics.Large))
     }
 
+    @Test
+    fun `a hidden battery frees an icon and gap for the dock`() {
+        for (metrics in listOf(DockMetrics.Standard, DockMetrics.Large)) {
+            val saved = metrics.statusIconSize + metrics.statusGap
+            val width = metrics.buttonSize * NAV + metrics.statusReserve + metrics.compactSlack - saved
+            assertTrue(dockShowsStatus(width, NAV, STATUS - 1, metrics))
+            assertTrue(!dockShowsStatus(width, NAV, STATUS, metrics))
+            assertEquals(extendedDockMaxWidth(STATUS, metrics) - saved, extendedDockMaxWidth(STATUS - 1, metrics))
+        }
+    }
+
     private fun metrics(
         size: DockSize = DockSize.LARGE,
         position: DockPosition = DockPosition.BOTTOM,

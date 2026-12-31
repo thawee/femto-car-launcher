@@ -120,6 +120,12 @@ internal data class DockConfig(
     val visibleStatus: List<DockStatusId> get() = statusOrder.filterNot { it in statusHidden }
 }
 
+// Keep the divider and margins, releasing one icon and gap per hidden indicator.
+private fun DockMetrics.reserveFor(statusCount: Int): Dp {
+    if (statusCount == 0) return 0.dp
+    return statusReserve - (statusIconSize + statusGap) * (DockStatusId.entries.size - statusCount)
+}
+
 // Below this dock extent (width for the horizontal bar, height for the
 // vertical rail) the read-only status cluster is dropped so the actionable
 // nav — the visible buttons — keeps room to render at >=
@@ -129,8 +135,9 @@ internal data class DockConfig(
 // the cluster must yield.
 private fun compactDockExtent(
     visibleNavCount: Int,
+    statusCount: Int,
     metrics: DockMetrics,
-): Dp = metrics.buttonSize * visibleNavCount + metrics.statusReserve + metrics.compactSlack
+): Dp = metrics.buttonSize * visibleNavCount + metrics.reserveFor(statusCount) + metrics.compactSlack
 
 /**
  * Width past which [DockWidth.EXTENDED]'s glass stops growing and centres.
@@ -144,11 +151,11 @@ private fun compactDockExtent(
  * here.
  */
 internal fun extendedDockMaxWidth(
-    showsStatus: Boolean,
+    statusCount: Int,
     metrics: DockMetrics = DockMetrics.Standard,
 ): Dp =
     metrics.navClusterMax +
-        (if (showsStatus) metrics.statusReserve else 0.dp) +
+        metrics.reserveFor(statusCount) +
         FemtoDimens.DockButtonMargin * 2
 
 // Whether the dock renders the read-only status cluster along [extent] (the
@@ -162,7 +169,7 @@ internal fun dockShowsStatus(
     navCount: Int,
     statusCount: Int,
     metrics: DockMetrics = DockMetrics.Standard,
-): Boolean = statusCount > 0 && extent >= compactDockExtent(navCount, metrics)
+): Boolean = statusCount > 0 && extent >= compactDockExtent(navCount, statusCount, metrics)
 
 // Whether the fixed-margin (pill) horizontal dock fits [availableWidth]: each nav
 // button takes its size and its two margins, plus the pill's edges, plus the status
@@ -175,7 +182,7 @@ private fun horizontalDockPillFits(
 ): Boolean {
     val pillButtonWidth = metrics.buttonSize + metrics.buttonMargin * 2
     val statusReserve =
-        if (dockShowsStatus(availableWidth, navCount, statusCount, metrics)) metrics.statusReserve else 0.dp
+        if (dockShowsStatus(availableWidth, navCount, statusCount, metrics)) metrics.reserveFor(statusCount) else 0.dp
     return pillButtonWidth * navCount + metrics.edgePadding * 2 + statusReserve <= availableWidth
 }
 
@@ -249,7 +256,7 @@ internal class DockEditState {
  *    nothing hidden).
  *  - A 1 dp divider separates the actionable nav from a read-only status
  *    cluster — [DockConfig.visibleStatus] (today's factory order: cellular,
- *    hidden on telephony-less units; Wi-Fi; Bluetooth; GPS reception; and a
+ *    hidden on telephony-less units; Wi-Fi; Bluetooth; GPS reception; and an optional device
  *    battery indicator with icon over percent, charging read from the bolt
  *    glyph and accent tint).
  *  - [updateBadge] puts a dot on the Settings button, where the Updates
@@ -341,6 +348,7 @@ private fun HorizontalDock(
         // nav keeps room, and an emptied cluster drops at any width — see
         // dockShowsStatus. Applied in both layouts.
         val showStatusCluster = dockShowsStatus(maxWidth, visibleNav.size, dockConfig.visibleStatus.size, metrics)
+        val extendedWidth = extendedDockMaxWidth(if (showStatusCluster) dockConfig.visibleStatus.size else 0, metrics)
         val usesPill =
             horizontalDockUsesPill(dockWidth, maxWidth, visibleNav.size, dockConfig.visibleStatus.size, metrics)
         // Long-pressing any nav button flips the bar into edit mode (see
@@ -367,7 +375,7 @@ private fun HorizontalDock(
                             // Fill the inset band up to the content-derived cap; the
                             // scaffold's centre alignment centres a capped bar the same
                             // way it centres the pill (see extendedDockMaxWidth).
-                            Modifier.widthIn(max = extendedDockMaxWidth(showStatusCluster, metrics)).fillMaxWidth()
+                            Modifier.widthIn(max = extendedWidth).fillMaxWidth()
                         },
                     ).glassChrome(MaterialTheme.shapes.large, hazeState, glassConfig),
             color = Color.Transparent,
@@ -391,10 +399,7 @@ private fun HorizontalDock(
                                 if (usesPill) {
                                     maxWidth
                                 } else {
-                                    minOf(
-                                        maxWidth,
-                                        extendedDockMaxWidth(showStatusCluster, metrics),
-                                    )
+                                    minOf(maxWidth, extendedWidth)
                                 }
                             ) -
                                 FemtoDimens.DockButtonMargin * 2,

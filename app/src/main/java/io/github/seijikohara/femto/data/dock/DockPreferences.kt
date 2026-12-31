@@ -191,8 +191,14 @@ internal class DockPreferences(
     override val statusOrder: Flow<List<DockStatusId>> =
         prefs.map { prefs -> resolveDockOrder(prefs[STATUS_ORDER_KEY]) }
 
+    // Older docks showed the Android device battery automatically. Preserve other
+    // hidden indicators on upgrade, and allow an explicit Show all to restore it.
+    private fun Preferences.hiddenStatus(): Set<DockStatusId> =
+        this[STATUS_HIDDEN_KEY]?.let { resolveDockHidden<DockStatusId>(it) }
+            ?: (resolveDockHidden<DockStatusId>(this[LEGACY_STATUS_HIDDEN_KEY]) + DockStatusId.BATTERY)
+
     override val statusHidden: Flow<Set<DockStatusId>> =
-        prefs.map { prefs -> resolveDockHidden(prefs[STATUS_HIDDEN_KEY]) }
+        prefs.map { prefs -> prefs.hiddenStatus() }
 
     override suspend fun setNavOrder(value: List<DockNavId>) {
         context.dockDataStore.editOrLog(
@@ -215,7 +221,7 @@ internal class DockPreferences(
 
     override suspend fun toggleStatusHidden(id: DockStatusId) {
         context.dockDataStore.editOrLog(TAG) { prefs ->
-            val current = resolveDockHidden<DockStatusId>(prefs[STATUS_HIDDEN_KEY])
+            val current = prefs.hiddenStatus()
             // No keep-one floor here, deliberately: toggleNavHidden's floor keeps the
             // dock ACTIONABLE, and read-only indicators have nothing to keep reachable.
             val updated = if (id in current) current - id else current + id
@@ -236,14 +242,14 @@ internal class DockPreferences(
     ) {
         context.dockDataStore.editOrLog(TAG) { prefs ->
             val order = resolveDockOrder<DockStatusId>(prefs[STATUS_ORDER_KEY])
-            val hidden = resolveDockHidden<DockStatusId>(prefs[STATUS_HIDDEN_KEY])
+            val hidden = prefs.hiddenStatus()
             prefs[STATUS_ORDER_KEY] =
                 moveWithinVisible(order, hidden, id, direction).map { it.name }.joinStoredList(ORDER_SEPARATOR)
         }
     }
 
     // Clearing every key makes the read path above fall back to each enum's
-    // declared order with an empty hidden set — today's factory default dock.
+    // declared order with only the Android device battery hidden.
     override suspend fun resetToDefaults() {
         context.dockDataStore.editOrLog(TAG) { it.clear() }
     }
@@ -252,6 +258,7 @@ internal class DockPreferences(
         val NAV_ORDER_KEY = stringPreferencesKey("dock_nav_order")
         val NAV_HIDDEN_KEY = stringSetPreferencesKey("dock_nav_hidden")
         val STATUS_ORDER_KEY = stringPreferencesKey("dock_status_order")
-        val STATUS_HIDDEN_KEY = stringSetPreferencesKey("dock_status_hidden")
+        val LEGACY_STATUS_HIDDEN_KEY = stringSetPreferencesKey("dock_status_hidden")
+        val STATUS_HIDDEN_KEY = stringSetPreferencesKey("dock_status_hidden_v2")
     }
 }
