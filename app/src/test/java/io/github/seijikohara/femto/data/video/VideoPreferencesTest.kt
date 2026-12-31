@@ -68,10 +68,21 @@ class VideoPreferencesTest {
             assertEquals(VideoSettings.Default.copy(sourceUri = SOURCE), store.settings.first())
         }
 
+    @Test
+    fun `a build that leaves the window out keeps it off for someone who had it on`() =
+        runTest {
+            val store = clearedStore()
+            store.setWindowEnabled(true)
+
+            val withoutWindow = VideoPreferences(ApplicationProvider.getApplicationContext(), offered = false)
+
+            assertEquals(false, withoutWindow.settings.first().windowEnabled)
+        }
+
     private suspend fun clearedStore(): VideoPreferences {
         val context = ApplicationProvider.getApplicationContext<Context>()
         context.videoDataStore.edit { it.clear() }
-        return VideoPreferences(context)
+        return VideoPreferences(context, offered = true)
     }
 
     private companion object {

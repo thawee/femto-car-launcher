@@ -31,7 +31,10 @@ class PanelsSectionVideoTest {
 
     private val actions = mutableListOf<SettingsAction>()
 
-    private fun setSection(video: VideoSettingsUi) {
+    private fun setSection(
+        video: VideoSettingsUi,
+        offered: Boolean = true,
+    ) {
         actions.clear()
         rule.setContent {
             FemtoTheme {
@@ -39,12 +42,22 @@ class PanelsSectionVideoTest {
                     uiState = SettingsUiState.Initial.copy(video = video),
                     onAction = { actions += it },
                     onOpenSystemSettings = {},
+                    videoWindowOffered = offered,
                 )
             }
         }
     }
 
     private val enabled = VideoSettingsUi.Initial.copy(windowEnabled = true)
+
+    @Test
+    fun `a build that leaves the video window out shows none of its rows`() {
+        setSection(enabled, offered = false)
+
+        rule.onAllNodesWithText("Video window").assertCountEquals(0)
+        rule.onAllNodesWithText("Video file").assertCountEquals(0)
+        rule.onAllNodesWithText(HIDE_PICTURE).assertCountEquals(0)
+    }
 
     @Test
     fun `the window switch is off by default and turns the window on`() {

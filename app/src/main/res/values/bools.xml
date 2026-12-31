@@ -6,4 +6,7 @@
     <!-- Whether the launcher offers route previews (issue #389 phase 3). Off in the stable build until routing has been
          checked on a head unit; the nightly build turns it on (app/src/nightly/res/values/bools.xml). -->
     <bool name="routing_enabled">false</bool>
+    <!-- Whether the launcher offers the video window. Off in Goodmiles Cabin: Settings hides its rows and the window
+         stays closed, also for someone who had turned it on. -->
+    <bool name="video_window_enabled">false</bool>
 </resources>

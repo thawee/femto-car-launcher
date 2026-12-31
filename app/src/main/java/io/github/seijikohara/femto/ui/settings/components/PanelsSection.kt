@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -54,6 +55,7 @@ internal fun PanelsSection(
     onAction: (SettingsAction) -> Unit,
     onOpenSystemSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    videoWindowOffered: Boolean = booleanResource(R.bool.video_window_enabled),
 ) = Column(modifier = modifier) {
     // Registered here, outside the rows that come and go with the window
     // switch, so a pick the user is making survives the rows leaving.
@@ -176,36 +178,38 @@ internal fun PanelsSection(
                 )
             }
         }
-        item { shapes ->
-            SwitchRow(
-                title = stringResource(R.string.settings_group_panel_video),
-                checked = uiState.video.windowEnabled,
-                onCheckedChange = { onAction(SettingsAction.SetVideoWindow(it)) },
-                shapes = shapes,
-                summary = stringResource(R.string.settings_panel_video_desc),
-            )
-        }
-        animatedItem(visible = uiState.video.windowEnabled) { shapes ->
-            ActionRow(
-                title = stringResource(R.string.settings_video_file),
-                onClick = pickVideo,
-                shapes = shapes,
-                summary =
-                    if (uiState.video.pickFailed) {
-                        stringResource(R.string.video_pick_failed)
-                    } else {
-                        videoFileSummary(uiState.video.file)
-                    },
-                summaryLiveRegion = uiState.video.pickFailed,
-                icon = Lucide.FolderOpen,
-            )
-        }
-        animatedItem(visible = uiState.video.windowEnabled) { shapes ->
-            VideoPictureGateRow(
-                hidePictureWhileDriving = uiState.video.hidePictureWhileDriving,
-                onAction = onAction,
-                shapes = shapes,
-            )
+        if (videoWindowOffered) {
+            item { shapes ->
+                SwitchRow(
+                    title = stringResource(R.string.settings_group_panel_video),
+                    checked = uiState.video.windowEnabled,
+                    onCheckedChange = { onAction(SettingsAction.SetVideoWindow(it)) },
+                    shapes = shapes,
+                    summary = stringResource(R.string.settings_panel_video_desc),
+                )
+            }
+            animatedItem(visible = uiState.video.windowEnabled) { shapes ->
+                ActionRow(
+                    title = stringResource(R.string.settings_video_file),
+                    onClick = pickVideo,
+                    shapes = shapes,
+                    summary =
+                        if (uiState.video.pickFailed) {
+                            stringResource(R.string.video_pick_failed)
+                        } else {
+                            videoFileSummary(uiState.video.file)
+                        },
+                    summaryLiveRegion = uiState.video.pickFailed,
+                    icon = Lucide.FolderOpen,
+                )
+            }
+            animatedItem(visible = uiState.video.windowEnabled) { shapes ->
+                VideoPictureGateRow(
+                    hidePictureWhileDriving = uiState.video.hidePictureWhileDriving,
+                    onAction = onAction,
+                    shapes = shapes,
+                )
+            }
         }
     }
 }

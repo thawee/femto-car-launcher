@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.common.catchIoAsDefaults
 import io.github.seijikohara.femto.data.common.editOrLog
 import io.github.seijikohara.femto.data.common.resetOnCorruption
@@ -73,13 +74,14 @@ internal val Context.videoDataStore: DataStore<Preferences> by preferencesDataSt
 /** DataStore-backed accessor for [VideoSettings]. Modelled on `UpdatePreferences`. */
 internal class VideoPreferences(
     private val context: Context,
+    private val offered: Boolean = context.resources.getBoolean(R.bool.video_window_enabled),
 ) : VideoSettingsStore {
     override val settings: Flow<VideoSettings> =
         context.videoDataStore.data
             .catchIoAsDefaults(TAG)
             .map { prefs ->
                 VideoSettings(
-                    windowEnabled = prefs[WINDOW_ENABLED_KEY] ?: VideoSettings.Default.windowEnabled,
+                    windowEnabled = offered && (prefs[WINDOW_ENABLED_KEY] ?: VideoSettings.Default.windowEnabled),
                     hidePictureWhileDriving =
                         prefs[HIDE_PICTURE_KEY] ?: VideoSettings.Default.hidePictureWhileDriving,
                     sourceUri = prefs[SOURCE_URI_KEY],
