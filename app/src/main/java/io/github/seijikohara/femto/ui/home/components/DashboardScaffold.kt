@@ -174,7 +174,7 @@ internal fun DashboardScaffold(
     val openPanel = panelsState.open
     val ownPackage = LocalContext.current.packageName
     val overlayAction =
-        remember(onAction, uiState.moving, ownPackage) {
+        remember(onAction, uiState.moving, ownPackage, hasNowPlaying) {
             { action: HomeAction ->
                 when (action) {
                     HomeAction.OpenAppDrawer -> {
@@ -187,6 +187,12 @@ internal fun DashboardScaffold(
 
                     HomeAction.OpenCamp if !uiState.moving -> {
                         panelsState.open(DashboardPanel.CAMP)
+                    }
+
+                    HomeAction.Shortcut(
+                        AppsBarShortcut.Music,
+                    ) if hasNowPlaying || !BuildConfig.MUSIC_SESSIONS_AVAILABLE -> {
+                        panelsState.openMusicFromDock(hasNowPlaying)
                     }
 
                     // The launcher's own player is not an app to open: its library is a panel.

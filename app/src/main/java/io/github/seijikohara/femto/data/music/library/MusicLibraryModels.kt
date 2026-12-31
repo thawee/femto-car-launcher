@@ -33,6 +33,7 @@ internal sealed interface LibraryEntry {
         val url: String,
         val artUrl: String?,
         val mimeType: String?,
+        val fallbackArtUrl: String? = null,
     ) : LibraryEntry {
         /** False for the formats the platform player has no reader for, whatever the device. */
         val playable: Boolean get() = mimeType?.lowercase() !in UnplayableMimeTypes

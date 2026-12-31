@@ -98,6 +98,7 @@ private class EntryFields(
     var creator: String? = null
     var album: String? = null
     var artUrl: String? = null
+    var thumbnail: String? = null
     var url: String? = null
     var mimeType: String? = null
 
@@ -107,13 +108,16 @@ private class EntryFields(
     fun trackOrNull(server: HttpUrl): LibraryEntry.Track? {
         val trackId = id ?: return null
         val trackUrl = url?.toHttpUrlOrNull()?.at(server) ?: return null
+        val small = thumbnail?.let(server::resolve)?.at(server)?.toString()
+        val full = artUrl?.let(server::resolve)?.at(server)?.toString()
         return LibraryEntry.Track(
             id = trackId,
             title = title.orBlankTo(trackId),
             artist = artist ?: creator,
             album = album,
             url = trackUrl.toString(),
-            artUrl = artUrl?.toHttpUrlOrNull()?.at(server)?.toString(),
+            artUrl = small ?: full,
+            fallbackArtUrl = full?.takeIf { small != null && it != small },
             mimeType = mimeType,
         )
     }
@@ -125,7 +129,7 @@ private fun String.folderTitle(id: String): String = trimStart('*', ' ').orBlank
 private fun String?.orBlankTo(fallback: String): String = this?.trim()?.takeIf { it.isNotEmpty() } ?: fallback
 
 // Read the children of the container or item the parser stands on, and leave it on the matching end tag. The first
-// audio resource and the first cover are kept: a server lists the original file and the full-size cover first.
+// audio resource is the original. MusicMate also advertises a small JPEG for the dashboard.
 private fun XmlPullParser.readEntryFields(): EntryFields {
     val fields = EntryFields(getAttributeValue(null, "id"))
     val depth = depth
@@ -150,7 +154,15 @@ private fun XmlPullParser.readEntryFields(): EntryFields {
             }
 
             "albumArtURI" -> {
-                fields.artUrl = fields.artUrl ?: textOrNull()
+                val isThumbnail = (0 until attributeCount).any {
+                    getAttributeName(it) == "profileID" && getAttributeValue(it) == "JPEG_TN"
+                }
+                val art = textOrNull()
+                if (isThumbnail || art?.substringAfterLast('/')?.startsWith("tn_") == true) {
+                    fields.thumbnail = fields.thumbnail ?: art
+                } else {
+                    fields.artUrl = fields.artUrl ?: art
+                }
             }
 
             "res" -> {

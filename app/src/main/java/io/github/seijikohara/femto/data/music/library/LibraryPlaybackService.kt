@@ -8,11 +8,28 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DataSourceBitmapLoader
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+
+internal fun libraryHttp() = DefaultHttpDataSource.Factory().setUserAgent(LIBRARY_USER_AGENT)
+
+// Start with half a second of audio. Keep enough compressed data for short hotspot dropouts,
+// and wait for a larger cushion after a stall to avoid repeatedly stopping and starting.
+@androidx.annotation.OptIn(UnstableApi::class)
+private fun libraryBuffer() =
+    DefaultLoadControl
+        .Builder()
+        .setBufferDurationsMsForStreaming(50_000, 60_000, 500, 4_000)
+        .setTargetBufferBytes(24 * 1024 * 1024)
+        .build()
 
 // A whole album of files this device cannot decode must not run through the folder at full speed.
 private const val MAX_SKIPS_IN_A_ROW = 5
@@ -27,11 +44,17 @@ private const val MAX_SKIPS_IN_A_ROW = 5
 internal class LibraryPlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
 
+    @androidx.annotation.OptIn(UnstableApi::class)
     override fun onCreate() {
         super.onCreate()
         val player =
             ExoPlayer
                 .Builder(this)
+                .setMediaSourceFactory(
+                    DefaultMediaSourceFactory(
+                        libraryHttp().setDefaultRequestProperties(mapOf("transferMode.dlna.org" to "Streaming")),
+                    ),
+                ).setLoadControl(libraryBuffer())
                 .setAudioAttributes(
                     AudioAttributes
                         .Builder()
@@ -46,7 +69,14 @@ internal class LibraryPlaybackService : MediaSessionService() {
         session =
             MediaSession
                 .Builder(this, player)
-                .setCallback(LocalFilesOnly)
+                .setBitmapLoader(
+                    DataSourceBitmapLoader
+                        .Builder(
+                            this,
+                        ).setDataSourceFactory(libraryHttp())
+                        .setMaximumOutputDimension(512)
+                        .build(),
+                ).setCallback(LocalFilesOnly)
                 .apply { launcherIntent()?.let(::setSessionActivity) }
                 .build()
     }

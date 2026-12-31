@@ -47,6 +47,31 @@ class DashboardDockTest {
     val rule = createComposeRule()
 
     @Test
+    fun music_dock_browses_when_idle_and_switches_between_player_and_library_with_a_track() {
+        val panels = DashboardPanelsState()
+        var hasTrack = false
+        rule.setContent {
+            FemtoTheme {
+                DashboardDock(
+                    systemStatus = fakeSystemStatus(),
+                    onAction = {
+                        assertEquals(HomeAction.Shortcut(AppsBarShortcut.Music), it)
+                        panels.openMusicFromDock(hasTrack)
+                    },
+                )
+            }
+        }
+        val music = rule.onNodeWithContentDescription(stringRes(R.string.nav_music))
+        music.performClickAndSettle(rule)
+        assertEquals(DashboardPanel.MUSIC_LIBRARY, panels.open)
+        hasTrack = true
+        music.performClickAndSettle(rule)
+        assertEquals(DashboardPanel.NOW_PLAYING, panels.open)
+        music.performClickAndSettle(rule)
+        assertEquals(DashboardPanel.MUSIC_LIBRARY, panels.open)
+    }
+
+    @Test
     fun tapping_assistant_dispatches_open_assistant() {
         var lastAction: HomeAction? = null
         rule.setContent {

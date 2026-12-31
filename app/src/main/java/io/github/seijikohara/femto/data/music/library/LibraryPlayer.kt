@@ -262,12 +262,19 @@ internal class LibraryPlayer(
     }
 
     private fun Player.nowPlaying(): Flow<NowPlaying?> =
-        changes().map { currentMediaItem?.mediaMetadata?.artworkUri }.distinctUntilChanged().flatMapLatest { art ->
-            combine(
-                changes(),
-                flowOf(art).map { it?.let { uri -> loadCover(uri.toString()) } }.onStart { emit(null) },
-            ) { _, cover -> snapshotOrNull(cover) }
-        }
+        changes()
+            .map {
+                val item = currentMediaItem
+                val url = item?.mediaMetadata?.artworkUri?.toString()
+                val track = playing?.tracks?.firstOrNull { it.id == item?.mediaId && it.artUrl == url }
+                TrackCover(url, track?.fallbackArtUrl, mediaMetadata.artworkData)
+            }.distinctUntilChanged()
+            .flatMapLatest { art ->
+                combine(
+                    changes(),
+                    flowOf(art).map { it.load(loadCover) }.onStart { emit(null) },
+                ) { _, cover -> snapshotOrNull(cover) }
+            }
 
     private fun Player.snapshotOrNull(cover: ImageBitmap?): NowPlaying? =
         currentMediaItem?.mediaMetadata?.let { metadata ->
@@ -415,14 +422,32 @@ private suspend fun connectToService(
     }
 }
 
-private suspend fun loadCover(url: String): ImageBitmap? =
+internal data class TrackCover(
+    val primary: String?,
+    val fallback: String?,
+    val embedded: ByteArray?,
+) {
+    suspend fun load(fetch: suspend (String) -> ImageBitmap?): ImageBitmap? =
+        primary?.let { fetch(it) }
+            ?: embedded?.takeIf { it.size <= MAX_COVER_BYTES }?.let { withContext(Dispatchers.IO) { decodeCover(it) } }
+            ?: fallback?.let { fetch(it) }
+}
+
+internal suspend fun loadCover(url: String): ImageBitmap? =
     withContext(Dispatchers.IO) {
         runCatchingUnlessCancelled(onFailure = { Log.w(TAG, "cover not loaded: ${it.javaClass.simpleName}") }) {
-            HttpClients.lan.newCall(Request.Builder().url(url).build()).awaitUse { response ->
-                val source = response.body.source()
-                if (!response.isSuccessful || source.request(MAX_COVER_BYTES + 1)) return@awaitUse null
-                decodeCover(source.readByteArray())
-            }
+            HttpClients.lan
+                .newCall(
+                    Request
+                        .Builder()
+                        .url(url)
+                        .header("User-Agent", LIBRARY_USER_AGENT)
+                        .build(),
+                ).awaitUse { response ->
+                    val source = response.body.source()
+                    if (!response.isSuccessful || source.request(MAX_COVER_BYTES + 1)) return@awaitUse null
+                    decodeCover(source.readByteArray())
+                }
         }.getOrNull()
     }
 
@@ -431,7 +456,7 @@ private fun decodeCover(bytes: ByteArray): ImageBitmap? {
     BitmapFactory.decodeByteArray(bytes, 0, bytes.size, size)
     val options =
         BitmapFactory.Options().apply {
-            inSampleSize = Integer.highestOneBit(max(1, minOf(size.outWidth, size.outHeight) / COVER_PX))
+            inSampleSize = Integer.highestOneBit(max(1, max(size.outWidth, size.outHeight) / COVER_PX))
         }
     return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)?.asImageBitmap()
 }

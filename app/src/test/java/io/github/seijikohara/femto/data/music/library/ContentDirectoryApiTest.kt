@@ -1,5 +1,8 @@
 package io.github.seijikohara.femto.data.music.library
 
+import android.graphics.Bitmap
+import androidx.core.net.toUri
+import androidx.media3.datasource.DataSpec
 import io.github.seijikohara.femto.testfixtures.loopbackHttpUrl
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
@@ -7,6 +10,7 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okio.Buffer
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,6 +35,48 @@ class ContentDirectoryApiTest {
 
     private val api = ContentDirectoryApi(OkHttpClient())
     private val location get() = web.loopbackHttpUrl("/dms/dev/abc/desc")
+
+    @Test
+    fun `a seek identifies Campervan and requests only the remaining bytes`() {
+        web.enqueue(MockResponse().setResponseCode(206).setHeader("Content-Range", "bytes 4-7/8").setBody("abcd"))
+        val stream = libraryHttp().createDataSource()
+        try {
+            stream.open(
+                DataSpec
+                    .Builder()
+                    .setUri(
+                        web.loopbackHttpUrl("/music/1/file.flac").toString().toUri(),
+                    ).setPosition(4)
+                    .build(),
+            )
+            val sent = web.takeRequest()
+            assertEquals("Campervan", sent.getHeader("User-Agent")?.substringBefore('/'))
+            assertEquals("bytes=4-", sent.getHeader("Range"))
+            assertEquals(4, stream.read(ByteArray(4), 0, 4))
+        } finally {
+            stream.close()
+        }
+    }
+
+    @Test
+    fun `a missing thumbnail falls back to a decodable full cover on the same server`() =
+        runTest {
+            val bytes = Buffer()
+            val image = Bitmap.createBitmap(32, 32, Bitmap.Config.ARGB_8888)
+            image.compress(Bitmap.CompressFormat.PNG, 100, bytes.outputStream())
+            web.enqueue(MockResponse().setResponseCode(404))
+            web.enqueue(MockResponse().setBody(bytes))
+            val cover = TrackCover(
+                web.loopbackHttpUrl("/coverart/tn_album").toString(),
+                web.loopbackHttpUrl("/coverart/album").toString(),
+                null,
+            )
+            assertEquals(32, cover.load(::loadCover)?.width)
+            assertEquals("/coverart/tn_album", web.takeRequest().path)
+            val full = web.takeRequest()
+            assertEquals("/coverart/album", full.path)
+            assertEquals(LIBRARY_USER_AGENT, full.getHeader("User-Agent"))
+        }
 
     @Test
     fun `the description names the server and its content directory`() =
@@ -68,7 +114,8 @@ class ContentDirectoryApiTest {
                         artist = "The Wayfinders",
                         album = "Night Routes",
                         url = "http://$host:9000/music/7/file.flac",
-                        artUrl = "http://$host:9000/coverart/a.jpg",
+                        artUrl = "http://$host:9000/coverart/tn_a",
+                        fallbackArtUrl = "http://$host:9000/coverart/a.jpg",
                         mimeType = "audio/flac",
                     ),
                 ),
@@ -84,6 +131,7 @@ class ContentDirectoryApiTest {
             assertTrue(api.browse(server(), "910999AC/DC <Live> & More", start = 200, count = 200).isSuccess)
 
             val sent = web.takeRequest()
+            assertEquals(LIBRARY_USER_AGENT, sent.getHeader("User-Agent"))
             val body = sent.body.readUtf8()
             assertEquals("\"urn:schemas-upnp-org:service:ContentDirectory:1#Browse\"", sent.getHeader("SOAPACTION"))
             assertTrue("<ObjectID>910999AC/DC &lt;Live&gt; &amp; More</ObjectID>" in body)
