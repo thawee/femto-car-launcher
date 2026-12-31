@@ -987,4 +987,12 @@
     <string name="trip_plan_reset">İlerlemeyi sıfırla</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">Sürüşe dön</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">Kabin adı</string>
+    <string name="cabin_renderer_enabled">DLNA üzerinden müzik al</string>
+    <string name="cabin_renderer_volume">Uzaktan ses kontrolüne izin ver</string>
+    <string name="cabin_renderer_auto_switch">Oynatma başladığında MusicMate uygulamasına geç</string>
+    <string name="cabin_renderer_network_hint">Yalnızca güvenilir Wi-Fi kullanın. Telefonunuzu aynı Wi-Fi ağına bağlayın. Bu ağdaki herkes oynatmayı kontrol edebilir; PIN yoktur.</string>
+    <string name="cabin_renderer_save">Kaydet</string>
 </resources>

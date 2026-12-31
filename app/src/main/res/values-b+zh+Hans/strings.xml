@@ -981,4 +981,12 @@
     <string name="trip_plan_reset">重置进度</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">返回驾驶模式</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">座舱昵称</string>
+    <string name="cabin_renderer_enabled">通过 DLNA 接收音乐</string>
+    <string name="cabin_renderer_volume">允许远程调节音量</string>
+    <string name="cabin_renderer_auto_switch">开始播放时切换到 MusicMate</string>
+    <string name="cabin_renderer_network_hint">仅使用可信的 Wi-Fi。将手机连接到同一个 Wi-Fi。此网络上的任何人都可以控制播放；无需 PIN 码。</string>
+    <string name="cabin_renderer_save">保存</string>
 </resources>

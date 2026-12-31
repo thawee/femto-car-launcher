@@ -96,6 +96,16 @@ Install [**Goodmiles**](https://github.com/thawee/Goodmiles) alongside **Goodmil
 
 ---
 
+## Control MusicMate from an iPad
+
+1. Connect the head unit, MusicMate server and iPad to the same trusted Wi-Fi network. The hotspot must allow devices to communicate and multicast discovery.
+2. On the stable Cabin dashboard, tap the music source arrow and choose **Goodmiles Cabin**. Set a nickname (up to 40 characters, default **Campervan**), enable **Receive music over DLNA** and save.
+3. In a UPnP/DLNA controller on the iPad, select MusicMate as the library and the Cabin nickname as the renderer. Choose a track and press Play. This uses DLNA, so it won't appear in the AirPlay picker.
+
+Cabin accepts HTTP audio links with a numeric IPv4 address on the same subnet. Artwork must come from the same host. Remote playback can switch the dashboard from YouTube Music to MusicMate. Turn off automatic switching to require selecting MusicMate first. Optional remote volume changes only MusicMate playback.
+
+Receiving and remote volume start off. DLNA has no PIN. Anyone on that subnet can control playback while receiving is enabled. The setting persists across Wi-Fi networks, so turn it off before joining a shared network.
+
 ## Documentation & hardware
 
 - **[Technical & Hardware Guide](TECHNICAL.md)** — compatible head units, JK BMS batteries, Bluetooth fridges, BTHome v2 temp & water tank sensors, architecture, and build/test commands.

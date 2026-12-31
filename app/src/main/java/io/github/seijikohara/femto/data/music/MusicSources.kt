@@ -13,6 +13,7 @@ import io.github.seijikohara.femto.data.common.editOrLog
 import io.github.seijikohara.femto.data.common.resetOnCorruption
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 
 private const val TAG = "MusicSources"
@@ -27,10 +28,11 @@ internal data class MusicApp(
 internal class MusicSources(
     private val context: Context,
 ) {
-    suspend fun read(): String? =
-        context.sources.data
-            .catchIoAsDefaults(TAG)
-            .first()[selected]
+    val selection = context.sources.data
+        .catchIoAsDefaults(TAG)
+        .map { it[selected] }
+
+    suspend fun read(): String? = selection.first()
 
     suspend fun save(app: MusicApp?) {
         context.sources.editOrLog(TAG) { prefs ->

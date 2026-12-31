@@ -981,4 +981,12 @@
     <string name="trip_plan_reset">Reset progres</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">Kembali berkendara</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">Nama kabin</string>
+    <string name="cabin_renderer_enabled">Terima musik melalui DLNA</string>
+    <string name="cabin_renderer_volume">Izinkan kontrol volume jarak jauh</string>
+    <string name="cabin_renderer_auto_switch">Beralih ke MusicMate saat pemutaran dimulai</string>
+    <string name="cabin_renderer_network_hint">Gunakan hanya Wi-Fi tepercaya. Hubungkan ponsel ke Wi-Fi yang sama. Siapa pun di jaringan ini dapat mengontrol pemutaran; tidak ada PIN.</string>
+    <string name="cabin_renderer_save">Simpan</string>
 </resources>

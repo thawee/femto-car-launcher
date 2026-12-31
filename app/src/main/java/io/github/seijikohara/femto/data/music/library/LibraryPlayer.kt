@@ -222,6 +222,24 @@ internal class LibraryPlayer(
     }
 
     // One at a time: two starts at once would each build a connection, and one of them would never be released.
+    // Remote queues are transient. Keep the last browsed folder available for offline resume.
+    internal val activePlayer: Player? get() = player.value
+
+    internal suspend fun playRemote(
+        tracks: List<LibraryEntry.Track>,
+        positionMs: Long,
+    ): Boolean {
+        val start = ++latestStart
+        val target = connectedPlayerOrNull() ?: return false
+        if (start != latestStart) return false
+        saving?.cancel()
+        playing = null
+        target.setMediaItems(tracks.map { it.toMediaItem() }, 0, positionMs)
+        target.prepare()
+        target.play()
+        return true
+    }
+
     private suspend fun connectedPlayerOrNull(): Player? =
         connecting.withLock {
             player.value ?: runCatchingUnlessCancelled(
@@ -448,7 +466,7 @@ internal suspend fun loadCover(url: String): ImageBitmap? =
                     Request
                         .Builder()
                         .url(url)
-                        .header("User-Agent", LIBRARY_USER_AGENT)
+                        .header("User-Agent", libraryUserAgent)
                         .build(),
                 ).awaitUse { response ->
                     val source = response.body.source()

@@ -59,6 +59,20 @@ class LibraryPlayerTest {
     )
 
     @Test
+    fun `remote playback starts at the requested position and leaves the saved folder available`() =
+        runTest(main.dispatcher) {
+            val library = player(FakeLastQueueStore(last))
+            assertTrue(library.playRemote(listOf(fakeLibraryTrack("remote")), 5000L))
+            val (items, index, position) = recorder.calls.first { it.first == "setMediaItems" }.second
+            assertEquals("remote", ((items as List<*>).single() as MediaItem).mediaId)
+            assertEquals(0 to 5000L, index to position)
+            assertTrue("play" in recorder.callNames)
+            assertTrue(library.resume())
+            val resumed = recorder.calls.last { it.first == "setMediaItems" }.second
+            assertEquals(61_000L, resumed[2])
+        }
+
+    @Test
     fun `the card offers the track it stopped at before anything is connected`() =
         runTest(main.dispatcher) {
             val state = player(FakeLastQueueStore(last)).cardState.first()

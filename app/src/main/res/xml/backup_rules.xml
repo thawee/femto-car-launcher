@@ -8,6 +8,7 @@
     <exclude domain="file" path="datastore/video_preferences.preferences_pb" />
     <exclude domain="file" path="active-route" />
     <exclude domain="file" path="datastore/music_resume.preferences_pb" />
+    <exclude domain="sharedpref" path="cabin_renderer.xml" />
     <exclude domain="file" path="datastore/music_library_queue.preferences_pb" />
     <exclude domain="file" path="datastore/camp.preferences_pb" />
 </full-backup-content>

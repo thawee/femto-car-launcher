@@ -981,4 +981,12 @@
     <string name="trip_plan_reset">Đặt lại tiến độ</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">Trở lại chế độ lái xe</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">Tên khoang xe</string>
+    <string name="cabin_renderer_enabled">Nhận nhạc qua DLNA</string>
+    <string name="cabin_renderer_volume">Cho phép điều chỉnh âm lượng từ xa</string>
+    <string name="cabin_renderer_auto_switch">Chuyển sang MusicMate khi bắt đầu phát</string>
+    <string name="cabin_renderer_network_hint">Chỉ sử dụng Wi-Fi đáng tin cậy. Kết nối điện thoại với cùng mạng Wi-Fi. Bất kỳ ai trên mạng này đều có thể điều khiển phát nhạc; không có mã PIN.</string>
+    <string name="cabin_renderer_save">Lưu</string>
 </resources>

@@ -9,6 +9,7 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSourceBitmapLoader
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -19,7 +20,7 @@ import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 
-internal fun libraryHttp() = DefaultHttpDataSource.Factory().setUserAgent(LIBRARY_USER_AGENT)
+internal fun libraryHttp() = DefaultHttpDataSource.Factory().setUserAgent(libraryUserAgent)
 
 // Start with half a second of audio. Keep enough compressed data for short hotspot dropouts,
 // and wait for a larger cushion after a stall to avoid repeatedly stopping and starting.
@@ -52,7 +53,11 @@ internal class LibraryPlaybackService : MediaSessionService() {
                 .Builder(this)
                 .setMediaSourceFactory(
                     DefaultMediaSourceFactory(
-                        libraryHttp().setDefaultRequestProperties(mapOf("transferMode.dlna.org" to "Streaming")),
+                        DataSource.Factory {
+                            libraryHttp()
+                                .setDefaultRequestProperties(mapOf("transferMode.dlna.org" to "Streaming"))
+                                .createDataSource()
+                        },
                     ),
                 ).setLoadControl(libraryBuffer())
                 .setAudioAttributes(
@@ -73,7 +78,7 @@ internal class LibraryPlaybackService : MediaSessionService() {
                     DataSourceBitmapLoader
                         .Builder(
                             this,
-                        ).setDataSourceFactory(libraryHttp())
+                        ).setDataSourceFactory { libraryHttp().createDataSource() }
                         .setMaximumOutputDimension(512)
                         .build(),
                 ).setCallback(LocalFilesOnly)

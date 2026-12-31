@@ -75,7 +75,7 @@ class ContentDirectoryApiTest {
             assertEquals("/coverart/tn_album", web.takeRequest().path)
             val full = web.takeRequest()
             assertEquals("/coverart/album", full.path)
-            assertEquals(LIBRARY_USER_AGENT, full.getHeader("User-Agent"))
+            assertEquals(libraryUserAgent, full.getHeader("User-Agent"))
         }
 
     @Test
@@ -131,7 +131,7 @@ class ContentDirectoryApiTest {
             assertTrue(api.browse(server(), "910999AC/DC <Live> & More", start = 200, count = 200).isSuccess)
 
             val sent = web.takeRequest()
-            assertEquals(LIBRARY_USER_AGENT, sent.getHeader("User-Agent"))
+            assertEquals(libraryUserAgent, sent.getHeader("User-Agent"))
             val body = sent.body.readUtf8()
             assertEquals("\"urn:schemas-upnp-org:service:ContentDirectory:1#Browse\"", sent.getHeader("SOAPACTION"))
             assertTrue("<ObjectID>910999AC/DC &lt;Live&gt; &amp; More</ObjectID>" in body)

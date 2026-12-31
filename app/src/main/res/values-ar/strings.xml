@@ -1011,4 +1011,12 @@
     <string name="trip_plan_reset">إعادة تعيين التقدم</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">العودة إلى وضع القيادة</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">اسم المقصورة</string>
+    <string name="cabin_renderer_enabled">استقبال الموسيقى عبر DLNA</string>
+    <string name="cabin_renderer_volume">السماح بالتحكم في مستوى الصوت عن بُعد</string>
+    <string name="cabin_renderer_auto_switch">التبديل إلى MusicMate عند بدء التشغيل</string>
+    <string name="cabin_renderer_network_hint">استخدم شبكة Wi-Fi موثوقة فقط. صِل هاتفك بشبكة Wi-Fi نفسها. يمكن لأي شخص على هذه الشبكة التحكم في التشغيل؛ لا يوجد رمز PIN.</string>
+    <string name="cabin_renderer_save">حفظ</string>
 </resources>

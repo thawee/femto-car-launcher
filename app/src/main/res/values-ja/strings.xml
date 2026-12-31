@@ -981,4 +981,12 @@
     <string name="trip_plan_reset">進捗をリセット</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">ドライブに戻る</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">キャビンの名前</string>
+    <string name="cabin_renderer_enabled">DLNA で音楽を受信</string>
+    <string name="cabin_renderer_volume">リモート音量調整を許可</string>
+    <string name="cabin_renderer_auto_switch">再生開始時に MusicMate に切り替え</string>
+    <string name="cabin_renderer_network_hint">信頼できる Wi-Fi のみを使用してください。スマートフォンを同じ Wi-Fi に接続してください。このネットワーク上の誰でも再生を操作できます。PIN はありません。</string>
+    <string name="cabin_renderer_save">保存</string>
 </resources>

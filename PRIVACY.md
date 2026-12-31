@@ -46,6 +46,10 @@ The video window plays a file you pick with the system file picker, from the dev
 
 So that the music card can offer to resume what played before the app restarted, the app keeps the last track a media app played in a small file on the device: the media app's package name, and the title and artist that app published for the track. The app records a track only while it plays, and only from an app it can open; a newer track replaces it. The app deletes the record when you turn off its notification access, at the latest the next time the dashboard is shown. When the media app that played the track is uninstalled or can no longer be opened, the app drops the record the next time the dashboard is opened, or when you press the card's play button. The record stays on the device, outside backup and device transfer, and the app sends it nowhere. When you tap the card's play button, the app asks the media app that played the track to resume it. If that app does not start playing, the app presses the play media key, which Android passes to the media app it chooses; if still nothing plays and the dashboard is on screen, the app opens the media app that played the track. None of these requests carries the title or the artist.
 
+### Optional local DLNA playback
+
+Cabin stores your chosen nickname, renderer ID and receiver preferences locally and excludes them from Android backups. MusicMate requests identify Cabin using a network-safe version of the nickname. When you enable receiving, Cabin uses Wi-Fi multicast to advertise the nickname and renderer ID. Devices on the same subnet can read track details, send playback commands and, if allowed separately, change player volume. DLNA provides no pairing or encryption. Use trusted Wi-Fi and disable receiving before changing networks.
+
 ## Third parties
 
 The app contacts the following services, each governed by its own privacy policy. Map, weather, and address requests carry your location coordinates; font downloads, update checks, and the requests for saved map regions and routing data carry none, though a request for routing data names the 5° × 5° area it covers:

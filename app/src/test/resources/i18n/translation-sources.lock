@@ -27,6 +27,12 @@ string/assistant_voice_mic 186352a8
 string/assistant_voice_search 49c266ba
 string/attribution_open_licenses 407d7005
 string/battery_percent 0edb69de
+string/cabin_renderer_auto_switch f664986b
+string/cabin_renderer_enabled e1f4a14c
+string/cabin_renderer_network_hint 11e77d9a
+string/cabin_renderer_nickname a40acf9d
+string/cabin_renderer_save 1509f561
+string/cabin_renderer_volume 0e7e7d31
 string/calendar_all_day 34233e54
 string/calendar_expand 4fccfc9c
 string/calendar_no_events 2197f620

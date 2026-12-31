@@ -987,4 +987,12 @@
     <string name="trip_plan_reset">Fortschritt zurücksetzen</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">Zurück zum Fahren</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">Kabinenname</string>
+    <string name="cabin_renderer_enabled">Musik über DLNA empfangen</string>
+    <string name="cabin_renderer_volume">Lautstärkeregelung aus der Ferne erlauben</string>
+    <string name="cabin_renderer_auto_switch">Bei Wiedergabestart zu MusicMate wechseln</string>
+    <string name="cabin_renderer_network_hint">Nur vertrauenswürdiges WLAN verwenden. Verbinde dein Telefon mit demselben WLAN. Alle in diesem Netzwerk können die Wiedergabe steuern; es gibt keine PIN.</string>
+    <string name="cabin_renderer_save">Speichern</string>
 </resources>

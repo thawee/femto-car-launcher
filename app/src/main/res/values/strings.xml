@@ -1265,4 +1265,13 @@
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">Return to drive</string>
     <string name="camp_checklist_progress" translatable="false">%1$s · %2$s / %3$s</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_title" translatable="false">Goodmiles Cabin</string>
+    <string name="cabin_renderer_nickname">Cabin nickname</string>
+    <string name="cabin_renderer_enabled">Receive music over DLNA</string>
+    <string name="cabin_renderer_volume">Allow remote volume control</string>
+    <string name="cabin_renderer_auto_switch">Switch to MusicMate when playback starts</string>
+    <string name="cabin_renderer_network_hint">Use trusted Wi-Fi only. Connect your phone to the same Wi-Fi. Anyone on this network can control playback; there is no PIN.</string>
+    <string name="cabin_renderer_save">Save</string>
 </resources>

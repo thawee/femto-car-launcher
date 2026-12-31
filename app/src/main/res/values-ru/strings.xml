@@ -1020,4 +1020,12 @@
     <string name="trip_plan_reset">Сбросить прогресс</string>
     <string name="trip_plan_gps_badge">GPS</string>
     <string name="camp_return_to_drive">Вернуться к вождению</string>
+
+    <!-- Goodmiles Cabin DLNA receiver settings. -->
+    <string name="cabin_renderer_nickname">Название салона</string>
+    <string name="cabin_renderer_enabled">Принимать музыку по DLNA</string>
+    <string name="cabin_renderer_volume">Разрешить удалённое управление громкостью</string>
+    <string name="cabin_renderer_auto_switch">Переключаться на MusicMate при начале воспроизведения</string>
+    <string name="cabin_renderer_network_hint">Используйте только доверенную сеть Wi-Fi. Подключите телефон к той же сети Wi-Fi. Любой пользователь этой сети может управлять воспроизведением; PIN-кода нет.</string>
+    <string name="cabin_renderer_save">Сохранить</string>
 </resources>

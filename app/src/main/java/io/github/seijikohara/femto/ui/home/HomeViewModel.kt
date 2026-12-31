@@ -55,6 +55,7 @@ import io.github.seijikohara.femto.data.music.MusicSessionRepository
 import io.github.seijikohara.femto.data.music.PlatformResumePort
 import io.github.seijikohara.femto.data.music.ResumeOutcome
 import io.github.seijikohara.femto.data.music.library.LibraryPlayer
+import io.github.seijikohara.femto.data.music.library.renderer.CabinRenderer
 import io.github.seijikohara.femto.data.places.ReceivedPlace
 import io.github.seijikohara.femto.data.places.ReceivedPlaceInbox
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -645,6 +646,7 @@ internal val HomeViewModelFactory: ViewModelProvider.Factory =
             // One source for the card: the other apps' sessions where this build can have notification access, and the
             // launcher's own player, which needs none, in the sideloaded stable build.
             val libraryPlayer = LibraryPlayer.shared.get(application)
+            CabinRenderer.shared.get(application)
             val resumer = MediaResumer(port = PlatformResumePort(application), forget = lastPlayed::forget)
             val audioSpectrum = AudioSpectrumRepository(application)
             val calendarPreferences = CalendarPreferences(application)

@@ -14,7 +14,8 @@ import okhttp3.Response
 import okio.IOException
 
 // MusicMate uses the first User-Agent token as the renderer name.
-internal const val LIBRARY_USER_AGENT = "Campervan/1.0 (Goodmiles Cabin)"
+@Volatile
+internal var libraryUserAgent = "Campervan/1.0 (Goodmiles Cabin)"
 
 private const val SERVICE = "urn:schemas-upnp-org:service:ContentDirectory:1"
 private val XmlType = "text/xml; charset=\"utf-8\"".toMediaType()
@@ -53,7 +54,7 @@ internal class ContentDirectoryApi(
     ): Result<T> =
         withContext(ioDispatcher) {
             runCatchingExceptionsUnlessCancelled {
-                val identified = request.newBuilder().header("User-Agent", LIBRARY_USER_AGENT).build()
+                val identified = request.newBuilder().header("User-Agent", libraryUserAgent).build()
                 client.newCall(identified).awaitUse { response -> parse(response.boundedText()) }
             }
         }
