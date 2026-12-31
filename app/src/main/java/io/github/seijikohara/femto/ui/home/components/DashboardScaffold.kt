@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -157,9 +158,13 @@ internal fun DashboardScaffold(
     LaunchedEffect(video.state.windowEnabled) {
         if (!video.state.windowEnabled) panelsState.close(DashboardPanel.VIDEO)
     }
-    // The camp panel is for a standing vehicle: driving off closes it.
+    var showMusicMenu by remember { mutableStateOf(false) }
     LaunchedEffect(uiState.moving) {
-        if (uiState.moving) panelsState.close(DashboardPanel.CAMP)
+        if (uiState.moving) {
+            panelsState.close(DashboardPanel.CAMP)
+            panelsState.close(DashboardPanel.MUSIC_LIBRARY)
+            showMusicMenu = false
+        }
     }
     val coPilot by CoPilotStore.settings.collectAsStateWithLifecycle()
     // Driving motion lock: exit dock edit mode automatically when the van starts moving.
@@ -173,8 +178,22 @@ internal fun DashboardScaffold(
     // open panel, which also keys their gesture detectors.
     val openPanel = panelsState.open
     val ownPackage = LocalContext.current.packageName
-    val picker = if (!BuildConfig.MUSIC_SESSIONS_AVAILABLE) rememberMusicPicker(panelsState, onAction) else null
+    val openMusicMenu = remember { { showMusicMenu = true } }
+    val picker = if (!BuildConfig.MUSIC_SESSIONS_AVAILABLE) {
+        rememberMusicPicker(panelsState, uiState.moving, uiState.musicState, openMusicMenu, onAction)
+    } else {
+        null
+    }
+    if (picker != null && showMusicMenu && !uiState.moving) {
+        MusicSourceMenu(picker) { showMusicMenu = false }
+    }
     val external = picker?.external
+    LaunchedEffect(external) {
+        if (external != null) {
+            panelsState.close(DashboardPanel.NOW_PLAYING)
+            panelsState.close(DashboardPanel.MUSIC_LIBRARY)
+        }
+    }
     val overlayAction =
         remember(onAction, uiState.moving, ownPackage, hasNowPlaying, external) {
             { action: HomeAction ->
@@ -195,7 +214,7 @@ internal fun DashboardScaffold(
                         AppsBarShortcut.Music,
                     ) if hasNowPlaying || !BuildConfig.MUSIC_SESSIONS_AVAILABLE -> {
                         if (external == null) {
-                            panelsState.openMusicFromDock(hasNowPlaying)
+                            panelsState.openMusicFromDock(hasNowPlaying, uiState.moving)
                         } else {
                             onAction(HomeAction.LaunchMusicSource(external.packageName))
                         }
@@ -203,7 +222,7 @@ internal fun DashboardScaffold(
 
                     // The launcher's own player is not an app to open: its library is a panel.
                     is HomeAction.LaunchMusicSource if action.packageName == ownPackage -> {
-                        panelsState.open(DashboardPanel.MUSIC_LIBRARY)
+                        panelsState.openMusicFromCard(hasNowPlaying, uiState.moving)
                     }
 
                     // Without access to other apps' sessions there is none to resume.
@@ -212,7 +231,7 @@ internal fun DashboardScaffold(
                     }
 
                     HomeAction.PlayDefaultMusic if !BuildConfig.MUSIC_SESSIONS_AVAILABLE -> {
-                        panelsState.open(DashboardPanel.MUSIC_LIBRARY)
+                        panelsState.openMusicFromCard(hasNowPlaying, uiState.moving)
                     }
 
                     else -> {
@@ -386,6 +405,9 @@ internal fun DashboardScaffold(
 
     // The dock as a glass bar / rail on its edge, drawn over the full-bleed map.
     DashboardDock(
+        musicApp = external,
+        isParked = !uiState.moving,
+        onChooseMusicSource = if (picker != null) openMusicMenu else null,
         systemStatus = uiState.systemStatus,
         onAction = overlayAction,
         position = settings.dockPosition,

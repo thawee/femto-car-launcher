@@ -43,8 +43,25 @@ internal class DashboardPanelsState(
 
     fun isOpen(panel: DashboardPanel): Boolean = open == panel
 
-    /** A second tap from the player browses the library without interrupting playback. */
-    fun openMusicFromDock(hasNowPlaying: Boolean) {
+    fun openMusicFromCard(
+        hasNowPlaying: Boolean,
+        moving: Boolean,
+    ) {
+        when {
+            !moving -> open(DashboardPanel.MUSIC_LIBRARY)
+            hasNowPlaying -> open(DashboardPanel.NOW_PLAYING)
+        }
+    }
+
+    /** While parked, a second tap browses the library without interrupting playback. */
+    fun openMusicFromDock(
+        hasNowPlaying: Boolean,
+        moving: Boolean = false,
+    ) {
+        if (moving) {
+            openMusicFromCard(hasNowPlaying, moving)
+            return
+        }
         open(
             if (hasNowPlaying && !isOpen(DashboardPanel.NOW_PLAYING)) {
                 DashboardPanel.NOW_PLAYING

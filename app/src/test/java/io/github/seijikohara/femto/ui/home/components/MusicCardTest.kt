@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -55,7 +56,7 @@ class MusicCardTest {
 
     @Test
     fun source_picker_switches_both_ways_without_triggering_the_card() {
-        val app = MusicApp("test.music", "Test Music")
+        val app = MusicApp("com.google.android.apps.youtube.music", "YouTube Music")
         val picks = mutableListOf<MusicApp?>()
         rule.setContent {
             FemtoTheme {
@@ -81,11 +82,39 @@ class MusicCardTest {
                 )
             }
         }
-        rule.onNodeWithText("MusicMate ▾").performClickAndSettle(rule)
-        rule.onNodeWithText(app.label).performClickAndSettle(rule)
-        rule.onNodeWithText("Test Music ▾").performClickAndSettle(rule)
+        rule.onNodeWithText("MusicMate").assertIsSelected()
+        rule.onNodeWithText("YT Music").performClickAndSettle(rule)
+        rule.onNodeWithText("YT Music").assertIsSelected()
         rule.onNodeWithText("MusicMate").performClickAndSettle(rule)
         assertEquals(listOf(app, null), picks)
+    }
+
+    @Test
+    fun moving_keeps_quick_switches_and_hides_settings() {
+        val app = MusicApp("com.google.android.apps.youtube.music", "YouTube Music")
+        val picks = mutableListOf<MusicApp?>()
+        rule.setContent {
+            FemtoTheme {
+                MusicSourcePicker(MusicPicker(listOf(app), app, moving = true) { picks.add(it) })
+            }
+        }
+        rule.onNodeWithText("•••").assertDoesNotExist()
+        rule.onNodeWithText("YT Music").assertIsSelected()
+        rule.onNodeWithText("MusicMate").performClickAndSettle(rule)
+        assertEquals(listOf<MusicApp?>(null), picks)
+    }
+
+    @Test
+    fun parked_menu_is_available_without_youtube_installed() {
+        var opened = false
+        rule.setContent {
+            FemtoTheme {
+                MusicSourcePicker(MusicPicker(emptyList(), null, onMore = { opened = true }) {})
+            }
+        }
+        rule.onNodeWithText("YT Music").assertDoesNotExist()
+        rule.onNodeWithText("•••").performClickAndSettle(rule)
+        assertEquals(true, opened)
     }
 
     @Test

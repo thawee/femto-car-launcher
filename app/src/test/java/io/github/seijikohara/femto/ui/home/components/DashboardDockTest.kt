@@ -14,6 +14,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.display.DockPosition
 import io.github.seijikohara.femto.data.dock.DockNavId
 import io.github.seijikohara.femto.data.dock.DockStatusId
+import io.github.seijikohara.femto.data.music.MusicApp
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
 import io.github.seijikohara.femto.testfixtures.RequestedWindowSizeRule
 import io.github.seijikohara.femto.testfixtures.fakeSystemStatus
@@ -45,6 +46,35 @@ class DashboardDockTest {
 
     @get:Rule(order = 1)
     val rule = createComposeRule()
+
+    @Test
+    fun moving_never_opens_the_music_library_from_the_dock_or_card() {
+        val panels = DashboardPanelsState()
+        panels.openMusicFromDock(hasNowPlaying = false, moving = true)
+        assertEquals(null, panels.open)
+        panels.openMusicFromDock(hasNowPlaying = true, moving = true)
+        panels.openMusicFromDock(hasNowPlaying = true, moving = true)
+        panels.openMusicFromCard(hasNowPlaying = true, moving = true)
+        assertEquals(DashboardPanel.NOW_PLAYING, panels.open)
+    }
+
+    @Test
+    fun selected_player_labels_the_dock_and_long_press_opens_the_parked_picker() {
+        var choices = 0
+        rule.setContent {
+            FemtoTheme {
+                DashboardDock(
+                    systemStatus = fakeSystemStatus(),
+                    musicApp = MusicApp("test.music", "Test Music"),
+                    onAction = { error("Long press should not launch the player") },
+                    onChooseMusicSource = { choices++ },
+                )
+            }
+        }
+        rule.onNodeWithContentDescription("Test Music").performTouchInput { longClick() }
+        rule.waitForIdle()
+        assertEquals(1, choices)
+    }
 
     @Test
     fun music_dock_browses_when_idle_and_switches_between_player_and_library_with_a_track() {

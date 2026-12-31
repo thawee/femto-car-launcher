@@ -96,10 +96,18 @@ Install [**Goodmiles**](https://github.com/thawee/Goodmiles) alongside **Goodmil
 
 ---
 
+## Switch music players
+
+On the stable Cabin dashboard, tap **MusicMate** or **YT Music** on the music card. Cabin highlights the selection and remembers it after restart. YouTube Music must be installed. Choosing another installed player from the parked menu replaces the YT Music shortcut while that player is selected.
+
+The music dock opens the selected player. Launching an external player pauses MusicMate. Switching back resumes the current MusicMate queue or tries the last saved track. External playback controls and automatic pausing depend on the selected app accepting an Android media browser connection. External apps can open over the map.
+
+While parked, tap **•••** on the music card or long-press the music dock to choose another app or edit Cabin settings. When Cabin detects motion, the library and music settings close and the upcoming queue is hidden. The player shortcuts and available playback controls stay on the dashboard.
+
 ## Control MusicMate from an iPad
 
 1. Connect the head unit, MusicMate server and iPad to the same trusted Wi-Fi network. The hotspot must allow devices to communicate and multicast discovery.
-2. On the stable Cabin dashboard, tap the music source arrow and choose **Goodmiles Cabin**. Set a nickname (up to 40 characters, default **Campervan**), enable **Receive music over DLNA** and save.
+2. While parked, tap **•••** on the music card and choose **Goodmiles Cabin**. Set a nickname (up to 40 characters, default **Campervan**), enable **Receive music over DLNA** and save.
 3. In a UPnP/DLNA controller on the iPad, select MusicMate as the library and the Cabin nickname as the renderer. Choose a track and press Play. This uses DLNA, so it won't appear in the AirPlay picker.
 
 Cabin accepts HTTP audio links with a numeric IPv4 address on the same subnet. Artwork must come from the same host. Remote playback can switch the dashboard from YouTube Music to MusicMate. Turn off automatic switching to require selecting MusicMate first. Optional remote volume changes only MusicMate playback.

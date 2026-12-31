@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
@@ -215,7 +216,18 @@ internal fun FloatingCardColumn(
                         weather = weather.takeIf { panels.weather },
                         music = music,
                         weatherSample = weatherSample,
-                        musicSample = { MusicHeightSample(showAlbum = musicShowAlbum) },
+                        musicSample = {
+                            MusicHeightSample(
+                                showAlbum = musicShowAlbum,
+                                modifier = if (musicPicker ==
+                                    null
+                                ) {
+                                    Modifier
+                                } else {
+                                    Modifier.padding(top = FemtoDimens.MinTouchTarget)
+                                },
+                            )
+                        },
                         musicWidth = rowMusicWidth,
                         gap = cardGap,
                         modifier = Modifier.fillMaxWidth(),

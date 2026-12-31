@@ -98,7 +98,7 @@ internal fun MusicEmptyState(
     title = picker?.external?.let { stringResource(R.string.music_open_source, it.label) }
         ?: stringResource(R.string.music_nothing_playing),
     hint = when {
-        picker?.external != null -> ""
+        picker?.external != null || picker?.moving == true -> ""
         opensLibrary -> stringResource(R.string.music_library_open_hint)
         else -> stringResource(R.string.music_nothing_hint)
     },
@@ -142,8 +142,12 @@ private fun MusicIdleState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            if (picker != null) {
-                MusicSourcePicker(picker)
+            if (picker?.controls != null) {
+                TransportRow(
+                    isPlaying = picker.controls.isPlaying,
+                    onCommand = picker.controls::send,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             } else {
                 FemtoIcon(
                     imageVector = icon,
@@ -200,7 +204,6 @@ internal fun MusicLastPlayedState(
     // The marquee gate the Playing card's lines take: long lines scroll only
     // while the vehicle is stationary.
     stationary: Boolean,
-    picker: MusicPicker? = null,
 ) = MusicCardLayout(
     // The Playing card's card-wide tap, with the label that names the app.
     openLabel = stringResource(R.string.music_open_source, state.appName),
@@ -213,7 +216,6 @@ internal fun MusicLastPlayedState(
         },
     meta = { metaModifier ->
         MusicMetaAndProgress(
-            picker = picker,
             source = state.appName,
             sourceIcon = state.appIcon,
             title = state.track.title,

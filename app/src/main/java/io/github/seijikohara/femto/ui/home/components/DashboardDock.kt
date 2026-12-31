@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.ui.home.components
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -36,8 +38,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -52,6 +57,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import androidx.core.graphics.drawable.toBitmap
 import com.composables.icons.lucide.Bluetooth
 import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.LayoutGrid
@@ -71,6 +77,7 @@ import io.github.seijikohara.femto.data.display.DockWidth
 import io.github.seijikohara.femto.data.dock.DockNavId
 import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.dock.mergeVisibleOrder
+import io.github.seijikohara.femto.data.music.MusicApp
 import io.github.seijikohara.femto.data.system.SystemStatus
 import io.github.seijikohara.femto.data.volume.MediaVolume
 import io.github.seijikohara.femto.ui.common.EditChip
@@ -97,6 +104,8 @@ import io.github.seijikohara.femto.ui.theme.FemtoTheme
 import io.github.seijikohara.femto.ui.theme.MirroredIcons
 import io.github.seijikohara.femto.ui.theme.Motion
 import io.github.seijikohara.femto.ui.theme.PreviewLightDark
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * The dock's data-driven layout: which nav buttons and status indicators show,
@@ -281,6 +290,9 @@ internal fun DashboardDock(
     volume: MediaVolume? = null,
     edit: DockEditState = remember { DockEditState() },
     metrics: DockMetrics = DockMetrics.Standard,
+    musicApp: MusicApp? = null,
+    isParked: Boolean = true,
+    onChooseMusicSource: (() -> Unit)? = null,
 ) = when (position) {
     DockPosition.BOTTOM, DockPosition.TOP -> {
         HorizontalDock(
@@ -296,6 +308,9 @@ internal fun DashboardDock(
             volume = volume,
             edit = edit,
             metrics = metrics,
+            musicApp = musicApp,
+            isParked = isParked,
+            onChooseMusicSource = onChooseMusicSource,
         )
     }
 
@@ -312,6 +327,9 @@ internal fun DashboardDock(
             volume = volume,
             edit = edit,
             metrics = metrics,
+            musicApp = musicApp,
+            isParked = isParked,
+            onChooseMusicSource = onChooseMusicSource,
         )
     }
 }
@@ -330,6 +348,9 @@ private fun HorizontalDock(
     volume: MediaVolume? = null,
     edit: DockEditState = remember { DockEditState() },
     metrics: DockMetrics = DockMetrics.Standard,
+    musicApp: MusicApp? = null,
+    isParked: Boolean = true,
+    onChooseMusicSource: (() -> Unit)? = null,
 ) {
     val visibleNav = dockConfig.visibleNav
     // Read the available width before committing to a layout. The fixed-margin
@@ -351,7 +372,7 @@ private fun HorizontalDock(
         val extendedWidth = extendedDockMaxWidth(if (showStatusCluster) dockConfig.visibleStatus.size else 0, metrics)
         val usesPill =
             horizontalDockUsesPill(dockWidth, maxWidth, visibleNav.size, dockConfig.visibleStatus.size, metrics)
-        // Long-pressing any nav button flips the bar into edit mode (see
+        // Long-pressing a nav button other than Music enters edit mode (see
         // HorizontalDockEditor), which keeps everything inside the bar: the tiles
         // take the nav's place and Reset dock / Done the status cluster's. Where
         // one row cannot hold them the bar grows toward the map while editing.
@@ -431,6 +452,9 @@ private fun HorizontalDock(
                                     updateBadge = updateBadge,
                                     volume = volume,
                                     metrics = metrics,
+                                    musicApp = musicApp,
+                                    isParked = isParked,
+                                    onChooseMusicSource = onChooseMusicSource,
                                 )
                             }
                         }
@@ -491,6 +515,9 @@ private fun HorizontalDock(
                                             updateBadge = updateBadge,
                                             volume = volume,
                                             metrics = metrics,
+                                            musicApp = musicApp,
+                                            isParked = isParked,
+                                            onChooseMusicSource = onChooseMusicSource,
                                         )
                                     }
                                 }
@@ -529,9 +556,12 @@ private fun VerticalDock(
     volume: MediaVolume? = null,
     edit: DockEditState = remember { DockEditState() },
     metrics: DockMetrics = DockMetrics.Standard,
+    musicApp: MusicApp? = null,
+    isParked: Boolean = true,
+    onChooseMusicSource: (() -> Unit)? = null,
 ) {
     val visibleNav = dockConfig.visibleNav
-    // Long-pressing a nav button flips the rail into edit mode (see
+    // Long-pressing a nav button other than Music enters edit mode (see
     // VerticalDockEditor), which keeps everything inside the rail: the tiles take
     // the nav's place and Reset dock / Done the status cluster's. Where one column
     // cannot hold them the rail grows toward the map while editing. Done or the
@@ -611,6 +641,9 @@ private fun VerticalDock(
                                             updateBadge = updateBadge,
                                             volume = volume,
                                             metrics = metrics,
+                                            musicApp = musicApp,
+                                            isParked = isParked,
+                                            onChooseMusicSource = onChooseMusicSource,
                                         )
                                     }
                                 }
@@ -679,6 +712,7 @@ private fun NavButton(
     // accessibility services.
     label: String? = null,
     metrics: DockMetrics = DockMetrics.Standard,
+    iconContent: (@Composable () -> Unit)? = null,
     // A popup anchored to this same Box, such as the volume panel.
     menu: @Composable () -> Unit = {},
 ) = Box(
@@ -692,7 +726,7 @@ private fun NavButton(
             .semantics { contentDescription = description },
     contentAlignment = Alignment.Center,
 ) {
-    val glyph: @Composable () -> Unit = {
+    val glyph: @Composable () -> Unit = iconContent ?: {
         FemtoIcon(
             imageVector = icon,
             contentDescription = null,
@@ -732,8 +766,8 @@ private fun NavButton(
 
 /**
  * A dock nav button in normal mode: a tap dispatches [id]'s launch action
- * ([navSpecFor]); a long press enters the dock's edit mode ([onEnterEdit]),
- * where drag reorders and a × badge hides — the same edit-mode interaction the
+ * ([navSpecFor]); Music's parked-only long press opens the source picker,
+ * and other buttons enter edit mode ([onEnterEdit]), where drag reorders and a × badge hides — the same edit-mode interaction the
  * drawer's pinned dock uses (see [HorizontalDockEditor] and, on a rail,
  * [VerticalDockEditor]). This replaces the former
  * long-press dropdown. `combinedClickable` (not a second gesture detector
@@ -751,9 +785,12 @@ private fun EditableNavButton(
     updateBadge: Boolean = false,
     volume: MediaVolume? = null,
     metrics: DockMetrics = DockMetrics.Standard,
+    musicApp: MusicApp? = null,
+    isParked: Boolean = true,
+    onChooseMusicSource: (() -> Unit)? = null,
 ) {
     val spec = navSpecFor(id)
-    val name = stringResource(spec.labelRes)
+    val name = musicApp?.label?.takeIf { id == DockNavId.MUSIC } ?: stringResource(spec.labelRes)
     val volumePopup = remember { VolumePopupState() }
     NavButton(
         // The button shows a mute without opening the panel.
@@ -761,13 +798,24 @@ private fun EditableNavButton(
         description = name,
         onClick = { spec.action?.let(onAction) ?: volumePopup.toggle() },
         modifier = modifier,
-        onLongClickLabel = stringResource(R.string.dock_edit),
-        onLongClick = onEnterEdit,
+        onLongClickLabel = stringResource(if (id == DockNavId.MUSIC) R.string.nav_music else R.string.dock_edit),
+        onLongClick =
+            when {
+                id != DockNavId.MUSIC -> onEnterEdit
+                isParked -> onChooseMusicSource
+                else -> null
+            },
         // The update is offered in Settings (its Updates section), so the dot
         // marks the button that leads there.
         updateBadge = updateBadge.takeIf { id == DockNavId.SETTINGS },
         label = name.takeIf { metrics.prominent },
         metrics = metrics,
+        iconContent =
+            if (id == DockNavId.MUSIC) {
+                { MusicDockIcon(app = musicApp, metrics = metrics) }
+            } else {
+                null
+            },
     ) {
         if (id == DockNavId.VOLUME && volume != null) {
             VolumePopup(
@@ -777,6 +825,41 @@ private fun EditableNavButton(
                 onDismiss = volumePopup::close,
             )
         }
+    }
+}
+
+@Composable
+private fun MusicDockIcon(
+    app: MusicApp?,
+    metrics: DockMetrics,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val iconSize = with(LocalDensity.current) { metrics.glyphSize.roundToPx() }
+    var bitmap by remember(context, app?.packageName, iconSize) { mutableStateOf<ImageBitmap?>(null) }
+    LaunchedEffect(context, app?.packageName, iconSize) {
+        bitmap =
+            app?.let {
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        context.packageManager
+                            .getApplicationIcon(it.packageName)
+                            .toBitmap(width = iconSize, height = iconSize)
+                            .asImageBitmap()
+                    }.getOrNull()
+                }
+            }
+    }
+    val icon = bitmap
+    if (icon != null) {
+        Image(bitmap = icon, contentDescription = null, modifier = modifier.size(metrics.glyphSize))
+    } else {
+        FemtoIcon(
+            imageVector = Lucide.Music,
+            contentDescription = null,
+            tint = with(MaterialTheme.colorScheme) { if (metrics.prominent) onSurface else onSurfaceVariant },
+            modifier = modifier.size(metrics.glyphSize),
+        )
     }
 }
 

@@ -224,7 +224,6 @@ internal fun MusicMetaAndProgress(
     // puts its eyebrow, title and artist where the Playing card has them, with
     // the same line dropping on a short card.
     captionInsteadOfProgress: String? = null,
-    picker: MusicPicker? = null,
 ) {
     val albumModifier = if (captionInsteadOfProgress != null) BlankSlot else Modifier
     // Title, artist and album styles derive from the M3 type roles once and are
@@ -238,13 +237,7 @@ internal fun MusicMetaAndProgress(
     Layout(
         modifier = modifier.fillMaxWidth(),
         content = {
-            if (picker ==
-                null
-            ) {
-                EyebrowLine(source = source, sourceIcon = sourceIcon, onExpand = onExpand)
-            } else {
-                MusicSourcePicker(picker, compact = true)
-            }
+            EyebrowLine(source = source, sourceIcon = sourceIcon, onExpand = onExpand)
             MetaLine(
                 text = title,
                 style = titleStyle,

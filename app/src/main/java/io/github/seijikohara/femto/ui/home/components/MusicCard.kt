@@ -99,51 +99,52 @@ internal fun MusicCard(
     glassConfig = glassConfig,
     modifier = modifier.testTag(MUSIC_CARD_TAG),
 ) {
-    // The card dissolves when the kind of its state changes, and only then: a
-    // new track or a play / pause stays in the Playing layer, whose art and
-    // metadata dissolve on their own.
-    Motion.ContentCrossfade(
-        targetState = state,
-        label = "musicCardState",
-        contentKey = { it::class },
-    ) { shown ->
-        when (shown) {
-            MusicCardState.Pending -> {
-                MusicPendingState(showAlbum = showAlbum)
-            }
+    Column {
+        if (picker != null) MusicSourcePicker(picker)
+        // The card dissolves when the kind of its state changes, and only then: a
+        // new track or a play / pause stays in the Playing layer, whose art and
+        // metadata dissolve on their own.
+        Motion.ContentCrossfade(
+            targetState = state,
+            label = "musicCardState",
+            contentKey = { it::class },
+        ) { shown ->
+            when (shown) {
+                MusicCardState.Pending -> {
+                    MusicPendingState(showAlbum = showAlbum)
+                }
 
-            MusicCardState.NeedsPermission -> {
-                MusicConnectState(onConnect = onConnect, showAlbum = showAlbum)
-            }
+                MusicCardState.NeedsPermission -> {
+                    MusicConnectState(onConnect = onConnect, showAlbum = showAlbum)
+                }
 
-            MusicCardState.NoActiveSession -> {
-                MusicEmptyState(picker = picker, onPlay = onPlay, showAlbum = showAlbum)
-            }
+                MusicCardState.NoActiveSession -> {
+                    MusicEmptyState(picker = picker, onPlay = onPlay, showAlbum = showAlbum)
+                }
 
-            is MusicCardState.LastPlayed -> {
-                MusicLastPlayedState(
-                    picker = picker,
-                    state = shown,
-                    onResume = onResume,
-                    onLaunchSource = onLaunchSource,
-                    showAlbum = showAlbum,
-                    showArt = showArt,
-                    stationary = stationary,
-                )
-            }
+                is MusicCardState.LastPlayed -> {
+                    MusicLastPlayedState(
+                        state = shown,
+                        onResume = onResume,
+                        onLaunchSource = onLaunchSource,
+                        showAlbum = showAlbum,
+                        showArt = showArt,
+                        stationary = stationary,
+                    )
+                }
 
-            is MusicCardState.Playing -> {
-                PlayingState(
-                    shown.nowPlaying,
-                    onCommand,
-                    onLaunchSource,
-                    onExpand,
-                    spectrum,
-                    showAlbum,
-                    showArt,
-                    stationary,
-                    picker,
-                )
+                is MusicCardState.Playing -> {
+                    PlayingState(
+                        shown.nowPlaying,
+                        onCommand,
+                        onLaunchSource,
+                        onExpand,
+                        spectrum,
+                        showAlbum,
+                        showArt,
+                        stationary,
+                    )
+                }
             }
         }
     }
@@ -159,7 +160,6 @@ private fun PlayingState(
     showAlbum: Boolean,
     showArt: Boolean,
     stationary: Boolean,
-    picker: MusicPicker?,
 ) = MusicCardLayout(
     openLabel = nowPlaying.openSourceLabel(),
     onOpen = { onLaunchSource(nowPlaying.packageName) },
@@ -177,7 +177,6 @@ private fun PlayingState(
         },
     meta = { metaModifier ->
         MusicMetaAndProgress(
-            picker = picker,
             source = nowPlaying.sourceName(),
             sourceIcon = nowPlaying.sourceIcon,
             title = nowPlaying.title,

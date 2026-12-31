@@ -98,7 +98,7 @@ internal fun DashboardPanelHosts(
     ) {
         panelNowPlaying?.let { nowPlaying ->
             NowPlayingPanel(
-                nowPlaying = nowPlaying,
+                nowPlaying = if (uiState.moving) nowPlaying.copy(queue = emptyList()) else nowPlaying,
                 onCommand = { command -> onAction(HomeAction.Music(command)) },
                 onLaunchSource = { packageName -> onAction(HomeAction.LaunchMusicSource(packageName)) },
                 onClose = onCloseNowPlaying,

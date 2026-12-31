@@ -153,6 +153,12 @@ internal class LibraryPlayer(
         player.value?.pause()
     }
 
+    /** Resume the current queue without toggling off a track just started by a DLNA controller. */
+    fun resumeCurrent() {
+        val current = player.value ?: return
+        if (!current.wantsToPlay()) current.playOrPause()
+    }
+
     fun send(command: MusicCommand) {
         val player = player.value ?: return
         when (command) {

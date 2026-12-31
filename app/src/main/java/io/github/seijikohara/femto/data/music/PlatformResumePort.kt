@@ -128,26 +128,18 @@ internal class PlatformResumePort(
         packageName: String,
         onLost: () -> Unit,
     ): BrowserConnection? =
-        browserServiceOrNull(packageName)?.let { service ->
-            val callback = ResumeCallback(packageName, onLost)
-            // The "recent" root hint is what Android's own resumption sends: it asks
-            // the service for the item it played last, which prepare() then loads.
-            val hints = Bundle().apply { putBoolean(MediaBrowserService.BrowserRoot.EXTRA_RECENT, true) }
-            runCatching {
-                MediaBrowser(context, service, callback, hints).also { browser ->
-                    callback.browser = browser
-                    browser.connect()
+        connectMusicBrowser(
+            context = context,
+            packageName = packageName,
+            recent = true,
+            onConnected = { controller ->
+                controller.transportControls.run {
+                    prepare()
+                    play()
                 }
-            }.onFailure { Log.w(TAG, "media browser connect failed for $packageName", it) }
-                .getOrNull()
-                ?.let { browser ->
-                    BrowserConnection {
-                        runCatching { browser.disconnect() }.onFailure {
-                            Log.w(TAG, "browser not disconnected for $packageName: ${it.javaClass.simpleName}")
-                        }
-                    }
-                }
-        }
+            },
+            onLost = onLost,
+        )
 
     override fun dispatchPlayMediaKey() {
         runCatching { audioManager.dispatchPlayMediaKey() }.onFailure { Log.w(TAG, "play media key failed", it) }
@@ -177,49 +169,83 @@ internal class PlatformResumePort(
                     .onFailure { Log.w(TAG, "opening $packageName failed", it) }
                 true
             } ?: false
+}
 
-    // The app's media browser service, found the way Android's own resumption
-    // finds it; the <queries> entry in the manifest makes it visible.
-    private fun browserServiceOrNull(packageName: String): ComponentName? =
-        runCatching {
-            val intent = Intent(MediaBrowserService.SERVICE_INTERFACE).setPackage(packageName)
-            (
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    context.packageManager.queryIntentServices(intent, PackageManager.ResolveInfoFlags.of(0))
-                } else {
-                    LegacyAndroidApis.queryServices(context.packageManager, intent, 0)
-                }
-            ).firstOrNull()
-                ?.serviceInfo
-                ?.let { ComponentName(it.packageName, it.name) }
-        }.onFailure { Log.w(TAG, "browser service query failed for $packageName: ${it.javaClass.simpleName}") }
-            .getOrNull()
+/** Connect to one app without controlling playback; the caller owns any playback request. Call on the main thread. */
+internal fun connectMusicBrowser(
+    context: Context,
+    packageName: String,
+    recent: Boolean = false,
+    onConnected: (MediaController) -> Unit,
+    onLost: () -> Unit,
+): BrowserConnection? {
+    val service = browserServiceOrNull(context, packageName) ?: return null
+    var browser: MediaBrowser? = null
+    var released = false
 
-    /**
-     * Once connected, ask the session to prepare its recent item and play it, in that order, as Android's own
-     * resumption does. A refused or failed connection, a suspended one (the service died), and a request that
-     * fails all report [onLost].
-     */
-    private inner class ResumeCallback(
-        private val packageName: String,
-        private val onLost: () -> Unit,
-    ) : MediaBrowser.ConnectionCallback() {
-        var browser: MediaBrowser? = null
-
-        override fun onConnected() {
-            runCatching {
-                MediaController(context, checkNotNull(browser).sessionToken).transportControls.run {
-                    prepare()
-                    play()
-                }
-            }.onFailure {
-                Log.w(TAG, "resume request to $packageName failed", it)
-                onLost()
+    fun release() {
+        if (!released) {
+            released = true
+            runCatching { browser?.disconnect() }.onFailure {
+                Log.w(TAG, "browser not disconnected for $packageName: ${it.javaClass.simpleName}")
             }
         }
-
-        override fun onConnectionFailed() = onLost()
-
-        override fun onConnectionSuspended() = onLost()
     }
+
+    fun lost() {
+        if (!released) {
+            release()
+            onLost()
+        }
+    }
+
+    val callback =
+        object : MediaBrowser.ConnectionCallback() {
+            override fun onConnected() {
+                if (!released) {
+                    runCatching {
+                        val controller = MediaController(context, checkNotNull(browser).sessionToken)
+                        check(controller.packageName == packageName)
+                        onConnected(controller)
+                    }.onFailure {
+                        Log.w(TAG, "media browser session failed for $packageName", it)
+                        lost()
+                    }
+                }
+            }
+
+            override fun onConnectionFailed() = lost()
+
+            override fun onConnectionSuspended() = lost()
+        }
+    // Only resumption asks for the recent item; ordinary controls must not prepare or start it.
+    val hints =
+        if (recent) Bundle().apply { putBoolean(MediaBrowserService.BrowserRoot.EXTRA_RECENT, true) } else null
+    return runCatching {
+        browser = MediaBrowser(context, service, callback, hints)
+        checkNotNull(browser).connect()
+        BrowserConnection(::release)
+    }.onFailure {
+        Log.w(TAG, "media browser connect failed for $packageName", it)
+        release()
+    }.getOrNull()
 }
+
+// The <queries> entry in the manifest makes media browser services visible without listener access.
+private fun browserServiceOrNull(
+    context: Context,
+    packageName: String,
+): ComponentName? =
+    runCatching {
+        val intent = Intent(MediaBrowserService.SERVICE_INTERFACE).setPackage(packageName)
+        (
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                context.packageManager.queryIntentServices(intent, PackageManager.ResolveInfoFlags.of(0))
+            } else {
+                LegacyAndroidApis.queryServices(context.packageManager, intent, 0)
+            }
+        ).firstOrNull { it.serviceInfo?.packageName == packageName }
+            ?.serviceInfo
+            ?.let { ComponentName(it.packageName, it.name) }
+    }.onFailure { Log.w(TAG, "browser service query failed for $packageName: ${it.javaClass.simpleName}") }
+        .getOrNull()
