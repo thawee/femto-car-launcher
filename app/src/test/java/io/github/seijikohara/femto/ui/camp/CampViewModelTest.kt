@@ -11,7 +11,6 @@ import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDevice
 import io.github.seijikohara.femto.data.devices.CampDeviceKind
 import io.github.seijikohara.femto.data.devices.CampDeviceState
-import io.github.seijikohara.femto.data.devices.CampFridge
 import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.DeviceProblem
 import io.github.seijikohara.femto.data.devices.NearbyDevice
@@ -33,7 +32,6 @@ import io.github.seijikohara.femto.ui.camp.components.tiltDegrees
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.degreesLabel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -61,10 +59,9 @@ class CampViewModelTest {
     private val store = FakeCampStore()
     private val maps = FakeCampMapSource()
     private val devices = FakeCampDevices()
-    private val goodmiles = MutableStateFlow(emptyList<CampBattery>())
 
     private fun TestScope.subscribed(places: FakeSavedPlacesStore = FakeSavedPlacesStore()): CampViewModel =
-        CampViewModel(store, places, maps, devices, goodmiles).also { viewModel ->
+        CampViewModel(store, places, maps, devices).also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         }
 
@@ -147,7 +144,6 @@ class CampViewModelTest {
                     placesStore = FakeSavedPlacesStore(listOf(spot)),
                     maps = maps,
                     devices = devices,
-                    goodmilesBatteries = goodmiles,
                     fetchWeather = { _, _ -> expected },
                 ).also { vm ->
                     backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
@@ -313,20 +309,6 @@ class CampViewModelTest {
                 viewModel.uiState.value.devices.search
                     ?.problem,
             )
-        }
-
-    @Test
-    fun `batteries from Goodmiles show until a device is added here`() =
-        runTest {
-            val viewModel = subscribed()
-            val old = CampBattery("Air con", CampDeviceState.CONNECTED)
-            goodmiles.value = listOf(old)
-            assertEquals(listOf(old), viewModel.uiState.value.devices.views)
-
-            val own = CampFridge("Fridge", CampDeviceState.CONNECTING, address = "f")
-            devices.saveDevice(CampDevice("f", CampDeviceKind.FRIDGE, "Fridge"))
-            devices.views.value = listOf(own)
-            assertEquals(listOf(own), viewModel.uiState.value.devices.views)
         }
 
     @Test

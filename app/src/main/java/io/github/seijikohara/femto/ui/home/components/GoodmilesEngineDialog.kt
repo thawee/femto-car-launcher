@@ -27,6 +27,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.goodmiles.DtcCatalog
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
+import io.github.seijikohara.femto.data.goodmiles.formatContinuousDrive
 import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
@@ -113,6 +114,9 @@ internal fun GoodmilesEngineDialog(
                         snapshot.fuelRailMpa?.let { add("Fuel rail" to String.format(Locale.US, "%.0f MPa", it)) }
                         snapshot.odometerKm?.let { add("Odometer" to String.format(Locale.US, "%,d km", it)) }
                         snapshot.rangeKm?.let { add("Est. range" to String.format(Locale.US, "~%,d km", it)) }
+                        snapshot.continuousDriveMin?.takeIf { it > 0 }?.let {
+                            add("Since rest" to formatContinuousDrive(it))
+                        }
                     }
                 if (metrics.isNotEmpty()) {
                     FlowRow(
@@ -124,6 +128,15 @@ internal fun GoodmilesEngineDialog(
                             EngineMetricTile(label = k, value = v)
                         }
                     }
+                }
+
+                if (snapshot.breakDue) {
+                    val mins = (snapshot.continuousDriveMin ?: 120).coerceAtLeast(1)
+                    EngineStatusBanner(
+                        title = "Coffee break",
+                        detail = "${formatContinuousDrive(mins)} continuous driving — time for a rest stop",
+                        warn = true,
+                    )
                 }
 
                 snapshot.nextService?.let { service ->

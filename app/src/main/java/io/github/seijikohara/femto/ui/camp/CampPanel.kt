@@ -81,7 +81,6 @@ internal class CampLinks(
     val onOpenUrl: (String) -> Unit,
     val onOpenPlaces: () -> Unit,
     val onOpenWeather: () -> Unit,
-    val onOpenGoodmiles: () -> Unit,
 )
 
 /**
@@ -318,7 +317,6 @@ internal fun CampPanel(
                     editing = uiState.editing,
                     columns = columns,
                     temperatureUnit = formats.temperatureUnit,
-                    onOpenGoodmiles = links.onOpenGoodmiles,
                     onAction = onAction,
                     sunrise = weather?.sunrise,
                     is24Hour = formats.is24Hour,

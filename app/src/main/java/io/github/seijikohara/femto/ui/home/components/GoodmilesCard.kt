@@ -34,6 +34,7 @@ import dev.chrisbanes.haze.HazeState
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
+import io.github.seijikohara.femto.data.goodmiles.formatContinuousDrive
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.GlassSurface
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
@@ -61,7 +62,7 @@ internal fun GoodmilesCard(
             GoodmilesConnection.LOST -> R.string.goodmiles_lost
         }
     val hasAlert = snapshot.connection == GoodmilesConnection.LOST || snapshot.milOn || snapshot.dtcCodes.isNotEmpty()
-    val hasNotice = snapshot.nextServiceOverdue || snapshot.expiringPaper != null
+    val hasNotice = snapshot.breakDue || snapshot.nextServiceOverdue || snapshot.expiringPaper != null
     val statusColor =
         when {
             hasAlert -> MaterialTheme.colorScheme.error
@@ -170,13 +171,20 @@ internal fun GoodmilesCard(
                         }
                     }
                 }
-                val reminder = snapshot.expiringPaper ?: snapshot.nextService
+                val breakNotice =
+                    if (snapshot.breakDue) {
+                        val mins = (snapshot.continuousDriveMin ?: 120).coerceAtLeast(1)
+                        "Coffee break · ${formatContinuousDrive(mins)} driving"
+                    } else {
+                        null
+                    }
+                val reminder = breakNotice ?: snapshot.expiringPaper ?: snapshot.nextService
                 if (reminder != null) {
                     Text(
                         text = reminder,
                         style = MaterialTheme.typography.bodySmall,
                         color =
-                            if (snapshot.nextServiceOverdue || snapshot.expiringPaper != null) {
+                            if (snapshot.breakDue || snapshot.nextServiceOverdue || snapshot.expiringPaper != null) {
                                 MaterialTheme.colorScheme.tertiary
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant

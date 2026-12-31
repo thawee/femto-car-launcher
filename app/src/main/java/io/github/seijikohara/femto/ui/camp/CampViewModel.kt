@@ -1,5 +1,3 @@
-@file:OptIn(ExperimentalCoroutinesApi::class)
-
 package io.github.seijikohara.femto.ui.camp
 
 import android.location.Location
@@ -21,14 +19,12 @@ import io.github.seijikohara.femto.data.camp.targetOrNull
 import io.github.seijikohara.femto.data.common.HttpClients
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
 import io.github.seijikohara.femto.data.common.femtoUserAgent
-import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDevice
 import io.github.seijikohara.femto.data.devices.CampDeviceSource
 import io.github.seijikohara.femto.data.devices.CampDevices
 import io.github.seijikohara.femto.data.devices.DeviceException
 import io.github.seijikohara.femto.data.devices.DeviceProblem
 import io.github.seijikohara.femto.data.devices.NearbyDevice
-import io.github.seijikohara.femto.data.goodmiles.campBatteries
 import io.github.seijikohara.femto.data.places.PlaceCategory
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.SavedPlace
@@ -40,17 +36,12 @@ import io.github.seijikohara.femto.data.weather.MetNorwayApi
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
 import io.github.seijikohara.femto.data.weather.toSnapshot
 import io.github.seijikohara.femto.ui.common.application
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -80,7 +71,6 @@ internal class CampViewModel(
     private val placesStore: SavedPlacesStore,
     private val maps: CampMapSource,
     private val devices: CampDeviceSource,
-    goodmilesBatteries: Flow<List<CampBattery>> = flowOf(emptyList()),
     private val fetchWeather: suspend (latitude: Double, longitude: Double) -> WeatherSnapshot? = { _, _ -> null },
 ) : ViewModel() {
     private val editing = MutableStateFlow(false)
@@ -89,28 +79,8 @@ internal class CampViewModel(
     private var searching: Job? = null
     private var weatherJob: Job? = null
 
-    // Goodmiles read the batteries before the launcher did. Only poll it while no device is added here.
-    private val legacyBatteries: Flow<List<CampBattery>> =
-        devices.devices
-            .map { it.isEmpty() }
-            .distinctUntilChanged()
-            .flatMapLatest { empty -> if (empty) goodmilesBatteries else flowOf(emptyList()) }
-
     private val devicesState: Flow<CampDevicesUiState> =
-        combine(devices.views, devices.devices, devices.paused, search, legacyBatteries) {
-            views,
-            added,
-            paused,
-            search,
-            goodmiles,
-            ->
-            CampDevicesUiState(
-                views = if (added.isEmpty()) goodmiles else views,
-                added = added,
-                paused = paused,
-                search = search,
-            )
-        }
+        combine(devices.views, devices.devices, devices.paused, search, ::CampDevicesUiState)
 
     val uiState: StateFlow<CampUiState> =
         combine(
@@ -394,7 +364,6 @@ internal val CampViewModelFactory =
                 placesStore = SavedPlacesPreferences(application),
                 maps = CampMaps.shared.get(application),
                 devices = CampDevices.shared.get(application),
-                goodmilesBatteries = campBatteries(application.contentResolver),
                 fetchWeather = { latitude, longitude ->
                     when (val result = weatherApi.forecast(latitude, longitude)) {
                         is ForecastResult.Received -> {

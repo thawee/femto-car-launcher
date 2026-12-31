@@ -74,7 +74,7 @@ private const val MOST_HOURS = 96
 
 /**
  * The camping devices, side by side, and the ways to add one or leave them to a phone app. A tap on a
- * device opens its details; on a battery Goodmiles still reads, it opens Goodmiles.
+ * device opens its details.
  */
 @Composable
 internal fun CampDevices(
@@ -82,7 +82,6 @@ internal fun CampDevices(
     editing: Boolean,
     columns: Int,
     temperatureUnit: TemperatureUnit,
-    onOpenGoodmiles: () -> Unit,
     onAction: (CampAction) -> Unit,
     modifier: Modifier = Modifier,
     sunrise: LocalTime? = null,
@@ -125,7 +124,7 @@ internal fun CampDevices(
                         temperatureUnit = temperatureUnit,
                         sunrise = sunrise,
                         is24Hour = is24Hour,
-                        onClick = { view.address?.let { opened = it } ?: onOpenGoodmiles() },
+                        onClick = { view.address?.let { opened = it } },
                         modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }

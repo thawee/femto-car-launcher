@@ -53,6 +53,8 @@ internal data class RemoteGoodmiles(
     val carName: String? = null,
     val dtcCodes: List<String> = emptyList(),
     val expiringPaper: String? = null,
+    val continuousDriveMin: Int? = null,
+    val breakDue: Boolean = false,
 )
 
 @Serializable
@@ -147,6 +149,8 @@ internal interface CampRemoteBridge {
     fun importPlaces(places: List<CampMapPlace>)
 
     fun restoreBackup(backup: CampBackup)
+
+    fun applyGoodmilesEntries(entriesJson: String): String? = null
 }
 
 /**
@@ -306,6 +310,16 @@ internal class CampRemoteServer(
                                 ),
                             ).toByteArray(Charsets.UTF_8)
                     client.send("404 Not Found", APP_JSON, err)
+                }
+            }
+
+            method == "POST" && route == "/api/goodmiles-entries" -> {
+                handleJsonPost(client, input, contentLength) { body ->
+                    val replyMsg =
+                        requireNotNull(bridge.applyGoodmilesEntries(body)) {
+                            "Goodmiles unavailable — update Goodmiles on the head unit"
+                        }
+                    RemoteActionReply(ok = true, message = replyMsg)
                 }
             }
 

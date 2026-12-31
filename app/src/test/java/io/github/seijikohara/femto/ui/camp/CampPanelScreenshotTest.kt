@@ -135,7 +135,6 @@ private fun Panel(uiState: CampUiState) =
                 onOpenUrl = {},
                 onOpenPlaces = {},
                 onOpenWeather = {},
-                onOpenGoodmiles = {},
             ),
         onAction = {},
         onClose = {},

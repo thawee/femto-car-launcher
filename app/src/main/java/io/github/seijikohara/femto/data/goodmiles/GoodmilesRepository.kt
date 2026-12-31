@@ -31,6 +31,8 @@ internal data class GoodmilesSnapshot(
     val carName: String? = null,
     val fuelRailMpa: Double? = null,
     val expiringPaper: String? = null,
+    val continuousDriveMin: Int? = null,
+    val breakDue: Boolean = false,
 ) {
     val hasRichDetails: Boolean
         get() =
@@ -39,6 +41,7 @@ internal data class GoodmilesSnapshot(
                 rangeKm != null ||
                 nextService != null ||
                 expiringPaper != null ||
+                breakDue ||
                 dtcCodes.isNotEmpty()
 }
 
@@ -97,6 +100,8 @@ internal class GoodmilesRepository(
                     carName = cursor.optionalString("car_name"),
                     fuelRailMpa = if (connected) cursor.optionalDouble("fuel_rail_mpa") else null,
                     expiringPaper = cursor.optionalString("expiring_paper"),
+                    continuousDriveMin = cursor.optionalInt("continuous_drive_min"),
+                    breakDue = (cursor.optionalInt("break_due") ?: 0) != 0,
                 )
             }
         } catch (_: IllegalArgumentException) {
@@ -129,9 +134,66 @@ internal class GoodmilesRepository(
         const val ACTION_SHOW_STRIP = "apincer.android.dashboard.action.SHOW_STRIP"
         internal const val METHOD_LAUNCHER_FOREGROUND = "launcher_foreground"
         internal const val METHOD_MAINTENANCE_BACKUP = "maintenance_backup"
+        internal const val METHOD_SNOOZE_BREAK = "snooze_break"
+        internal const val METHOD_RESET_BREAK = "reset_break"
+        internal const val METHOD_APPLY_COMPANION_ENTRIES = "apply_companion_entries"
         internal val SNAPSHOT_URI = "content://apincer.android.dashboard.telemetry/v1/snapshot".toUri()
     }
 }
+
+internal fun formatContinuousDrive(minutes: Int): String {
+    val safe = minutes.coerceAtLeast(0)
+    val hours = safe / 60
+    val rem = safe % 60
+    return when {
+        hours == 0 -> "${rem}m"
+        rem == 0 -> "${hours}h"
+        else -> "${hours}h ${rem}m"
+    }
+}
+
+/** Snoozes Goodmiles's continuous-driving coffee break reminder for 30 minutes. */
+internal fun snoozeGoodmilesBreak(resolver: ContentResolver) {
+    callGoodmilesMethod(resolver, GoodmilesRepository.METHOD_SNOOZE_BREAK)
+}
+
+/** Resets Goodmiles's continuous-driving coffee break timer when the driver takes a break. */
+internal fun resetGoodmilesBreak(resolver: ContentResolver) {
+    callGoodmilesMethod(resolver, GoodmilesRepository.METHOD_RESET_BREAK)
+}
+
+private fun callGoodmilesMethod(
+    resolver: ContentResolver,
+    method: String,
+    arg: String? = null,
+) {
+    try {
+        resolver.call(GoodmilesRepository.SNAPSHOT_URI, method, arg, null)
+    } catch (_: IllegalArgumentException) {
+        // Older Goodmiles or not installed.
+    } catch (_: SecurityException) {
+        // Refused by provider.
+    }
+}
+
+/** Forwards phone-logged fill-ups and service records from Companion to Goodmiles over ContentProvider. */
+internal fun applyGoodmilesCompanionEntries(
+    resolver: ContentResolver,
+    entriesJson: String,
+): String? =
+    try {
+        resolver
+            .call(
+                GoodmilesRepository.SNAPSHOT_URI,
+                GoodmilesRepository.METHOD_APPLY_COMPANION_ENTRIES,
+                entriesJson,
+                null,
+            )?.getString("message")
+    } catch (_: IllegalArgumentException) {
+        null
+    } catch (_: SecurityException) {
+        null
+    }
 
 /** Reads Goodmiles's full Maintenance & Vehicle Papers JSON backup over ContentProvider for 1-tap phone Wi-Fi sync. */
 internal fun readGoodmilesMaintenanceBackup(resolver: ContentResolver): ByteArray? =

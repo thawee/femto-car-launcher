@@ -63,7 +63,6 @@ internal enum class CampDeviceState { CONNECTING, CONNECTED, LOST, PAUSED }
 
 /** What the panel shows of a device. The readings are null unless [state] is [CampDeviceState.CONNECTED]. */
 internal sealed interface CampDeviceView {
-    /** Null for a battery Goodmiles reads, which is changed there. */
     val address: String?
     val name: String
     val state: CampDeviceState

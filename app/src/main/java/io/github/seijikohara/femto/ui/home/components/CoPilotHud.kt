@@ -1,5 +1,7 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.media.AudioManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.composables.icons.lucide.Coffee
 import com.composables.icons.lucide.Lucide
@@ -38,6 +41,9 @@ import io.github.seijikohara.femto.data.copilot.SpeedLimitApi
 import io.github.seijikohara.femto.data.copilot.SpeedVolumeController
 import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
+import io.github.seijikohara.femto.data.goodmiles.formatContinuousDrive
+import io.github.seijikohara.femto.data.goodmiles.resetGoodmilesBreak
+import io.github.seijikohara.femto.data.goodmiles.snoozeGoodmilesBreak
 import io.github.seijikohara.femto.ui.home.HomeUiState
 import io.github.seijikohara.femto.ui.locale.SpeedUnit
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
@@ -152,7 +158,25 @@ internal fun CoPilotHud(
         delay(8_000L)
     }
 
-    if (speedLimitKmh == null && fatiguePromptMs == null) return
+    val goodmiles = uiState.goodmiles
+    val activeBreakText =
+        when {
+            settings.fatigueReminder && goodmiles != null && goodmiles.breakDue -> {
+                val mins = (goodmiles.continuousDriveMin ?: 120).coerceAtLeast(1)
+                "${formatContinuousDrive(mins)} driving — time for a break"
+            }
+
+            fatiguePromptMs != null -> {
+                val hours = ((fatiguePromptMs ?: 0L) / 3_600_000L).coerceAtLeast(2L)
+                "${hours}h driving — time for a break"
+            }
+
+            else -> {
+                null
+            }
+        }
+
+    if (speedLimitKmh == null && activeBreakText == null) return
 
     Row(
         modifier = modifier,
@@ -170,8 +194,7 @@ internal fun CoPilotHud(
             SpeedLimitSign(value = shownLimit, speeding = speeding)
         }
 
-        fatiguePromptMs?.let { elapsedMs ->
-            val hours = (elapsedMs / 3_600_000L).coerceAtLeast(2L)
+        activeBreakText?.let { promptText ->
             Row(
                 modifier =
                     Modifier
@@ -188,9 +211,25 @@ internal fun CoPilotHud(
                     modifier = Modifier.size(18.dp),
                 )
                 Text(
-                    text = "${hours}h driving — time for a break",
+                    text = promptText,
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
+                )
+                Text(
+                    text = "Cafés",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier =
+                        Modifier.clickable {
+                            val intent =
+                                Intent(Intent.ACTION_VIEW, "geo:0,0?q=coffee+cafe".toUri())
+                                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            try {
+                                context.startActivity(intent)
+                            } catch (_: ActivityNotFoundException) {
+                            }
+                        },
                 )
                 Text(
                     text = "Snooze",
@@ -201,6 +240,7 @@ internal fun CoPilotHud(
                         Modifier.clickable {
                             fatigueTracker.snooze(System.currentTimeMillis())
                             fatiguePromptMs = null
+                            snoozeGoodmilesBreak(context.contentResolver)
                         },
                 )
                 Text(
@@ -212,6 +252,7 @@ internal fun CoPilotHud(
                         Modifier.clickable {
                             fatigueTracker.dismiss()
                             fatiguePromptMs = null
+                            resetGoodmilesBreak(context.contentResolver)
                         },
                 )
             }

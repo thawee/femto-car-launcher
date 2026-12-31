@@ -82,7 +82,7 @@ Install [**Goodmiles**](https://github.com/thawee/Goodmiles) alongside **Goodmil
 
 1. Turn on **Settings → Panels → Goodmiles** in Goodmiles Cabin to see live OBD2 connection status and coolant temperature directly on the home screen.
 2. Goodmiles automatically hides its floating speed dial while Goodmiles Cabin is in front, and pops it back over Google Maps or video when you switch apps.
-3. Tap the Goodmiles card anytime for full engine gauges, boost, offline OBD2/diesel fault code explanations, fuel range, and service reminders.
+3. Tap the Goodmiles card anytime for full engine gauges, boost, offline OBD2/diesel fault code explanations, fuel range, continuous-driving coffee break reminders, and service reminders.
 
 ---
 

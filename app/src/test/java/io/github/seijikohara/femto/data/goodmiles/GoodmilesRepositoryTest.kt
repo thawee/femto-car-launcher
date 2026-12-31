@@ -5,6 +5,7 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
+import android.os.Bundle
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -21,8 +22,11 @@ class GoodmilesRepositoryTest {
     private fun answer(
         connection: String,
         coolantC: Int?,
+        continuousDriveMin: Int? = null,
+        breakDue: Int? = null,
     ) {
-        FakeTelemetryProvider.row = arrayOf(connection, coolantC, null)
+        FakeTelemetryProvider.row = arrayOf(connection, coolantC, null, continuousDriveMin, breakDue)
+        FakeTelemetryProvider.lastCalledMethod = null
         Robolectric.buildContentProvider(FakeTelemetryProvider::class.java).create(AUTHORITY)
     }
 
@@ -64,6 +68,23 @@ class GoodmilesRepositoryTest {
         runTest {
             assertNull(firstSnapshot(installed = false))
         }
+
+    @Test
+    fun `reads continuous drive time and forwards coffee break actions`() =
+        runTest {
+            answer("connected", coolantC = 90, continuousDriveMin = 135, breakDue = 1)
+            val snapshot = firstSnapshot()
+            assertEquals(135, snapshot?.continuousDriveMin)
+            assertEquals(true, snapshot?.breakDue)
+            assertEquals("2h 15m", formatContinuousDrive(135))
+
+            val resolver = ApplicationProvider.getApplicationContext<android.app.Application>().contentResolver
+            snoozeGoodmilesBreak(resolver)
+            assertEquals("snooze_break", FakeTelemetryProvider.lastCalledMethod)
+
+            resetGoodmilesBreak(resolver)
+            assertEquals("reset_break", FakeTelemetryProvider.lastCalledMethod)
+        }
 }
 
 private const val AUTHORITY = "apincer.android.dashboard.telemetry"
@@ -78,7 +99,19 @@ class FakeTelemetryProvider : ContentProvider() {
         selection: String?,
         selectionArgs: Array<out String>?,
         sortOrder: String?,
-    ): Cursor = MatrixCursor(arrayOf("connection", "coolant_c", "atf_c")).apply { addRow(row) }
+    ): Cursor =
+        MatrixCursor(arrayOf("connection", "coolant_c", "atf_c", "continuous_drive_min", "break_due")).apply {
+            addRow(row)
+        }
+
+    override fun call(
+        method: String,
+        arg: String?,
+        extras: Bundle?,
+    ): Bundle {
+        lastCalledMethod = method
+        return Bundle.EMPTY
+    }
 
     override fun getType(uri: Uri): String? = null
 
@@ -102,5 +135,6 @@ class FakeTelemetryProvider : ContentProvider() {
 
     companion object {
         var row: Array<Any?> = emptyArray()
+        var lastCalledMethod: String? = null
     }
 }

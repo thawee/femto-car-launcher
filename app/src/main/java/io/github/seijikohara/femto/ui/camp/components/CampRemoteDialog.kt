@@ -70,6 +70,7 @@ import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.CampWater
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
+import io.github.seijikohara.femto.data.goodmiles.applyGoodmilesCompanionEntries
 import io.github.seijikohara.femto.data.goodmiles.readGoodmilesMaintenanceBackup
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
@@ -208,6 +209,9 @@ internal fun CampRemoteDialog(
 
                 override fun goodmilesBackupBytes(): ByteArray? =
                     readGoodmilesMaintenanceBackup(context.contentResolver)
+
+                override fun applyGoodmilesEntries(entriesJson: String): String? =
+                    applyGoodmilesCompanionEntries(context.contentResolver, entriesJson)
 
                 override fun tripPlan(): TripPlan? = TripPlanStore.plan.value
 
@@ -470,6 +474,8 @@ private fun buildRemoteStatus(
                     carName = it.carName,
                     dtcCodes = it.dtcCodes,
                     expiringPaper = it.expiringPaper,
+                    continuousDriveMin = it.continuousDriveMin,
+                    breakDue = it.breakDue,
                 )
             },
         tonight = tonight,

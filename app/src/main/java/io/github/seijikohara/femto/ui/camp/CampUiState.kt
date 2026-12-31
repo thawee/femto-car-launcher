@@ -39,7 +39,7 @@ internal data class CampUiState(
 @Immutable
 internal data class CampDevicesUiState(
     val views: List<CampDeviceView> = emptyList(),
-    // The same devices with their limits; empty while the views come from Goodmiles.
+    // The same devices with their saved warning limits.
     val added: List<CampDevice> = emptyList(),
     val paused: Boolean = false,
     // Null while the user is not adding a device.
