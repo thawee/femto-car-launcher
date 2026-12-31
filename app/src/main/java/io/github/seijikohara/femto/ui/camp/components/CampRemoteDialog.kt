@@ -1,9 +1,14 @@
 package io.github.seijikohara.femto.ui.camp.components
 
+import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.net.ConnectivityManager
+import android.net.LinkProperties
+import android.net.Network
+import android.net.NetworkRequest
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Handler
@@ -38,6 +43,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.camp.CampBackup
@@ -63,11 +69,13 @@ import io.github.seijikohara.femto.data.copilot.TripPlan
 import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.copilot.TripProgressTracker
 import io.github.seijikohara.femto.data.devices.CampBattery
+import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampDeviceView
 import io.github.seijikohara.femto.data.devices.CampFridge
 import io.github.seijikohara.femto.data.devices.CampGreyTank
 import io.github.seijikohara.femto.data.devices.CampSensor
 import io.github.seijikohara.femto.data.devices.CampWater
+import io.github.seijikohara.femto.data.devices.CampWaterWarning
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.goodmiles.applyGoodmilesCompanionEntries
@@ -83,6 +91,12 @@ import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.degreesLabel
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.atomic.AtomicReference
@@ -94,7 +108,7 @@ private const val LEVEL_OK_DEG = 1.5
 private const val QR_QUIET_MODULES = 2
 
 /**
- * Hosts a local-Wi-Fi remote monitor & sync server while Phone Remote is active in Camp, optionally
+ * Hosts a local-Wi-Fi remote monitor & sync server while Phone Remote is enabled, optionally
  * showing the pairing QR dialog and advertising `_goodmiles-cabin._tcp.` over mDNS/NSD so a phone
  * browser or Goodmiles Companion stays connected even when the QR dialog is closed or Night Clock opens.
  */
@@ -108,6 +122,7 @@ internal fun CampRemoteDialog(
     onDismiss: () -> Unit,
     showDialog: Boolean = true,
     onStopRemote: () -> Unit = onDismiss,
+    mode: String = "CAMP",
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -128,7 +143,9 @@ internal fun CampRemoteDialog(
     var clientConnected by remember { mutableStateOf(false) }
     var tokenVersion by remember { mutableIntStateOf(0) }
     var server by remember { mutableStateOf<CampRemoteServer?>(null) }
+    val address by remember(context) { remoteWifiAddresses(context) }.collectAsStateWithLifecycle(initialValue = null)
 
+    val latestMode by rememberUpdatedState(mode)
     val latestState by rememberUpdatedState(uiState)
     val latestWeather by rememberUpdatedState(weather)
     val latestHere by rememberUpdatedState(here)
@@ -179,8 +196,8 @@ internal fun CampRemoteDialog(
         onDispose { sensorManager.unregisterListener(listener) }
     }
 
-    DisposableEffect(tokenVersion, context) {
-        val address = localWifiAddressOrNull()
+    DisposableEffect(tokenVersion, context, address) {
+        val bindAddress = address
         val bridge =
             object : CampRemoteBridge {
                 override fun status(): CampRemoteStatus =
@@ -192,6 +209,7 @@ internal fun CampRemoteDialog(
                         hereLabel = hereLabel,
                         level = levelRef.get(),
                         goodmiles = goodmilesRef.get(),
+                        mode = latestMode,
                     )
 
                 override fun backupBytes(): ByteArray {
@@ -252,10 +270,10 @@ internal fun CampRemoteDialog(
                 }
             }
         val srv =
-            if (address != null) {
+            if (bindAddress != null) {
                 runCatching {
                     CampRemoteServer(
-                        address = address,
+                        address = bindAddress,
                         bridge = bridge,
                         onClientSeen = { mainHandler.post { clientConnected = true } },
                         preferredPort = DEFAULT_CAMP_REMOTE_PORT,
@@ -425,6 +443,31 @@ private fun QrCodeCanvas(
 
 private val ISO_TIME = DateTimeFormatter.ofPattern("HH:mm")
 
+/** Rebind when Wi-Fi becomes available or its address changes, including after a cold start. */
+private fun remoteWifiAddresses(context: Context) =
+    callbackFlow {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                trySend(Unit)
+            }
+
+            override fun onLost(network: Network) {
+                trySend(Unit)
+            }
+
+            override fun onLinkPropertiesChanged(
+                network: Network,
+                linkProperties: LinkProperties,
+            ) {
+                trySend(Unit)
+            }
+        }
+        connectivity?.registerNetworkCallback(NetworkRequest.Builder().build(), callback)
+        trySend(Unit)
+        awaitClose { connectivity?.unregisterNetworkCallback(callback) }
+    }.map { withContext(Dispatchers.IO) { localWifiAddressOrNull() } }.distinctUntilChanged()
+
 private fun buildRemoteStatus(
     uiState: CampUiState,
     weather: WeatherSnapshot?,
@@ -433,6 +476,7 @@ private fun buildRemoteStatus(
     hereLabel: String,
     level: RemoteLevel?,
     goodmiles: GoodmilesSnapshot?,
+    mode: String,
 ): CampRemoteStatus {
     val shownWeather = if (uiState.selectedWeatherSpotId != null) uiState.spotWeather else weather
     val spotName =
@@ -459,6 +503,7 @@ private fun buildRemoteStatus(
     return CampRemoteStatus(
         version = BuildConfig.VERSION_NAME,
         timestampMs = System.currentTimeMillis(),
+        mode = mode,
         goodmiles =
             goodmiles?.let {
                 RemoteGoodmiles(
@@ -496,14 +541,23 @@ private fun buildRemoteStatus(
     )
 }
 
-private fun CampDeviceView.toRemoteDevice(
+internal fun CampDeviceView.toRemoteDevice(
     unit: TemperatureUnit,
     sunrise: LocalTime?,
     now: LocalTime,
 ): RemoteDevice {
+    val fresh =
+        state == CampDeviceState.CONNECTED &&
+            when (this) {
+                is CampBattery -> chargePercent != null || voltageMillivolts != null
+                is CampFridge -> reading != null
+                is CampSensor -> reading != null
+                is CampWater -> litres != null || percent != null
+                is CampGreyTank -> full != null
+            }
     val kind =
         when (this) {
-            is CampBattery -> "BATTERY"
+            is CampBattery -> if (metered) "METERED_BATTERY" else "BATTERY"
             is CampFridge -> "FRIDGE"
             is CampSensor -> "SENSOR"
             is CampWater -> "WATER"
@@ -538,7 +592,11 @@ private fun CampDeviceView.toRemoteDevice(
             }
 
             is CampGreyTank -> {
-                if (full == true) "Nearly full" else "OK"
+                when (full) {
+                    true -> "Nearly full"
+                    false -> "OK"
+                    null -> ""
+                }
             }
         }.ifEmpty { null }
     val warningText =
@@ -558,9 +616,15 @@ private fun CampDeviceView.toRemoteDevice(
         address = address ?: name,
         name = name,
         kind = kind,
-        headline = headline(unit),
-        detail = detail,
-        warning = warningText,
-        sunriseChargePercent = sunrisePct,
+        headline = (if (this is CampGreyTank) detail else headline(unit)).takeIf { fresh },
+        detail = detail.takeIf { fresh },
+        warning = warningText.takeIf { fresh },
+        sunriseChargePercent = sunrisePct.takeIf { fresh },
+        fresh = fresh,
+        litresLeft = (this as? CampWater)
+            ?.takeUnless {
+                it.warning == CampWaterWarning.PROBLEM
+            }?.litres
+            ?.takeIf { fresh },
     )
 }

@@ -211,27 +211,23 @@ internal fun DashboardPanelHosts(
     val here = uiState.location?.let { PlaceTarget.Point(it.latitude, it.longitude) }
     // The camp panel, opened by the dock's CAMP button. It needs no "has data"
     // gate: each part says for itself what is missing.
-    Motion.Presence(
+    CampRoute(
         visible = campExpanded,
+        weather = uiState.weather,
+        here = here,
+        formats = CampFormats(is24Hour = is24Hour, speedUnit = speedUnit, temperatureUnit = temperatureUnit),
+        links =
+            CampLinks(
+                onNavigate = { target, label -> onAction(HomeAction.Navigate(target, label)) },
+                onOpenUrl = { onAction(HomeAction.OpenUrl(it)) },
+                onOpenPlaces = { onAction(HomeAction.OpenDestinations) },
+                onOpenWeather = onOpenWeather,
+            ),
+        onClose = onCloseCamp,
+        hazeState = hazeState,
+        glassConfig = glassConfig,
         modifier = Modifier.fillMaxSize().padding(outerPad),
-    ) {
-        CampRoute(
-            weather = uiState.weather,
-            here = here,
-            formats = CampFormats(is24Hour = is24Hour, speedUnit = speedUnit, temperatureUnit = temperatureUnit),
-            links =
-                CampLinks(
-                    onNavigate = { target, label -> onAction(HomeAction.Navigate(target, label)) },
-                    onOpenUrl = { onAction(HomeAction.OpenUrl(it)) },
-                    onOpenPlaces = { onAction(HomeAction.OpenDestinations) },
-                    onOpenWeather = onOpenWeather,
-                ),
-            onClose = onCloseCamp,
-            hazeState = hazeState,
-            glassConfig = glassConfig,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
+    )
 
     // The launcher's own music library, opened by the music card (see the parent's interception). It needs no "has
     // data" gate: it says for itself when no server is there.

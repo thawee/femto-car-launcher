@@ -968,4 +968,5 @@
     <string name="trip_plan_skip">スキップ</string>
     <string name="trip_plan_reset">進捗をリセット</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">ドライブに戻る</string>
 </resources>

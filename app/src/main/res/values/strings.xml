@@ -1251,4 +1251,6 @@
     <string name="trip_plan_skip">Skip</string>
     <string name="trip_plan_reset">Reset progress</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">Return to drive</string>
+    <string name="camp_checklist_progress" translatable="false">%1$s · %2$s / %3$s</string>
 </resources>

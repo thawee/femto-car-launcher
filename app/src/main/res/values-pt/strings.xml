@@ -980,4 +980,5 @@
     <string name="trip_plan_skip">Ignorar</string>
     <string name="trip_plan_reset">Repor progresso</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">Voltar à condução</string>
 </resources>

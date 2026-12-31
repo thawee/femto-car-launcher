@@ -152,6 +152,7 @@ string/camp_remote_reset_key b5643f8d
 string/camp_remote_running_banner d8dc374c
 string/camp_remote_stop 40619864
 string/camp_remote_title 8cb73afe
+string/camp_return_to_drive 14e3d819
 string/camp_save 1509f561
 string/camp_sensor_battery 6df6a0b7
 string/camp_sensor_cold 3aa92072

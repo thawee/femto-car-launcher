@@ -968,4 +968,5 @@
     <string name="trip_plan_skip">ข้าม</string>
     <string name="trip_plan_reset">รีเซ็ตความคืบหน้า</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">กลับสู่โหมดขับขี่</string>
 </resources>

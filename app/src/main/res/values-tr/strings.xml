@@ -974,4 +974,5 @@
     <string name="trip_plan_skip">Atla</string>
     <string name="trip_plan_reset">İlerlemeyi sıfırla</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">Sürüşe dön</string>
 </resources>

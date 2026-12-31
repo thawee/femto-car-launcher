@@ -968,4 +968,5 @@
     <string name="trip_plan_skip">건너뛰기</string>
     <string name="trip_plan_reset">진행률 초기화</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">주행으로 돌아가기</string>
 </resources>

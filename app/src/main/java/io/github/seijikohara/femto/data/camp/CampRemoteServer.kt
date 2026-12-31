@@ -37,6 +37,8 @@ internal data class CampRemoteStatus(
     val spotsCount: Int = 0,
     val parked: RemoteParked? = null,
     val trip: TripPlan? = null,
+    /** The visible Cabin surface: DRIVE, CAMP, or SLEEP. */
+    val mode: String? = null,
 )
 
 @Serializable
@@ -93,6 +95,9 @@ internal data class RemoteDevice(
     val detail: String? = null,
     val warning: String? = null,
     val sunriseChargePercent: Int? = null,
+    /** True only when a current reading is available; null supports older senders. */
+    val fresh: Boolean? = null,
+    val litresLeft: Double? = null,
 )
 
 @Serializable
@@ -155,7 +160,7 @@ internal interface CampRemoteBridge {
 
 /**
  * Local-network HTTP server for monitoring and syncing Camp from a phone browser or the
- * Goodmiles Companion Android app. Runs only while the Phone Remote dialog is open, listens
+ * Goodmiles Companion Android app. Runs while Phone Remote is enabled, listens
  * only on the chosen Wi-Fi/hotspot [address], and gates every endpoint behind a random session
  * [token] carried by the QR code.
  */
@@ -546,9 +551,9 @@ async function poll(){
     document.getElementById('parked').innerHTML=d.parked?'<div class="card"><h2>Parked Van Pin</h2><div class="sub" style="margin:0 0 8px">'+esc(d.parked.label||(d.parked.latitude.toFixed(5)+', '+d.parked.longitude.toFixed(5)))+'</div><a class="btn" href="https://maps.google.com/?q='+d.parked.latitude+','+d.parked.longitude+'" target="_blank">Walk Back to Van</a></div>':'';
     document.getElementById('lvl').innerHTML=d.level?(()=>{const x=Math.max(-36,Math.min(36,d.level.rollDeg*3.6)),y=Math.max(-36,Math.min(36,d.level.pitchDeg*3.6)),c=d.level.isLevel?'#22c55e':'#f59e0b';return '<div class="card"><h2>Van Leveler</h2><div class="lvl"><svg width="96" height="96" viewBox="-50 -50 100 100"><circle r="44" fill="none" stroke="#31466d" stroke-width="2"/><circle r="12" fill="none" stroke="#31466d" stroke-width="1.5"/><line x1="-44" y1="0" x2="44" y2="0" stroke="#243454"/><line x1="0" y1="-44" x2="0" y2="44" stroke="#243454"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="'+c+'"/></svg><div class="grid" style="flex:1"><div class="metric"><b>'+d.level.pitchDeg.toFixed(1)+'°</b><span>Pitch</span></div><div class="metric"><b>'+d.level.rollDeg.toFixed(1)+'°</b><span>Roll</span></div><div class="metric"><b class="'+(d.level.isLevel?'ok':'warn')+'">'+(d.level.isLevel?'Level':'Adjust')+'</b><span>Status</span></div></div></div></div>'})():'';
     document.getElementById('tonight').innerHTML=d.tonight?'<div class="card"><h2>Tonight · '+esc(d.tonight.spotName)+'</h2><div class="grid"><div class="metric"><b>'+Math.round(d.tonight.lowC)+'°</b><span>Lowest</span></div><div class="metric"><b>'+(d.tonight.rainMm>0?d.tonight.rainMm.toFixed(1)+' mm':'Dry')+'</b><span>'+(d.tonight.rainFrom?'Rain '+esc(d.tonight.rainFrom):'Rain')+'</span></div>'+(d.tonight.sunrise?'<div class="metric"><b>'+esc(d.tonight.sunrise)+'</b><span>Sunrise</span></div>':'')+(d.tonight.pm25UgM3!=null?'<div class="metric"><b class="'+(d.tonight.pm25UgM3>35?'err':'')+'">'+Math.round(d.tonight.pm25UgM3)+' µg/m³</b><span>PM2.5</span></div>':'')+'</div></div>':'';
-    document.getElementById('devs').innerHTML=d.devices.length?'<div class="card"><h2>Camp Devices</h2>'+d.devices.map(v=>'<div class="dev"><div><b>'+esc(v.name)+'</b><div class="sub" style="margin:0">'+esc(v.detail||'')+(v.sunriseChargePercent!=null?' · ~'+v.sunriseChargePercent+'% at sunrise':'')+'</div>'+(v.warning?'<div class="err" style="font-size:13px">'+esc(v.warning)+'</div>':'')+'</div><b class="'+(v.warning?'err':'')+'" style="font-size:22px">'+esc(v.headline||'--')+'</b></div>').join('')+'</div>':'';
+    document.getElementById('devs').innerHTML=d.devices.length?'<div class="card"><h2>Camp Devices</h2>'+d.devices.map(v=>'<div class="dev"><div><b>'+esc(v.name)+'</b><div class="sub" style="margin:0">'+esc(v.fresh===false?'Waiting for sensor':v.detail||'')+(v.sunriseChargePercent!=null?' · ~'+v.sunriseChargePercent+'% at sunrise':'')+'</div>'+(v.warning?'<div class="err" style="font-size:13px">'+esc(v.warning)+'</div>':'')+'</div><b class="'+(v.warning?'err':'')+'" style="font-size:22px">'+esc(v.fresh===false?'--':v.headline||'--')+'</b></div>').join('')+'</div>':'';
     document.getElementById('chk').innerHTML=d.checklist.length?'<div class="card"><h2>Before Leaving</h2>'+d.checklist.map(c=>'<label class="chk"><input type="checkbox" '+(c.ticked?'checked':'')+' onchange=\'toggleChk('+JSON.stringify(c.item)+')\'><span>'+esc(c.item)+'</span></label>').join('')+'</div>':'';
-  }catch(e){document.getElementById('conn').textContent='Disconnected — keep Phone Remote open on head unit';}
+  }catch(e){document.getElementById('conn').textContent='Disconnected — enable Phone Remote on head unit';}
 }
 async function toggleChk(item){await fetch('api/checklist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item})});poll();}
 async function toggleTripStop(id,visited){await fetch('api/trip/stop',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,visited})});poll();}

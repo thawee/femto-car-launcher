@@ -31,9 +31,12 @@ class CampRemoteServerTest {
                         goodmiles = RemoteGoodmiles(connection = "connected", coolantC = 86),
                         tonight = RemoteTonight(spotName = "Doi Inthanon", lowC = 11.0, rainMm = 0.0, pm25UgM3 = 18.0),
                         level = RemoteLevel(pitchDeg = 0.4, rollDeg = -0.8, isLevel = true),
-                        devices = listOf(RemoteDevice("AA:BB", "House", "BATTERY", "88%", "-30 W", null, 76)),
+                        devices = listOf(
+                            RemoteDevice("AA:BB", "House", "BATTERY", "88%", "-30 W", null, 76, fresh = true),
+                        ),
                         checklist = listOf(RemoteChecklistItem("Gas off", ticked = true)),
                         spotsCount = 4,
+                        mode = "SLEEP",
                     )
 
                 override fun backupBytes() =
@@ -97,6 +100,8 @@ class CampRemoteServerTest {
             assertEquals("Doi Inthanon", status.tonight?.spotName)
             assertEquals(86, status.goodmiles?.coolantC)
             assertEquals(76, status.devices.first().sunriseChargePercent)
+            assertEquals(true, status.devices.first().fresh)
+            assertEquals("SLEEP", status.mode)
 
             val chkResp = post("${server.url}api/checklist", """{"item":"Gas off"}""")
             assertEquals(200, chkResp.first)

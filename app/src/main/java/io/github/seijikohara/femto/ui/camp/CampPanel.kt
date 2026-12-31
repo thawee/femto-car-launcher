@@ -40,7 +40,6 @@ import io.github.seijikohara.femto.data.camp.decodeCampBackup
 import io.github.seijikohara.femto.data.camp.encodeCampBackup
 import io.github.seijikohara.femto.data.camp.readPlacesFile
 import io.github.seijikohara.femto.data.camp.toBackupSpot
-import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.weather.WeatherSnapshot
@@ -49,7 +48,6 @@ import io.github.seijikohara.femto.ui.camp.components.CampButton
 import io.github.seijikohara.femto.ui.camp.components.CampDevices
 import io.github.seijikohara.femto.ui.camp.components.CampLevelDialog
 import io.github.seijikohara.femto.ui.camp.components.CampPlaces
-import io.github.seijikohara.femto.ui.camp.components.CampRemoteDialog
 import io.github.seijikohara.femto.ui.camp.components.CampSectionTitle
 import io.github.seijikohara.femto.ui.camp.components.LeavingChecklist
 import io.github.seijikohara.femto.ui.camp.components.NightClock
@@ -100,11 +98,12 @@ internal fun CampPanel(
     modifier: Modifier = Modifier,
     hazeState: HazeState = rememberHazeState(),
     glassConfig: GlassConfig = GlassConfig(),
+    remoteRunning: Boolean = false,
+    onOpenRemote: () -> Unit = {},
+    nightClock: Boolean = false,
+    onNightClockChange: (Boolean) -> Unit = {},
 ) {
-    var nightClock by rememberSaveable { mutableStateOf(false) }
     var leveler by rememberSaveable { mutableStateOf(false) }
-    var remoteRunning by rememberSaveable { mutableStateOf(CoPilotStore.settings.value.keepPhoneRemoteOn) }
-    var showRemoteQr by rememberSaveable { mutableStateOf(false) }
     var showTripDialog by rememberSaveable { mutableStateOf(false) }
     val tripPlan by TripPlanStore.plan.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -184,7 +183,7 @@ internal fun CampPanel(
             is24Hour = formats.is24Hour,
             devices = uiState.devices.views,
             temperatureUnit = formats.temperatureUnit,
-            onClose = { nightClock = false },
+            onClose = { onNightClockChange(false) },
         )
     }
     if (leveler) {
@@ -206,22 +205,6 @@ internal fun CampPanel(
             onDismiss = { showTripDialog = false },
         )
     }
-    if (remoteRunning) {
-        CampRemoteDialog(
-            uiState = uiState,
-            weather = weather,
-            here = here,
-            formats = formats,
-            onAction = onAction,
-            showDialog = showRemoteQr,
-            onDismiss = { showRemoteQr = false },
-            onStopRemote = {
-                remoteRunning = false
-                showRemoteQr = false
-                CoPilotStore.update { it.copy(keepPhoneRemoteOn = false) }
-            },
-        )
-    }
     MaximizePanel(
         title = stringResource(R.string.nav_camp),
         onClose = onClose,
@@ -229,13 +212,7 @@ internal fun CampPanel(
             PanelIconButton(
                 icon = Lucide.Smartphone,
                 description = stringResource(R.string.camp_remote_title),
-                onClick = {
-                    if (!remoteRunning) {
-                        CoPilotStore.update { it.copy(keepPhoneRemoteOn = true) }
-                        remoteRunning = true
-                    }
-                    showRemoteQr = true
-                },
+                onClick = onOpenRemote,
             )
             PanelIconButton(
                 icon = Lucide.Compass,
@@ -245,7 +222,7 @@ internal fun CampPanel(
             PanelIconButton(
                 icon = Lucide.MoonStar,
                 description = stringResource(R.string.camp_night_clock),
-                onClick = { nightClock = true },
+                onClick = { onNightClockChange(true) },
             )
             PanelIconButton(
                 icon = if (uiState.editing) Lucide.Check else Lucide.Pencil,
@@ -268,11 +245,17 @@ internal fun CampPanel(
         val shownWeather = if (uiState.selectedWeatherSpotId != null) uiState.spotWeather else weather
         val stay: @Composable (Modifier) -> Unit = { part ->
             Column(modifier = part, verticalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter)) {
+                CampButton(
+                    icon = Lucide.MoonStar,
+                    label = stringResource(R.string.camp_night_clock),
+                    onClick = { onNightClockChange(true) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
                 if (remoteRunning) {
                     CampButton(
                         icon = Lucide.Smartphone,
                         label = stringResource(R.string.camp_remote_running_banner),
-                        onClick = { showRemoteQr = true },
+                        onClick = onOpenRemote,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -381,7 +364,13 @@ internal fun CampPanel(
             }
         }
         val leave: @Composable (Modifier) -> Unit = { part ->
-            LeavingChecklist(uiState = uiState, here = here, onAction = onAction, modifier = part)
+            LeavingChecklist(
+                uiState = uiState,
+                here = here,
+                onAction = onAction,
+                onReturnToDrive = onClose,
+                modifier = part,
+            )
         }
         PageButtonsFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
             if (portrait) {

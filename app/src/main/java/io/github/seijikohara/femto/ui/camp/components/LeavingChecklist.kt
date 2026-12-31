@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.composables.icons.lucide.Circle
 import com.composables.icons.lucide.CircleCheckBig
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Navigation
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Plus
 import io.github.seijikohara.femto.R
@@ -54,8 +56,10 @@ internal fun LeavingChecklist(
     here: PlaceTarget.Point?,
     onAction: (CampAction) -> Unit,
     modifier: Modifier = Modifier,
+    onReturnToDrive: () -> Unit = {},
 ) {
     val items = uiState.checklist ?: builtInChecklist()
+    val completed = items.count { it in uiState.ticked }
     // The item in the dialog; an empty one is new.
     var edited by remember { mutableStateOf<String?>(null) }
     edited?.let { item ->
@@ -95,7 +99,12 @@ internal fun LeavingChecklist(
     }
     Column(modifier = modifier) {
         CampSectionTitle(
-            text = stringResource(R.string.camp_checklist),
+            text = stringResource(
+                R.string.camp_checklist_progress,
+                stringResource(R.string.camp_checklist),
+                "$completed",
+                "${items.size}",
+            ),
             modifier = Modifier.heightIn(min = FemtoDimens.MinTouchTarget),
         ) {
             if (uiState.ticked.isNotEmpty() && !uiState.editing) {
@@ -104,6 +113,12 @@ internal fun LeavingChecklist(
                     onClick = { onAction(CampAction.ClearTicks) },
                 )
             }
+        }
+        if (items.isNotEmpty() && !uiState.editing) {
+            LinearProgressIndicator(
+                progress = { completed.toFloat() / items.size },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
         items.forEach { item ->
             val ticked = item in uiState.ticked
@@ -125,6 +140,14 @@ internal fun LeavingChecklist(
                             role = Role.Checkbox,
                         ) { onAction(CampAction.Tick(item, here)) }
                     },
+            )
+        }
+        if (!uiState.editing && items.isNotEmpty() && completed == items.size) {
+            CampButton(
+                icon = Lucide.Navigation,
+                label = stringResource(R.string.camp_return_to_drive),
+                onClick = onReturnToDrive,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         if (uiState.editing) {

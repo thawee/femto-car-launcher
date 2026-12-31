@@ -998,4 +998,5 @@
     <string name="trip_plan_skip">تخطي</string>
     <string name="trip_plan_reset">إعادة تعيين التقدم</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">العودة إلى وضع القيادة</string>
 </resources>

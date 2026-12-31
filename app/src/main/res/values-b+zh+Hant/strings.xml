@@ -968,4 +968,5 @@
     <string name="trip_plan_skip">略過</string>
     <string name="trip_plan_reset">重設進度</string>
     <string name="trip_plan_gps_badge">GPS</string>
+    <string name="camp_return_to_drive">返回駕駛模式</string>
 </resources>
