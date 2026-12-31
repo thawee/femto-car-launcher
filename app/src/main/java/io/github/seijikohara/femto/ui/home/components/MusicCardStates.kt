@@ -91,10 +91,17 @@ internal fun MusicEmptyState(
     showAlbum: Boolean,
     // Whether a tap opens the launcher's own music library, as it does in a build that cannot reach other apps.
     opensLibrary: Boolean = !BuildConfig.MUSIC_SESSIONS_AVAILABLE,
+    picker: MusicPicker? = null,
 ) = MusicIdleState(
     icon = Lucide.Play,
-    title = stringResource(R.string.music_nothing_playing),
-    hint = stringResource(if (opensLibrary) R.string.music_library_open_hint else R.string.music_nothing_hint),
+    picker = picker,
+    title = picker?.external?.let { stringResource(R.string.music_open_source, it.label) }
+        ?: stringResource(R.string.music_nothing_playing),
+    hint = when {
+        picker?.external != null -> ""
+        opensLibrary -> stringResource(R.string.music_library_open_hint)
+        else -> stringResource(R.string.music_nothing_hint)
+    },
     onClick = onPlay,
     showAlbum = showAlbum,
     iconGap = NothingPlayingIconGap,
@@ -112,6 +119,7 @@ private fun MusicIdleState(
     onClick: () -> Unit,
     showAlbum: Boolean,
     iconGap: Dp,
+    picker: MusicPicker? = null,
 ) = Surface(
     onClick = onClick,
     modifier = Modifier.fillMaxWidth(),
@@ -134,12 +142,16 @@ private fun MusicIdleState(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            FemtoIcon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(FemtoDimens.HeroIconSize),
-            )
+            if (picker != null) {
+                MusicSourcePicker(picker)
+            } else {
+                FemtoIcon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(FemtoDimens.HeroIconSize),
+                )
+            }
             Spacer(modifier = Modifier.height(iconGap))
             Text(
                 text = title,
@@ -148,18 +160,20 @@ private fun MusicIdleState(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Spacer(modifier = Modifier.height(IdleHintGap))
-            Text(
-                // Actionable copy the user must read to act on the card: clear
-                // the head-unit glance floor (AGENTS.md#automotive-overrides).
-                text = hint,
-                style = MaterialTheme.typography.cardCtaHint(),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = IdleHintMaxWidth),
-            )
+            if (hint.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(IdleHintGap))
+                Text(
+                    // Actionable copy the user must read to act on the card: clear
+                    // the head-unit glance floor (AGENTS.md#automotive-overrides).
+                    text = hint,
+                    style = MaterialTheme.typography.cardCtaHint(),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = IdleHintMaxWidth),
+                )
+            }
         }
     }
 }
@@ -186,6 +200,7 @@ internal fun MusicLastPlayedState(
     // The marquee gate the Playing card's lines take: long lines scroll only
     // while the vehicle is stationary.
     stationary: Boolean,
+    picker: MusicPicker? = null,
 ) = MusicCardLayout(
     // The Playing card's card-wide tap, with the label that names the app.
     openLabel = stringResource(R.string.music_open_source, state.appName),
@@ -198,6 +213,7 @@ internal fun MusicLastPlayedState(
         },
     meta = { metaModifier ->
         MusicMetaAndProgress(
+            picker = picker,
             source = state.appName,
             sourceIcon = state.appIcon,
             title = state.track.title,

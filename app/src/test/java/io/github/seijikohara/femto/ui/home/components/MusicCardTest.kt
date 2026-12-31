@@ -1,5 +1,9 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
@@ -9,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.music.MusicApp
 import io.github.seijikohara.femto.data.music.MusicCardState
 import io.github.seijikohara.femto.data.music.MusicCommand
 import io.github.seijikohara.femto.data.music.NowPlaying
@@ -47,6 +52,41 @@ class MusicCardTest {
 
     @get:Rule(order = 1)
     val rule = createComposeRule()
+
+    @Test
+    fun source_picker_switches_both_ways_without_triggering_the_card() {
+        val app = MusicApp("test.music", "Test Music")
+        val picks = mutableListOf<MusicApp?>()
+        rule.setContent {
+            FemtoTheme {
+                var chosen by remember { mutableStateOf<MusicApp?>(null) }
+                MusicCard(
+                    state = if (chosen ==
+                        null
+                    ) {
+                        MusicCardState.Playing(fakeNowPlaying())
+                    } else {
+                        MusicCardState.NoActiveSession
+                    },
+                    picker = MusicPicker(listOf(app), chosen) {
+                        picks.add(it)
+                        chosen = it
+                    },
+                    onCommand = {},
+                    onConnect = {},
+                    onLaunchSource = { error("Unexpected library launch") },
+                    onExpand = { error("Unexpected expansion") },
+                    onPlay = { error("Unexpected app launch") },
+                    onResume = {},
+                )
+            }
+        }
+        rule.onNodeWithText("MusicMate ▾").performClickAndSettle(rule)
+        rule.onNodeWithText(app.label).performClickAndSettle(rule)
+        rule.onNodeWithText("Test Music ▾").performClickAndSettle(rule)
+        rule.onNodeWithText("MusicMate").performClickAndSettle(rule)
+        assertEquals(listOf(app, null), picks)
+    }
 
     @Test
     fun tapping_a_transport_control_does_not_launch_the_source() {

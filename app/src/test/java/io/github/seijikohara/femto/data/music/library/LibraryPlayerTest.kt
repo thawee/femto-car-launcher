@@ -150,6 +150,16 @@ class LibraryPlayerTest {
     }
 
     @Test
+    fun `switching to another app pauses without toggling playback back on`() =
+        runTest(main.dispatcher) {
+            val player = player(FakeLastQueueStore(last))
+            assertTrue(player.resume())
+            player.pauseForExternalPlayer()
+            player.pauseForExternalPlayer()
+            assertEquals(listOf("play", "pause", "pause"), recorder.callNames.filter { it == "play" || it == "pause" })
+        }
+
+    @Test
     fun `a resume that finds its music late leaves a newer choice alone`() =
         runTest(main.dispatcher) {
             val asked = CompletableDeferred<Unit>()

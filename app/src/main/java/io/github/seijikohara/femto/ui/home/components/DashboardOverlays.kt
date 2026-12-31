@@ -99,6 +99,7 @@ internal fun DashboardOverlays(
     modifier: Modifier = Modifier,
     spectrum: StateFlow<FloatArray?>? = null,
     calendarDateOnly: Boolean = false,
+    musicPicker: MusicPicker? = null,
     musicShowAlbum: Boolean = true,
     musicShowArt: Boolean = true,
     clock: Clock = Clock.systemDefaultZone(),
@@ -323,6 +324,7 @@ internal fun DashboardOverlays(
                     },
             ) {
                 FloatingCardColumn(
+                    musicPicker = musicPicker,
                     uiState = uiState,
                     temperatureUnit = temperatureUnit,
                     speedUnit = speedUnit,

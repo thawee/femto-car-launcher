@@ -109,9 +109,10 @@ internal class LibraryPlayer(
     /** Play [request] in place of what is playing. Returns false when the player cannot start. */
     suspend fun play(request: LibraryPlayRequest): Boolean =
         withContext(Dispatchers.Main.immediate) {
-            latestStart++
+            val start = ++latestStart
             val queue = queueOf(request).takeIf { it.tracks.isNotEmpty() } ?: return@withContext false
             val player = connectedPlayerOrNull() ?: return@withContext false
+            if (start != latestStart) return@withContext false
             playing = queue
             val picked = queue.tracks[queue.startIndex]
             val order = queue.tracks.inPlayingOrder(picked, queue.shuffle)
@@ -144,6 +145,12 @@ internal class LibraryPlayer(
         return tracks.indexOfFirst { it.id == last.trackId }.takeIf { it >= 0 }?.let { index ->
             LibraryPlayRequest(server, last.folderId, tracks, index, last.positionMs, last.shuffle)
         }
+    }
+
+    /** Switching away also cancels a resume still searching for the phone. */
+    fun pauseForExternalPlayer() {
+        latestStart++
+        player.value?.pause()
     }
 
     fun send(command: MusicCommand) {

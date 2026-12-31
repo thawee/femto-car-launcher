@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
 import io.github.seijikohara.femto.data.copilot.TripPlanStore
+import io.github.seijikohara.femto.data.music.MusicCardState
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.home.HomeUiState
@@ -62,6 +63,7 @@ internal fun FloatingCardColumn(
     modifier: Modifier = Modifier,
     spectrum: StateFlow<FloatArray?>? = null,
     calendarDateOnly: Boolean = false,
+    musicPicker: MusicPicker? = null,
     musicShowAlbum: Boolean = true,
     musicShowArt: Boolean = true,
     // The music card's width in the one-row form, or null where the cards always
@@ -94,7 +96,8 @@ internal fun FloatingCardColumn(
     }
     val music: @Composable (Modifier) -> Unit = { cardModifier ->
         MusicCard(
-            state = uiState.musicState,
+            picker = musicPicker,
+            state = if (musicPicker?.external == null) uiState.musicState else MusicCardState.NoActiveSession,
             onCommand = { command -> onAction(HomeAction.Music(command)) },
             onConnect = { onAction(HomeAction.ConnectMusicPlayer) },
             onLaunchSource = { packageName -> onAction(HomeAction.LaunchMusicSource(packageName)) },

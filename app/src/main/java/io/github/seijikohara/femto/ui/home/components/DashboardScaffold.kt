@@ -173,8 +173,10 @@ internal fun DashboardScaffold(
     // open panel, which also keys their gesture detectors.
     val openPanel = panelsState.open
     val ownPackage = LocalContext.current.packageName
+    val picker = if (!BuildConfig.MUSIC_SESSIONS_AVAILABLE) rememberMusicPicker(panelsState, onAction) else null
+    val external = picker?.external
     val overlayAction =
-        remember(onAction, uiState.moving, ownPackage, hasNowPlaying) {
+        remember(onAction, uiState.moving, ownPackage, hasNowPlaying, external) {
             { action: HomeAction ->
                 when (action) {
                     HomeAction.OpenAppDrawer -> {
@@ -192,7 +194,11 @@ internal fun DashboardScaffold(
                     HomeAction.Shortcut(
                         AppsBarShortcut.Music,
                     ) if hasNowPlaying || !BuildConfig.MUSIC_SESSIONS_AVAILABLE -> {
-                        panelsState.openMusicFromDock(hasNowPlaying)
+                        if (external == null) {
+                            panelsState.openMusicFromDock(hasNowPlaying)
+                        } else {
+                            onAction(HomeAction.LaunchMusicSource(external.packageName))
+                        }
                     }
 
                     // The launcher's own player is not an app to open: its library is a panel.
@@ -201,6 +207,10 @@ internal fun DashboardScaffold(
                     }
 
                     // Without access to other apps' sessions there is none to resume.
+                    HomeAction.PlayDefaultMusic if external != null -> {
+                        onAction(HomeAction.LaunchMusicSource(external.packageName))
+                    }
+
                     HomeAction.PlayDefaultMusic if !BuildConfig.MUSIC_SESSIONS_AVAILABLE -> {
                         panelsState.open(DashboardPanel.MUSIC_LIBRARY)
                     }
@@ -337,6 +347,7 @@ internal fun DashboardScaffold(
     // The overlay tree insets by the dock footprint so its glass never sits under
     // the dock's nav buttons while the map shows through behind it.
     DashboardOverlays(
+        musicPicker = picker,
         uiState = uiState,
         is24Hour = settings.is24Hour,
         showClockSeconds = settings.showClockSeconds,

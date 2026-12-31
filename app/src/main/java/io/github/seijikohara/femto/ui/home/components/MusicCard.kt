@@ -93,6 +93,7 @@ internal fun MusicCard(
     // Scroll long title / artist / album to full length while the vehicle is
     // stationary; static ellipsis while moving (see MusicCardMeta.MetaLine).
     stationary: Boolean = false,
+    picker: MusicPicker? = null,
 ) = GlassSurface(
     hazeState = hazeState,
     glassConfig = glassConfig,
@@ -116,11 +117,12 @@ internal fun MusicCard(
             }
 
             MusicCardState.NoActiveSession -> {
-                MusicEmptyState(onPlay = onPlay, showAlbum = showAlbum)
+                MusicEmptyState(picker = picker, onPlay = onPlay, showAlbum = showAlbum)
             }
 
             is MusicCardState.LastPlayed -> {
                 MusicLastPlayedState(
+                    picker = picker,
                     state = shown,
                     onResume = onResume,
                     onLaunchSource = onLaunchSource,
@@ -140,6 +142,7 @@ internal fun MusicCard(
                     showAlbum,
                     showArt,
                     stationary,
+                    picker,
                 )
             }
         }
@@ -156,6 +159,7 @@ private fun PlayingState(
     showAlbum: Boolean,
     showArt: Boolean,
     stationary: Boolean,
+    picker: MusicPicker?,
 ) = MusicCardLayout(
     openLabel = nowPlaying.openSourceLabel(),
     onOpen = { onLaunchSource(nowPlaying.packageName) },
@@ -173,6 +177,7 @@ private fun PlayingState(
         },
     meta = { metaModifier ->
         MusicMetaAndProgress(
+            picker = picker,
             source = nowPlaying.sourceName(),
             sourceIcon = nowPlaying.sourceIcon,
             title = nowPlaying.title,
