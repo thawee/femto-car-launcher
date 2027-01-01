@@ -989,4 +989,6 @@
     <string name="cabin_renderer_auto_switch">재생 시작 시 MusicMate로 전환</string>
     <string name="cabin_renderer_network_hint">신뢰할 수 있는 Wi-Fi만 사용하세요. 휴대전화를 같은 Wi-Fi에 연결하세요. 이 네트워크의 누구나 재생을 제어할 수 있으며 PIN은 없습니다.</string>
     <string name="cabin_renderer_save">저장</string>
+    <string name="cabin_mode_drive">주행</string>
+    <string name="cabin_mode_sleep">취침</string>
 </resources>

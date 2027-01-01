@@ -62,9 +62,14 @@ internal fun Context.deviceSearchProblemOrNull(): DeviceProblem? =
 /** Search while collected, and give the named devices nearby each time another turns up. */
 internal fun Context.nearbyDevices(): Flow<List<NearbyDevice>> =
     callbackFlow {
+        deviceSearchProblemOrNull()?.let { throw DeviceException(it) }
         val found = linkedMapOf<String, NearbyDevice>()
         val callback =
             object : ScanCallback() {
+                override fun onScanFailed(errorCode: Int) {
+                    close(DeviceException(DeviceProblem.UNREACHABLE))
+                }
+
                 override fun onScanResult(
                     callbackType: Int,
                     result: ScanResult,
@@ -92,14 +97,16 @@ internal fun Context.nearbyDevices(): Flow<List<NearbyDevice>> =
                     if (found.put(address, device) != device) trySend(found.values.sortedByDescending { it.likely })
                 }
             }
-        val scanner = getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner
+        val scanner = deviceScanner()
         try {
             val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
-            scanner?.startScan(null, settings, callback)
+            scanner.startScan(null, settings, callback)
         } catch (_: SecurityException) {
             close(DeviceException(DeviceProblem.NO_ACCESS))
+        } catch (_: IllegalStateException) {
+            close(DeviceException(DeviceProblem.BLUETOOTH_OFF))
         }
-        awaitClose { scanner?.stop(callback) }
+        awaitClose { scanner.stop(callback) }
     }
 
 private fun ScanRecord.sensorOrNull(
@@ -150,9 +157,9 @@ internal fun Context.sensorReports(addresses: Set<String>): Flow<SensorReport> =
                     close(DeviceException(DeviceProblem.UNREACHABLE))
                 }
             }
-        val scanner = getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner
+        val scanner = deviceScanner()
         try {
-            scanner?.startScan(
+            scanner.startScan(
                 addresses.map { ScanFilter.Builder().setDeviceAddress(it).build() },
                 ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_BALANCED).build(),
                 callback,
@@ -162,7 +169,17 @@ internal fun Context.sensorReports(addresses: Set<String>): Flow<SensorReport> =
         } catch (_: IllegalStateException) {
             close(DeviceException(DeviceProblem.BLUETOOTH_OFF))
         }
-        awaitClose { scanner?.stop(callback) }
+        awaitClose { scanner.stop(callback) }
+    }
+
+private fun Context.deviceScanner(): BluetoothLeScanner =
+    try {
+        getSystemService(BluetoothManager::class.java)?.adapter?.bluetoothLeScanner
+            ?: throw DeviceException(DeviceProblem.BLUETOOTH_OFF)
+    } catch (_: SecurityException) {
+        throw DeviceException(DeviceProblem.NO_ACCESS)
+    } catch (_: IllegalStateException) {
+        throw DeviceException(DeviceProblem.BLUETOOTH_OFF)
     }
 
 private fun BluetoothLeScanner.stop(callback: ScanCallback) {

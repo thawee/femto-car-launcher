@@ -30,7 +30,6 @@ import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.FolderOpen
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPin
-import com.composables.icons.lucide.MoonStar
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Smartphone
 import dev.chrisbanes.haze.HazeState
@@ -49,6 +48,7 @@ import io.github.seijikohara.femto.ui.camp.components.CampButton
 import io.github.seijikohara.femto.ui.camp.components.CampDevices
 import io.github.seijikohara.femto.ui.camp.components.CampEnergyDialog
 import io.github.seijikohara.femto.ui.camp.components.CampLevelDialog
+import io.github.seijikohara.femto.ui.camp.components.CampModeBar
 import io.github.seijikohara.femto.ui.camp.components.CampPlaces
 import io.github.seijikohara.femto.ui.camp.components.CampSectionTitle
 import io.github.seijikohara.femto.ui.camp.components.LeavingChecklist
@@ -85,8 +85,8 @@ internal class CampLinks(
 
 /**
  * The camp panel, for a parked van: the coming night, the camping batteries and fridges, ways to find a place, the nearest saved camp spots and the
- * checklist to go through before leaving. The pencil turns on editing of the links and the checklist, and the moon
- * dims the screen to a night clock.
+ * checklist to go through before leaving. The mode bar returns to driving or dims the screen for sleep, and the pencil
+ * turns on editing of the links and the checklist.
  */
 @Composable
 internal fun CampPanel(
@@ -221,16 +221,6 @@ internal fun CampPanel(
                 onClick = onOpenRemote,
             )
             PanelIconButton(
-                icon = Lucide.Compass,
-                description = stringResource(R.string.camp_level_title),
-                onClick = { leveler = true },
-            )
-            PanelIconButton(
-                icon = Lucide.MoonStar,
-                description = stringResource(R.string.camp_night_clock),
-                onClick = { onNightClockChange(true) },
-            )
-            PanelIconButton(
                 icon = if (uiState.editing) Lucide.Check else Lucide.Pencil,
                 description = stringResource(if (uiState.editing) R.string.edit_done else R.string.camp_edit),
                 onClick = { onAction(CampAction.SetEditing(!uiState.editing)) },
@@ -259,9 +249,9 @@ internal fun CampPanel(
                         modifier = Modifier.weight(1f),
                     )
                     CampButton(
-                        icon = Lucide.MoonStar,
-                        label = stringResource(R.string.camp_night_clock),
-                        onClick = { onNightClockChange(true) },
+                        icon = Lucide.Compass,
+                        label = stringResource(R.string.camp_level_title),
+                        onClick = { leveler = true },
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -386,22 +376,25 @@ internal fun CampPanel(
                 modifier = part,
             )
         }
-        PageButtonsFrame(scroll = scroll, modifier = Modifier.fillMaxSize()) {
-            if (portrait) {
-                Column(
-                    modifier = Modifier.fillMaxSize().verticalScroll(scroll),
-                    verticalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
-                ) {
-                    stay(Modifier.fillMaxWidth())
-                    leave(Modifier.fillMaxWidth())
-                }
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxSize().verticalScroll(scroll),
-                    horizontalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
-                ) {
-                    stay(Modifier.weight(STAY_WEIGHT))
-                    leave(Modifier.weight(1f))
+        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter)) {
+            CampModeBar(onDrive = onClose, onSleep = { onNightClockChange(true) }, modifier = Modifier.fillMaxWidth())
+            PageButtonsFrame(scroll = scroll, modifier = Modifier.weight(1f)) {
+                if (portrait) {
+                    Column(
+                        modifier = Modifier.fillMaxSize().verticalScroll(scroll),
+                        verticalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
+                    ) {
+                        stay(Modifier.fillMaxWidth())
+                        leave(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxSize().verticalScroll(scroll),
+                        horizontalArrangement = Arrangement.spacedBy(FemtoDimens.ScreenPadding),
+                    ) {
+                        stay(Modifier.weight(STAY_WEIGHT))
+                        leave(Modifier.weight(1f))
+                    }
                 }
             }
         }

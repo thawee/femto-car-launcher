@@ -989,4 +989,6 @@
     <string name="cabin_renderer_auto_switch">开始播放时切换到 MusicMate</string>
     <string name="cabin_renderer_network_hint">仅使用可信的 Wi-Fi。将手机连接到同一个 Wi-Fi。此网络上的任何人都可以控制播放；无需 PIN 码。</string>
     <string name="cabin_renderer_save">保存</string>
+    <string name="cabin_mode_drive">驾驶</string>
+    <string name="cabin_mode_sleep">睡眠</string>
 </resources>

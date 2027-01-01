@@ -1019,4 +1019,6 @@
     <string name="cabin_renderer_auto_switch">التبديل إلى MusicMate عند بدء التشغيل</string>
     <string name="cabin_renderer_network_hint">استخدم شبكة Wi-Fi موثوقة فقط. صِل هاتفك بشبكة Wi-Fi نفسها. يمكن لأي شخص على هذه الشبكة التحكم في التشغيل؛ لا يوجد رمز PIN.</string>
     <string name="cabin_renderer_save">حفظ</string>
+    <string name="cabin_mode_drive">القيادة</string>
+    <string name="cabin_mode_sleep">النوم</string>
 </resources>

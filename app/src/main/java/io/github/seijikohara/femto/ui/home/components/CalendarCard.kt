@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import android.Manifest
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -45,6 +47,7 @@ import io.github.seijikohara.femto.data.calendar.EventItem
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.GlassSurface
 import io.github.seijikohara.femto.ui.common.expandOnClick
+import io.github.seijikohara.femto.ui.common.rememberRuntimePermissionRequest
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
 import io.github.seijikohara.femto.ui.theme.FitText
@@ -122,7 +125,15 @@ internal fun CalendarCard(
         ) { content ->
             when (content) {
                 CalendarCardContent.Loading -> LoadingFrame()
-                CalendarCardContent.Denied -> CenteredHint(stringResource(R.string.calendar_permission_denied))
+                CalendarCardContent.Denied -> {
+                    val request = rememberRuntimePermissionRequest()
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                        CenteredHint(stringResource(R.string.calendar_permission_denied))
+                        TextButton(onClick = { request(listOf(Manifest.permission.READ_CALENDAR)) }) {
+                            Text(stringResource(R.string.camp_device_allow))
+                        }
+                    }
+                }
                 CalendarCardContent.Failed -> CenteredHint(stringResource(R.string.calendar_query_failed))
                 is CalendarCardContent.Agenda -> CalendarContent(content.snapshot, is24Hour, onExpand)
             }

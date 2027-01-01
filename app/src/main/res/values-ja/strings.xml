@@ -989,4 +989,6 @@
     <string name="cabin_renderer_auto_switch">再生開始時に MusicMate に切り替え</string>
     <string name="cabin_renderer_network_hint">信頼できる Wi-Fi のみを使用してください。スマートフォンを同じ Wi-Fi に接続してください。このネットワーク上の誰でも再生を操作できます。PIN はありません。</string>
     <string name="cabin_renderer_save">保存</string>
+    <string name="cabin_mode_drive">ドライブ</string>
+    <string name="cabin_mode_sleep">スリープ</string>
 </resources>

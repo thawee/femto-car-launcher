@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,9 +42,8 @@ import io.github.seijikohara.femto.ui.theme.cardCtaHint
 private val ConnectIconGap = 12.dp
 private val NothingPlayingIconGap = 4.dp
 
-// The gap between an idle state's title and its hint, and the hint's width cap.
+// The gap between an idle state's title and its hint.
 private val IdleHintGap = 4.dp
-private val IdleHintMaxWidth = 280.dp
 
 /**
  * The card before the music source has spoken: the glass alone at the Playing card's height, with no prompt and no
@@ -173,9 +171,9 @@ private fun MusicIdleState(
                     style = MaterialTheme.typography.cardCtaHint(),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.widthIn(max = IdleHintMaxWidth),
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
         }

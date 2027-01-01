@@ -1001,4 +1001,6 @@
     <string name="cabin_renderer_auto_switch">Passa a MusicMate quando inizia la riproduzione</string>
     <string name="cabin_renderer_network_hint">Usa solo una rete Wi-Fi fidata. Collega il telefono alla stessa rete Wi-Fi. Chiunque su questa rete può controllare la riproduzione; non è previsto alcun PIN.</string>
     <string name="cabin_renderer_save">Salva</string>
+    <string name="cabin_mode_drive">Guida</string>
+    <string name="cabin_mode_sleep">Riposo</string>
 </resources>

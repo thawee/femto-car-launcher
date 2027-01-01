@@ -1028,4 +1028,6 @@
     <string name="cabin_renderer_auto_switch">Переключаться на MusicMate при начале воспроизведения</string>
     <string name="cabin_renderer_network_hint">Используйте только доверенную сеть Wi-Fi. Подключите телефон к той же сети Wi-Fi. Любой пользователь этой сети может управлять воспроизведением; PIN-кода нет.</string>
     <string name="cabin_renderer_save">Сохранить</string>
+    <string name="cabin_mode_drive">Поездка</string>
+    <string name="cabin_mode_sleep">Сон</string>
 </resources>

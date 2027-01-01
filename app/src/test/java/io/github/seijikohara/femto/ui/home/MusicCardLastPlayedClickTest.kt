@@ -90,7 +90,7 @@ class MusicCardLastPlayedClickTest {
     fun `a tap on the eyebrow of the last played card opens the app and does not expand`() {
         setCard(fakeLastPlayedState())
 
-        rule.onNodeWithText(FAKE_MUSIC_APP_NAME.uppercase(), useUnmergedTree = true).performClickAndSettle(rule)
+        rule.onNodeWithText(FAKE_MUSIC_APP_NAME, useUnmergedTree = true).performClickAndSettle(rule)
 
         // Anti-vacuous guard: the tap reached the card, so no expand is the eyebrow having no tap of its own.
         assertEquals(listOf(FAKE_MUSIC_PACKAGE), launched)

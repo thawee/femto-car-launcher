@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.testfixtures.DashboardFixtures
 import io.github.seijikohara.femto.testfixtures.DashboardGeometries
@@ -46,7 +47,7 @@ class CampDashboardTest {
 
     private fun campButton() = rule.onNodeWithContentDescription(stringRes(R.string.nav_camp))
 
-    private fun panel() = rule.onNodeWithContentDescription(stringRes(R.string.camp_night_clock))
+    private fun panel() = rule.onNodeWithText(stringRes(R.string.cabin_mode_sleep))
 
     @Test
     fun driving_off_closes_the_panel() {

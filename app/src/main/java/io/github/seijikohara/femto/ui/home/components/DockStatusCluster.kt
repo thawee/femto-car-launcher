@@ -1,5 +1,7 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import android.Manifest
+import android.os.Build
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
@@ -49,6 +52,7 @@ import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.system.SystemStatus
 import io.github.seijikohara.femto.data.system.SystemStatusRepository
 import io.github.seijikohara.femto.ui.home.HomeAction
+import io.github.seijikohara.femto.ui.common.rememberRuntimePermissionRequest
 import io.github.seijikohara.femto.ui.locale.asciiStringResource
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.Motion
@@ -120,13 +124,9 @@ internal fun StatusCluster(
 /**
  * Wraps one status indicator's rendered content with the long-press dock-edit
  * menu ([DockEditMenu] — Move left/right, or up/down when [vertical] / Hide /
- * Reset dock). Status icons are read-only
- * at rest — a tap does nothing — so the long press is wired via a raw
- * [detectTapGestures] rather than `combinedClickable`: the latter would add a
- * "double-tap to activate" semantics action for a control with no click
- * behavior, a dead affordance for a screen reader. A `Modifier.semantics {
- * onLongClick }` alongside that gesture detector bridges the same action to
- * accessibility services, which drive the semantics tree rather than raw
+ * Reset dock). Tapping the cellular or Bluetooth indicator requests its optional runtime grant.
+ * The long press stays available through both gestures and accessibility semantics.
+ * Accessibility services drive the semantics tree rather than raw
  * pointer input — without it, TalkBack had no way to reach this menu at all.
  * `mergeDescendants = true` folds the indicator's contentDescription into the
  * same node as the action; unmerged, TalkBack lands on an unlabeled actionable
@@ -149,16 +149,36 @@ private fun EditableStatusIndicator(
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val openMenuLabel = stringResource(R.string.dock_edit)
+    val request = rememberRuntimePermissionRequest()
+    val permissions = when (id) {
+        DockStatusId.CELLULAR -> listOf(Manifest.permission.READ_PHONE_STATE)
+        DockStatusId.BLUETOOTH -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            listOf(Manifest.permission.BLUETOOTH_CONNECT)
+        } else {
+            emptyList()
+        }
+        else -> emptyList()
+    }
+    val allowLabel = stringResource(R.string.camp_device_allow)
     Box(
         modifier =
             Modifier
                 .semantics(mergeDescendants = true) {
+                    if (permissions.isNotEmpty()) {
+                        onClick(label = allowLabel) {
+                            request(permissions)
+                            true
+                        }
+                    }
                     onLongClick(label = openMenuLabel) {
                         menuOpen = true
                         true
                     }
-                }.pointerInput(id) {
-                    detectTapGestures(onLongPress = { menuOpen = true })
+                }.pointerInput(id, permissions) {
+                    detectTapGestures(
+                        onTap = { request(permissions) },
+                        onLongPress = { menuOpen = true },
+                    )
                 },
     ) {
         StatusIndicator(id, status, metrics)

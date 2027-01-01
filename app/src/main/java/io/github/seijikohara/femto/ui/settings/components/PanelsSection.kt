@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.settings.components
 
+import android.Manifest
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,6 +40,7 @@ import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.DialogFullscreenEffect
 import io.github.seijikohara.femto.ui.common.MessageDialog
+import io.github.seijikohara.femto.ui.common.rememberRuntimePermissionRequest
 import io.github.seijikohara.femto.ui.locale.asciiPluralStringResource
 import io.github.seijikohara.femto.ui.settings.SettingsAction
 import io.github.seijikohara.femto.ui.settings.SettingsUiState
@@ -340,8 +342,13 @@ private fun MultiSelectDialog(
         DialogFullscreenEffect()
         when {
             !hasCalendarAccess -> {
+                val request = rememberRuntimePermissionRequest()
                 Column {
                     Text(stringResource(R.string.settings_visible_calendars_none))
+                    DialogButton(
+                        label = stringResource(R.string.camp_device_allow),
+                        onClick = { request(listOf(Manifest.permission.READ_CALENDAR)) },
+                    )
                     DialogButton(
                         label = stringResource(R.string.settings_open_system_settings),
                         onClick = {

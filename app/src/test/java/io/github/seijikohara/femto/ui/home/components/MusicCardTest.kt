@@ -255,7 +255,7 @@ class MusicCardTest {
     fun eyebrow_names_the_app_by_its_installed_name() {
         setPlayingCard(fakeNowPlaying(appLabel = FAKE_MUSIC_APP_NAME))
 
-        rule.onNodeWithText(FAKE_MUSIC_APP_NAME.uppercase(), useUnmergedTree = true).assertExists()
+        rule.onNodeWithText(FAKE_MUSIC_APP_NAME, useUnmergedTree = true).assertExists()
     }
 
     @Test
@@ -269,7 +269,7 @@ class MusicCardTest {
     fun eyebrow_reads_now_playing_when_the_app_has_no_known_name() {
         setPlayingCard(fakeNowPlaying(appLabel = null))
 
-        rule.onNodeWithText(stringRes(R.string.music_now_playing).uppercase(), useUnmergedTree = true).assertExists()
+        rule.onNodeWithText(stringRes(R.string.music_now_playing), useUnmergedTree = true).assertExists()
     }
 
     @Test

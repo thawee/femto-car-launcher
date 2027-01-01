@@ -36,7 +36,9 @@ import com.composables.icons.lucide.LocateFixed
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MapPinOff
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.StartupPermissions
 import io.github.seijikohara.femto.data.routing.RoutePoint
+import io.github.seijikohara.femto.ui.common.rememberRuntimePermissionRequest
 import io.github.seijikohara.femto.ui.home.LocationReading
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
@@ -120,10 +122,13 @@ internal fun MapPanel(
             LocationReading.Pending -> {}
 
             LocationReading.NoPermission -> {
+                val request = rememberRuntimePermissionRequest()
                 ExposedMapRegion(mapConfig = mapConfig) {
                     MapNotice(
                         titleRes = R.string.map_unavailable,
                         hintRes = R.string.map_permission_cta,
+                        actionLabel = R.string.camp_device_allow,
+                        onAction = { request(StartupPermissions) },
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -269,7 +274,7 @@ internal fun Attribution(
 
 // The notice of a map region with nothing to show: the no-grant and wait-for-a-fix
 // placeholders here and the live-map failure notice (WebMapView), all centred by
-// [ExposedMapRegion]. [hintRes] is an optional line under the title. With [onReload]
+// [ExposedMapRegion]. [hintRes] is an optional line under the title. With [onAction]
 // it offers a Reload button under the hint. Why the map failed stays in the log and
 // the diagnostics: it is not for the driver.
 @Composable
@@ -278,7 +283,8 @@ internal fun MapNotice(
     modifier: Modifier = Modifier,
     @StringRes hintRes: Int? = null,
     icon: ImageVector = Lucide.MapPinOff,
-    onReload: (() -> Unit)? = null,
+    @StringRes actionLabel: Int = R.string.map_live_reload,
+    onAction: (() -> Unit)? = null,
 ) = Column(
     modifier = modifier.padding(32.dp),
     verticalArrangement = Arrangement.Center,
@@ -306,12 +312,12 @@ internal fun MapNotice(
             modifier = Modifier.padding(top = 4.dp),
         )
     }
-    if (onReload != null) {
+    if (onAction != null) {
         FilledTonalButton(
-            onClick = onReload,
+            onClick = onAction,
             modifier = Modifier.padding(top = 16.dp).heightIn(min = FemtoDimens.MinTouchTarget),
         ) {
-            Text(text = stringResource(R.string.map_live_reload))
+            Text(text = stringResource(actionLabel))
         }
     }
 }
@@ -323,7 +329,7 @@ private fun MapNoticePreview() {
         MapNotice(
             titleRes = R.string.map_live_renderer_gone,
             hintRes = R.string.map_live_renderer_gone_hint_osm,
-            onReload = {},
+            onAction = {},
         )
     }
 }

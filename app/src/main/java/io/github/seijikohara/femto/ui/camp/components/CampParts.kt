@@ -72,7 +72,7 @@ internal fun CampButton(
         Text(
             text = label,
             style = MaterialTheme.typography.titleMedium.contentDirection(),
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
         detail?.let { Text(text = it, style = MaterialTheme.typography.bodyMedium, maxLines = 1) }

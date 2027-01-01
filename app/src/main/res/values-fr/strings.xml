@@ -1001,4 +1001,6 @@
     <string name="cabin_renderer_auto_switch">Passer à MusicMate au début de la lecture</string>
     <string name="cabin_renderer_network_hint">Utilisez uniquement un Wi-Fi de confiance. Connectez votre téléphone au même Wi-Fi. Toute personne sur ce réseau peut contrôler la lecture ; aucun code PIN n’est requis.</string>
     <string name="cabin_renderer_save">Enregistrer</string>
+    <string name="cabin_mode_drive">Conduite</string>
+    <string name="cabin_mode_sleep">Sommeil</string>
 </resources>

@@ -989,4 +989,6 @@
     <string name="cabin_renderer_auto_switch">Chuyển sang MusicMate khi bắt đầu phát</string>
     <string name="cabin_renderer_network_hint">Chỉ sử dụng Wi-Fi đáng tin cậy. Kết nối điện thoại với cùng mạng Wi-Fi. Bất kỳ ai trên mạng này đều có thể điều khiển phát nhạc; không có mã PIN.</string>
     <string name="cabin_renderer_save">Lưu</string>
+    <string name="cabin_mode_drive">Lái xe</string>
+    <string name="cabin_mode_sleep">Ngủ</string>
 </resources>

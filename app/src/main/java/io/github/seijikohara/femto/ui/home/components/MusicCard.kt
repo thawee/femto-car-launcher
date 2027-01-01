@@ -54,7 +54,7 @@ internal const val MUSIC_CARD_TAG = "music-card"
  *     capped at 140 dp — and narrower on a narrow card so the meta column
  *     beside it keeps a fair share of the width
  *     ([FemtoDimens.MusicMetaMinWidth]).
- *  2. Meta — uppercase source eyebrow (12sp), 20sp title, 12sp artist
+ *  2. Meta — source eyebrow (12sp), 20sp title, 12sp artist
  *     / album, plus the progress bar. Title and progress always show; the
  *     album drops first, then the eyebrow, then the artist when the row is too
  *     short for all of them ([MusicMetaAndProgress]).

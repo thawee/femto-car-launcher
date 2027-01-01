@@ -6,13 +6,12 @@ import android.os.Build
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.result.ActivityResultLauncher
+import androidx.core.content.edit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import io.github.seijikohara.femto.data.common.hasPostNotificationsPermission
-import io.github.seijikohara.femto.data.common.isGranted
 import io.github.seijikohara.femto.data.location.LocationGraph
-import io.github.seijikohara.femto.data.location.hasFineLocationPermission
 import io.github.seijikohara.femto.data.location.hasLocationPermission
 import io.github.seijikohara.femto.data.system.SystemPermissionSignals
 import kotlinx.coroutines.flow.Flow
@@ -144,7 +143,7 @@ internal class NotificationAskLatch {
 }
 
 /**
- * The runtime permissions the dashboard surfaces depend on, which [requestRuntimePermissions] asks for.
+ * The runtime permissions the dashboard surfaces can use. Optional features request their own grants.
  * Bluetooth becomes a runtime grant on Android 12.
  */
 internal val DashboardPermissions: List<String> =
@@ -163,7 +162,7 @@ internal val DashboardPermissions: List<String> =
         }
 
 /**
- * Every runtime permission the launcher asks for: the dashboard's, through its startup request, and the one the trip
+ * Every runtime permission the launcher asks for: the dashboard's, through feature requests, and the one the trip
  * notification needs, through [BackgroundRangingController]'s own launcher.
  */
 internal val RequestedRuntimePermissions: List<String> =
@@ -177,28 +176,21 @@ internal val RequestedRuntimePermissions: List<String> =
         }
 
 /**
- * Request the runtime permissions the dashboard surfaces depend on. This is
- * the launcher's only location-request path; [permissionsLauncher]'s callback
- * feeds [SystemPermissionSignals.refreshes] so permission-gated flows re-read
- * once a grant lands.
- *
- * Each permission is requested only if not already granted. [onLaunch] runs
- * just before a request launches, so the caller can mark the request in flight
- * before any result can land.
+ * Offer location once on startup. A denied or dismissed request leaves the map's Allow access
+ * action available. Approximate location is enough to start the dashboard.
  */
 internal fun Context.requestRuntimePermissions(
     permissionsLauncher: ActivityResultLauncher<Array<String>>,
     onLaunch: () -> Unit,
 ) {
-    val needed =
-        DashboardPermissions.filter { permission ->
-            // API 31+ ignores a request that contains FINE without COARSE, so the
-            // pair must always travel together for the dialog to appear.
-            !isGranted(permission) ||
-                (permission == Manifest.permission.ACCESS_COARSE_LOCATION && !hasFineLocationPermission())
-        }
-    if (needed.isNotEmpty()) {
-        onLaunch()
-        permissionsLauncher.launch(needed.toTypedArray())
-    }
+    if (hasLocationPermission()) return
+    val prompts = getSharedPreferences("dashboard_prompts", Context.MODE_PRIVATE)
+    if (prompts.getBoolean("location_requested", false)) return
+    onLaunch()
+    // Android 12+ requires the fine and coarse permissions to be requested together.
+    permissionsLauncher.launch(StartupPermissions.toTypedArray())
+    prompts.edit { putBoolean("location_requested", true) }
 }
+
+internal val StartupPermissions =
+    listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)

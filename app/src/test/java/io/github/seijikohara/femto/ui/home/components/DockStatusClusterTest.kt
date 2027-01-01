@@ -99,6 +99,23 @@ class DockStatusClusterTest {
         rule.onNodeWithContentDescription(stringRes(R.string.status_cellular_connected)).assertDoesNotExist()
     }
 
+    @Test
+    fun cellular_status_exposes_the_optional_permission_action() {
+        setCluster(fakeSystemStatus(cellularConnected = false, cellularSignalLevel = 3), DockStatusId.CELLULAR)
+        rule
+            .onNodeWithContentDescription(
+                stringRes(R.string.status_cellular_signal, 3, SystemStatusRepository.MAX_SIGNAL_LEVEL),
+            ).assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick))
+    }
+
+    @Test
+    fun wifi_status_does_not_offer_an_unneeded_permission_action() {
+        setCluster(fakeSystemStatus(wifiConnected = true), DockStatusId.WIFI)
+        rule
+            .onNodeWithContentDescription(stringRes(R.string.status_wifi_connected))
+            .assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
+    }
+
     private fun setCluster(
         status: SystemStatus,
         id: DockStatusId,

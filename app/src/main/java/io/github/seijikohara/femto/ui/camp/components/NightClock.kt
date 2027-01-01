@@ -1,13 +1,17 @@
 package io.github.seijikohara.femto.ui.camp.components
 
+import android.view.View
+import android.view.Window
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -31,7 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.seijikohara.femto.R
@@ -42,6 +45,8 @@ import io.github.seijikohara.femto.ui.home.components.clockTimeFormatter
 import io.github.seijikohara.femto.ui.locale.TemperatureUnit
 import io.github.seijikohara.femto.ui.locale.bidiIsolated
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
+import io.github.seijikohara.femto.ui.theme.FitText
+import io.github.seijikohara.femto.ui.theme.bigNumber
 import kotlinx.coroutines.delay
 import java.time.Clock
 import java.time.LocalTime
@@ -69,11 +74,8 @@ internal fun NightClock(
     ImmersiveSheetEffect(fullscreen = true)
     val view = LocalView.current
     DisposableEffect(view) {
-        view.keepScreenOn = true
-        view.dialogWindowOrNull()?.let { window ->
-            window.attributes = window.attributes.apply { screenBrightness = NIGHT_BRIGHTNESS }
-        }
-        onDispose { view.keepScreenOn = false }
+        val restoreDisplay = enterNightDisplay(view, view.dialogWindowOrNull())
+        onDispose(restoreDisplay)
     }
     NightClockFace(
         is24Hour = is24Hour,
@@ -82,6 +84,20 @@ internal fun NightClock(
         devices = devices,
         temperatureUnit = temperatureUnit,
     )
+}
+
+/** Restore the exact previous display preferences on every exit, including Back and rotation. */
+internal fun enterNightDisplay(view: View, window: Window?): () -> Unit {
+    val keptOn = view.keepScreenOn
+    val brightness = window?.attributes?.screenBrightness
+    view.keepScreenOn = true
+    window?.let { it.attributes = it.attributes.apply { screenBrightness = NIGHT_BRIGHTNESS } }
+    return {
+        view.keepScreenOn = keptOn
+        if (window != null && brightness != null) {
+            window.attributes = window.attributes.apply { screenBrightness = brightness }
+        }
+    }
 }
 
 @Composable
@@ -110,7 +126,15 @@ internal fun NightClockFace(
                         role = Role.Button,
                         onClick = { blackout = false },
                     ),
-        )
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            Text(
+                text = wakeLabel,
+                style = MaterialTheme.typography.bodyLarge,
+                color = NightInk,
+                modifier = Modifier.padding(FemtoDimens.ScreenPadding),
+            )
+        }
         return
     }
     val readings = nightClockReadingsOrNull(devices, temperatureUnit)
@@ -130,11 +154,11 @@ internal fun NightClockFace(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(
+        Text(text = stringResource(R.string.camp_night_clock), style = MaterialTheme.typography.bodyLarge, color = NightInk)
+        FitText(
             text = now.format(clockTimeFormatter(is24Hour, LocalLocale.current.platformLocale)),
-            style = MaterialTheme.typography.displayLarge.copy(fontSize = 160.sp, lineHeight = 180.sp),
+            style = MaterialTheme.typography.bigNumber(size = FemtoDimens.Text8Xl),
             color = NightInk,
-            maxLines = 1,
         )
         readings?.let { summary ->
             Spacer(modifier = Modifier.height(12.dp))
@@ -147,15 +171,27 @@ internal fun NightClockFace(
             )
             Spacer(modifier = Modifier.height(16.dp))
         }
-        Text(text = closeLabel, style = MaterialTheme.typography.bodyLarge, color = NightInk)
         Spacer(modifier = Modifier.height(24.dp))
-        OutlinedButton(
-            onClick = { blackout = true },
-            modifier = Modifier.heightIn(min = FemtoDimens.MinTouchTarget),
-            border = BorderStroke(1.dp, NightInk),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = NightInk),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(FemtoDimens.GridGutter),
         ) {
-            Text(text = stringResource(R.string.camp_night_blackout), style = MaterialTheme.typography.bodyLarge)
+            OutlinedButton(
+                onClick = onClose,
+                modifier = Modifier.weight(1f).heightIn(min = FemtoDimens.MinTouchTarget),
+                border = BorderStroke(1.dp, NightInk),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = NightInk),
+            ) {
+                FitText(text = stringResource(R.string.nav_camp), style = MaterialTheme.typography.bodyLarge)
+            }
+            OutlinedButton(
+                onClick = { blackout = true },
+                modifier = Modifier.weight(1f).heightIn(min = FemtoDimens.MinTouchTarget),
+                border = BorderStroke(1.dp, NightInk),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = NightInk),
+            ) {
+                FitText(text = stringResource(R.string.camp_night_blackout), style = MaterialTheme.typography.bodyLarge)
+            }
         }
     }
 }

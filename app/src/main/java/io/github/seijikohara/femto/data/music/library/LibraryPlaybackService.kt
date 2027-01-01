@@ -19,6 +19,13 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 internal fun libraryHttp() = DefaultHttpDataSource.Factory().setUserAgent(libraryUserAgent)
 
@@ -44,6 +51,7 @@ private const val MAX_SKIPS_IN_A_ROW = 5
  */
 internal class LibraryPlaybackService : MediaSessionService() {
     private var session: MediaSession? = null
+    private val recoveryScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     @androidx.annotation.OptIn(UnstableApi::class)
     override fun onCreate() {
@@ -71,6 +79,7 @@ internal class LibraryPlaybackService : MediaSessionService() {
                 .setWakeMode(C.WAKE_MODE_NONE)
                 .build()
         player.addListener(SkipUnplayable(player))
+        player.addListener(RetryTransientPlayback(player, recoveryScope))
         session =
             MediaSession
                 .Builder(this, player)
@@ -89,6 +98,7 @@ internal class LibraryPlaybackService : MediaSessionService() {
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
 
     override fun onDestroy() {
+        recoveryScope.cancel()
         session?.run {
             player.release()
             release()
@@ -101,6 +111,46 @@ internal class LibraryPlaybackService : MediaSessionService() {
         packageManager.getLaunchIntentForPackage(packageName)?.let {
             PendingIntent.getActivity(this, 0, it, PendingIntent.FLAG_IMMUTABLE)
         }
+}
+
+/** Retry a short hotspot interruption without changing tracks or overriding a later pause. */
+internal class RetryTransientPlayback(
+    private val player: Player,
+    private val scope: CoroutineScope,
+) : Player.Listener {
+    private var attempts = 0
+    private var retry: Job? = null
+
+    override fun onIsPlayingChanged(isPlaying: Boolean) {
+        if (isPlaying) attempts = 0
+    }
+
+    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+        if (!playWhenReady) retry?.cancel()
+    }
+
+    override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+        retry?.cancel()
+        attempts = 0
+    }
+
+    override fun onPlayerError(error: PlaybackException) {
+        retry?.cancel()
+        if (!player.playWhenReady || attempts >= 3 ||
+            error.errorCode !in setOf(
+                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
+            )
+        ) return
+        val item = player.currentMediaItem
+        val waitMs = 1_000L shl attempts++
+        retry = scope.launch {
+            delay(waitMs)
+            if (player.playWhenReady && player.currentMediaItem == item && player.playerError != null) {
+                player.prepare()
+            }
+        }
+    }
 }
 
 // A controller hands over an item without the address to play, by media3's design: it is put back here, from the

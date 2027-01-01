@@ -1274,4 +1274,6 @@
     <string name="cabin_renderer_auto_switch">Switch to MusicMate when playback starts</string>
     <string name="cabin_renderer_network_hint">Use trusted Wi-Fi only. Connect your phone to the same Wi-Fi. Anyone on this network can control playback; there is no PIN.</string>
     <string name="cabin_renderer_save">Save</string>
+    <string name="cabin_mode_drive">Drive</string>
+    <string name="cabin_mode_sleep">Sleep</string>
 </resources>

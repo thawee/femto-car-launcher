@@ -528,7 +528,7 @@ internal fun WebMapView(
                         }
                     }
                 ExposedMapRegion(mapConfig = mapConfig) {
-                    MapNotice(titleRes = notice.title, hintRes = notice.hint, onReload = onReload)
+                    MapNotice(titleRes = notice.title, hintRes = notice.hint, onAction = onReload)
                 }
             }
         }

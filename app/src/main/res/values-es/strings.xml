@@ -1001,4 +1001,6 @@
     <string name="cabin_renderer_auto_switch">Cambiar a MusicMate al iniciar la reproducción</string>
     <string name="cabin_renderer_network_hint">Usa solo una red Wi-Fi de confianza. Conecta tu teléfono a la misma red Wi-Fi. Cualquier persona en esta red puede controlar la reproducción; no hay PIN.</string>
     <string name="cabin_renderer_save">Guardar</string>
+    <string name="cabin_mode_drive">Conducir</string>
+    <string name="cabin_mode_sleep">Dormir</string>
 </resources>

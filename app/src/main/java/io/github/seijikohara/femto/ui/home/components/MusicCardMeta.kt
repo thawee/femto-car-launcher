@@ -43,7 +43,6 @@ import io.github.seijikohara.femto.data.music.NowPlaying
 import io.github.seijikohara.femto.data.music.trackKey
 import io.github.seijikohara.femto.ui.common.expandOnClick
 import io.github.seijikohara.femto.ui.locale.contentDirection
-import io.github.seijikohara.femto.ui.locale.uppercaseInResourceLanguage
 import io.github.seijikohara.femto.ui.theme.FemtoDimens
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.Motion
@@ -398,7 +397,7 @@ private fun EyebrowLine(
         // see singleLineBox) does not make this row taller than MusicHeightSample's,
         // whose eyebrow is empty: the row's music card is measured at a fixed height.
         Text(
-            text = source.uppercaseInResourceLanguage(),
+            text = source,
             style = eyebrowStyle,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,

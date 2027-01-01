@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.ui.settings
 
 import android.Manifest
+import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -10,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.seijikohara.femto.data.common.hasRecordAudioPermission
+import io.github.seijikohara.femto.ui.common.rememberRuntimePermissionRequest
 
 /**
  * Settings entry point: binds [SettingsViewModel], collects its state, and
@@ -46,7 +48,21 @@ internal fun SettingsRoute(
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.RequestPermission(),
         ) { viewModel.onAction(SettingsAction.SetMusicSpectrum(true)) }
+    val requestPermissions = rememberRuntimePermissionRequest()
     val viewModelAction: (SettingsAction) -> Unit = { action ->
+        when {
+            action is SettingsAction.SetShowCalendar && action.value ->
+                requestPermissions(listOf(Manifest.permission.READ_CALENDAR))
+            action is SettingsAction.SetDockStatusVisible && action.value ->
+                requestPermissions(
+                    listOf(Manifest.permission.READ_PHONE_STATE) +
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                            listOf(Manifest.permission.BLUETOOTH_CONNECT)
+                        } else {
+                            emptyList()
+                        },
+                )
+        }
         when {
             action is SettingsAction.SetMusicSpectrum && action.value && !context.hasRecordAudioPermission() -> {
                 recordAudioLauncher.launch(Manifest.permission.RECORD_AUDIO)

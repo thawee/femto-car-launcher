@@ -1,6 +1,8 @@
 package io.github.seijikohara.femto.testfixtures
 
 import androidx.media3.common.Player
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
 import java.lang.reflect.Proxy
 
 /**
@@ -12,6 +14,9 @@ import java.lang.reflect.Proxy
  */
 internal class RecordingPlayer(
     var playbackState: Int = Player.STATE_IDLE,
+    var playWhenReady: Boolean = false,
+    var playerError: PlaybackException? = null,
+    var currentMediaItem: MediaItem? = null,
 ) {
     val calls: MutableList<Pair<String, List<Any?>>> = mutableListOf()
 
@@ -23,6 +28,9 @@ internal class RecordingPlayer(
             calls += method.name to args.orEmpty().toList()
             when {
                 method.name == "getPlaybackState" -> playbackState
+                method.name == "getPlayWhenReady" -> playWhenReady
+                method.name == "getPlayerError" -> playerError
+                method.name == "getCurrentMediaItem" -> currentMediaItem
                 method.returnType == Boolean::class.javaPrimitiveType -> false
                 method.returnType == Int::class.javaPrimitiveType -> 0
                 method.returnType == Long::class.javaPrimitiveType -> 0L

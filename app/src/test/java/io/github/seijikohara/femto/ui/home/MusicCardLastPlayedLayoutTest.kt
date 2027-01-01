@@ -157,7 +157,7 @@ class MusicCardLastPlayedLayoutTest {
         // Anti-vacuous guard: the texts read are the card's own.
         assertTrue(fakeLastPlayedState().track.title in texts, "the card's texts lack the title: $texts")
         assertEquals(
-            listOf(FAKE_MUSIC_APP_NAME.uppercase()),
+            listOf(FAKE_MUSIC_APP_NAME),
             texts.filter { it.contains(FAKE_MUSIC_APP_NAME, ignoreCase = true) },
         )
     }

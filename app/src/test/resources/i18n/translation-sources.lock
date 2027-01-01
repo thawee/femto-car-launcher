@@ -27,6 +27,8 @@ string/assistant_voice_mic 186352a8
 string/assistant_voice_search 49c266ba
 string/attribution_open_licenses 407d7005
 string/battery_percent 0edb69de
+string/cabin_mode_drive 6312b4b9
+string/cabin_mode_sleep d466bcf5
 string/cabin_renderer_auto_switch f664986b
 string/cabin_renderer_enabled e1f4a14c
 string/cabin_renderer_network_hint 11e77d9a

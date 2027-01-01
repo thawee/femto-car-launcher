@@ -989,4 +989,6 @@
     <string name="cabin_renderer_auto_switch">สลับไปยัง MusicMate เมื่อเริ่มเล่น</string>
     <string name="cabin_renderer_network_hint">ใช้เฉพาะ Wi-Fi ที่เชื่อถือได้ เชื่อมต่อโทรศัพท์กับ Wi-Fi เดียวกัน ทุกคนในเครือข่ายนี้สามารถควบคุมการเล่นได้ โดยไม่มีรหัส PIN</string>
     <string name="cabin_renderer_save">บันทึก</string>
+    <string name="cabin_mode_drive">ขับรถ</string>
+    <string name="cabin_mode_sleep">พักผ่อน</string>
 </resources>

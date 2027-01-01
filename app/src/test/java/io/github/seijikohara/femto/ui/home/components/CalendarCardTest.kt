@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
@@ -110,6 +111,13 @@ class CalendarCardTest {
     fun shows_query_failed_message_when_the_provider_query_failed() {
         setCard(fakeCalendarSnapshot(queryFailed = true))
         rule.onNodeWithText(stringRes(R.string.calendar_query_failed)).assertIsDisplayed()
+    }
+
+    @Test
+    fun denied_calendar_access_offers_a_permission_action() {
+        setCard(fakeCalendarSnapshot().copy(hasCalendarAccess = false))
+        rule.onNodeWithText(stringRes(R.string.calendar_permission_denied)).assertIsDisplayed()
+        rule.onNodeWithText(stringRes(R.string.camp_device_allow)).assertIsDisplayed().assertHasClickAction()
     }
 
     @Test

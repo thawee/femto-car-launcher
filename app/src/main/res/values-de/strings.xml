@@ -995,4 +995,6 @@
     <string name="cabin_renderer_auto_switch">Bei Wiedergabestart zu MusicMate wechseln</string>
     <string name="cabin_renderer_network_hint">Nur vertrauenswürdiges WLAN verwenden. Verbinde dein Telefon mit demselben WLAN. Alle in diesem Netzwerk können die Wiedergabe steuern; es gibt keine PIN.</string>
     <string name="cabin_renderer_save">Speichern</string>
+    <string name="cabin_mode_drive">Fahren</string>
+    <string name="cabin_mode_sleep">Schlafen</string>
 </resources>

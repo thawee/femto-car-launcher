@@ -44,6 +44,40 @@ class BackgroundRangingControllerTest {
     // before the next test can emit it.
     private val liveActivities = mutableListOf<ActivityController<ComponentActivity>>()
 
+    @Test
+    fun `startup asks only for location and defers optional dashboard permissions`() {
+        val application = ApplicationProvider.getApplicationContext<Application>()
+        shadowOf(application).denyPermissions(*DashboardPermissions.toTypedArray())
+        application.requestRuntimePermissions(launcher) {}
+        assertEquals(listOf(StartupPermissions), launcher.requests)
+    }
+
+    @Test
+    fun `a declined request does not interrupt the next dashboard launch`() {
+        val application = ApplicationProvider.getApplicationContext<Application>()
+        shadowOf(application).denyPermissions(*StartupPermissions.toTypedArray())
+        application.requestRuntimePermissions(launcher) {}
+        application.requestRuntimePermissions(launcher) { error("A second prompt would cover the dashboard") }
+        assertEquals(listOf(StartupPermissions), launcher.requests)
+    }
+
+    @Test
+    fun `approximate location does not prompt for a precision upgrade on startup`() {
+        val application = ApplicationProvider.getApplicationContext<Application>()
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
+        shadowOf(application).grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
+        application.requestRuntimePermissions(launcher) {}
+        assertEquals(emptyList(), launcher.requests)
+    }
+
+    @Test
+    fun `startup asks nothing once location is already granted`() {
+        val application = ApplicationProvider.getApplicationContext<Application>()
+        shadowOf(application).grantPermissions(*StartupPermissions.toTypedArray())
+        application.requestRuntimePermissions(launcher) {}
+        assertEquals(emptyList(), launcher.requests)
+    }
+
     @After
     fun destroyLiveActivities() {
         liveActivities.forEach { it.pause().stop().destroy() }

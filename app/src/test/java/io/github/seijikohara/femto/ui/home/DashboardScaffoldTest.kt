@@ -1,6 +1,9 @@
 package io.github.seijikohara.femto.ui.home
 
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnySibling
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -93,7 +96,11 @@ class DashboardScaffoldTest {
                 TestDashboard(uiState = uiState.copy(locationReading = LocationReading.NoPermission))
             }
         }
-        rule.onNodeWithText(stringRes(R.string.map_permission_cta)).assertIsDisplayed()
+        val hint = stringRes(R.string.map_permission_cta)
+        rule.onNodeWithText(hint).assertIsDisplayed()
+        rule.onNode(hasText(stringRes(R.string.camp_device_allow)) and hasAnySibling(hasText(hint)))
+            .assertIsDisplayed()
+            .assertHasClickAction()
     }
 
     @Test

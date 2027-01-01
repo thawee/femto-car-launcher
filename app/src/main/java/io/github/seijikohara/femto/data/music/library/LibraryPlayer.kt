@@ -344,7 +344,7 @@ internal class LibraryPlayer(
                     packageName = app.packageName,
                     scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
                     connect = { onLost -> connectToService(app, onLost) },
-                    loadCover = ::loadCover,
+                    loadCover = AlbumArtCache(::loadCover)::load,
                 )
             }
     }
@@ -461,7 +461,7 @@ internal data class TrackCover(
     suspend fun load(fetch: suspend (String) -> ImageBitmap?): ImageBitmap? =
         primary?.let { fetch(it) }
             ?: embedded?.takeIf { it.size <= MAX_COVER_BYTES }?.let { withContext(Dispatchers.IO) { decodeCover(it) } }
-            ?: fallback?.let { fetch(it) }
+            ?: fallback?.takeUnless { it == primary }?.let { fetch(it) }
 }
 
 internal suspend fun loadCover(url: String): ImageBitmap? =

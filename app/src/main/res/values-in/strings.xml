@@ -989,4 +989,6 @@
     <string name="cabin_renderer_auto_switch">Beralih ke MusicMate saat pemutaran dimulai</string>
     <string name="cabin_renderer_network_hint">Gunakan hanya Wi-Fi tepercaya. Hubungkan ponsel ke Wi-Fi yang sama. Siapa pun di jaringan ini dapat mengontrol pemutaran; tidak ada PIN.</string>
     <string name="cabin_renderer_save">Simpan</string>
+    <string name="cabin_mode_drive">Berkendara</string>
+    <string name="cabin_mode_sleep">Tidur</string>
 </resources>
