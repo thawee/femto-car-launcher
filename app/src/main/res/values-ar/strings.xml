@@ -690,6 +690,8 @@
     <string name="diagnostics_section_unavailable">غير متاح (تعذّر الجمع)</string>
     <string name="diagnostics_section_collecting">جارٍ الجمع…</string>
     <string name="diagnostics_no_problems">كل شيء يبدو سليمًا.</string>
+    <string name="diagnostics_section_suite">حالة النظام</string>
+    <string name="diagnostics_copy_suite">نسخ حالة النظام</string>
     <string name="diagnostics_section_app">التطبيق</string>
     <string name="diagnostics_section_crash_history">سجل الأعطال</string>
     <string name="diagnostics_section_device">الجهاز</string>

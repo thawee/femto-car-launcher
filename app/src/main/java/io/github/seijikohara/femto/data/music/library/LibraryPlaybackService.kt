@@ -78,6 +78,7 @@ internal class LibraryPlaybackService : MediaSessionService() {
                 ).setHandleAudioBecomingNoisy(true)
                 .setWakeMode(C.WAKE_MODE_NONE)
                 .build()
+        player.addListener(PlaybackHealthListener(player))
         player.addListener(SkipUnplayable(player))
         player.addListener(RetryTransientPlayback(player, recoveryScope))
         session =

@@ -675,6 +675,8 @@
     <string name="diagnostics_section_unavailable">Indisponible (échec de la collecte)</string>
     <string name="diagnostics_section_collecting">Collecte…</string>
     <string name="diagnostics_no_problems">Tout semble en ordre.</string>
+    <string name="diagnostics_section_suite">État du système</string>
+    <string name="diagnostics_copy_suite">Copier l’état du système</string>
     <string name="diagnostics_section_app">Appli</string>
     <string name="diagnostics_section_crash_history">Historique des plantages</string>
     <string name="diagnostics_section_device">Appareil</string>

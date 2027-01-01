@@ -903,6 +903,8 @@
     <string name="diagnostics_section_unavailable">Unavailable (collection failed)</string>
     <string name="diagnostics_section_collecting">Collecting…</string>
     <string name="diagnostics_no_problems">Everything looks healthy.</string>
+    <string name="diagnostics_section_suite">System health</string>
+    <string name="diagnostics_copy_suite">Copy system health</string>
     <string name="diagnostics_section_app">App</string>
     <string name="diagnostics_section_crash_history">Crash history</string>
     <string name="diagnostics_section_device">Device</string>

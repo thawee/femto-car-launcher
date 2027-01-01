@@ -74,6 +74,7 @@ internal sealed interface SectionPayload {
  * drift between the two surfaces unrepresentable.
  */
 internal enum class SectionId {
+    SUITE,
     APP,
     CRASH_HISTORY,
     DEVICE,

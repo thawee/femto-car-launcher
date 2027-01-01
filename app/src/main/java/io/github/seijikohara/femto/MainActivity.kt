@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto
 
 import android.os.Bundle
+import android.os.SystemClock
 import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -20,6 +21,7 @@ import io.github.seijikohara.femto.data.apps.AppsRepository
 import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.copilot.TripPlanStore
 import io.github.seijikohara.femto.data.devices.CampDevices
+import io.github.seijikohara.femto.data.diagnostics.CabinStartup
 import io.github.seijikohara.femto.data.display.AssistantLaunchSetting
 import io.github.seijikohara.femto.data.display.ClockSetting
 import io.github.seijikohara.femto.data.display.DisplayPreferences
@@ -106,6 +108,7 @@ class MainActivity :
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val startedMs = SystemClock.elapsedRealtime()
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         CoPilotStore.init(this)
@@ -115,7 +118,11 @@ class MainActivity :
         // bare window background until the first DataStore emission lands. The
         // fonts leg holds it until the theme's typeface is the real one, so the
         // dashboard lays out once instead of visibly reflowing on the font swap.
-        splash.setKeepOnScreenCondition { !(settingsReady && fontsReady) }
+        splash.setKeepOnScreenCondition {
+            val ready = settingsReady && fontsReady
+            if (ready) CabinStartup.readyMs = SystemClock.elapsedRealtime() - startedMs
+            !ready
+        }
         lifecycleScope.launch {
             // A cached or system face settles in tens of milliseconds; the
             // timeout only bites on a cold cache over a slow network, where the

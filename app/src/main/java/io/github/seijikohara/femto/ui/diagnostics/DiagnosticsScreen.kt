@@ -67,7 +67,8 @@ internal fun DiagnosticsScreen(
         items(visibleSections, key = { it.id.name }) { section ->
             DiagnosticsSectionCard(
                 section = section,
-                expanded = section.issues().isNotEmpty() xor (section.id.name in toggled),
+                expanded =
+                    (section.id == SectionId.SUITE || section.issues().isNotEmpty()) xor (section.id.name in toggled),
                 problemsOnly = uiState.problemsOnly,
                 onToggle = {
                     toggled =

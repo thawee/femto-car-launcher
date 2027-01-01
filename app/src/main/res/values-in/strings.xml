@@ -665,6 +665,8 @@
     <string name="diagnostics_section_unavailable">Tidak tersedia (pengumpulan gagal)</string>
     <string name="diagnostics_section_collecting">Mengumpulkan…</string>
     <string name="diagnostics_no_problems">Semuanya tampak baik.</string>
+    <string name="diagnostics_section_suite">Kondisi sistem</string>
+    <string name="diagnostics_copy_suite">Salin kondisi sistem</string>
     <string name="diagnostics_section_app">Aplikasi</string>
     <string name="diagnostics_section_crash_history">Riwayat error</string>
     <string name="diagnostics_section_device">Perangkat</string>

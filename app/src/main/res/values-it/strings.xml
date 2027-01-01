@@ -675,6 +675,8 @@
     <string name="diagnostics_section_unavailable">Non disponibile (raccolta non riuscita)</string>
     <string name="diagnostics_section_collecting">Raccolta…</string>
     <string name="diagnostics_no_problems">Tutto sembra a posto.</string>
+    <string name="diagnostics_section_suite">Stato del sistema</string>
+    <string name="diagnostics_copy_suite">Copia stato del sistema</string>
     <string name="diagnostics_section_app">App</string>
     <string name="diagnostics_section_crash_history">Cronologia crash</string>
     <string name="diagnostics_section_device">Dispositivo</string>

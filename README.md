@@ -96,6 +96,14 @@ Install [**Goodmiles**](https://github.com/thawee/Goodmiles) alongside **Goodmil
 
 ---
 
+## Check system health while parked
+
+Open **Settings → System → Diagnostics**, tap **Refresh**, then use the copy button next to **System health** for a short report. The full **Copy report** includes device details and logs. The short report contains only the Cabin version, status and measurements.
+
+Cabin measures activity creation until the splash screen is ready to clear. On Android 11 or later it also checks the last eight recorded exits for crashes, hangs and low-memory kills. MusicMate counts playback errors and buffering after playback starts, excluding initial loading and seeks. Save a copy before restarting Cabin because playback counters reset with the process.
+
+Goodmiles adds connection status and available recovery measurements. Companion can send pending, save failure and crash counts on its existing paired status request. Refresh to see the latest sample. A report older than one minute, a disconnected phone or an older app can leave measurements unavailable.
+
 ## Switch music players
 
 On the stable Cabin dashboard, tap **MusicMate** or **YT Music** on the music card. Cabin highlights the selection and remembers it after restart. YouTube Music must be installed. Choosing another installed player from the parked menu replaces the YT Music shortcut while that player is selected.

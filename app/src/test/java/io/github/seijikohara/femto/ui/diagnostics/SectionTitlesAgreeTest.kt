@@ -19,6 +19,7 @@ class SectionTitlesAgreeTest {
     fun `every section's screen title equals its report title`() {
         val screenTitles =
             mapOf(
+                SectionId.SUITE to stringRes(R.string.diagnostics_section_suite),
                 SectionId.APP to stringRes(R.string.diagnostics_section_app),
                 SectionId.CRASH_HISTORY to stringRes(R.string.diagnostics_section_crash_history),
                 SectionId.DEVICE to stringRes(R.string.diagnostics_section_device),

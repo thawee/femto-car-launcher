@@ -33,6 +33,7 @@ internal fun diagnosticsCollectors(context: Context): List<SectionCollector> {
     val logs = LogTailCollector()
     val spectrumProbed = CompletableDeferred<Unit>()
     return listOf(
+        SectionCollector(SectionId.SUITE) { suiteHealth(context, app) },
         SectionCollector(SectionId.APP, app::appFacts),
         SectionCollector(SectionId.CRASH_HISTORY, app::crashHistory),
         SectionCollector(SectionId.DEVICE, device::deviceFacts),

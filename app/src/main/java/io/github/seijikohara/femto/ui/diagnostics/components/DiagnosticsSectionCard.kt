@@ -73,6 +73,8 @@ internal fun DiagnosticsSectionCard(
 @Composable
 internal fun SectionId.title(): String =
     when (this) {
+        SectionId.SUITE -> stringResource(R.string.diagnostics_section_suite)
+
         SectionId.APP -> stringResource(R.string.diagnostics_section_app)
 
         SectionId.CRASH_HISTORY -> stringResource(R.string.diagnostics_section_crash_history)
@@ -159,7 +161,12 @@ private fun SectionHeader(
             )
         }
         if (section.id == SectionId.LOGS && logTail != null) {
-            LogsCopyButton(lines = logTail.lines)
+            SectionCopyButton(logTail.lines, stringResource(R.string.diagnostics_copy_logs))
+        } else if (section.id == SectionId.SUITE && section.payload is SectionPayload.Facts) {
+            SectionCopyButton(
+                listOf(title) + section.payload.facts.map { "${it.label}: ${it.value.value}" },
+                stringResource(R.string.diagnostics_copy_suite),
+            )
         }
         FemtoIcon(
             imageVector = Lucide.ChevronDown,
@@ -192,16 +199,16 @@ private fun IssueBadge(
             ).padding(horizontal = 10.dp, vertical = 2.dp),
 )
 
-// Screen-local convenience copy of one section's tail; the full Markdown
+// Screen-local convenience copy of one section; the full Markdown
 // report stays the CopyReport action.
 @Composable
-private fun LogsCopyButton(
+private fun SectionCopyButton(
     lines: List<String>,
+    description: String,
     modifier: Modifier = Modifier,
 ) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    val description = stringResource(R.string.diagnostics_copy_logs)
     Box(
         modifier =
             modifier
@@ -210,7 +217,7 @@ private fun LogsCopyButton(
                 .clickable(role = Role.Button) {
                     scope.launch {
                         clipboard.setClipEntry(
-                            ClipEntry(ClipData.newPlainText("diagnostics-logs", lines.joinToString("\n"))),
+                            ClipEntry(ClipData.newPlainText(description, lines.joinToString("\n"))),
                         )
                     }
                 }.semantics { contentDescription = description },

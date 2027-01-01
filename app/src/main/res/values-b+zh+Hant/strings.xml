@@ -665,6 +665,8 @@
     <string name="diagnostics_section_unavailable">無法使用（收集失敗）</string>
     <string name="diagnostics_section_collecting">正在收集…</string>
     <string name="diagnostics_no_problems">一切正常。</string>
+    <string name="diagnostics_section_suite">系統健康狀態</string>
+    <string name="diagnostics_copy_suite">複製系統健康狀態</string>
     <string name="diagnostics_section_app">應用程式</string>
     <string name="diagnostics_section_crash_history">當機記錄</string>
     <string name="diagnostics_section_device">裝置</string>

@@ -670,6 +670,8 @@
     <string name="diagnostics_section_unavailable">Kullanılamıyor (toplama başarısız)</string>
     <string name="diagnostics_section_collecting">Toplanıyor…</string>
     <string name="diagnostics_no_problems">Her şey sağlıklı görünüyor.</string>
+    <string name="diagnostics_section_suite">Sistem durumu</string>
+    <string name="diagnostics_copy_suite">Sistem durumunu kopyala</string>
     <string name="diagnostics_section_app">Uygulama</string>
     <string name="diagnostics_section_crash_history">Çökme geçmişi</string>
     <string name="diagnostics_section_device">Cihaz</string>

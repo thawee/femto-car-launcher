@@ -73,6 +73,7 @@ class DiagnosticsModelTest {
     fun `section order is the enum order`() {
         assertEquals(
             listOf(
+                SectionId.SUITE,
                 SectionId.APP,
                 SectionId.CRASH_HISTORY,
                 SectionId.DEVICE,

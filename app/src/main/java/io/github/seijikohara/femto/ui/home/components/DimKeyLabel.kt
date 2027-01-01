@@ -8,17 +8,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import io.github.seijikohara.femto.ui.theme.eyebrow
 
-// The metric key is the dimmest text tier (the mockup's `.speed-overlay .k { opacity: 0.62 }`), so the value beside
-// it reads first. One constant behind every key, so the speed overlay, the trip HUD and the weather panel cannot drift
-// apart.
-private const val DIM_KEY_ALPHA = 0.62f
-
 /**
- * Return the colour of a dashboard metric key: `onSurfaceVariant` at [DIM_KEY_ALPHA]. For a key that cannot use
+ * Return the colour of a dashboard metric key. The theme's `onSurfaceVariant` already supplies secondary emphasis;
+ * reducing its opacity again washes out small labels in sunlight and on dark cards. For a key that cannot use
  * [DimKeyLabel] (one drawn on a canvas, or one with its own alignment).
  */
 @Composable
-internal fun dimKeyColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = DIM_KEY_ALPHA)
+internal fun dimKeyColor(): Color = MaterialTheme.colorScheme.onSurfaceVariant
 
 /**
  * Show a dashboard metric key — the small uppercase label over a value in the speed overlay, the trip HUD's stats and

@@ -173,6 +173,7 @@ class DiagnosticsReportTest {
         // Generated line formats the instant in the default zone.
         val sections =
             listOf(
+                DiagnosticSection(SectionId.SUITE, SectionPayload.Facts(emptyList())),
                 DiagnosticSection(
                     SectionId.APP,
                     SectionPayload.Facts(listOf(DiagnosticFact("App", FactValue.Text("1.0 (debug)")))),
@@ -274,6 +275,10 @@ class DiagnosticsReportTest {
                 "- Storage: Collection: UNAVAILABLE",
                 "- Map: WebGL 2: unavailable (OpenGL ES 2.0, needs 3.0)",
                 "- Map: Last failure: no-webgl-context (90s ago)",
+                "",
+                "## System health",
+                "",
+                "(none)",
                 "",
                 "## App",
                 "",

@@ -267,6 +267,7 @@ string/diagnostics_collapse_section a0b382ed
 string/diagnostics_copied 8d525e5f
 string/diagnostics_copy ffedb1c8
 string/diagnostics_copy_logs 88918200
+string/diagnostics_copy_suite c2209d78
 string/diagnostics_expand_section e144bd52
 string/diagnostics_loading 3c0e2e7d
 string/diagnostics_no_problems a58910c2
@@ -289,6 +290,7 @@ string/diagnostics_section_performance 442aded8
 string/diagnostics_section_permissions abccc78c
 string/diagnostics_section_settings 74a883a0
 string/diagnostics_section_storage a69c4dec
+string/diagnostics_section_suite 98264942
 string/diagnostics_section_unavailable 8f3b1314
 string/diagnostics_spectrum_hint 1a5518e1
 string/diagnostics_summary_collecting 3c0e2e7d

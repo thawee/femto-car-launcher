@@ -665,6 +665,8 @@
     <string name="diagnostics_section_unavailable">Không khả dụng (thu thập không thành công)</string>
     <string name="diagnostics_section_collecting">Đang thu thập…</string>
     <string name="diagnostics_no_problems">Mọi thứ đều ổn.</string>
+    <string name="diagnostics_section_suite">Tình trạng hệ thống</string>
+    <string name="diagnostics_copy_suite">Sao chép tình trạng hệ thống</string>
     <string name="diagnostics_section_app">Ứng dụng</string>
     <string name="diagnostics_section_crash_history">Lịch sử sự cố</string>
     <string name="diagnostics_section_device">Thiết bị</string>

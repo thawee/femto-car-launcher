@@ -22,6 +22,10 @@ private fun fakePayload(
     issue: Boolean,
 ): SectionPayload =
     when (id) {
+        SectionId.SUITE -> {
+            facts(fact("MusicMate stalls", "0"))
+        }
+
         SectionId.APP -> {
             facts(fact("App", "1.0 (debug)"), fact("Process started", "boot +42 s"))
         }

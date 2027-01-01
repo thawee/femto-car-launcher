@@ -22,6 +22,7 @@ private val GeneratedAtFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm xx
 /** English report section titles, keyed by the same enum as the screen titles. */
 internal fun SectionId.reportTitle(): String =
     when (this) {
+        SectionId.SUITE -> "System health"
         SectionId.APP -> "App"
         SectionId.CRASH_HISTORY -> "Crash history"
         SectionId.DEVICE -> "Device"

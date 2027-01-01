@@ -697,6 +697,8 @@
     <string name="diagnostics_section_unavailable">Недоступно (ошибка сбора)</string>
     <string name="diagnostics_section_collecting">Сбор данных…</string>
     <string name="diagnostics_no_problems">Всё в порядке.</string>
+    <string name="diagnostics_section_suite">Состояние системы</string>
+    <string name="diagnostics_copy_suite">Копировать состояние системы</string>
     <string name="diagnostics_section_app">Приложение</string>
     <string name="diagnostics_section_crash_history">История сбоев</string>
     <string name="diagnostics_section_device">Устройство</string>

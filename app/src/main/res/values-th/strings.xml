@@ -665,6 +665,8 @@
     <string name="diagnostics_section_unavailable">ไม่พร้อมใช้งาน (รวบรวมไม่สำเร็จ)</string>
     <string name="diagnostics_section_collecting">กำลังรวบรวม…</string>
     <string name="diagnostics_no_problems">ทุกอย่างทำงานปกติ</string>
+    <string name="diagnostics_section_suite">สถานะระบบ</string>
+    <string name="diagnostics_copy_suite">คัดลอกสถานะระบบ</string>
     <string name="diagnostics_section_app">แอป</string>
     <string name="diagnostics_section_crash_history">ประวัติการขัดข้อง</string>
     <string name="diagnostics_section_device">อุปกรณ์</string>

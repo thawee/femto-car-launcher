@@ -665,6 +665,8 @@
     <string name="diagnostics_section_unavailable">사용할 수 없음(수집 실패)</string>
     <string name="diagnostics_section_collecting">수집 중…</string>
     <string name="diagnostics_no_problems">모두 정상입니다.</string>
+    <string name="diagnostics_section_suite">시스템 상태</string>
+    <string name="diagnostics_copy_suite">시스템 상태 복사</string>
     <string name="diagnostics_section_app">앱</string>
     <string name="diagnostics_section_crash_history">비정상 종료 기록</string>
     <string name="diagnostics_section_device">기기</string>

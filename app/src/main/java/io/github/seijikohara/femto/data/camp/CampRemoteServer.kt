@@ -186,6 +186,7 @@ internal class CampRemoteServer(
         } else {
             ServerSocket(0, 16, address)
         }
+    private val phoneHealth = CompanionHealth()
     private val workers = Executors.newFixedThreadPool(4)
 
     val host: String = address.hostAddress.orEmpty()
@@ -220,6 +221,7 @@ internal class CampRemoteServer(
 
     override fun close() {
         try {
+            phoneHealth.close()
             socket.close()
         } catch (_: IOException) {
             // Already closed.
@@ -257,6 +259,7 @@ internal class CampRemoteServer(
             }
 
             method == "GET" && route == "/api/status" -> {
+                phoneHealth.receive(lines)
                 val body = LenientJson.encodeToString(bridge.status()).toByteArray(Charsets.UTF_8)
                 client.send("200 OK", APP_JSON, body)
             }

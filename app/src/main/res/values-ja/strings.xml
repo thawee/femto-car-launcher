@@ -665,6 +665,8 @@
     <string name="diagnostics_section_unavailable">利用不可（収集に失敗）</string>
     <string name="diagnostics_section_collecting">収集中…</string>
     <string name="diagnostics_no_problems">すべて正常です。</string>
+    <string name="diagnostics_section_suite">システムの状態</string>
+    <string name="diagnostics_copy_suite">システムの状態をコピー</string>
     <string name="diagnostics_section_app">アプリ</string>
     <string name="diagnostics_section_crash_history">クラッシュ履歴</string>
     <string name="diagnostics_section_device">デバイス</string>

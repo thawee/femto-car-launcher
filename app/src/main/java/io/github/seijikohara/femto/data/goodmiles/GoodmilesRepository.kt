@@ -12,6 +12,16 @@ import kotlinx.coroutines.flow.flowOn
 
 internal enum class GoodmilesConnection { INACTIVE, CONNECTING, CONNECTED, LOST }
 
+internal data class GoodmilesHealth(
+    val connection: GoodmilesConnection,
+    val firstDrawMs: Int?,
+    val heapUsedKb: Int?,
+    val heapLimitKb: Int?,
+    val crashes: Int?,
+    val reconnects: Int?,
+    val lastReconnectMs: Int?,
+)
+
 internal data class GoodmilesSnapshot(
     val connection: GoodmilesConnection,
     val coolantC: Int?,
@@ -58,6 +68,35 @@ internal class GoodmilesRepository(
             }
         }.distinctUntilChanged().flowOn(Dispatchers.IO)
 
+    private fun Cursor.connection(): GoodmilesConnection? =
+        when (getString(getColumnIndexOrThrow("connection"))) {
+            "inactive" -> GoodmilesConnection.INACTIVE
+            "connecting" -> GoodmilesConnection.CONNECTING
+            "connected" -> GoodmilesConnection.CONNECTED
+            "lost" -> GoodmilesConnection.LOST
+            else -> null
+        }
+
+    // Heap samples change constantly. Keep them out of the one-second dashboard flow.
+    fun readHealth(): GoodmilesHealth? =
+        try {
+            resolver.query(SNAPSHOT_URI, null, null, null, null)?.use { cursor ->
+                if (!cursor.moveToFirst()) return null
+                GoodmilesHealth(
+                    cursor.connection() ?: return null,
+                    cursor.optionalInt("pilot_first_draw_ms"),
+                    cursor.optionalInt("pilot_heap_used_kb"),
+                    cursor.optionalInt("pilot_heap_limit_kb"),
+                    cursor.optionalInt("pilot_crash_count_7d"),
+                    cursor.optionalInt("pilot_obd_reconnects"),
+                    cursor.optionalInt("pilot_obd_last_reconnect_ms"),
+                )
+            }
+        } catch (_: RuntimeException) {
+            // An older or inaccessible provider must not hide the local health report.
+            null
+        }
+
     private fun readSnapshot(): GoodmilesSnapshot? =
         try {
             // No cursor means Android could not start Goodmiles in the background, as some head units forbid. The
@@ -65,14 +104,7 @@ internal class GoodmilesRepository(
             val answer = resolver.query(SNAPSHOT_URI, null, null, null, null) ?: return notRunningOrNull()
             answer.use { cursor ->
                 if (!cursor.moveToFirst()) return null
-                val connection =
-                    when (cursor.getString(cursor.getColumnIndexOrThrow("connection"))) {
-                        "inactive" -> GoodmilesConnection.INACTIVE
-                        "connecting" -> GoodmilesConnection.CONNECTING
-                        "connected" -> GoodmilesConnection.CONNECTED
-                        "lost" -> GoodmilesConnection.LOST
-                        else -> return null
-                    }
+                val connection = cursor.connection() ?: return null
                 val coolant = cursor.getColumnIndexOrThrow("coolant_c")
                 val atf = cursor.getColumnIndexOrThrow("atf_c")
                 val connected = connection == GoodmilesConnection.CONNECTED

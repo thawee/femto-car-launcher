@@ -670,6 +670,8 @@
     <string name="diagnostics_section_unavailable">Nicht verfügbar (Erfassung fehlgeschlagen)</string>
     <string name="diagnostics_section_collecting">Wird erfasst…</string>
     <string name="diagnostics_no_problems">Alles sieht gut aus.</string>
+    <string name="diagnostics_section_suite">Systemzustand</string>
+    <string name="diagnostics_copy_suite">Systemzustand kopieren</string>
     <string name="diagnostics_section_app">App</string>
     <string name="diagnostics_section_crash_history">Absturzverlauf</string>
     <string name="diagnostics_section_device">Gerät</string>

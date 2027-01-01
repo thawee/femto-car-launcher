@@ -17,6 +17,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.TestScope
@@ -100,6 +101,54 @@ class LibraryPlayerTest {
             assertFalse(player(FakeLastQueueStore(last)).resume())
             assertFalse(player(FakeLastQueueStore()).resume())
             assertFalse("play" in recorder.callNames)
+        }
+
+    @Test
+    fun `offline wake preserves the saved queue and resumes when wifi returns`() =
+        runTest(main.dispatcher) {
+            val store = FakeLastQueueStore(last)
+            val player = player(store)
+            source.servers = emptyList()
+
+            assertFalse(player.resume())
+            assertEquals(last, store.last.value)
+            assertFalse("play" in recorder.callNames)
+
+            source.servers = listOf(fakeMusicServer())
+            assertTrue(player.resume())
+            val (_, index, position) = recorder.calls.single { it.first == "setMediaItems" }.second
+            assertEquals(1 to last.positionMs, index to position)
+        }
+
+    @Test
+    fun `switching source during wifi discovery prevents a late resume`() =
+        runTest(main.dispatcher) {
+            val searching = CompletableDeferred<Unit>()
+            val found = CompletableDeferred<Unit>()
+            val library =
+                MusicLibrary(
+                    discovery = ServerDiscovery {
+                        flow {
+                            searching.complete(Unit)
+                            found.await()
+                            emit(fakeMusicServer())
+                        }
+                    },
+                    browse = { _, _, _, _ ->
+                        Result.success(LibraryPage(listOf(fakeLibraryTrack("2")), returned = 1, total = 1))
+                    },
+                )
+            val store = FakeLastQueueStore(last)
+            val player = player(store, library)
+            val resumed = async { player.resume() }
+            searching.await()
+            player.pauseForExternalPlayer()
+            found.complete(Unit)
+
+            assertTrue(resumed.await())
+            assertFalse("setMediaItems" in recorder.callNames)
+            assertFalse("play" in recorder.callNames)
+            assertEquals(last, store.last.value)
         }
 
     @Test
