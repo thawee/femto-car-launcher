@@ -27,41 +27,44 @@ class DeviceSearchTest {
     private val adapter = application.getSystemService(BluetoothManager::class.java).adapter
 
     @Test
-    fun `scan failure closes the flow and a new search registers a fresh callback`() = runTest {
-        shadowOf(application).grantPermissions(*DeviceSearchPermissions.toTypedArray())
-        shadowOf(adapter).setState(BluetoothAdapter.STATE_ON)
-        val scanner = shadowOf(adapter.bluetoothLeScanner)
-        val failed = async { assertFailsWith<DeviceException> { application.nearbyDevices().first() } }
-        runCurrent()
-        val first = scanner.scanCallbacks.single()
-        first.onScanFailed(ScanCallback.SCAN_FAILED_APPLICATION_REGISTRATION_FAILED)
-        assertEquals(DeviceProblem.UNREACHABLE, failed.await().problem)
-        assertTrue(scanner.scanCallbacks.isEmpty())
+    fun `scan failure closes the flow and a new search registers a fresh callback`() =
+        runTest {
+            shadowOf(application).grantPermissions(*DeviceSearchPermissions.toTypedArray())
+            shadowOf(adapter).setState(BluetoothAdapter.STATE_ON)
+            val scanner = shadowOf(adapter.bluetoothLeScanner)
+            val failed = async { assertFailsWith<DeviceException> { application.nearbyDevices().first() } }
+            runCurrent()
+            val first = scanner.scanCallbacks.single()
+            first.onScanFailed(ScanCallback.SCAN_FAILED_APPLICATION_REGISTRATION_FAILED)
+            assertEquals(DeviceProblem.UNREACHABLE, failed.await().problem)
+            assertTrue(scanner.scanCallbacks.isEmpty())
 
-        val retry = async { application.nearbyDevices().first() }
-        runCurrent()
-        assertTrue(scanner.scanCallbacks.single() !== first)
-        retry.cancel()
-        runCurrent()
-        assertTrue(scanner.scanCallbacks.isEmpty())
-    }
-
-    @Test
-    fun `Bluetooth off fails immediately instead of leaving a search waiting`() = runTest {
-        shadowOf(application).grantPermissions(*DeviceSearchPermissions.toTypedArray())
-        shadowOf(adapter).setState(BluetoothAdapter.STATE_OFF)
-        assertEquals(
-            DeviceProblem.BLUETOOTH_OFF,
-            assertFailsWith<DeviceException> { application.nearbyDevices().first() }.problem,
-        )
-    }
+            val retry = async { application.nearbyDevices().first() }
+            runCurrent()
+            assertTrue(scanner.scanCallbacks.single() !== first)
+            retry.cancel()
+            runCurrent()
+            assertTrue(scanner.scanCallbacks.isEmpty())
+        }
 
     @Test
-    fun `a revoked permission fails before starting another scan`() = runTest {
-        shadowOf(application).denyPermissions(*DeviceSearchPermissions.toTypedArray())
-        assertEquals(
-            DeviceProblem.NO_ACCESS,
-            assertFailsWith<DeviceException> { application.nearbyDevices().first() }.problem,
-        )
-    }
+    fun `Bluetooth off fails immediately instead of leaving a search waiting`() =
+        runTest {
+            shadowOf(application).grantPermissions(*DeviceSearchPermissions.toTypedArray())
+            shadowOf(adapter).setState(BluetoothAdapter.STATE_OFF)
+            assertEquals(
+                DeviceProblem.BLUETOOTH_OFF,
+                assertFailsWith<DeviceException> { application.nearbyDevices().first() }.problem,
+            )
+        }
+
+    @Test
+    fun `a revoked permission fails before starting another scan`() =
+        runTest {
+            shadowOf(application).denyPermissions(*DeviceSearchPermissions.toTypedArray())
+            assertEquals(
+                DeviceProblem.NO_ACCESS,
+                assertFailsWith<DeviceException> { application.nearbyDevices().first() }.problem,
+            )
+        }
 }

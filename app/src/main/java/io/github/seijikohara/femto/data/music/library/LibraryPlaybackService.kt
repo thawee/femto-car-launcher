@@ -125,11 +125,17 @@ internal class RetryTransientPlayback(
         if (isPlaying) attempts = 0
     }
 
-    override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+    override fun onPlayWhenReadyChanged(
+        playWhenReady: Boolean,
+        reason: Int,
+    ) {
         if (!playWhenReady) retry?.cancel()
     }
 
-    override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+    override fun onMediaItemTransition(
+        mediaItem: MediaItem?,
+        reason: Int,
+    ) {
         retry?.cancel()
         attempts = 0
     }
@@ -141,7 +147,9 @@ internal class RetryTransientPlayback(
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
             )
-        ) return
+        ) {
+            return
+        }
         val item = player.currentMediaItem
         val waitMs = 1_000L shl attempts++
         retry = scope.launch {

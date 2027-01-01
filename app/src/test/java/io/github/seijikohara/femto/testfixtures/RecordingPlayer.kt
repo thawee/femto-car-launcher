@@ -1,8 +1,8 @@
 package io.github.seijikohara.femto.testfixtures
 
-import androidx.media3.common.Player
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import java.lang.reflect.Proxy
 
 /**

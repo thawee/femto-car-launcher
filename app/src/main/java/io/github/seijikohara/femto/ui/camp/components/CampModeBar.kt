@@ -32,7 +32,11 @@ internal fun CampModeBar(
     onDrive: () -> Unit,
     onSleep: () -> Unit,
     modifier: Modifier = Modifier,
-) = Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainer, shape = MaterialTheme.shapes.large) {
+) = Surface(
+    modifier = modifier,
+    color = MaterialTheme.colorScheme.surfaceContainer,
+    shape = MaterialTheme.shapes.large,
+) {
     Row(modifier = Modifier.fillMaxWidth().padding(4.dp).selectableGroup()) {
         CampMode(
             label = stringResource(R.string.cabin_mode_drive),
@@ -68,7 +72,8 @@ private fun CampMode(
 ) = Surface(
     modifier = modifier,
     color = if (selected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainer,
-    contentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+    contentColor =
+        if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
     shape = MaterialTheme.shapes.medium,
 ) {
     Column(

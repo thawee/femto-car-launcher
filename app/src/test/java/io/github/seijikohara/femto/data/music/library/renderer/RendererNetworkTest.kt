@@ -38,7 +38,8 @@ class RendererNetworkTest {
     fun `iPad searches find the renderer but not a media server`() {
         val discovery = RendererDiscovery(link, "test", 8453)
 
-        fun find(target: String) = discovery.responses("M-SEARCH * HTTP/1.1\r\nMAN: \"ssdp:discover\"\r\nST: $target\r\n\r\n")
+        fun find(target: String) =
+            discovery.responses("M-SEARCH * HTTP/1.1\r\nMAN: \"ssdp:discover\"\r\nST: $target\r\n\r\n")
         val renderer = find("urn:schemas-upnp-org:device:MediaRenderer:1").single()
         assertTrue(renderer.contains("LOCATION: http://192.168.12.129:8453/description.xml"))
         assertTrue(renderer.contains("USN: uuid:test::urn:schemas-upnp-org:device:MediaRenderer:1"))

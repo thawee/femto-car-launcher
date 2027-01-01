@@ -24,8 +24,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
@@ -51,8 +51,8 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.dock.DockStatusId
 import io.github.seijikohara.femto.data.system.SystemStatus
 import io.github.seijikohara.femto.data.system.SystemStatusRepository
-import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.common.rememberRuntimePermissionRequest
+import io.github.seijikohara.femto.ui.home.HomeAction
 import io.github.seijikohara.femto.ui.locale.asciiStringResource
 import io.github.seijikohara.femto.ui.theme.FemtoIcon
 import io.github.seijikohara.femto.ui.theme.Motion
@@ -152,11 +152,13 @@ private fun EditableStatusIndicator(
     val request = rememberRuntimePermissionRequest()
     val permissions = when (id) {
         DockStatusId.CELLULAR -> listOf(Manifest.permission.READ_PHONE_STATE)
+
         DockStatusId.BLUETOOTH -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             listOf(Manifest.permission.BLUETOOTH_CONNECT)
         } else {
             emptyList()
         }
+
         else -> emptyList()
     }
     val allowLabel = stringResource(R.string.camp_device_allow)

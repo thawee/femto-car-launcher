@@ -66,7 +66,8 @@ internal class RendererSettings(
             .options.value = read()
     }
 
-    fun uuid(): String = prefs.getString("id", null) ?: UUID.randomUUID().toString().also { prefs.edit { putString("id", it) } }
+    fun uuid(): String =
+        prefs.getString("id", null) ?: UUID.randomUUID().toString().also { prefs.edit { putString("id", it) } }
 }
 
 internal class CabinRenderer private constructor(

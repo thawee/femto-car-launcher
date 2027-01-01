@@ -98,7 +98,8 @@ class DashboardScaffoldTest {
         }
         val hint = stringRes(R.string.map_permission_cta)
         rule.onNodeWithText(hint).assertIsDisplayed()
-        rule.onNode(hasText(stringRes(R.string.camp_device_allow)) and hasAnySibling(hasText(hint)))
+        rule
+            .onNode(hasText(stringRes(R.string.camp_device_allow)) and hasAnySibling(hasText(hint)))
             .assertIsDisplayed()
             .assertHasClickAction()
     }

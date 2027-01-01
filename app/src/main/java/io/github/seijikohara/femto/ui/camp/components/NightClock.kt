@@ -87,7 +87,10 @@ internal fun NightClock(
 }
 
 /** Restore the exact previous display preferences on every exit, including Back and rotation. */
-internal fun enterNightDisplay(view: View, window: Window?): () -> Unit {
+internal fun enterNightDisplay(
+    view: View,
+    window: Window?,
+): () -> Unit {
     val keptOn = view.keepScreenOn
     val brightness = window?.attributes?.screenBrightness
     view.keepScreenOn = true
@@ -154,7 +157,11 @@ internal fun NightClockFace(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(text = stringResource(R.string.camp_night_clock), style = MaterialTheme.typography.bodyLarge, color = NightInk)
+        Text(
+            text = stringResource(R.string.camp_night_clock),
+            style = MaterialTheme.typography.bodyLarge,
+            color = NightInk,
+        )
         FitText(
             text = now.format(clockTimeFormatter(is24Hour, LocalLocale.current.platformLocale)),
             style = MaterialTheme.typography.bigNumber(size = FemtoDimens.Text8Xl),

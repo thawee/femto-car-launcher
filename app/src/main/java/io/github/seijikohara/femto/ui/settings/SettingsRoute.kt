@@ -51,9 +51,11 @@ internal fun SettingsRoute(
     val requestPermissions = rememberRuntimePermissionRequest()
     val viewModelAction: (SettingsAction) -> Unit = { action ->
         when {
-            action is SettingsAction.SetShowCalendar && action.value ->
+            action is SettingsAction.SetShowCalendar && action.value -> {
                 requestPermissions(listOf(Manifest.permission.READ_CALENDAR))
-            action is SettingsAction.SetDockStatusVisible && action.value ->
+            }
+
+            action is SettingsAction.SetDockStatusVisible && action.value -> {
                 requestPermissions(
                     listOf(Manifest.permission.READ_PHONE_STATE) +
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -62,6 +64,7 @@ internal fun SettingsRoute(
                             emptyList()
                         },
                 )
+            }
         }
         when {
             action is SettingsAction.SetMusicSpectrum && action.value && !context.hasRecordAudioPermission() -> {

@@ -124,18 +124,30 @@ internal fun CalendarCard(
             propagateMinConstraints = true,
         ) { content ->
             when (content) {
-                CalendarCardContent.Loading -> LoadingFrame()
+                CalendarCardContent.Loading -> {
+                    LoadingFrame()
+                }
+
                 CalendarCardContent.Denied -> {
                     val request = rememberRuntimePermissionRequest()
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) {
                         CenteredHint(stringResource(R.string.calendar_permission_denied))
                         TextButton(onClick = { request(listOf(Manifest.permission.READ_CALENDAR)) }) {
                             Text(stringResource(R.string.camp_device_allow))
                         }
                     }
                 }
-                CalendarCardContent.Failed -> CenteredHint(stringResource(R.string.calendar_query_failed))
-                is CalendarCardContent.Agenda -> CalendarContent(content.snapshot, is24Hour, onExpand)
+
+                CalendarCardContent.Failed -> {
+                    CenteredHint(stringResource(R.string.calendar_query_failed))
+                }
+
+                is CalendarCardContent.Agenda -> {
+                    CalendarContent(content.snapshot, is24Hour, onExpand)
+                }
             }
         }
     }

@@ -44,7 +44,11 @@ internal fun rememberRuntimePermissionRequest(): (List<String>) -> Unit {
             onDismiss = { offerSettings = false },
             onConfirm = {
                 offerSettings = false
-                val details = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                val details =
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", context.packageName, null),
+                    )
                 survivingActivityStart(log = { Log.w("Permissions", "Cannot open app settings", it) }) {
                     settings.launch(details)
                 }
