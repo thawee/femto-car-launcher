@@ -23,6 +23,10 @@ import io.github.seijikohara.femto.data.dock.DockPreferences
 import io.github.seijikohara.femto.data.dock.DockSettingsStore
 import io.github.seijikohara.femto.data.fonts.FontPreferences
 import io.github.seijikohara.femto.data.fonts.FontSelectionStore
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesUpdateState
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesVersion
+import io.github.seijikohara.femto.data.goodmiles.installedGoodmiles
+import io.github.seijikohara.femto.data.goodmiles.latestGoodmilesVersion
 import io.github.seijikohara.femto.data.location.LocationGraph
 import io.github.seijikohara.femto.data.location.LocationPreferences
 import io.github.seijikohara.femto.data.location.LocationSettingsStore
@@ -145,9 +149,14 @@ internal class SettingsViewModel(
     // started for the question, so it never runs in a build without routing.
     private val speechAvailability: suspend () -> SpeechAvailability?,
     navigationApps: Flow<List<NavigationApp>> = flowOf(emptyList()),
+    private val installedGoodmiles: () -> GoodmilesVersion? = { null },
+    private val latestGoodmiles: suspend () -> GoodmilesVersion = { latestGoodmilesVersion() },
 ) : ViewModel() {
     // VM-local export progress folded into the derived UiState below; every
     // other UiState field mirrors a persisted store, the updater's state aside.
+    private val goodmiles = MutableStateFlow(GoodmilesUpdateState())
+    private var goodmilesJob: Job? = null
+
     private val trackExportState = MutableStateFlow<TrackExportState>(TrackExportState.Idle)
 
     // VM-local like the export progress: whether the last install tap came back
@@ -209,9 +218,10 @@ internal class SettingsViewModel(
                 updatedTo = updatedTo,
                 installBlocked = currentMotion == VehicleMotion.MOVING,
                 installGrantDeclined = grantDeclined,
-            )
+            ).copy(goodmilesBlocked = currentMotion == VehicleMotion.MOVING)
         }.onStart { emit(UpdatesUiState.Initial) }
             .catchAsDefault(TAG, "updates", UpdatesUiState.Initial)
+            .combine(goodmiles) { state, companion -> state.copy(goodmiles = companion) }
 
     // The one-tap update's "install when ready" mark, held as the coroutine that
     // acts on it (installOnceDownloaded). StartUpdate sets it; it is gone once it
@@ -664,6 +674,7 @@ internal class SettingsViewModel(
                 }
 
                 SettingsAction.CheckForUpdates -> {
+                    refreshGoodmiles(check = true)
                     updater.checkNow()
                 }
 
@@ -684,6 +695,7 @@ internal class SettingsViewModel(
                 }
 
                 SettingsAction.UpdatesShown -> {
+                    refreshGoodmiles(check = false)
                     offersSeen?.cancel()
                     offersSeen = viewModelScope.launch { recordOffersSeen() }
                 }
@@ -840,6 +852,36 @@ internal class SettingsViewModel(
             }
         }
 
+    private fun refreshGoodmiles(check: Boolean) {
+        goodmilesJob?.cancel()
+        goodmilesJob = viewModelScope.launch {
+            try {
+                val installed = withContext(ioDispatcher) { installedGoodmiles() }
+                val previous = goodmiles.value
+                goodmiles.value = if (installed == previous.installed && !check) {
+                    previous.copy(checking = false)
+                } else {
+                    GoodmilesUpdateState(installed = installed)
+                }
+                if (check && installed != null) {
+                    goodmiles.value = GoodmilesUpdateState(installed = installed, checking = true)
+                    val latest = withContext(ioDispatcher) { latestGoodmiles() }
+                    goodmiles.value = GoodmilesUpdateState(
+                        installed = installed,
+                        available = latest.takeIf { it.code > installed.code },
+                        checked = true,
+                    )
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                Log.w(TAG, "Goodmiles version check failed", error)
+                goodmiles.value =
+                    goodmiles.value.copy(available = null, checking = false, checked = false, failed = true)
+            }
+        }
+    }
+
     private fun newOneTapToken(): Int = (++lastOneTapToken).also { oneTapToken = it }
 
     private suspend fun videoFileSummary(uri: String): VideoFileSummary =
@@ -871,6 +913,7 @@ internal val SettingsViewModelFactory: ViewModelProvider.Factory =
                 videoGrants = ContentResolverVideoSourceGrants(application),
                 navigationPreferences = NavigationPreferences(application),
                 navigationApps = application.navigationAppsFlow(),
+                installedGoodmiles = { application.installedGoodmiles() },
                 offlineRegionsAvailable = application.resources.getBoolean(R.bool.offline_regions_enabled),
                 routingData =
                     routingDataSummaryFlow(

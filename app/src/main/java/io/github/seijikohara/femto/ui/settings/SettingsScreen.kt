@@ -268,7 +268,13 @@ private fun settingsCategoryEntries(
             )
         },
         SettingsCategoryEntry(SettingsCategoryId.UPDATES) {
-            UpdatesSection(uiState = uiState, onAction = onAction, onOpenDocument = destinations.openDocument)
+            UpdatesSection(
+                uiState = uiState,
+                onAction = onAction,
+                onOpenDocument = destinations.openDocument,
+                onOpenGoodmiles = destinations.openGoodmiles,
+                onOpenDiagnostics = destinations.openDiagnostics,
+            )
         },
         SettingsCategoryEntry(SettingsCategoryId.SYSTEM) {
             SystemSection(

@@ -722,6 +722,14 @@
     <string name="notification_update_text">輕觸即可開啟。</string>
 
     <string name="goodmiles_setting_summary">安裝相容版本的 Goodmiles 後，顯示即時 OBD 狀態與溫度。</string>
+    <string name="goodmiles_engine">引擎</string>
+    <string name="goodmiles_fuel">燃油</string>
+    <string name="goodmiles_maintenance">保養</string>
+    <string name="goodmiles_connection">連線</string>
+    <string name="goodmiles_speed_dial">車速表</string>
+    <string name="goodmiles_check_engine">檢查引擎</string>
+    <string name="goodmiles_not_installed">未安裝</string>
+    <string name="goodmiles_unavailable">無法開啟 Goodmiles</string>
     <string name="goodmiles_inactive">OBD 未啟用</string>
     <string name="goodmiles_tap_to_open">輕觸即可開啟。</string>
     <string name="goodmiles_connecting">正在連接 OBD</string>

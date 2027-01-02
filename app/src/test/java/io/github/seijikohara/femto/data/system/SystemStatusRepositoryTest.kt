@@ -15,6 +15,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.BatteryManager
 import android.os.Looper
+import android.os.SystemClock
 import android.telephony.TelephonyManager
 import androidx.core.content.getSystemService
 import androidx.test.core.app.ApplicationProvider
@@ -402,6 +403,65 @@ class SystemStatusRepositoryTest {
                 // No follow-up fix: once the 30 s freshness window elapses the
                 // indicator returns to searching.
                 advanceTimeBy(SystemStatusRepository.GPS_FIX_FRESHNESS_MS + 1L)
+                assertFalse(awaitItem().gpsFixed)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
+    fun `turning GPS off clears the fix until a new reading arrives after re-enable`() =
+        runTest {
+            val locations = MutableSharedFlow<Location?>(extraBufferCapacity = 1)
+            val manager = shadowOf(application.getSystemService<LocationManager>()!!)
+            val gps = LocationManager.GPS_PROVIDER
+            manager.setProviderEnabled(gps, true)
+
+            fun toggle(enabled: Boolean) {
+                manager.setProviderEnabled(gps, enabled)
+                application.sendBroadcast(Intent(LocationManager.PROVIDERS_CHANGED_ACTION))
+                shadowOf(Looper.getMainLooper()).idle()
+            }
+
+            repository(locations).statusFlow().test {
+                assertFalse(awaitItem().gpsFixed)
+                locations.emit(fakeLocation(provider = gps, elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()))
+                assertTrue(awaitItem().gpsFixed)
+                toggle(false)
+                assertFalse(awaitItem().gpsFixed)
+                shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(1))
+                toggle(true)
+                expectNoEvents()
+                locations.emit(fakeLocation(provider = gps, elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()))
+                assertTrue(awaitItem().gpsFixed)
+                cancelAndIgnoreRemainingEvents()
+            }
+        }
+
+    @Test
+    fun `a cached GPS fix only lights the dock for the remaining freshness window`() =
+        runTest {
+            val locations = MutableSharedFlow<Location?>(extraBufferCapacity = 1)
+            shadowOf(Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(40))
+            val now = SystemClock.elapsedRealtimeNanos()
+            repository(locations).statusFlow().test {
+                assertFalse(awaitItem().gpsFixed)
+                locations.emit(
+                    fakeLocation(
+                        provider = LocationManager.GPS_PROVIDER,
+                        elapsedRealtimeNanos =
+                            now - 35_000_000_000L,
+                    ),
+                )
+                expectNoEvents()
+                locations.emit(
+                    fakeLocation(
+                        provider = LocationManager.GPS_PROVIDER,
+                        elapsedRealtimeNanos =
+                            now - 25_000_000_000L,
+                    ),
+                )
+                assertTrue(awaitItem().gpsFixed)
+                advanceTimeBy(5_001L)
                 assertFalse(awaitItem().gpsFixed)
                 cancelAndIgnoreRemainingEvents()
             }

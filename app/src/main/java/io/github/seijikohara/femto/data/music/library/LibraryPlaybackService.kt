@@ -1,6 +1,10 @@
 package io.github.seijikohara.femto.data.music.library
 
 import android.app.PendingIntent
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import androidx.core.net.toUri
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -12,6 +16,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSourceBitmapLoader
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -24,8 +29,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 internal fun libraryHttp() = DefaultHttpDataSource.Factory().setUserAgent(libraryUserAgent)
 
@@ -80,7 +89,7 @@ internal class LibraryPlaybackService : MediaSessionService() {
                 .build()
         player.addListener(PlaybackHealthListener(player))
         player.addListener(SkipUnplayable(player))
-        player.addListener(RetryTransientPlayback(player, recoveryScope))
+        player.addListener(RetryTransientPlayback(player, recoveryScope, ::awaitLocalLink))
         session =
             MediaSession
                 .Builder(this, player)
@@ -94,6 +103,32 @@ internal class LibraryPlaybackService : MediaSessionService() {
                 ).setCallback(LocalFilesOnly)
                 .apply { launcherIntent()?.let(::setSessionActivity) }
                 .build()
+    }
+
+    // A local hotspot can stream music even when Android has no validated internet connection.
+    private suspend fun awaitLocalLink() {
+        val manager = getSystemService(ConnectivityManager::class.java) ?: return
+        val request = NetworkRequest
+            .Builder()
+            .addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .addTransportType(NetworkCapabilities.TRANSPORT_ETHERNET)
+            .build()
+        callbackFlow {
+            val callback = object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) {
+                    trySend(Unit)
+                }
+            }
+            try {
+                manager.registerNetworkCallback(request, callback)
+            } catch (_: RuntimeException) {
+                // Some head units restrict network callbacks. Keep the normal timed retry.
+                trySend(Unit)
+                close()
+                return@callbackFlow
+            }
+            awaitClose { manager.unregisterNetworkCallback(callback) }
+        }.first()
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
@@ -118,12 +153,16 @@ internal class LibraryPlaybackService : MediaSessionService() {
 internal class RetryTransientPlayback(
     private val player: Player,
     private val scope: CoroutineScope,
+    private val awaitLocalLink: suspend () -> Unit = {},
 ) : Player.Listener {
     private var attempts = 0
     private var retry: Job? = null
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {
-        if (isPlaying) attempts = 0
+        if (isPlaying) {
+            retry?.cancel()
+            attempts = 0
+        }
     }
 
     override fun onPlayWhenReadyChanged(
@@ -143,18 +182,14 @@ internal class RetryTransientPlayback(
 
     override fun onPlayerError(error: PlaybackException) {
         retry?.cancel()
-        if (!player.playWhenReady || attempts >= 3 ||
-            error.errorCode !in setOf(
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
-            )
-        ) {
-            return
-        }
+        if (!player.playWhenReady || attempts >= 3 || !error.isTransient()) return
         val item = player.currentMediaItem
         val waitMs = 1_000L shl attempts++
+        val waitForLink = attempts == 3 && error.errorCode != PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS
         retry = scope.launch {
             delay(waitMs)
+            // Reserve the last attempt for the hotspot's return. Never resume long after a trip ended.
+            if (waitForLink && withTimeoutOrNull(30_000) { awaitLocalLink() } == null) return@launch
             if (player.playWhenReady && player.currentMediaItem == item && player.playerError != null) {
                 player.prepare()
             }
@@ -204,10 +239,25 @@ internal class SkipUnplayable(
     }
 }
 
-// The parsing and decoding ranges of PlaybackException's codes, and a server that is there but refuses the file, such as
-// one that was deleted since the list was read.
+@androidx.annotation.OptIn(UnstableApi::class)
+private fun PlaybackException.httpStatusOrNull(): Int? =
+    (cause as? HttpDataSource.InvalidResponseCodeException)?.responseCode
+
+private fun PlaybackException.isTransient(): Boolean =
+    when (errorCode) {
+        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
+        -> true
+
+        PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> httpStatusOrNull() in setOf(408, 429, 500, 502, 503, 504)
+
+        else -> false
+    }
+
+// Authentication and server failures can affect the entire library. Only skip a missing or unreadable file.
 private fun PlaybackException.isAboutTheFile(): Boolean =
-    errorCode in 3000..4999 || errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS
+    errorCode in 3000..4999 ||
+        (errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS && httpStatusOrNull() in setOf(404, 410))
 
 internal fun LibraryEntry.Track.toMediaItem(): MediaItem =
     MediaItem

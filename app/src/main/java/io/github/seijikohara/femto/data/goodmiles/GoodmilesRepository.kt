@@ -20,6 +20,8 @@ internal data class GoodmilesHealth(
     val crashes: Int?,
     val reconnects: Int?,
     val lastReconnectMs: Int?,
+    val engineAlert: Boolean?,
+    val faultCodeCount: Int?,
 )
 
 internal data class GoodmilesSnapshot(
@@ -82,14 +84,19 @@ internal class GoodmilesRepository(
         try {
             resolver.query(SNAPSHOT_URI, null, null, null, null)?.use { cursor ->
                 if (!cursor.moveToFirst()) return null
+                val connection = cursor.connection() ?: return null
+                val live = connection == GoodmilesConnection.CONNECTED
+                val hasCodes = cursor.getColumnIndex("dtc_codes") >= 0
                 GoodmilesHealth(
-                    cursor.connection() ?: return null,
+                    connection,
                     cursor.optionalInt("pilot_first_draw_ms"),
                     cursor.optionalInt("pilot_heap_used_kb"),
                     cursor.optionalInt("pilot_heap_limit_kb"),
                     cursor.optionalInt("pilot_crash_count_7d"),
                     cursor.optionalInt("pilot_obd_reconnects"),
                     cursor.optionalInt("pilot_obd_last_reconnect_ms"),
+                    engineAlert = if (live) cursor.optionalInt("mil_on")?.let { it != 0 } else null,
+                    faultCodeCount = if (live && hasCodes) cursor.faultCodes().size else null,
                 )
             }
         } catch (_: RuntimeException) {
@@ -108,7 +115,6 @@ internal class GoodmilesRepository(
                 val coolant = cursor.getColumnIndexOrThrow("coolant_c")
                 val atf = cursor.getColumnIndexOrThrow("atf_c")
                 val connected = connection == GoodmilesConnection.CONNECTED
-                val dtcRaw = if (connected) cursor.optionalString("dtc_codes") else null
                 GoodmilesSnapshot(
                     connection = connection,
                     coolantC = if (connected && !cursor.isNull(coolant)) cursor.getInt(coolant) else null,
@@ -120,11 +126,7 @@ internal class GoodmilesRepository(
                     loadPct = if (connected) cursor.optionalInt("load_pct") else null,
                     intakeC = if (connected) cursor.optionalInt("intake_c") else null,
                     milOn = connected && (cursor.optionalInt("mil_on") ?: 0) != 0,
-                    dtcCodes = dtcRaw
-                        ?.split(",")
-                        ?.map { it.trim() }
-                        ?.filter { it.isNotEmpty() }
-                        .orEmpty(),
+                    dtcCodes = if (connected) cursor.faultCodes() else emptyList(),
                     odometerKm = cursor.optionalInt("odometer_km"),
                     rangeKm = cursor.optionalInt("range_km"),
                     nextService = cursor.optionalString("next_service"),
@@ -145,6 +147,13 @@ internal class GoodmilesRepository(
 
     private fun notRunningOrNull(): GoodmilesSnapshot? =
         GoodmilesSnapshot(GoodmilesConnection.INACTIVE, coolantC = null, atfC = null).takeIf { isInstalled() }
+
+    private fun Cursor.faultCodes(): List<String> =
+        optionalString("dtc_codes")
+            ?.split(",")
+            ?.map { it.trim() }
+            ?.filter { it.isNotEmpty() }
+            .orEmpty()
 
     private fun Cursor.optionalInt(column: String): Int? {
         val index = getColumnIndex(column)

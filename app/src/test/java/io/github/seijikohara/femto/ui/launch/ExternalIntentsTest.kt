@@ -11,6 +11,7 @@ import android.provider.Settings
 import android.util.Log
 import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.update.UpdateChannel
 import io.github.seijikohara.femto.data.update.releasePageUrl
@@ -104,6 +105,27 @@ class ExternalIntentsTest {
     }
 
     @Test
+    fun `Goodmiles shortcuts send only the requested screen to the dashboard`() {
+        val routes = mapOf(
+            GoodmilesScreen.ENGINE to "Engine",
+            GoodmilesScreen.FUEL to "Fuel",
+            GoodmilesScreen.MAINTENANCE to "Maint",
+            GoodmilesScreen.CONNECTION to "Connection",
+            GoodmilesScreen.SETTINGS to "Settings",
+        )
+        val dashboard = ComponentName("apincer.android.dashboard", "apincer.android.dashboard.MainActivity")
+        routes.forEach { (screen, route) ->
+            intents.openGoodmiles(screen)
+            val intent = requireNotNull(shadowOf(activity).nextStartedActivity)
+            assertEquals(Intent.ACTION_MAIN, intent.action)
+            assertEquals(dashboard, intent.component)
+            assertEquals(setOf("screen"), intent.extras?.keySet())
+            assertEquals(route, intent.getStringExtra("screen"))
+            assertEquals(Intent.FLAG_ACTIVITY_NEW_TASK, intent.flags)
+        }
+    }
+
+    @Test
     fun `each document opens its page in a new task`() {
         val started =
             SettingsDocument.entries.map { document ->
@@ -117,6 +139,7 @@ class ExternalIntentsTest {
                 "https://github.com/thawee/goodmiles-cabin/blob/develop/TERMS.md",
                 "https://cloud.google.com/maps-platform/terms",
                 releasePageUrl(BuildConfig.UPDATE_FEED_BASE_URL, UpdateChannel.ofThisBuildOrNull),
+                "https://github.com/thawee/Goodmiles/releases/latest",
             ).map { url -> StartedIntent(Intent.ACTION_VIEW, data = url, flags = Intent.FLAG_ACTIVITY_NEW_TASK) },
             started,
         )

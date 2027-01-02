@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.calendar.CalendarPreferencesStore
 import io.github.seijikohara.femto.data.display.DisplaySettingsStore
 import io.github.seijikohara.femto.data.dock.DockSettingsStore
 import io.github.seijikohara.femto.data.fonts.FontSelectionStore
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesVersion
 import io.github.seijikohara.femto.data.location.LocationSettingsStore
 import io.github.seijikohara.femto.data.location.VehicleMotion
 import io.github.seijikohara.femto.data.routing.NavigationSettingsStore
@@ -43,6 +44,8 @@ internal fun fakeSettingsViewModel(
     ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
     routingData: Flow<RoutingDataSummary?> = flowOf(null),
     speechAvailability: suspend () -> SpeechAvailability? = { null },
+    installedGoodmiles: () -> GoodmilesVersion? = { null },
+    latestGoodmiles: suspend () -> GoodmilesVersion = { error("No release check expected") },
 ): SettingsViewModel =
     SettingsViewModel(
         displayPreferences = displayPreferences,
@@ -62,4 +65,6 @@ internal fun fakeSettingsViewModel(
         ioDispatcher = ioDispatcher,
         routingData = routingData,
         speechAvailability = speechAvailability,
+        installedGoodmiles = installedGoodmiles,
+        latestGoodmiles = latestGoodmiles,
     )

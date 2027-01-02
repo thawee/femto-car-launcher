@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date: 2026-12-29**
+**Effective date: 2027-01-02**
 
 Goodmiles Cabin ("the app") is an Android home launcher for campervans and road-trip vehicles (originally forked from Femto Car Launcher). This policy explains what data the app accesses, why, and who receives it. The app does **not** contain advertising or analytics software development kits (SDKs), and does **not** sell personal data.
 
@@ -21,7 +21,7 @@ Goodmiles Cabin ("the app") is an Android home launcher for campervans and road-
 | **Camping batteries, fridges, temperature sensors and water tanks you add** | Search for devices nearby while you add one, listen for the broadcasts of the sensors you added, then show their readings and warn you | No — the name and Bluetooth address of a device you add are stored on the device only, and excluded from backup (see "Backup"); its readings are held in memory only |
 | **Media playback metadata** | Show the now-playing card, and offer to resume the last track after the app restarts | No — the app, title, and artist of the last track are stored on the device only, and excluded from backup (see "Backup") |
 | **Video files you pick** | Play a file in the dashboard's video window | No — the file is read where it is, and only a reference to it is stored, excluded from backup (see "Backup") |
-| **Goodmiles readings** (if the Goodmiles app is installed) | Show the vehicle connection and the coolant and transmission temperatures | No — read from Goodmiles on the same device and held in memory only |
+| **Goodmiles readings and version** (if installed) | Show vehicle status, service reminders and engine alerts, compare versions and prepare local diagnostics | Read on the head unit. The system health report you can copy includes the version, connection, reported engine alert and fault count, without the vehicle name or fault codes. |
 | **App settings** | Remember your preferences | Device backup only (see "Backup") |
 
 The app holds calendar and voice data, and music data other than the last played track described below, only in memory while it runs. The app writes none of that data to disk and sends none of it over the network; for voice input, see the speech-recognizer note below. The app sends location coordinates to the third-party services listed below to render the map, the address, and the weather.
@@ -66,6 +66,7 @@ The app contacts the following services, each governed by its own privacy policy
 - **Fonts** — when you open the font picker in **Settings → Appearance**, the app downloads the list of font families from Google Fonts (`fonts.google.com`). If you choose one of those families, the app asks the same host which files the family has and downloads them from Google Fonts (`fonts.gstatic.com`). A font already installed on the device is read locally. These requests send no personal data.
 - **Camp maps** — while the camp panel holds the link of a Google My Maps map, the app downloads that map from Google (`www.google.com`): when you add the link, when you open the panel if the last download is ten minutes old or older, and otherwise at most once a day while the device is online, or again sooner after a failed attempt. The request names the map and carries neither your location nor the app's name, and the server sees your IP address like any server.
 - **App updates** — the app checks GitHub (`github.com`) for a small update-availability file published beside each release; GitHub redirects the actual file to `release-assets.githubusercontent.com`. The automatic check runs at most once a day while the app is running, and only while **Settings → Updates → Check automatically** is on. Tapping **Check for updates**, **Update to …** or **Retry** there, or **Update** on the dashboard's update prompt, checks again right away, regardless of **Check automatically** or the daily limit. **Update to …** and **Retry** also check again before downloading, in case a newer build shipped since the last check. Each check sends only the request information any web request carries: the device's IP address and a User-Agent naming the app, its version, and the project's web address. The update file itself, about 45 MB, downloads only when you tap **Update to …**, **Retry**, or the prompt's **Update**.
+- **Goodmiles updates** — if the separate Goodmiles app is installed, tapping **Check for updates** also requests its latest release metadata from GitHub. Cabin compares versions locally. This request sends no vehicle data or installed Goodmiles version. Goodmiles handles its own download and installation.
 
 Voice input uses the device's built-in speech recognizer. On devices with Google services, the recognizer may transmit audio to Google for recognition, outside the app's control.
 

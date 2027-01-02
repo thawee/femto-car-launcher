@@ -722,6 +722,14 @@
     <string name="notification_update_text">แตะเพื่อเปิด</string>
 
     <string name="goodmiles_setting_summary">แสดงสถานะ OBD และอุณหภูมิแบบสดเมื่อติดตั้ง Goodmiles รุ่นที่รองรับ</string>
+    <string name="goodmiles_engine">เครื่องยนต์</string>
+    <string name="goodmiles_fuel">น้ำมัน</string>
+    <string name="goodmiles_maintenance">บำรุงรักษา</string>
+    <string name="goodmiles_connection">การเชื่อมต่อ</string>
+    <string name="goodmiles_speed_dial">มาตรวัดความเร็ว</string>
+    <string name="goodmiles_check_engine">ตรวจสอบเครื่องยนต์</string>
+    <string name="goodmiles_not_installed">ยังไม่ได้ติดตั้ง</string>
+    <string name="goodmiles_unavailable">เปิด Goodmiles ไม่ได้</string>
     <string name="goodmiles_inactive">OBD ไม่ทำงาน</string>
     <string name="goodmiles_tap_to_open">แตะเพื่อเปิด</string>
     <string name="goodmiles_connecting">กำลังเชื่อมต่อ OBD</string>

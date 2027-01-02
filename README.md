@@ -82,7 +82,8 @@ Install [**Goodmiles**](https://github.com/thawee/Goodmiles) alongside **Goodmil
 
 1. Turn on **Settings → Panels → Goodmiles** in Goodmiles Cabin to see live OBD2 connection status and coolant temperature directly on the home screen.
 2. Goodmiles automatically hides its floating speed dial while Goodmiles Cabin is in front, and pops it back over Google Maps or video when you switch apps.
-3. Tap the Goodmiles card anytime for full engine gauges, boost, offline OBD2/diesel fault code explanations, fuel range, continuous-driving coffee break reminders, and service reminders.
+3. Tap the vehicle card for engine readings, fault codes and service reminders. **Engine** opens full gauges. While parked, **Fuel**, **Maintenance** and **Connection** open the corresponding Goodmiles screens, even with OBD inactive. Goodmiles keeps your records and manages the adapter.
+4. In **Settings → Updates**, tap **Check for updates** to check both installed apps. Tap **Goodmiles** to use its updater, or **Diagnostics → System health** to review the apps together. Each app installs separately.
 
 ---
 
@@ -109,6 +110,8 @@ Goodmiles adds connection status and available recovery measurements. Roam can s
 On the stable Cabin dashboard, tap **MusicMate** or **YT Music** on the music card. Cabin highlights the selection and remembers it after restart. YouTube Music must be installed. Choosing another installed player from the parked menu replaces the YT Music shortcut while that player is selected.
 
 The music dock opens the selected player. Launching an external player pauses MusicMate. Switching back resumes the current MusicMate queue or tries the last saved track. External playback controls and automatic pausing depend on the selected app accepting an Android media browser connection. External apps can open over the map.
+
+MusicMate retries short network interruptions and temporary server errors on the same track. If the hotspot is down, the last network retry waits up to 30 seconds for a local connection. Pausing or switching players cancels recovery. After a longer outage, tap Play to reconnect.
 
 While parked, tap **•••** on the music card or long-press the music dock to choose another app or edit Cabin settings. When Cabin detects motion, the library and music settings close and the upcoming queue is hidden. The player shortcuts and available playback controls stay on the dashboard.
 

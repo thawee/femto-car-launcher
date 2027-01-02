@@ -18,6 +18,7 @@ import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.os.BatteryManager
 import android.os.Build
+import android.os.SystemClock
 import android.telephony.SignalStrength
 import android.telephony.TelephonyCallback
 import android.telephony.TelephonyManager
@@ -50,6 +51,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.transformLatest
+import kotlinx.coroutines.flow.withIndex
 
 private const val TAG = "SystemStatusRepo"
 
@@ -371,15 +373,38 @@ internal class SystemStatusRepository(
      * keep coming. [onStart] seeds false so combine has an initial value before
      * the first fix (and the [emptyFlow] default leaves it false forever).
      */
-    private fun gpsFixedFlow(): Flow<Boolean> =
-        locationFlow
-            .filterNotNull()
-            .filter { it.provider == LocationManager.GPS_PROVIDER }
-            .transformLatest {
+    private fun gpsFixedFlow(): Flow<Boolean> {
+        val lm = locationManager ?: return flowOf(false)
+        val filter = IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION).apply {
+            addAction(LocationManager.MODE_CHANGED_ACTION)
+        }
+        // A location toggle must clear the dock immediately. On re-enable, wait for
+        // a new fix instead of relighting the icon from combine's previous value.
+        val enabledSince = context
+            .broadcastFlow(filter) {
+                lm.isLocationEnabled && lm.isProviderEnabled(LocationManager.GPS_PROVIDER)
+            }.distinctUntilChanged()
+            .withIndex()
+            .map { (index, enabled) ->
+                when {
+                    !enabled -> Long.MAX_VALUE
+                    index == 0 -> 0L
+                    else -> SystemClock.elapsedRealtimeNanos()
+                }
+            }
+        val fixes = locationFlow.filterNotNull().filter { it.provider == LocationManager.GPS_PROVIDER }
+        return combine(fixes, enabledSince) { fix, since ->
+            // A cached fix has already spent part or all of its freshness window.
+            val ageMs = (SystemClock.elapsedRealtimeNanos() - fix.elapsedRealtimeNanos) / 1_000_000L
+            if (fix.elapsedRealtimeNanos < since) 0L else GPS_FIX_FRESHNESS_MS - ageMs.coerceAtLeast(0L)
+        }.transformLatest { remaining ->
+            if (remaining > 0L) {
                 emit(true)
-                delay(GPS_FIX_FRESHNESS_MS)
-                emit(false)
-            }.onStart { emit(false) }
+                delay(remaining)
+            }
+            emit(false)
+        }.onStart { emit(false) }
+    }
 
     /**
      * Count of satellites used in the current GPS fix, via [GnssStatus]. Emits 0

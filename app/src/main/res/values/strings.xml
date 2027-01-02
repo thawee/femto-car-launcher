@@ -972,6 +972,14 @@
 
     <string name="goodmiles_name" translatable="false">Goodmiles</string>
     <string name="goodmiles_setting_summary">Shows live OBD status and temperatures when a compatible Goodmiles app is installed.</string>
+    <string name="goodmiles_engine">Engine</string>
+    <string name="goodmiles_fuel">Fuel</string>
+    <string name="goodmiles_maintenance">Maintenance</string>
+    <string name="goodmiles_connection">Connection</string>
+    <string name="goodmiles_speed_dial">Speed dial</string>
+    <string name="goodmiles_check_engine">Check engine</string>
+    <string name="goodmiles_not_installed">Not installed</string>
+    <string name="goodmiles_unavailable">Could not open Goodmiles</string>
     <string name="goodmiles_inactive">OBD inactive</string>
     <string name="goodmiles_tap_to_open">Tap to open.</string>
     <string name="goodmiles_connecting">Connecting to OBD</string>

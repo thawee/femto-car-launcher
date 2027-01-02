@@ -2,6 +2,7 @@ package io.github.seijikohara.femto.ui.home
 
 import io.github.seijikohara.femto.data.dock.DockNavId
 import io.github.seijikohara.femto.data.dock.DockStatusId
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.music.MusicCommand
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.ReceivedPlace
@@ -10,6 +11,10 @@ import io.github.seijikohara.femto.ui.common.UNDO_WINDOW_MS
 import io.github.seijikohara.femto.ui.home.components.AppsBarShortcut
 
 internal sealed interface HomeAction {
+    data class OpenGoodmilesScreen(
+        val screen: GoodmilesScreen,
+    ) : HomeAction
+
     data object OpenAppDrawer : HomeAction
 
     /**

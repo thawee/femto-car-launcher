@@ -33,6 +33,7 @@ import com.composables.icons.lucide.TriangleAlert
 import dev.chrisbanes.haze.HazeState
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.goodmiles.formatContinuousDrive
 import io.github.seijikohara.femto.ui.common.GlassConfig
@@ -49,6 +50,8 @@ internal fun GoodmilesCard(
     snapshot: GoodmilesSnapshot,
     temperatureUnit: TemperatureUnit,
     onOpen: () -> Unit,
+    moving: Boolean,
+    onScreen: (GoodmilesScreen) -> Unit,
     hazeState: HazeState,
     glassConfig: GlassConfig,
     modifier: Modifier = Modifier,
@@ -77,7 +80,7 @@ internal fun GoodmilesCard(
                 Modifier
                     .fillMaxWidth()
                     .clickable(role = Role.Button) {
-                        if (snapshot.hasRichDetails) showEnginePanel = true else onOpen()
+                        showEnginePanel = true
                     }.heightIn(min = FemtoDimens.MinTouchTarget)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -104,7 +107,7 @@ internal fun GoodmilesCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    if (snapshot.dtcCodes.isNotEmpty()) {
+                    if (snapshot.milOn || snapshot.dtcCodes.isNotEmpty()) {
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -116,7 +119,8 @@ internal fun GoodmilesCard(
                                 modifier = Modifier.size(14.dp),
                             )
                             Text(
-                                text = snapshot.dtcCodes.first(),
+                                text =
+                                    snapshot.dtcCodes.firstOrNull() ?: stringResource(R.string.goodmiles_check_engine),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.error,
                             )
@@ -202,6 +206,8 @@ internal fun GoodmilesCard(
             snapshot = snapshot,
             temperatureUnit = temperatureUnit,
             onOpenGoodmiles = onOpen,
+            moving = moving,
+            onScreen = onScreen,
             onDismiss = { showEnginePanel = false },
         )
     }

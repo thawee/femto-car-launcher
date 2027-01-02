@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
@@ -52,6 +53,60 @@ class LocationRepositoryTest {
     fun grantLocation() {
         shadowOf(application).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
     }
+
+    @Test
+    fun `a late location service recovers without registering the working provider twice`() =
+        runTest {
+            var gps = 0
+            var network = 0
+            launch {
+                registerLocationProvider(LocationManager.GPS_PROVIDER) {
+                    if (++gps < 3) error("Location service unavailable")
+                }
+            }
+            registerLocationProvider(LocationManager.NETWORK_PROVIDER) { network++ }
+            advanceUntilIdle()
+            assertEquals(3, gps)
+            assertEquals(1, network)
+            assertEquals(4_000L, testScheduler.currentTime)
+        }
+
+    @Test
+    fun `denied and missing providers never retry and repeated service failures are bounded`() =
+        runTest {
+            var attempts = 0
+            registerLocationProvider("denied") {
+                attempts++
+                throw SecurityException()
+            }
+            registerLocationProvider("missing") {
+                attempts++
+                throw IllegalArgumentException()
+            }
+            assertEquals(2, attempts)
+            registerLocationProvider("unavailable") {
+                attempts++
+                error("Service unavailable")
+            }
+            assertEquals(7, attempts)
+            assertEquals(44_000L, testScheduler.currentTime)
+        }
+
+    @Test
+    fun `a cancelled subscription never registers a delayed listener`() =
+        runTest {
+            var attempts = 0
+            val subscription = launch {
+                registerLocationProvider(LocationManager.GPS_PROVIDER) {
+                    attempts++
+                    error("Service unavailable")
+                }
+            }
+            runCurrent()
+            subscription.cancel()
+            advanceUntilIdle()
+            assertEquals(1, attempts)
+        }
 
     @Test
     fun `emits one null and registers nothing when no location permission is granted`() =

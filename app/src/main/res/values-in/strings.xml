@@ -722,6 +722,14 @@
     <string name="notification_update_text">Ketuk untuk membuka.</string>
 
     <string name="goodmiles_setting_summary">Menampilkan status OBD dan suhu secara langsung jika versi Goodmiles yang kompatibel terpasang.</string>
+    <string name="goodmiles_engine">Mesin</string>
+    <string name="goodmiles_fuel">Bahan bakar</string>
+    <string name="goodmiles_maintenance">Perawatan</string>
+    <string name="goodmiles_connection">Koneksi</string>
+    <string name="goodmiles_speed_dial">Speedometer</string>
+    <string name="goodmiles_check_engine">Periksa mesin</string>
+    <string name="goodmiles_not_installed">Belum terinstal</string>
+    <string name="goodmiles_unavailable">Tidak dapat membuka Goodmiles</string>
     <string name="goodmiles_inactive">OBD tidak aktif</string>
     <string name="goodmiles_tap_to_open">Ketuk untuk membuka.</string>
     <string name="goodmiles_connecting">Menghubungkan ke OBD</string>

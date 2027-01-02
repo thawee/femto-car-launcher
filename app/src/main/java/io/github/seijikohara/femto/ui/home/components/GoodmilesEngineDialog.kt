@@ -6,11 +6,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +28,7 @@ import com.composables.icons.lucide.TriangleAlert
 import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.goodmiles.DtcCatalog
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesConnection
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.goodmiles.formatContinuousDrive
 import io.github.seijikohara.femto.ui.common.DialogButton
@@ -47,6 +50,8 @@ internal fun GoodmilesEngineDialog(
     snapshot: GoodmilesSnapshot,
     temperatureUnit: TemperatureUnit,
     onOpenGoodmiles: () -> Unit,
+    moving: Boolean,
+    onScreen: (GoodmilesScreen) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val statusLabel =
@@ -93,6 +98,17 @@ internal fun GoodmilesEngineDialog(
                 modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (snapshot.milOn || snapshot.dtcCodes.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.goodmiles_check_engine),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+                VehicleActions(moving = moving) {
+                    onDismiss()
+                    onScreen(it)
+                }
                 val metrics =
                     buildList {
                         snapshot.rpm?.let { add("RPM" to String.format(Locale.US, "%,d", it)) }
@@ -101,6 +117,9 @@ internal fun GoodmilesEngineDialog(
                                 "Coolant" to
                                     "${temperatureUnit.displayDegrees(it.toDouble())}${temperatureUnit.label()}",
                             )
+                        }
+                        snapshot.atfC?.let {
+                            add("ATF" to "${temperatureUnit.displayDegrees(it.toDouble())}${temperatureUnit.label()}")
                         }
                         snapshot.batteryV?.let { add("Battery" to String.format(Locale.US, "%.1f V", it)) }
                         snapshot.boostKpa?.let { add("Boost" to "$it kPa") }
@@ -203,7 +222,7 @@ internal fun GoodmilesEngineDialog(
         },
         confirmButton = {
             DialogButton(
-                label = stringResource(R.string.goodmiles_name),
+                label = stringResource(R.string.goodmiles_speed_dial),
                 onClick = {
                     onDismiss()
                     onOpenGoodmiles()
@@ -217,6 +236,33 @@ internal fun GoodmilesEngineDialog(
             )
         },
     )
+}
+
+@Composable
+private fun VehicleActions(
+    moving: Boolean,
+    onScreen: (GoodmilesScreen) -> Unit,
+) {
+    val actions = buildList {
+        add(GoodmilesScreen.ENGINE to R.string.goodmiles_engine)
+        if (!moving) {
+            add(GoodmilesScreen.FUEL to R.string.goodmiles_fuel)
+            add(GoodmilesScreen.MAINTENANCE to R.string.goodmiles_maintenance)
+            add(GoodmilesScreen.CONNECTION to R.string.goodmiles_connection)
+        }
+    }
+    actions.chunked(2).forEach { pair ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            pair.forEach { (screen, label) ->
+                FilledTonalButton(
+                    onClick = { onScreen(screen) },
+                    modifier = Modifier.weight(1f).heightIn(min = FemtoDimens.MinTouchTarget),
+                ) {
+                    Text(stringResource(label))
+                }
+            }
+        }
+    }
 }
 
 @Composable

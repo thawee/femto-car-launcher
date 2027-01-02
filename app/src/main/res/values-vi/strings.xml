@@ -722,6 +722,14 @@
     <string name="notification_update_text">Nhấn để mở.</string>
 
     <string name="goodmiles_setting_summary">Hiển thị trạng thái OBD và nhiệt độ trực tiếp khi đã cài phiên bản Goodmiles tương thích.</string>
+    <string name="goodmiles_engine">Động cơ</string>
+    <string name="goodmiles_fuel">Nhiên liệu</string>
+    <string name="goodmiles_maintenance">Bảo dưỡng</string>
+    <string name="goodmiles_connection">Kết nối</string>
+    <string name="goodmiles_speed_dial">Đồng hồ tốc độ</string>
+    <string name="goodmiles_check_engine">Kiểm tra động cơ</string>
+    <string name="goodmiles_not_installed">Chưa cài đặt</string>
+    <string name="goodmiles_unavailable">Không thể mở Goodmiles</string>
     <string name="goodmiles_inactive">OBD không hoạt động</string>
     <string name="goodmiles_tap_to_open">Nhấn để mở.</string>
     <string name="goodmiles_connecting">Đang kết nối OBD</string>

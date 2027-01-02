@@ -30,6 +30,7 @@ import io.github.seijikohara.femto.data.display.FullscreenSetting
 import io.github.seijikohara.femto.data.display.ThemeMode
 import io.github.seijikohara.femto.data.dock.DockPreferences
 import io.github.seijikohara.femto.data.fonts.FontRepository
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.goodmiles.notifyGoodmilesLauncherForeground
 import io.github.seijikohara.femto.data.system.SystemPermissionSignals
 import io.github.seijikohara.femto.data.update.dismissUpdateNotification
@@ -236,6 +237,7 @@ class MainActivity :
                             openFontPicker = { sheets.fontPickerSlot = it },
                             openOfflineRegions = { sheets.showOfflineRegions = true },
                             openRoutingData = { sheets.showRoutingData = true },
+                            openGoodmiles = { intents.openGoodmiles(GoodmilesScreen.SETTINGS) },
                             openDiagnostics = { sheets.showDiagnostics = true },
                             openLicenses = { sheets.showLicenses = true },
                             openDocument = { intents.openDocument(it) },
@@ -327,6 +329,10 @@ class MainActivity :
         when (event) {
             is HomeEvent.LaunchComponent -> {
                 appsRepository.launch(event.component)
+            }
+
+            is HomeEvent.OpenGoodmilesScreen -> {
+                intents.openGoodmiles(event.screen)
             }
 
             is HomeEvent.LaunchGoodmilesStrip -> {

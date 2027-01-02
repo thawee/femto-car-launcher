@@ -747,6 +747,14 @@
     <string name="notification_update_text">انقر للفتح.</string>
 
     <string name="goodmiles_setting_summary">يعرض حالة OBD ودرجات الحرارة عند تثبيت إصدار متوافق من Goodmiles.</string>
+    <string name="goodmiles_engine">المحرك</string>
+    <string name="goodmiles_fuel">الوقود</string>
+    <string name="goodmiles_maintenance">الصيانة</string>
+    <string name="goodmiles_connection">الاتصال</string>
+    <string name="goodmiles_speed_dial">عداد السرعة</string>
+    <string name="goodmiles_check_engine">فحص المحرك</string>
+    <string name="goodmiles_not_installed">غير مثبّت</string>
+    <string name="goodmiles_unavailable">تعذّر فتح Goodmiles</string>
     <string name="goodmiles_inactive">OBD غير نشط</string>
     <string name="goodmiles_tap_to_open">انقر للفتح.</string>
     <string name="goodmiles_connecting">جارٍ الاتصال بـ OBD</string>

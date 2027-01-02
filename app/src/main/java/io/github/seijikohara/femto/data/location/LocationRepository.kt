@@ -18,10 +18,12 @@ import androidx.core.location.LocationRequestCompat
 import io.github.seijikohara.femto.data.common.WhileUiSubscribed
 import io.github.seijikohara.femto.data.system.SystemPermissionSignals
 import io.github.seijikohara.femto.data.system.SystemStatus
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.callbackFlow
@@ -32,6 +34,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.launch
 
 private const val TAG = "LocationRepository"
 
@@ -110,15 +113,17 @@ internal class LocationRepository(
                     }
                 }.onFailure { logProviderFailure("getLastKnownLocation", provider, it) }
 
-                runCatching {
-                    LocationManagerCompat.requestLocationUpdates(
-                        locationManager,
-                        provider,
-                        settings.toLocationRequest(),
-                        listener,
-                        Looper.getMainLooper(),
-                    )
-                }.onFailure { logProviderFailure("register", provider, it) }
+                launch {
+                    registerLocationProvider(provider) {
+                        LocationManagerCompat.requestLocationUpdates(
+                            locationManager,
+                            provider,
+                            settings.toLocationRequest(),
+                            listener,
+                            Looper.getMainLooper(),
+                        )
+                    }
+                }
             }
 
             if (!seeded) trySend(null)
@@ -189,6 +194,28 @@ internal class LocationRepository(
     // The repository factory already builds one LocationRepository and passes the single flow
     // instance to all consumers, so returning the shared flow makes that sharing real.
     fun locationFlow(): Flow<Location?> = shared
+}
+
+// A head unit can start the launcher before the location service is ready. Retry only the failed
+// registration, independently of the working provider. A settings change cancels its pending delay.
+internal suspend fun registerLocationProvider(
+    provider: String,
+    register: () -> Unit,
+) {
+    val backoffMs = longArrayOf(1_000, 3_000, 10_000, 30_000)
+    for (attempt in 0..backoffMs.size) {
+        try {
+            register()
+            return
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: RuntimeException) {
+            logProviderFailure("register", provider, error)
+            // Missing providers and permission changes require a new configuration or grant.
+            if (error is SecurityException || error is IllegalArgumentException || attempt == backoffMs.size) return
+            delay(backoffMs[attempt])
+        }
+    }
 }
 
 // Top-level for [PlatformCurrentFixSource], whose per-provider requests fail the same two ways.

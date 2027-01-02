@@ -13,6 +13,7 @@ import io.github.seijikohara.femto.testfixtures.MainDispatcherRule
 import io.github.seijikohara.femto.testfixtures.RecordingPlayer
 import io.github.seijikohara.femto.testfixtures.fakeLibraryTrack
 import io.github.seijikohara.femto.testfixtures.fakeMusicServer
+import io.github.seijikohara.femto.testfixtures.httpPlaybackError
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -27,7 +28,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import java.io.IOException
 import java.lang.reflect.Proxy
 import kotlin.random.Random
 import kotlin.test.assertEquals
@@ -178,18 +178,22 @@ class LibraryPlayerTest {
 
     @Test
     fun `an unreadable track is skipped and an unreachable phone is not`() {
-        fun callsAfter(code: Int): List<String> {
+        fun callsAfter(error: PlaybackException): List<String> {
             val player = NextItemPlayer()
-            SkipUnplayable(player.player).onPlayerError(PlaybackException(null, IOException(), code))
+            SkipUnplayable(player.player).onPlayerError(error)
             return player.names
         }
 
-        assertTrue("seekToNextMediaItem" in callsAfter(PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED))
-        // What media3 reports for a 404: the phone answers, but the file is gone.
-        assertTrue("seekToNextMediaItem" in callsAfter(PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS))
-        assertFalse(
-            "seekToNextMediaItem" in callsAfter(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED),
-        )
+        val decode = PlaybackException(null, null, PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED)
+        val offline = PlaybackException(null, null, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED)
+        assertTrue("seekToNextMediaItem" in callsAfter(decode))
+        assertFalse("seekToNextMediaItem" in callsAfter(offline))
+        for (status in listOf(404, 410)) {
+            assertTrue("seekToNextMediaItem" in callsAfter(httpPlaybackError(status)))
+        }
+        for (status in listOf(401, 403, 408, 429, 500, 502, 503, 504)) {
+            assertFalse("seekToNextMediaItem" in callsAfter(httpPlaybackError(status)))
+        }
     }
 
     @Test

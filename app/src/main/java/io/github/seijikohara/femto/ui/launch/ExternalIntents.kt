@@ -16,6 +16,7 @@ import io.github.seijikohara.femto.R
 import io.github.seijikohara.femto.data.common.LegacyAndroidApis
 import io.github.seijikohara.femto.data.common.survivingActivityStart
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.data.places.destinationIntent
 import io.github.seijikohara.femto.data.places.geoCentreUri
@@ -103,6 +104,7 @@ internal class ExternalIntents(
                 SettingsDocument.TERMS -> TERMS_URL
                 SettingsDocument.GOOGLE_MAPS_PLATFORM_TERMS -> GOOGLE_MAPS_PLATFORM_TERMS_URL
                 SettingsDocument.RELEASE_PAGE -> ReleasePageUrl
+                SettingsDocument.GOODMILES_RELEASE_PAGE -> "https://github.com/thawee/Goodmiles/releases/latest"
             },
         )
 
@@ -127,6 +129,17 @@ internal class ExternalIntents(
                 .makeMainSelectorActivity(Intent.ACTION_MAIN, category)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         tryStart(intent)
+    }
+
+    fun openGoodmiles(screen: GoodmilesScreen) {
+        val intent =
+            Intent(Intent.ACTION_MAIN)
+                .setClassName(GoodmilesRepository.PACKAGE_NAME, "${GoodmilesRepository.PACKAGE_NAME}.MainActivity")
+                .putExtra("screen", screen.route)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (!tryStart(intent)) {
+            Toast.makeText(activity, R.string.goodmiles_unavailable, Toast.LENGTH_SHORT).show()
+        }
     }
 
     // False with a Goodmiles build from before this action.

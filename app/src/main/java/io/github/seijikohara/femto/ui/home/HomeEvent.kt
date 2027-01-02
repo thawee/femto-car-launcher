@@ -1,6 +1,7 @@
 package io.github.seijikohara.femto.ui.home
 
 import android.content.ComponentName
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.places.PlaceTarget
 
 /**
@@ -12,6 +13,10 @@ import io.github.seijikohara.femto.data.places.PlaceTarget
  * latest value is not retained.
  */
 internal sealed interface HomeEvent {
+    data class OpenGoodmilesScreen(
+        val screen: GoodmilesScreen,
+    ) : HomeEvent
+
     /** Launch a known launcher activity (typically picked from the app drawer or a home shortcut). */
     data class LaunchComponent(
         val component: ComponentName,

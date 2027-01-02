@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.settings
 
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesUpdateState
 import io.github.seijikohara.femto.data.update.DEFAULT_AUTO_CHECK
 import io.github.seijikohara.femto.data.update.UpdateFailure
 import io.github.seijikohara.femto.data.update.UpdateSettings
@@ -43,6 +44,8 @@ internal data class UpdatesUiState(
      * the dock badge's rule); the category list's dot.
      */
     val updateOffered: Boolean,
+    val goodmiles: GoodmilesUpdateState = GoodmilesUpdateState(),
+    val goodmilesBlocked: Boolean = false,
 ) {
     companion object {
         val Initial =

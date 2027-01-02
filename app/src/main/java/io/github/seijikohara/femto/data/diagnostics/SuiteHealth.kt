@@ -5,6 +5,7 @@ import android.os.Build
 import io.github.seijikohara.femto.BuildConfig
 import io.github.seijikohara.femto.data.camp.CompanionHealth
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
+import io.github.seijikohara.femto.data.goodmiles.installedGoodmiles
 import io.github.seijikohara.femto.data.music.library.PlaybackHealthListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -21,7 +22,8 @@ internal suspend fun suiteHealth(
     app: AppFactsCollector,
 ): SectionPayload.Facts =
     withContext(Dispatchers.IO) {
-        val drive = GoodmilesRepository(context.contentResolver, isInstalled = { false }).readHealth()
+        val installed = context.installedGoodmiles()
+        val drive = GoodmilesRepository(context.contentResolver, isInstalled = { installed != null }).readHealth()
         val exits =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 try {
@@ -64,8 +66,17 @@ internal suspend fun suiteHealth(
         row("MusicMate stalls (this process)", music.stalls.toString())
         failures("MusicMate errors (this process)", music.failures)
         music.recoveryMs?.let { row("MusicMate last recovery", "$it ms") }
+        row("Goodmiles", installed?.let { "${it.name} (${it.code})" } ?: "not installed")
         row("Goodmiles connection", drive?.connection?.name ?: "unavailable")
         if (drive != null) {
+            drive.engineAlert?.let {
+                if (it) {
+                    facts.add(DiagnosticFact("Engine alert reported", FactValue.Status("yes", FactHealth.WARNING)))
+                } else {
+                    row("Engine alert reported", "no")
+                }
+            }
+            drive.faultCodeCount?.let { failures("OBD fault codes", it) }
             drive.firstDrawMs?.let { row("Goodmiles activity to first draw", "$it ms") }
             if (drive.heapUsedKb != null && drive.heapLimitKb != null) {
                 row("Goodmiles Java heap", "${drive.heapUsedKb / 1024} / ${drive.heapLimitKb / 1024} MiB")

@@ -39,6 +39,7 @@ import io.github.seijikohara.femto.data.geocoding.ReverseGeocoder
 import io.github.seijikohara.femto.data.geocoding.ReverseGeocoderRepository
 import io.github.seijikohara.femto.data.geocoding.ShortAddress
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesRepository
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesScreen
 import io.github.seijikohara.femto.data.goodmiles.GoodmilesSnapshot
 import io.github.seijikohara.femto.data.location.LocationGraph
 import io.github.seijikohara.femto.data.location.TripState
@@ -433,6 +434,12 @@ internal class HomeViewModel(
 
             HomeAction.ConnectMusicPlayer -> {
                 mutableEvents.tryEmit(HomeEvent.OpenNotificationListenerSettings)
+            }
+
+            is HomeAction.OpenGoodmilesScreen -> {
+                if (action.screen == GoodmilesScreen.ENGINE || !moving.value) {
+                    mutableEvents.tryEmit(HomeEvent.OpenGoodmilesScreen(action.screen))
+                }
             }
 
             is HomeAction.LaunchGoodmiles -> {

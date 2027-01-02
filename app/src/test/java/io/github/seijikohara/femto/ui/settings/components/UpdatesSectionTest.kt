@@ -2,10 +2,13 @@ package io.github.seijikohara.femto.ui.settings.components
 
 import android.content.Context
 import android.text.format.Formatter
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
@@ -13,14 +16,18 @@ import androidx.compose.ui.test.hasProgressBarRangeInfo
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.test.core.app.ApplicationProvider
 import io.github.seijikohara.femto.R
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesUpdateState
+import io.github.seijikohara.femto.data.goodmiles.GoodmilesVersion
 import io.github.seijikohara.femto.data.update.UpdateFailure
 import io.github.seijikohara.femto.testfixtures.FakeLifecycleOwner
 import io.github.seijikohara.femto.ui.settings.AvailableVersion
 import io.github.seijikohara.femto.ui.settings.SettingsAction
+import io.github.seijikohara.femto.ui.settings.SettingsDocument
 import io.github.seijikohara.femto.ui.settings.SettingsUiState
 import io.github.seijikohara.femto.ui.settings.UpdateStatus
 import io.github.seijikohara.femto.ui.settings.UpdateStep
@@ -202,7 +209,7 @@ class UpdatesSectionTest {
                 .copy(canDiscard = true),
         )
 
-        rule.onNodeWithText(context.getString(R.string.settings_updates_discard)).performClick()
+        rule.onNodeWithText(context.getString(R.string.settings_updates_discard)).performScrollTo().performClick()
 
         assertEquals(listOf<SettingsAction>(SettingsAction.DiscardUpdate), tapActions())
         rule.waitForIdle()
@@ -223,7 +230,7 @@ class UpdatesSectionTest {
         )
 
         rule.onNodeWithText(context.getString(R.string.settings_updates_skip_desc, VERSION)).assertExists()
-        rule.onNodeWithText(context.getString(R.string.settings_updates_skip)).performClick()
+        rule.onNodeWithText(context.getString(R.string.settings_updates_skip)).performScrollTo().performClick()
 
         assertEquals(listOf<SettingsAction>(SettingsAction.SkipUpdate), tapActions())
         rule.waitForIdle()
@@ -355,13 +362,47 @@ class UpdatesSectionTest {
         assertEquals(listOf<SettingsAction>(SettingsAction.AcknowledgeUpdatedTo), acknowledgements())
     }
 
+    @Test
+    fun `installed Goodmiles links to its own settings and diagnostics opens separately`() {
+        val drive =
+            GoodmilesUpdateState(installed = GoodmilesVersion("0.8.1", 38), available = GoodmilesVersion("0.9.0", 40))
+        setSection(UpdatesUiState.Initial.copy(goodmiles = drive))
+        rule.onNodeWithText("0.9.0", substring = true).assertExists()
+        rule.onNodeWithText(context.getString(R.string.goodmiles_name)).performClick()
+        assertEquals(true, openedDrive)
+        rule.onNodeWithText(context.getString(R.string.settings_open_diagnostics)).performScrollTo().performClick()
+        assertEquals(true, openedDiagnostics)
+        assertEquals(null, document)
+    }
+
+    @Test
+    fun `absent Goodmiles offers its own release page`() {
+        setSection(UpdatesUiState.Initial)
+        rule.onNodeWithText(context.getString(R.string.goodmiles_name)).performClick()
+        assertEquals(SettingsDocument.GOODMILES_RELEASE_PAGE, document)
+        assertEquals(false, openedDrive)
+    }
+
+    @Test
+    fun `the vehicle app link is inert in motion`() {
+        setSection(UpdatesUiState.Initial.copy(goodmilesBlocked = true))
+        rule.onNodeWithText(context.getString(R.string.goodmiles_name)).assertHasNoClickAction()
+    }
+
+    private var openedDrive = false
+    private var openedDiagnostics = false
+    private var document: SettingsDocument? = null
+
     private fun setSection(updates: UpdatesUiState) {
         rule.setContent {
             FemtoTheme {
                 UpdatesSection(
                     uiState = SettingsUiState.Initial.copy(updates = updates),
                     onAction = { actions += it },
-                    onOpenDocument = {},
+                    onOpenDocument = { document = it },
+                    onOpenGoodmiles = { openedDrive = true },
+                    onOpenDiagnostics = { openedDiagnostics = true },
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
                 )
             }
         }

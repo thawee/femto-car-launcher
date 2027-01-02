@@ -24,10 +24,26 @@ class GoodmilesRepositoryTest {
         coolantC: Int?,
         continuousDriveMin: Int? = null,
         breakDue: Int? = null,
+        mil: Int? = null,
+        codes: String? = null,
     ) {
-        FakeTelemetryProvider.row = arrayOf(connection, coolantC, null, continuousDriveMin, breakDue)
+        FakeTelemetryProvider.row = arrayOf(connection, coolantC, null, continuousDriveMin, breakDue, mil, codes)
         FakeTelemetryProvider.lastCalledMethod = null
         Robolectric.buildContentProvider(FakeTelemetryProvider::class.java).create(AUTHORITY)
+    }
+
+    @Test
+    fun `health only reports live engine alerts and counts nonempty codes`() {
+        val resolver = ApplicationProvider.getApplicationContext<android.app.Application>().contentResolver
+        val repo = GoodmilesRepository(resolver) { true }
+        answer("connected", 88, mil = 1, codes = "P1234, , P0001,")
+        val live = requireNotNull(repo.readHealth())
+        assertEquals(true, live.engineAlert)
+        assertEquals(2, live.faultCodeCount)
+        answer("lost", 88, mil = 1, codes = "P1234")
+        val lost = requireNotNull(repo.readHealth())
+        assertNull(lost.engineAlert)
+        assertNull(lost.faultCodeCount)
     }
 
     private suspend fun firstSnapshot(installed: Boolean = true): GoodmilesSnapshot? =
@@ -100,7 +116,9 @@ class FakeTelemetryProvider : ContentProvider() {
         selectionArgs: Array<out String>?,
         sortOrder: String?,
     ): Cursor =
-        MatrixCursor(arrayOf("connection", "coolant_c", "atf_c", "continuous_drive_min", "break_due")).apply {
+        MatrixCursor(
+            arrayOf("connection", "coolant_c", "atf_c", "continuous_drive_min", "break_due", "mil_on", "dtc_codes"),
+        ).apply {
             addRow(row)
         }
 

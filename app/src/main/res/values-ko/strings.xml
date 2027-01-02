@@ -722,6 +722,14 @@
     <string name="notification_update_text">탭하여 여세요.</string>
 
     <string name="goodmiles_setting_summary">호환되는 Goodmiles가 설치되어 있으면 실시간 OBD 상태와 온도를 표시합니다.</string>
+    <string name="goodmiles_engine">엔진</string>
+    <string name="goodmiles_fuel">연료</string>
+    <string name="goodmiles_maintenance">정비</string>
+    <string name="goodmiles_connection">연결</string>
+    <string name="goodmiles_speed_dial">속도계</string>
+    <string name="goodmiles_check_engine">엔진 점검</string>
+    <string name="goodmiles_not_installed">설치되지 않음</string>
+    <string name="goodmiles_unavailable">Goodmiles를 열 수 없습니다</string>
     <string name="goodmiles_inactive">OBD 비활성</string>
     <string name="goodmiles_tap_to_open">탭하여 여세요.</string>
     <string name="goodmiles_connecting">OBD 연결 중</string>

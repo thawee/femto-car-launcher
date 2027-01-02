@@ -722,6 +722,14 @@
     <string name="notification_update_text">タップして開きます。</string>
 
     <string name="goodmiles_setting_summary">対応する Goodmiles がインストールされていると、OBD の状態と温度をリアルタイムで表示します。</string>
+    <string name="goodmiles_engine">エンジン</string>
+    <string name="goodmiles_fuel">燃料</string>
+    <string name="goodmiles_maintenance">メンテナンス</string>
+    <string name="goodmiles_connection">接続</string>
+    <string name="goodmiles_speed_dial">速度計</string>
+    <string name="goodmiles_check_engine">エンジン警告灯</string>
+    <string name="goodmiles_not_installed">未インストール</string>
+    <string name="goodmiles_unavailable">Goodmiles を開けませんでした</string>
     <string name="goodmiles_inactive">OBD 停止中</string>
     <string name="goodmiles_tap_to_open">タップして開きます。</string>
     <string name="goodmiles_connecting">OBD に接続中</string>

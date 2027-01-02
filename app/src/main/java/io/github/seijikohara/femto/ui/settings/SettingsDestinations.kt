@@ -15,12 +15,13 @@ internal data class SettingsDestinations(
     val openFontPicker: (FontSlot) -> Unit,
     val openOfflineRegions: () -> Unit,
     val openRoutingData: () -> Unit,
+    val openGoodmiles: () -> Unit,
     val openDiagnostics: () -> Unit,
     val openLicenses: () -> Unit,
     val openDocument: (SettingsDocument) -> Unit,
 ) {
     companion object {
         /** Every destination a no-op: for previews and tests only, never for the host activity. */
-        val None = SettingsDestinations({}, {}, {}, {}, {}, {}, {}, {})
+        val None = SettingsDestinations({}, {}, {}, {}, {}, {}, {}, {}, {})
     }
 }

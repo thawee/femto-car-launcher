@@ -27,4 +27,5 @@ internal enum class SettingsDocument {
      * that refuses the install grant).
      */
     RELEASE_PAGE,
+    GOODMILES_RELEASE_PAGE,
 }

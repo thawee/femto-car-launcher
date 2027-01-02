@@ -126,6 +126,8 @@ internal fun FloatingCardColumn(
             GoodmilesCard(
                 snapshot = snapshot,
                 temperatureUnit = temperatureUnit,
+                moving = uiState.moving,
+                onScreen = { onAction(HomeAction.OpenGoodmilesScreen(it)) },
                 onOpen = { onAction(HomeAction.LaunchGoodmiles(stripFirst = true)) },
                 hazeState = hazeState,
                 glassConfig = glassConfig,

@@ -732,6 +732,14 @@
     <string name="notification_update_text">Tocca per aprire.</string>
 
     <string name="goodmiles_setting_summary">Mostra lo stato OBD e le temperature in tempo reale se è installata una versione compatibile di Goodmiles.</string>
+    <string name="goodmiles_engine">Motore</string>
+    <string name="goodmiles_fuel">Carburante</string>
+    <string name="goodmiles_maintenance">Manutenzione</string>
+    <string name="goodmiles_connection">Connessione</string>
+    <string name="goodmiles_speed_dial">Tachimetro</string>
+    <string name="goodmiles_check_engine">Controlla motore</string>
+    <string name="goodmiles_not_installed">Non installata</string>
+    <string name="goodmiles_unavailable">Impossibile aprire Goodmiles</string>
     <string name="goodmiles_inactive">OBD inattivo</string>
     <string name="goodmiles_tap_to_open">Tocca per aprire.</string>
     <string name="goodmiles_connecting">Connessione a OBD</string>

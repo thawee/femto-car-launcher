@@ -210,7 +210,7 @@ Route and guidance settings appear only with the OpenStreetMap provider in night
 | **Visible calendars** | Opens a list of the device's calendars with a checkbox each, to choose which ones show. Without calendar access the list offers **Allow access** and a button to Android's settings. The summary reads "All calendars" or the count shown, such as "2 of 3 shown". The row is shown only while **Calendar panel** is on. | A checkbox per calendar | All calendars |
 | **Weather panel** | Shows the weather card. | On or off | On |
 | **Music panel** | Shows the music card, which plays music from a media server on your phone in the sideloaded release, and shows what other apps play in the builds that ask for notification access. | On or off | On |
-| **Goodmiles** | Shows OBD status and available temperatures from a compatible Goodmiles installation. | On or off | Off |
+| **Goodmiles** | Shows the vehicle card with OBD status, temperatures, engine warnings and shortcuts to Goodmiles. | On or off | Off |
 | **Camp devices** | Shows the batteries, fridges, sensors and water tanks you added in Camp. The card is hidden until you add one. | On or off | On |
 | **Tonight panel** | Shows a compact card with tonight's overnight low, rain risk, sunset/sunrise, and PM2.5 air quality on the dashboard even while driving. | On or off | Off |
 | **Trip plan panel** | Shows your active multi-stop road-trip plan with visited progress, distance to the next stop, and one-tap navigation on the dashboard once a trip plan has stops. | On or off | On |
@@ -228,15 +228,17 @@ Route and guidance settings appear only with the OpenStreetMap provider in night
 | Row | What it shows or does | Shown |
 | --- | --- | --- |
 | **Updated to …** | Confirms that the new version is installed and running. | After an update, until you leave **Updates** |
-| **Installed version** | The running version and its channel, Stable channel or Nightly channel. | Always |
+| **Installed version** | The running Goodmiles Cabin version and channel. | Always |
+| **Goodmiles** | Shows the installed version and the result of the last manual check in this session. Tap while parked to open Goodmiles settings for installation. If missing, the row opens its GitHub release page. | Always |
 | **Available version** | The newer version and its download size, marked "Skipped" if you skipped it, or "Up to date". | After a check has found a newer version or found none |
-| **Check for updates** | Checks the channel's release feed now. The summary says when the last check ran, that none has run, or why the last one failed. | Always; a tap works while no check or update is under way |
+| **Check for updates** | Checks the Cabin channel and the latest Goodmiles release if installed. Each result is independent. Local development builds check only Goodmiles. | Available when a check can start |
 | **Update to …** | Downloads the update and checks it, then Android asks you to confirm the install. The row changes with the stage: it shows the download size, then the progress, then the verified update ready to install. | While an update is on offer |
 | **Show the install dialog again** | Shows Android's install confirmation once more, after one was cancelled or closed, or held back while the vehicle moved. | After an install was handed to Android |
 | **Retry** | Tries a failed update again and shows its size first. | After a failure that still has an update on offer |
 | **Discard download** | Deletes the downloaded file. The update stays on offer. | While a verified download waits |
 | **Skip this version** | Stops the reminders about this version. A newer version is offered again. | While an update is on offer and not yet skipped, but not while it downloads or installs |
-| **Check automatically** | Looks for a new version once a day. Nothing downloads until you ask. On by default. | Not shown in a build that never checks |
+| **Diagnostics** | Opens the diagnostic report. **System health** includes app versions, OBD connection, available engine alerts and fault counts, and recent Roam status. | Always |
+| **Check automatically** | Checks Cabin once a day. On by default. Goodmiles checks from Cabin are manual. | Only on builds with Cabin updates enabled |
 | **Open release page** | Opens the channel's release page in a browser, to download the update by hand. | Always |
 
 ## System

@@ -61,6 +61,8 @@ internal fun UpdatesSection(
     onAction: (SettingsAction) -> Unit,
     onOpenDocument: (SettingsDocument) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenGoodmiles: () -> Unit = {},
+    onOpenDiagnostics: () -> Unit = {},
 ) = Column(modifier = modifier) {
     val updates = uiState.updates
     // Read through rememberUpdatedState: keying the effects below on the
@@ -92,16 +94,74 @@ internal fun UpdatesSection(
                 title = stringResource(R.string.settings_updates_version),
                 shapes = shapes,
                 summary =
-                    stringResource(R.string.settings_updates_version_summary, BuildConfig.VERSION_NAME, channelLabel()),
+                    stringResource(
+                        R.string.settings_updates_version_summary,
+                        "${stringResource(R.string.app_name)} ${BuildConfig.VERSION_NAME}",
+                        channelLabel(),
+                    ),
+            )
+        }
+        item(key = UpdatesRow.GOODMILES) { shapes ->
+            val drive = updates.goodmiles
+            val action: (() -> Unit)? = when {
+                updates.goodmilesBlocked -> {
+                    null
+                }
+
+                drive.installed != null -> {
+                    onOpenGoodmiles
+                }
+
+                else -> {
+                    { onOpenDocument(SettingsDocument.GOODMILES_RELEASE_PAGE) }
+                }
+            }
+            val status = when {
+                drive.checking -> {
+                    stringResource(R.string.settings_updates_status_checking)
+                }
+
+                drive.failed -> {
+                    stringResource(R.string.settings_updates_failed_network)
+                }
+
+                drive.available != null -> {
+                    "${stringResource(R.string.settings_updates_available)} ${drive.available.name}"
+                }
+
+                drive.checked -> {
+                    stringResource(R.string.settings_updates_up_to_date)
+                }
+
+                else -> {
+                    null
+                }
+            }
+            val target = when {
+                updates.goodmilesBlocked -> stringResource(R.string.settings_updates_parked_only)
+                drive.installed != null -> stringResource(R.string.settings_title)
+                else -> stringResource(R.string.settings_updates_release_page)
+            }
+            SettingsListItem(
+                title = stringResource(R.string.goodmiles_name),
+                shapes = shapes,
+                summary = listOfNotNull(
+                    drive.installed?.name ?: stringResource(R.string.goodmiles_not_installed),
+                    status,
+                    target,
+                ).joinToString(" · "),
+                onClick = action,
             )
         }
         updates.availableVersion?.let { available ->
             item(key = UpdatesRow.AVAILABLE) { shapes -> AvailableVersionRow(available = available, shapes = shapes) }
         }
         item(key = UpdatesRow.STATUS) { shapes ->
+            val driveOnly = updates.status == UpdateStatus.Disabled && updates.goodmiles.installed != null
             UpdateStatusRow(
                 status = updates.status,
-                canCheck = updates.canCheck,
+                goodmilesOnly = driveOnly,
+                canCheck = !updates.goodmiles.checking && (updates.canCheck || driveOnly),
                 onCheck = { onAction(SettingsAction.CheckForUpdates) },
                 shapes = shapes,
             )
@@ -132,6 +192,14 @@ internal fun UpdatesSection(
                 )
             }
         }
+        item(key = UpdatesRow.DIAGNOSTICS) { shapes ->
+            ActionRow(
+                title = stringResource(R.string.settings_open_diagnostics),
+                summary = stringResource(R.string.diagnostics_section_suite),
+                onClick = onOpenDiagnostics,
+                shapes = shapes,
+            )
+        }
         // A build that never checks has no daily check to switch.
         if (updates.status != UpdateStatus.Disabled) {
             item(key = UpdatesRow.AUTO_CHECK) { shapes ->
@@ -159,6 +227,8 @@ internal fun UpdatesSection(
 private enum class UpdatesRow {
     UPDATED_NOTICE,
     VERSION,
+    GOODMILES,
+    DIAGNOSTICS,
     AVAILABLE,
     STATUS,
     STEP,
@@ -228,6 +298,7 @@ private fun AvailableVersionRow(
 @Composable
 private fun UpdateStatusRow(
     status: UpdateStatus,
+    goodmilesOnly: Boolean,
     canCheck: Boolean,
     onCheck: () -> Unit,
     shapes: ListItemShapes,
@@ -238,7 +309,7 @@ private fun UpdateStatusRow(
         onClick = onCheck,
         shapes = shapes,
         modifier = modifier,
-        summary = updateStatusSummary(status),
+        summary = if (goodmilesOnly) stringResource(R.string.goodmiles_name) else updateStatusSummary(status),
         summaryLiveRegion = true,
         icon = Lucide.RefreshCw,
     )
@@ -247,7 +318,7 @@ private fun UpdateStatusRow(
         title = stringResource(R.string.settings_updates_check),
         shapes = shapes,
         modifier = modifier,
-        summary = updateStatusSummary(status),
+        summary = if (goodmilesOnly) stringResource(R.string.goodmiles_name) else updateStatusSummary(status),
         summaryLiveRegion = true,
     )
 }
