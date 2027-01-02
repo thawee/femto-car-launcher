@@ -413,6 +413,13 @@
     <string name="settings_map_custom_style_url_clear">محو</string>
     <string name="settings_group_map_tilt">إمالة الخريطة</string>
     <string name="settings_group_map_zoom">تكبير الخريطة</string>
+    <string name="settings_vehicle_marker">علامة المركبة</string>
+    <string name="settings_vehicle_campervan">عربة تخييم</string>
+    <string name="settings_vehicle_car">سيارة</string>
+    <string name="settings_vehicle_arrow">سهم</string>
+    <string name="settings_vehicle_pick">اختيار صورة…</string>
+    <string name="settings_vehicle_photo">صورة مخصصة</string>
+    <string name="settings_vehicle_error">تعذّر فتح الصورة. جرّب ملفًا آخر.</string>
     <string name="settings_group_map_marker_pos">موضع العلامة</string>
     <string name="settings_map_marker_pos_value">%1$d٪</string>
     <string name="settings_group_map_north_up">الشمال للأعلى</string>

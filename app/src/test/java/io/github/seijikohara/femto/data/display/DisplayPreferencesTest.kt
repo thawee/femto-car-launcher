@@ -283,6 +283,7 @@ class DisplayPreferencesTest {
                     mapTiltDeg = DisplaySettings.Default.mapTiltDeg,
                     mapZoom = DisplaySettings.Default.mapZoom,
                     mapNorthUp = DisplaySettings.Default.mapNorthUp,
+                    vehicleMarker = DisplaySettings.Default.vehicleMarker,
                     mapMarkerPos = DisplaySettings.Default.mapMarkerPos,
                 )
             assertEquals(expected, store.settings.first())

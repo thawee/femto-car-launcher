@@ -13,6 +13,7 @@ import io.github.seijikohara.femto.data.display.DriverSide
 import io.github.seijikohara.femto.data.display.FullscreenSetting
 import io.github.seijikohara.femto.data.display.GoogleMapType
 import io.github.seijikohara.femto.data.display.GoogleMapsRendering
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
 import io.github.seijikohara.femto.data.display.MapColorScheme
 import io.github.seijikohara.femto.data.display.MapStyleSetting
@@ -239,6 +240,10 @@ internal sealed interface SettingsAction {
 
     data class SetMapNorthUp(
         val value: Boolean,
+    ) : SettingsAction
+
+    data class SetVehicleMarker(
+        val value: VehicleMarker,
     ) : SettingsAction
 
     data class SetMapMarkerPos(

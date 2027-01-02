@@ -409,6 +409,13 @@
     <string name="settings_map_custom_style_url_clear">Temizle</string>
     <string name="settings_group_map_tilt">Harita eğimi</string>
     <string name="settings_group_map_zoom">Harita yakınlaştırma</string>
+    <string name="settings_vehicle_marker">Araç işareti</string>
+    <string name="settings_vehicle_campervan">Karavan</string>
+    <string name="settings_vehicle_car">Otomobil</string>
+    <string name="settings_vehicle_arrow">Ok</string>
+    <string name="settings_vehicle_pick">Resim seç…</string>
+    <string name="settings_vehicle_photo">Özel resim</string>
+    <string name="settings_vehicle_error">Resim açılamadı. Başka bir dosya deneyin.</string>
     <string name="settings_group_map_marker_pos">İşaretçi konumu</string>
     <string name="settings_map_marker_pos_value">%%%1$d</string>
     <string name="settings_group_map_north_up">Kuzey yukarı</string>

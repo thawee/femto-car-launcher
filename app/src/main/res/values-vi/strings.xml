@@ -408,6 +408,13 @@
     <string name="settings_map_custom_style_url_clear">Xóa</string>
     <string name="settings_group_map_tilt">Độ nghiêng bản đồ</string>
     <string name="settings_group_map_zoom">Mức thu phóng bản đồ</string>
+    <string name="settings_vehicle_marker">Biểu tượng xe</string>
+    <string name="settings_vehicle_campervan">Xe cắm trại</string>
+    <string name="settings_vehicle_car">Ô tô</string>
+    <string name="settings_vehicle_arrow">Mũi tên</string>
+    <string name="settings_vehicle_pick">Chọn hình ảnh…</string>
+    <string name="settings_vehicle_photo">Hình ảnh tùy chỉnh</string>
+    <string name="settings_vehicle_error">Không thể mở hình ảnh. Hãy thử tệp khác.</string>
     <string name="settings_group_map_marker_pos">Vị trí điểm đánh dấu</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">Hướng bắc lên trên</string>

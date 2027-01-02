@@ -14,6 +14,7 @@ import io.github.seijikohara.femto.data.display.FullscreenSetting
 import io.github.seijikohara.femto.data.display.GoogleMapType
 import io.github.seijikohara.femto.data.display.GoogleMapsRendering
 import io.github.seijikohara.femto.data.display.MAX_MAP_ZOOM
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
 import io.github.seijikohara.femto.data.display.MapColorScheme
 import io.github.seijikohara.femto.data.display.MapStyleSetting
@@ -58,6 +59,7 @@ internal suspend fun DisplaySettingsStore.mutateAllAwayFromDefault(): DisplaySet
     setMapTilt(40)
     setMapZoom(MAX_MAP_ZOOM)
     setMapNorthUp(true)
+    setVehicleMarker(VehicleMarker.Car)
     setMapMarkerPos(10)
     setMap3dBuildings(false)
     setMapTerrain(true)

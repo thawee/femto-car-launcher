@@ -20,6 +20,7 @@ import io.github.seijikohara.femto.ui.home.components.MapConfig
 import io.github.seijikohara.femto.ui.home.components.PanelVisibility
 import io.github.seijikohara.femto.ui.home.components.PreviewDashboardSettings
 import io.github.seijikohara.femto.ui.home.components.WEATHER_CARD_TAG
+import io.github.seijikohara.femto.ui.home.components.VehicleMarkerReach
 import io.github.seijikohara.femto.ui.home.components.bottomSafeFraction
 import io.github.seijikohara.femto.ui.home.components.dashboardLayout
 import io.github.seijikohara.femto.ui.theme.FemtoTheme
@@ -81,6 +82,7 @@ class CardClusterHeightTest {
                 speedHeightPx = with(rule.density) { speed.height.roundToPx() },
                 dockPosition = PreviewDashboardSettings.dockPosition,
                 layout = layout,
+                markerClearance = VehicleMarkerReach,
                 bottomCardExtent = cards.height,
             )
 

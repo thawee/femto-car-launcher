@@ -34,6 +34,7 @@ declare global {
             markerColor: string,
         ) => void;
         // OSM (MapLibre) only.
+        setVehicleMarker: (png: string, compact: boolean) => void;
         setStyleUrl: (
             url: string,
             bg: string,

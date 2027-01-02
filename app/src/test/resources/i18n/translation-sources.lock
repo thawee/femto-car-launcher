@@ -840,6 +840,13 @@ string/settings_updates_update_ready_desc acf7cc35
 string/settings_updates_updated_to 1866321b
 string/settings_updates_updated_to_desc 6719b6b2
 string/settings_updates_version 16a91770
+string/settings_vehicle_arrow 05800e70
+string/settings_vehicle_campervan ceb801d4
+string/settings_vehicle_car a5cdf07d
+string/settings_vehicle_error 94a39246
+string/settings_vehicle_marker b2d4d6ea
+string/settings_vehicle_photo 032747a5
+string/settings_vehicle_pick 44ce6e4a
 string/settings_video_file 74d5e1a5
 string/settings_video_file_none 36c1b966
 string/settings_video_hide_picture fcbedd81

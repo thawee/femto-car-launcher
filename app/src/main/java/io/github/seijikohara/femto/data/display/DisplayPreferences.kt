@@ -91,6 +91,8 @@ internal interface DisplaySettingsStore {
     /** Flip north-up ⇄ heading-up atomically (the on-map compass tap). */
     suspend fun toggleMapNorthUp()
 
+    suspend fun setVehicleMarker(value: VehicleMarker)
+
     suspend fun setMapMarkerPos(value: Int)
 
     suspend fun setMap3dBuildings(value: Boolean)
@@ -201,6 +203,7 @@ internal class DisplayPreferences(
                     mapTiltDeg = prefs[MAP_TILT_KEY] ?: d.mapTiltDeg,
                     mapZoom = prefs[MAP_ZOOM_KEY] ?: d.mapZoom,
                     mapNorthUp = prefs[MAP_NORTH_UP_KEY] ?: d.mapNorthUp,
+                    vehicleMarker = VehicleMarker.fromPreference(prefs[VEHICLE_MARKER_KEY]),
                     mapMarkerPos = prefs[MAP_MARKER_POS_KEY] ?: d.mapMarkerPos,
                     map3dBuildings = prefs[MAP_3D_BUILDINGS_KEY] ?: d.map3dBuildings,
                     mapTerrain = prefs[MAP_TERRAIN_KEY] ?: d.mapTerrain,
@@ -333,6 +336,10 @@ internal class DisplayPreferences(
             it[MAP_NORTH_UP_KEY] =
                 !(it[MAP_NORTH_UP_KEY] ?: DisplaySettings.Default.mapNorthUp)
         }
+    }
+
+    override suspend fun setVehicleMarker(value: VehicleMarker) {
+        context.displayDataStore.editOrLog(TAG) { it[VEHICLE_MARKER_KEY] = value.preference }
     }
 
     override suspend fun setMapMarkerPos(value: Int) {
@@ -490,6 +497,7 @@ internal class DisplayPreferences(
         val MAP_TILT_KEY = intPreferencesKey("map_tilt_deg")
         val MAP_ZOOM_KEY = intPreferencesKey("map_zoom")
         val MAP_NORTH_UP_KEY = booleanPreferencesKey("map_north_up")
+        val VEHICLE_MARKER_KEY = stringPreferencesKey("vehicle_marker")
         val MAP_MARKER_POS_KEY = intPreferencesKey("map_marker_pos")
         val MAP_3D_BUILDINGS_KEY = booleanPreferencesKey("map_3d_buildings")
         val MAP_TERRAIN_KEY = booleanPreferencesKey("map_terrain")
@@ -556,6 +564,7 @@ internal class DisplayPreferences(
                 MAP_TILT_KEY,
                 MAP_ZOOM_KEY,
                 MAP_NORTH_UP_KEY,
+                VEHICLE_MARKER_KEY,
                 MAP_MARKER_POS_KEY,
                 MAP_3D_BUILDINGS_KEY,
                 MAP_TERRAIN_KEY,

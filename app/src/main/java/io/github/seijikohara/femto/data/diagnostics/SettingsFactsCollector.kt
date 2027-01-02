@@ -76,6 +76,7 @@ internal fun displaySettingsFacts(display: DisplaySettings): List<DiagnosticFact
         entry("Map schemes", "${display.mapSchemeLight.name} / ${display.mapSchemeDark.name}"),
         entry("Map zoom / tilt", "z${display.mapZoom} / ${display.mapTiltDeg}°"),
         entry("Map north-up", "${display.mapNorthUp}"),
+        entry("Vehicle marker", display.vehicleMarker.kind),
         entry("Map marker position", "${display.mapMarkerPos}"),
         entry("3D buildings / terrain", "${display.map3dBuildings} / ${display.mapTerrain}"),
         entry("Map tile host", display.mapTileHost.ifBlank { "default" }),

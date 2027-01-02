@@ -13,6 +13,7 @@ internal fun DisplaySettings.toMapConfig(): MapConfig =
         tiltDeg = mapTiltDeg,
         zoom = mapZoom,
         northUp = mapNorthUp,
+        vehicleMarker = vehicleMarker,
         markerPos = mapMarkerPos,
         buildings3d = map3dBuildings,
         terrain = mapTerrain,

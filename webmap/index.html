@@ -76,6 +76,46 @@
                 position: relative;
                 z-index: 1;
             }
+            /* Inherit artwork from the page so a panned map's cloned marker
+               updates too. Keep the arrow's box as the rotation anchor. */
+            .vehicle .self-marker {
+                --vehicle-tilt: 0deg;
+            }
+            .vehicle .self-marker svg {
+                visibility: hidden;
+                display: block;
+            }
+            .vehicle .self-marker::before,
+            .vehicle .self-marker::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                z-index: 1;
+            }
+            .vehicle .self-marker::before {
+                width: 44px;
+                height: 44px;
+                transform: translate(-50%, -50%) scale(var(--vehicle-scale));
+                background: #103552 var(--vehicle-image) center / cover no-repeat;
+                border-radius: 50%;
+                border: 3px solid white;
+                box-shadow:
+                    0 0 0 2px #112437,
+                    0 3px 6px #0007;
+            }
+            .vehicle .self-marker::after {
+                transform-origin: center 32px;
+                transform: scale(var(--vehicle-scale));
+                margin: -32px 0 0 -9px;
+                border-left: 9px solid transparent;
+                border-right: 9px solid transparent;
+                border-bottom: 10px solid white;
+                filter: drop-shadow(0 -2px 1px #112437);
+            }
+            .vehicle .self-marker.stale {
+                filter: grayscale(1);
+            }
             .self-marker .ripple {
                 position: absolute;
                 left: 50%;

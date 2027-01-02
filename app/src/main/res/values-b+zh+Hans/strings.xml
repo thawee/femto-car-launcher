@@ -408,6 +408,13 @@
     <string name="settings_map_custom_style_url_clear">清除</string>
     <string name="settings_group_map_tilt">地图倾斜度</string>
     <string name="settings_group_map_zoom">地图缩放级别</string>
+    <string name="settings_vehicle_marker">车辆标记</string>
+    <string name="settings_vehicle_campervan">露营车</string>
+    <string name="settings_vehicle_car">汽车</string>
+    <string name="settings_vehicle_arrow">箭头</string>
+    <string name="settings_vehicle_pick">选择图片…</string>
+    <string name="settings_vehicle_photo">自定义图片</string>
+    <string name="settings_vehicle_error">无法打开图片。请尝试其他文件。</string>
     <string name="settings_group_map_marker_pos">标记位置</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">北向朝上</string>

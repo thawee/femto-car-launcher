@@ -80,6 +80,7 @@ private val propertyToFactLabel: Map<String, String> =
         "mapTiltDeg" to "Map zoom / tilt",
         "mapZoom" to "Map zoom / tilt",
         "mapNorthUp" to "Map north-up",
+        "vehicleMarker" to "Vehicle marker",
         "mapMarkerPos" to "Map marker position",
         "map3dBuildings" to "3D buildings / terrain",
         "mapTerrain" to "3D buildings / terrain",

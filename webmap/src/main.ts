@@ -16,11 +16,13 @@ import {
     installPendingStubs,
     startFrameSampler,
 } from "./bridge";
+import { setVehicleMarker } from "./vehicle-marker";
 import { initFailureDetail } from "./load-outcome";
 
 const backend = resolveBackend(window.location.search);
 const reporter = createReporter(backend);
 installGlobalErrorHooks(reporter);
+if (backend === "osm") window.setVehicleMarker = setVehicleMarker;
 const pending = installPendingStubs();
 
 const loadBackend = async (): Promise<void> => {

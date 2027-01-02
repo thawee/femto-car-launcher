@@ -2,6 +2,7 @@ package io.github.seijikohara.femto.ui.home.components
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
 import kotlin.math.cos
 import kotlin.math.sqrt
@@ -11,6 +12,9 @@ import kotlin.math.sqrt
  * at the top edge's middle.
  */
 internal val ChevronHalfBox: Dp = 17.dp
+
+// The upright vehicle disc has a direction pointer 32 px from its centre and a 2 px outline.
+internal val VehicleMarkerReach: Dp = 34.dp
 
 /**
  * Return the vertical squash the map's [tiltDeg] puts on the chevron: the page lays it on the ground with
@@ -29,7 +33,13 @@ internal fun chevronSquash(tiltDeg: Int): Float = cos(Math.toRadians(tiltDeg.toD
 internal fun chevronReach(mapConfig: MapConfig): Dp =
     with(mapConfig) {
         when (backend) {
-            MapBackend.OSM -> ChevronHalfBox * (if (northUp) CornerPerHalfSide else 1f) * chevronSquash(tiltDeg)
+            MapBackend.OSM ->
+                if (vehicleMarker == VehicleMarker.Arrow) {
+                    ChevronHalfBox * (if (northUp) CornerPerHalfSide else 1f) * chevronSquash(tiltDeg)
+                } else {
+                    // The page scales the disc and pointer together on short screens.
+                    if (compactVehicleMarker) VehicleMarkerReach / 2 else VehicleMarkerReach
+                }
             MapBackend.GOOGLEMAPS -> ChevronHalfBox * CornerPerHalfSide
         }
     }

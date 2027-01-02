@@ -161,6 +161,7 @@ class MapPageContractTest {
             SET_FOLLOW_SCRIPT,
             setFeaturesScript(buildings = true, terrain = true, buildingColor = COLOR),
             ON_HOST_RESUME_SCRIPT,
+            setVehicleMarkerScript("iVBORw0KGgo=", compact = false),
             setStyleUrlScript("https://tiles.example/style.json", accent = null, pageAttribution = false),
             setRouteScript(ROUTE, lineColor = COLOR, casingColor = COLOR),
             CLEAR_ROUTE_SCRIPT,

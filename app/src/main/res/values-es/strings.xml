@@ -410,6 +410,13 @@
     <string name="settings_map_custom_style_url_clear">Borrar</string>
     <string name="settings_group_map_tilt">Inclinación del mapa</string>
     <string name="settings_group_map_zoom">Zoom del mapa</string>
+    <string name="settings_vehicle_marker">Marcador del vehículo</string>
+    <string name="settings_vehicle_campervan">Furgoneta camper</string>
+    <string name="settings_vehicle_car">Coche</string>
+    <string name="settings_vehicle_arrow">Flecha</string>
+    <string name="settings_vehicle_pick">Elegir imagen…</string>
+    <string name="settings_vehicle_photo">Imagen personalizada</string>
+    <string name="settings_vehicle_error">No se pudo abrir la imagen. Prueba con otro archivo.</string>
     <string name="settings_group_map_marker_pos">Posición del marcador</string>
     <string name="settings_map_marker_pos_value">%1$d %%</string>
     <string name="settings_group_map_north_up">Norte arriba</string>

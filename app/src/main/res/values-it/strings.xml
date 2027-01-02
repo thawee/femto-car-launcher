@@ -410,6 +410,13 @@
     <string name="settings_map_custom_style_url_clear">Cancella</string>
     <string name="settings_group_map_tilt">Inclinazione mappa</string>
     <string name="settings_group_map_zoom">Zoom mappa</string>
+    <string name="settings_vehicle_marker">Indicatore del veicolo</string>
+    <string name="settings_vehicle_campervan">Camper</string>
+    <string name="settings_vehicle_car">Auto</string>
+    <string name="settings_vehicle_arrow">Freccia</string>
+    <string name="settings_vehicle_pick">Scegli immagine…</string>
+    <string name="settings_vehicle_photo">Immagine personalizzata</string>
+    <string name="settings_vehicle_error">Impossibile aprire l’immagine. Prova un altro file.</string>
     <string name="settings_group_map_marker_pos">Posizione indicatore</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">Nord in alto</string>

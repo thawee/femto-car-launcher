@@ -79,6 +79,7 @@ internal enum class SettingsSectionId(
             DisplayPreferences.MAP_TILT_KEY,
             DisplayPreferences.MAP_ZOOM_KEY,
             DisplayPreferences.MAP_NORTH_UP_KEY,
+            DisplayPreferences.VEHICLE_MARKER_KEY,
             DisplayPreferences.MAP_MARKER_POS_KEY,
         ),
     ),

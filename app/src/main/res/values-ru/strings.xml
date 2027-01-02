@@ -426,6 +426,13 @@
     <string name="settings_map_custom_style_url_clear">Очистить</string>
     <string name="settings_group_map_tilt">Наклон карты</string>
     <string name="settings_group_map_zoom">Масштаб карты</string>
+    <string name="settings_vehicle_marker">Значок автомобиля</string>
+    <string name="settings_vehicle_campervan">Автодом</string>
+    <string name="settings_vehicle_car">Автомобиль</string>
+    <string name="settings_vehicle_arrow">Стрелка</string>
+    <string name="settings_vehicle_pick">Выбрать изображение…</string>
+    <string name="settings_vehicle_photo">Своё изображение</string>
+    <string name="settings_vehicle_error">Не удалось открыть изображение. Выберите другой файл.</string>
     <string name="settings_group_map_marker_pos">Положение маркера</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">Север вверху</string>

@@ -6,6 +6,7 @@ import io.github.seijikohara.femto.data.display.DEFAULT_MAP_TILT_DEG
 import io.github.seijikohara.femto.data.display.DEFAULT_MAP_ZOOM
 import io.github.seijikohara.femto.data.display.GoogleMapType
 import io.github.seijikohara.femto.data.display.GoogleMapsRendering
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
 import io.github.seijikohara.femto.data.display.MapColorScheme
 import io.github.seijikohara.femto.data.display.MapStyleSetting
@@ -43,6 +44,8 @@ internal data class MapConfig(
     // OSM-only: the hosted style the CUSTOM scheme loads (blank = CUSTOM renders
     // as STANDARD). May carry a provider key — see MapScheme.mapStyleRefFor.
     val customStyleUrl: String = "",
+    val compactVehicleMarker: Boolean = false,
+    val vehicleMarker: VehicleMarker = VehicleMarker.Campervan,
     val markerPos: Int = DEFAULT_MAP_MARKER_POS,
     // Fraction (0..1) of the map height the bottom overlays occupy (the speed
     // readout, the portrait card band, a bottom dock), measured at layout time

@@ -93,7 +93,7 @@ export function setChevronTransform(
         el,
         "transform",
         perspective
-            ? `translate(-50%, -50%) perspective(600px) rotateX(${tiltDeg}deg) rotateZ(${turnDeg}deg)`
+            ? `translate(-50%, -50%) perspective(600px) rotateX(var(--vehicle-tilt, ${tiltDeg}deg)) rotateZ(${turnDeg}deg)`
             : `translate(-50%, -50%) rotateZ(${turnDeg}deg)`,
     );
 }

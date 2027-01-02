@@ -424,6 +424,10 @@ internal class SettingsViewModel(
                     displayPreferences.setMapNorthUp(action.value)
                 }
 
+                is SettingsAction.SetVehicleMarker -> {
+                    displayPreferences.setVehicleMarker(action.value)
+                }
+
                 is SettingsAction.SetMapMarkerPos -> {
                     displayPreferences.setMapMarkerPos(action.value)
                 }

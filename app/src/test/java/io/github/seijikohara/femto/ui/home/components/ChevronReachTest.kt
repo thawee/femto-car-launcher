@@ -1,5 +1,6 @@
 package io.github.seijikohara.femto.ui.home.components
 
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -12,18 +13,28 @@ import kotlin.math.sqrt
  */
 class ChevronReachTest {
     @Test
+    fun vehicle_disc_and_pointer_keep_their_size_at_high_tilt() {
+        assertEquals(34f, chevronReach(MapConfig()).value, TOLERANCE)
+        assertEquals(
+            34f,
+            chevronReach(MapConfig(vehicleMarker = VehicleMarker.Car, tiltDeg = 60, northUp = true)).value,
+            TOLERANCE,
+        )
+    }
+
+    @Test
     fun osm_heading_up_reaches_the_tip_squashed_by_the_tilt() =
-        assertEquals(8.5f, chevronReach(MapConfig(backend = MapBackend.OSM, tiltDeg = 60)).value, TOLERANCE)
+        assertEquals(8.5f, chevronReach(MapConfig(vehicleMarker = VehicleMarker.Arrow, tiltDeg = 60)).value, TOLERANCE)
 
     @Test
     fun osm_untilted_reaches_the_whole_tip() =
-        assertEquals(17f, chevronReach(MapConfig(backend = MapBackend.OSM, tiltDeg = 0)).value, TOLERANCE)
+        assertEquals(17f, chevronReach(MapConfig(vehicleMarker = VehicleMarker.Arrow, tiltDeg = 0)).value, TOLERANCE)
 
     @Test
     fun osm_north_up_reaches_the_corner_squashed_by_the_tilt() =
         assertEquals(
             CORNER / 2f,
-            chevronReach(MapConfig(backend = MapBackend.OSM, tiltDeg = 60, northUp = true)).value,
+            chevronReach(MapConfig(vehicleMarker = VehicleMarker.Arrow, tiltDeg = 60, northUp = true)).value,
             TOLERANCE,
         )
 

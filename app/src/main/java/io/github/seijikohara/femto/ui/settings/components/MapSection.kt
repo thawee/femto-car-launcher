@@ -242,6 +242,15 @@ internal fun MapSection(
                     summary = stringResource(R.string.settings_map_north_up_desc),
                 )
             }
+            if (!google) {
+                item(key = "vehicle-marker") { shapes ->
+                    VehicleMarkerRow(
+                        marker = uiState.display.vehicleMarker,
+                        onSelect = { onAction(SettingsAction.SetVehicleMarker(it)) },
+                        shapes = shapes,
+                    )
+                }
+            }
             item { shapes ->
                 SliderRow(
                     title = stringResource(R.string.settings_group_map_marker_pos),

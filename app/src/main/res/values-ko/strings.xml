@@ -408,6 +408,13 @@
     <string name="settings_map_custom_style_url_clear">지우기</string>
     <string name="settings_group_map_tilt">지도 기울기</string>
     <string name="settings_group_map_zoom">지도 확대/축소</string>
+    <string name="settings_vehicle_marker">차량 마커</string>
+    <string name="settings_vehicle_campervan">캠핑카</string>
+    <string name="settings_vehicle_car">승용차</string>
+    <string name="settings_vehicle_arrow">화살표</string>
+    <string name="settings_vehicle_pick">이미지 선택…</string>
+    <string name="settings_vehicle_photo">사용자 지정 이미지</string>
+    <string name="settings_vehicle_error">이미지를 열 수 없습니다. 다른 파일을 선택하세요.</string>
     <string name="settings_group_map_marker_pos">마커 위치</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">북쪽 위</string>

@@ -409,6 +409,13 @@
     <string name="settings_map_custom_style_url_clear">Löschen</string>
     <string name="settings_group_map_tilt">Kartenneigung</string>
     <string name="settings_group_map_zoom">Kartenzoom</string>
+    <string name="settings_vehicle_marker">Fahrzeugmarkierung</string>
+    <string name="settings_vehicle_campervan">Wohnmobil</string>
+    <string name="settings_vehicle_car">Auto</string>
+    <string name="settings_vehicle_arrow">Pfeil</string>
+    <string name="settings_vehicle_pick">Bild auswählen…</string>
+    <string name="settings_vehicle_photo">Eigenes Bild</string>
+    <string name="settings_vehicle_error">Bild konnte nicht geöffnet werden. Versuche eine andere Datei.</string>
     <string name="settings_group_map_marker_pos">Markierungsposition</string>
     <string name="settings_map_marker_pos_value">%1$d %%</string>
     <string name="settings_group_map_north_up">Norden oben</string>

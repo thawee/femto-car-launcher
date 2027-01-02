@@ -28,6 +28,8 @@ import io.github.seijikohara.femto.ui.home.CandidateSummary
 import io.github.seijikohara.femto.ui.home.HomeUiState
 import io.github.seijikohara.femto.ui.home.RouteChoiceState
 import io.github.seijikohara.femto.ui.home.TurnCardState
+import io.github.seijikohara.femto.data.display.VehicleMarker
+import io.github.seijikohara.femto.data.display.MapBackend
 import io.github.seijikohara.femto.ui.home.components.ChevronHalfBox
 import io.github.seijikohara.femto.ui.home.components.MapConfig
 import io.github.seijikohara.femto.ui.home.components.chevronSquash
@@ -260,8 +262,8 @@ private fun SelfMarker(mapConfig: MapConfig) {
 }
 
 /**
- * The box [SelfMarker] draws its chevron in on a map of [width] × [height], squashed by the map's pitch as it is
- * drawn: what a layout test checks an overlay leaves visible.
+ * Artwork the dashboard overlays must leave visible on a map of [width] × [height].
+ * The arrow follows the pitch. Vehicle artwork stays upright.
  */
 internal fun selfMarkerChevronBounds(
     mapConfig: MapConfig,
@@ -269,8 +271,14 @@ internal fun selfMarkerChevronBounds(
     height: Dp,
 ): DpRect {
     val center = mapConfig.selfMarkerCenterFraction()
-    val halfWidth = ChevronBoxSize / 2
-    val halfHeight = halfWidth * mapConfig.markerForeshortening()
+    val vehicle = mapConfig.backend == MapBackend.OSM && mapConfig.vehicleMarker != VehicleMarker.Arrow
+    // In webmap/index.html the pointer tip is 32 CSS pixels from the centre, before its shadow.
+    val halfWidth = when {
+        !vehicle -> ChevronBoxSize / 2
+        mapConfig.compactVehicleMarker -> 16.dp
+        else -> 32.dp
+    }
+    val halfHeight = if (vehicle) halfWidth else halfWidth * mapConfig.markerForeshortening()
     return DpRect(
         left = width * center.x - halfWidth,
         top = height * center.y - halfHeight,

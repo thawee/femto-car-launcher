@@ -228,6 +228,7 @@ internal data class DisplaySettings(
     // it with the travel heading (the driving default everywhere; the compass
     // overlay toggles this). Locale-neutral by design — no market prefers one.
     val mapNorthUp: Boolean,
+    val vehicleMarker: VehicleMarker,
     // Location-marker vertical position (0..100): 0 = map centre, 100 = just above
     // the speed overlay. Applied to both backends.
     val mapMarkerPos: Int,
@@ -344,6 +345,7 @@ internal data class DisplaySettings(
                 mapTiltDeg = DEFAULT_MAP_TILT_DEG,
                 mapZoom = DEFAULT_MAP_ZOOM,
                 mapNorthUp = false,
+                vehicleMarker = VehicleMarker.Campervan,
                 mapMarkerPos = DEFAULT_MAP_MARKER_POS,
                 map3dBuildings = true,
                 mapTerrain = false,

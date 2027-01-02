@@ -211,7 +211,9 @@ export function init(reporter: PageReporter, pending: PendingBridgeCalls): void 
                 new Marker({
                     element: el,
                     rotationAlignment: "map",
-                    pitchAlignment: "map",
+                    pitchAlignment: document.documentElement.classList.contains("vehicle")
+                        ? "viewport"
+                        : "map",
                 })
                     .setLngLat(lngLat)
                     .addTo(liveMap),

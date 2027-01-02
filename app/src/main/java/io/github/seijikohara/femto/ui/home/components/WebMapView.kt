@@ -47,6 +47,8 @@ import io.github.seijikohara.femto.data.map.MapRuntimeSignals
 import io.github.seijikohara.femto.data.routing.OnLinePoint
 import io.github.seijikohara.femto.data.routing.RoutePoint
 import io.github.seijikohara.femto.ui.theme.LocalFemtoDarkTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -680,6 +682,12 @@ internal fun WebMapView(
     // The Google Maps backend picks its style through setGoogleMapsOptions below
     // and does not use setStyleUrl or the OSM accent colors.
     if (mapConfig.backend == MapBackend.OSM) {
+        // Changing the artwork must not count as a GPS fix or restart a camera glide.
+        LaunchedEffect(webView, pageReady.value, mapConfig.vehicleMarker, mapConfig.compactVehicleMarker) {
+            if (!pageReady.value) return@LaunchedEffect
+            val script = withContext(Dispatchers.Default) { setVehicleMarkerScript(mapConfig.vehicleMarker.png(context), mapConfig.compactVehicleMarker) }
+            webView.evaluateJavascript(script, null)
+        }
         LaunchedEffect(webView, pageReady.value, styleRef, accentColors) {
             if (!pageReady.value) return@LaunchedEffect
             // The theme cross-fade animates MaterialTheme colours, so accentColors

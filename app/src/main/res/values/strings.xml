@@ -598,6 +598,13 @@
     <string name="settings_group_map_zoom">Map zoom</string>
     <!-- Not translated: the zoom level as map tools write it. -->
     <string name="settings_map_zoom_value" translatable="false">z%1$d</string>
+    <string name="settings_vehicle_marker">Vehicle marker</string>
+    <string name="settings_vehicle_campervan">Campervan</string>
+    <string name="settings_vehicle_car">Car</string>
+    <string name="settings_vehicle_arrow">Arrow</string>
+    <string name="settings_vehicle_pick">Choose image…</string>
+    <string name="settings_vehicle_photo">Custom image</string>
+    <string name="settings_vehicle_error">Could not open the image. Try another file.</string>
     <string name="settings_group_map_marker_pos">Marker position</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">North up</string>

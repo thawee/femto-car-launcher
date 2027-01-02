@@ -18,6 +18,7 @@ internal object HostFunctions {
     const val SET_FOLLOW = "setFollow"
     const val SET_FEATURES = "setFeatures"
     const val ON_HOST_RESUME = "onHostResume"
+    const val SET_VEHICLE_MARKER = "setVehicleMarker"
     const val SET_STYLE_URL = "setStyleUrl"
     const val SET_ROUTE = "setRoute"
     const val CLEAR_ROUTE = "clearRoute"
@@ -65,6 +66,9 @@ internal fun setFeaturesScript(
 
 internal const val ON_HOST_RESUME_SCRIPT =
     "window.${HostFunctions.ON_HOST_RESUME} && ${HostFunctions.ON_HOST_RESUME}()"
+
+internal fun setVehicleMarkerScript(png: String, compact: Boolean): String =
+    "window.${HostFunctions.SET_VEHICLE_MARKER} && ${HostFunctions.SET_VEHICLE_MARKER}(${png.toJsStringLiteral()}, $compact)"
 
 // The setStyleUrl bridge call for a resolved style: the URL the page loads
 // plus the accent palette (empty = no recolour) and the attribution flag. The

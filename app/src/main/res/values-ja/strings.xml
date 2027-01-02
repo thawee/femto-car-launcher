@@ -408,6 +408,13 @@
     <string name="settings_map_custom_style_url_clear">消去</string>
     <string name="settings_group_map_tilt">地図の傾き</string>
     <string name="settings_group_map_zoom">地図のズーム</string>
+    <string name="settings_vehicle_marker">車両マーカー</string>
+    <string name="settings_vehicle_campervan">キャンピングカー</string>
+    <string name="settings_vehicle_car">乗用車</string>
+    <string name="settings_vehicle_arrow">矢印</string>
+    <string name="settings_vehicle_pick">画像を選択…</string>
+    <string name="settings_vehicle_photo">カスタム画像</string>
+    <string name="settings_vehicle_error">画像を開けませんでした。別のファイルをお試しください。</string>
     <string name="settings_group_map_marker_pos">マーカーの位置</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">北を上に固定</string>

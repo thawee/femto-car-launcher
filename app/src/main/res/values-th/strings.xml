@@ -408,6 +408,13 @@
     <string name="settings_map_custom_style_url_clear">ล้าง</string>
     <string name="settings_group_map_tilt">ความเอียงของแผนที่</string>
     <string name="settings_group_map_zoom">การซูมแผนที่</string>
+    <string name="settings_vehicle_marker">สัญลักษณ์รถบนแผนที่</string>
+    <string name="settings_vehicle_campervan">รถบ้าน</string>
+    <string name="settings_vehicle_car">รถยนต์</string>
+    <string name="settings_vehicle_arrow">ลูกศร</string>
+    <string name="settings_vehicle_pick">เลือกรูปภาพ…</string>
+    <string name="settings_vehicle_photo">รูปภาพของคุณ</string>
+    <string name="settings_vehicle_error">เปิดรูปภาพไม่ได้ ลองใช้ไฟล์อื่น</string>
     <string name="settings_group_map_marker_pos">ตำแหน่งเครื่องหมาย</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">ทิศเหนืออยู่ด้านบน</string>

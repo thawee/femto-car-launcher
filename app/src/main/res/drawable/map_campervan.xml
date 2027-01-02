@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#103552" android:pathData="M0,0H48V48H0Z" />
+    <!-- The nose points up, in the direction of travel. -->
+    <path android:fillColor="#FFB43D" android:pathData="M12,14Q12,4 18,3H30Q36,4 36,14V39Q36,44 31,44H17Q12,44 12,39Z" />
+    <path android:fillColor="#FFF5D7" android:pathData="M13,9Q14,5 18,5V8ZM35,9Q34,5 30,5V8ZM7,14H13V17H8ZM41,14H35V17H40Z" />
+    <path android:fillColor="#09243D" android:pathData="M14,11Q24,7 34,11L32,17H16ZM13,14L15,19V24H13ZM35,14L33,19V24H35Z" />
+    <path android:fillColor="#66CBED" android:pathData="M15,11Q24,8 33,11L32,13Q24,11 16,13Z" />
+    <path android:fillColor="#FFF9ED" android:pathData="M15,20Q15,18 18,18H30Q33,18 33,20V40H15Z" />
+    <path android:fillColor="#87ABB8" android:pathData="M19,20H29V25H19Z" />
+    <path android:fillColor="#194467" android:pathData="M17,27H31V38H17Z" />
+    <path android:strokeColor="#8BC9E8" android:strokeWidth="1" android:pathData="M24,27V38M17,32.5H31" />
+    <path android:fillColor="#F34F38" android:pathData="M13,39H18V43H15ZM35,39H30V43H33Z" />
+</vector>

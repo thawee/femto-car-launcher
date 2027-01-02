@@ -16,6 +16,7 @@ import io.github.seijikohara.femto.data.display.GoogleMapType
 import io.github.seijikohara.femto.data.display.GoogleMapsRendering
 import io.github.seijikohara.femto.data.display.MAX_MAP_ZOOM
 import io.github.seijikohara.femto.data.display.MIN_MAP_ZOOM
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
 import io.github.seijikohara.femto.data.display.MapColorScheme
 import io.github.seijikohara.femto.data.display.MapStyleSetting
@@ -97,6 +98,8 @@ internal class FakeDisplaySettingsStore(
     override suspend fun setMapNorthUp(value: Boolean) = state.update { it.copy(mapNorthUp = value) }
 
     override suspend fun toggleMapNorthUp() = state.update { it.copy(mapNorthUp = !it.mapNorthUp) }
+
+    override suspend fun setVehicleMarker(value: VehicleMarker) = state.update { it.copy(vehicleMarker = value) }
 
     override suspend fun setMapMarkerPos(value: Int) = state.update { it.copy(mapMarkerPos = value) }
 
@@ -265,6 +268,10 @@ internal class FakeDisplaySettingsStore(
 
             DisplayPreferences.MAP_NORTH_UP_KEY -> {
                 copy(mapNorthUp = default.mapNorthUp)
+            }
+
+            DisplayPreferences.VEHICLE_MARKER_KEY -> {
+                copy(vehicleMarker = default.vehicleMarker)
             }
 
             DisplayPreferences.MAP_MARKER_POS_KEY -> {

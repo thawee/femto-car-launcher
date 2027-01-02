@@ -408,6 +408,13 @@
     <string name="settings_map_custom_style_url_clear">Hapus</string>
     <string name="settings_group_map_tilt">Kemiringan peta</string>
     <string name="settings_group_map_zoom">Zoom peta</string>
+    <string name="settings_vehicle_marker">Penanda kendaraan</string>
+    <string name="settings_vehicle_campervan">Mobil kemah</string>
+    <string name="settings_vehicle_car">Mobil</string>
+    <string name="settings_vehicle_arrow">Panah</string>
+    <string name="settings_vehicle_pick">Pilih gambar…</string>
+    <string name="settings_vehicle_photo">Gambar kustom</string>
+    <string name="settings_vehicle_error">Gambar tidak dapat dibuka. Coba file lain.</string>
     <string name="settings_group_map_marker_pos">Posisi penanda</string>
     <string name="settings_map_marker_pos_value">%1$d%%</string>
     <string name="settings_group_map_north_up">Utara di atas</string>

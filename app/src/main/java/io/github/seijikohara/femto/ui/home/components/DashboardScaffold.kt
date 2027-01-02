@@ -246,11 +246,14 @@ internal fun DashboardScaffold(
     // reset when the cards move into or out of the band.
     var wrappedBandHeightPx by remember(layout.bottomCards) { mutableIntStateOf(0) }
     val bottomCardExtent = layout.bottomCardExtent(with(density) { wrappedBandHeightPx.toDp() })
+    val map = settings.map.copy(compactVehicleMarker = minOf(maxWidth, maxHeight) < CompactHeightBreakpoint)
+    val markerReach = chevronReach(map)
     val bottomSafeFraction =
         with(density) {
             bottomSafeFraction(
                 viewportHeight = maxHeight,
                 speedHeightPx = speedHeightPx,
+                markerClearance = markerOverlayClearance(markerReach),
                 dockPosition = settings.dockPosition,
                 layout = layout,
                 bottomCardExtent = bottomCardExtent,
@@ -281,7 +284,7 @@ internal fun DashboardScaffold(
     MapPanel(
         locationReading = uiState.locationReading,
         mapConfig =
-            settings.map.copy(
+            map.copy(
                 bottomSafeFraction = bottomSafeFraction,
                 rightSafeFraction = layout.rightSafeFraction,
                 leftSafeFraction = layout.leftSafeFraction,
@@ -377,7 +380,7 @@ internal fun DashboardScaffold(
         layout = layout,
         bottomCardExtent = bottomCardExtent,
         onWrappedBandHeightChange = { wrappedBandHeightPx = it },
-        chevronReach = chevronReach(settings.map),
+        chevronReach = markerReach,
         hazeState = hazeState,
         camera = camera,
         driverSide = settings.driverSide,

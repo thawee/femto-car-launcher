@@ -76,6 +76,10 @@ internal val CompactScreenPadding: Dp = 12.dp
 // band the marker drop must avoid (MapConfig.bottomSafeFraction).
 internal val MarkerOverlayClearance: Dp = 20.dp
 
+// Preserve the arrow's existing clearance. Only the full-size disc needs a larger reserve.
+internal fun markerOverlayClearance(reach: Dp): Dp =
+    if (reach == VehicleMarkerReach) VehicleMarkerReach else MarkerOverlayClearance
+
 // The landscape floating card column scales with the viewport so the side-by-side
 // calendar + weather cards keep usable width, clamped at both ends. The fraction
 // derives MapConfig.rightSafeFraction without a second layout pass; ~0.40 leaves
@@ -289,11 +293,12 @@ internal fun Density.bottomSafeFraction(
     dockPosition: DockPosition,
     layout: DashboardLayout,
     bottomCardExtent: Dp,
+    markerClearance: Dp = MarkerOverlayClearance,
 ): Float =
     viewportHeight.roundToPx().let { heightPx ->
         if (heightPx > 0) {
             val dockBottom = if (dockPosition == DockPosition.BOTTOM) layout.dockExtent else 0.dp
-            val overlay = speedHeightPx + (MarkerOverlayClearance + dockBottom).toPx()
+            val overlay = speedHeightPx + (markerClearance + dockBottom).toPx()
             val below = speedOverlayBottomInset(layout.bottomCards, layout.cardGap, bottomCardExtent).toPx()
             ((overlay + below) / heightPx).coerceIn(0f, 1f)
         } else {
@@ -323,7 +328,7 @@ internal fun routeCardSpeedTop(
     chevronReach: Dp,
     gap: Dp,
 ): Dp =
-    (minOf(speedTop - MarkerOverlayClearance, markerMiddle) - chevronReach).let { chevronTop ->
+    (minOf(speedTop - markerOverlayClearance(chevronReach), markerMiddle) - chevronReach).let { chevronTop ->
         minOf(speedTop, chevronTop + gap)
     }
 
