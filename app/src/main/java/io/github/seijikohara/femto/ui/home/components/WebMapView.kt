@@ -48,9 +48,9 @@ import io.github.seijikohara.femto.data.routing.OnLinePoint
 import io.github.seijikohara.femto.data.routing.RoutePoint
 import io.github.seijikohara.femto.ui.theme.LocalFemtoDarkTheme
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 
 /**
  * Live map in a WebView — the only path that renders a smooth, animated map
@@ -685,7 +685,10 @@ internal fun WebMapView(
         // Changing the artwork must not count as a GPS fix or restart a camera glide.
         LaunchedEffect(webView, pageReady.value, mapConfig.vehicleMarker, mapConfig.compactVehicleMarker) {
             if (!pageReady.value) return@LaunchedEffect
-            val script = withContext(Dispatchers.Default) { setVehicleMarkerScript(mapConfig.vehicleMarker.png(context), mapConfig.compactVehicleMarker) }
+            val script =
+                withContext(Dispatchers.Default) {
+                    setVehicleMarkerScript(mapConfig.vehicleMarker.png(context), mapConfig.compactVehicleMarker)
+                }
             webView.evaluateJavascript(script, null)
         }
         LaunchedEffect(webView, pageReady.value, styleRef, accentColors) {

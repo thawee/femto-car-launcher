@@ -82,7 +82,9 @@ internal fun VehicleMarkerRow(
                 Image(
                     bitmap = it.asImageBitmap(),
                     contentDescription = null,
-                    modifier = Modifier.size(FemtoDimens.MinTouchTarget).clip(CircleShape)
+                    modifier = Modifier
+                        .size(FemtoDimens.MinTouchTarget)
+                        .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 )
             }

@@ -67,7 +67,10 @@ internal fun setFeaturesScript(
 internal const val ON_HOST_RESUME_SCRIPT =
     "window.${HostFunctions.ON_HOST_RESUME} && ${HostFunctions.ON_HOST_RESUME}()"
 
-internal fun setVehicleMarkerScript(png: String, compact: Boolean): String =
+internal fun setVehicleMarkerScript(
+    png: String,
+    compact: Boolean,
+): String =
     "window.${HostFunctions.SET_VEHICLE_MARKER} && ${HostFunctions.SET_VEHICLE_MARKER}(${png.toJsStringLiteral()}, $compact)"
 
 // The setStyleUrl bridge call for a resolved style: the URL the page loads

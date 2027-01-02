@@ -1,7 +1,7 @@
 package io.github.seijikohara.femto.ui.home.components
 
-import io.github.seijikohara.femto.data.display.VehicleMarker
 import io.github.seijikohara.femto.data.display.MapBackend
+import io.github.seijikohara.femto.data.display.VehicleMarker
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import kotlin.math.sqrt

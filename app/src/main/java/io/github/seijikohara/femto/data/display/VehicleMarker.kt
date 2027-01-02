@@ -15,14 +15,18 @@ import java.io.IOException
 import kotlin.math.roundToInt
 
 /** Only a small, metadata-free thumbnail survives the picker grant. Never log its contents. */
-internal sealed class VehicleMarker(val kind: String) {
+internal sealed class VehicleMarker(
+    val kind: String,
+) {
     data object Campervan : VehicleMarker("campervan")
 
     data object Car : VehicleMarker("car")
 
     data object Arrow : VehicleMarker("arrow")
 
-    data class Photo(val encoded: String) : VehicleMarker("photo") {
+    data class Photo(
+        val encoded: String,
+    ) : VehicleMarker("photo") {
         override fun toString(): String = kind
     }
 
@@ -33,8 +37,14 @@ internal sealed class VehicleMarker(val kind: String) {
 
     fun bitmapOrNull(context: Context): Bitmap? =
         when (this) {
-            Arrow -> null
-            is Photo -> decodeThumbnail(encoded)
+            Arrow -> {
+                null
+            }
+
+            is Photo -> {
+                decodeThumbnail(encoded)
+            }
+
             Campervan, Car -> {
                 val icon = if (this == Car) R.drawable.map_car else R.drawable.map_campervan
                 checkNotNull(ResourcesCompat.getDrawable(context.resources, icon, context.theme)).toBitmap(SIZE, SIZE)
@@ -54,7 +64,10 @@ internal sealed class VehicleMarker(val kind: String) {
                 else -> Campervan
             }
 
-        fun importPhotoOrNull(context: Context, uri: Uri): Photo? =
+        fun importPhotoOrNull(
+            context: Context,
+            uri: Uri,
+        ): Photo? =
             try {
                 val source = ImageDecoder.createSource(context.contentResolver, uri)
                 val thumbnail = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->

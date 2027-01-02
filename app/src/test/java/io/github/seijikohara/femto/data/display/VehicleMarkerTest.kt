@@ -32,22 +32,23 @@ class VehicleMarkerTest {
     }
 
     @Test
-    fun photoPersistsAsASquareThumbnailUntilReplaced() = runTest {
-        val file = File(context.cacheDir, "wide.png")
-        val bitmap = Bitmap.createBitmap(400, 200, Bitmap.Config.ARGB_8888)
-        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        val photo = assertNotNull(VehicleMarker.importPhotoOrNull(context, Uri.fromFile(file)))
-        val store = DisplayPreferences(context)
-        store.setVehicleMarker(photo)
-        val saved = assertIs<VehicleMarker.Photo>(DisplayPreferences(context).settings.first().vehicleMarker)
-        assertEquals(photo, saved)
-        assertEquals("photo", saved.toString())
-        val thumbnail = assertNotNull(saved.bitmapOrNull(context))
-        assertEquals(120, thumbnail.width)
-        assertEquals(120, thumbnail.height)
-        store.setVehicleMarker(VehicleMarker.Campervan)
-        assertEquals(VehicleMarker.Campervan, store.settings.first().vehicleMarker)
-    }
+    fun photoPersistsAsASquareThumbnailUntilReplaced() =
+        runTest {
+            val file = File(context.cacheDir, "wide.png")
+            val bitmap = Bitmap.createBitmap(400, 200, Bitmap.Config.ARGB_8888)
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            val photo = assertNotNull(VehicleMarker.importPhotoOrNull(context, Uri.fromFile(file)))
+            val store = DisplayPreferences(context)
+            store.setVehicleMarker(photo)
+            val saved = assertIs<VehicleMarker.Photo>(DisplayPreferences(context).settings.first().vehicleMarker)
+            assertEquals(photo, saved)
+            assertEquals("photo", saved.toString())
+            val thumbnail = assertNotNull(saved.bitmapOrNull(context))
+            assertEquals(120, thumbnail.width)
+            assertEquals(120, thumbnail.height)
+            store.setVehicleMarker(VehicleMarker.Campervan)
+            assertEquals(VehicleMarker.Campervan, store.settings.first().vehicleMarker)
+        }
 
     @Test
     fun unreadableDocumentOrDamagedThumbnailDoesNotCrashTheMap() {
