@@ -940,7 +940,7 @@
     <string name="camp_night_blackout">블랙아웃</string>
     <string name="camp_night_wake">탭하여 깨우기</string>
     <string name="camp_remote_title">휴대폰 원격</string>
-    <string name="camp_remote_hint">같은 Wi-Fi 또는 핫스팟의 휴대폰으로 스캔하거나 Goodmiles Companion을 열어 캠프와 수평계를 확인하세요.</string>
+    <string name="camp_remote_hint">같은 Wi-Fi 또는 핫스팟의 휴대폰으로 스캔하거나 Goodmiles Roam을 열어 캠프와 수평계를 확인하세요.</string>
     <string name="camp_remote_no_wifi">휴대폰과 공유하려면 먼저 Wi-Fi 또는 핫스팟에 연결하세요.</string>
     <string name="camp_remote_active">휴대폰 연결됨</string>
     <string name="settings_subheader_cockpit_themes">캠퍼밴 콕핏 테마</string>

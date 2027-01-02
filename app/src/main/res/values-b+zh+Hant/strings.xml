@@ -940,7 +940,7 @@
     <string name="camp_night_blackout">全黑模式</string>
     <string name="camp_night_wake">輕觸喚醒</string>
     <string name="camp_remote_title">手機遠端</string>
-    <string name="camp_remote_hint">使用同一 Wi-Fi 或熱點上的手機掃描，或開啟 Goodmiles Companion 檢視露營狀態與水平儀。</string>
+    <string name="camp_remote_hint">使用同一 Wi-Fi 或熱點上的手機掃描，或開啟 Goodmiles Roam 檢視露營狀態與水平儀。</string>
     <string name="camp_remote_no_wifi">請先連線至 Wi-Fi 或熱點後再與手機分享露營資訊。</string>
     <string name="camp_remote_active">手機已連線</string>
     <string name="settings_subheader_cockpit_themes">露營車座艙主題</string>

@@ -109,7 +109,7 @@ private const val QR_QUIET_MODULES = 2
 /**
  * Hosts a local-Wi-Fi remote monitor & sync server while Phone Remote is enabled, optionally
  * showing the pairing QR dialog and advertising `_goodmiles-cabin._tcp.` over mDNS/NSD so a phone
- * browser or Goodmiles Companion stays connected even when the QR dialog is closed or Night Clock opens.
+ * browser or Goodmiles Roam stays connected even when the QR dialog is closed or Night Clock opens.
  */
 @Composable
 internal fun CampRemoteDialog(

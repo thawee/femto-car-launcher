@@ -952,7 +952,7 @@
     <string name="camp_night_blackout">Écran noir</string>
     <string name="camp_night_wake">Appuyer pour réveiller</string>
     <string name="camp_remote_title">Télécommande mobile</string>
-    <string name="camp_remote_hint">Scannez avec votre téléphone sur le même Wi-Fi ou partage de connexion, ou ouvrez Goodmiles Companion pour suivre Camp et le niveau.</string>
+    <string name="camp_remote_hint">Scannez avec votre téléphone sur le même Wi-Fi ou partage de connexion, ou ouvrez Goodmiles Roam pour suivre Camp et le niveau.</string>
     <string name="camp_remote_no_wifi">Connectez-vous d’abord à un réseau Wi-Fi ou un partage de connexion pour partager Camp avec votre téléphone.</string>
     <string name="camp_remote_active">Téléphone connecté</string>
     <string name="settings_subheader_cockpit_themes">Thèmes de cockpit van</string>

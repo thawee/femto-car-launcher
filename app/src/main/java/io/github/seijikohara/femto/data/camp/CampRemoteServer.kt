@@ -178,7 +178,7 @@ internal interface CampRemoteBridge {
 
 /**
  * Local-network HTTP server for monitoring and syncing Camp from a phone browser or the
- * Goodmiles Companion Android app. Runs while Phone Remote is enabled, listens
+ * Goodmiles Roam Android app. Runs while Phone Remote is enabled, listens
  * only on the chosen Wi-Fi/hotspot [address], and gates every endpoint behind a random session
  * [token] carried by the QR code.
  */

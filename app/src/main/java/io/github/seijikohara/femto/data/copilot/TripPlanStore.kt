@@ -122,7 +122,7 @@ internal object TripProgressTracker {
     }
 
     /**
-     * Merges a [remote] plan pushed from Companion with Cabin's [local] plan so stops that Cabin
+     * Merges a [remote] plan pushed from Roam with Cabin's [local] plan so stops that Cabin
      * already auto-marked visited via GPS keep their arrival timestamps unless explicitly cleared
      * by a newer edit (`remote.updatedAtMs > local.updatedAtMs` when remote already knew the visit).
      */

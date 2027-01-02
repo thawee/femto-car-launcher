@@ -940,7 +940,7 @@
     <string name="camp_night_blackout">Layar hitam</string>
     <string name="camp_night_wake">Ketuk untuk membangunkan</string>
     <string name="camp_remote_title">Kontrol ponsel</string>
-    <string name="camp_remote_hint">Pindai dengan ponsel di Wi-Fi atau hotspot yang sama, atau buka Goodmiles Companion untuk memantau Camp dan perata van.</string>
+    <string name="camp_remote_hint">Pindai dengan ponsel di Wi-Fi atau hotspot yang sama, atau buka Goodmiles Roam untuk memantau Camp dan perata van.</string>
     <string name="camp_remote_no_wifi">Hubungkan ke Wi-Fi atau hotspot terlebih dahulu untuk berbagi Camp dengan ponsel.</string>
     <string name="camp_remote_active">Ponsel terhubung</string>
     <string name="settings_subheader_cockpit_themes">Tema kokpit campervan</string>

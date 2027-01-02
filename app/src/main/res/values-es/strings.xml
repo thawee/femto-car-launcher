@@ -952,7 +952,7 @@
     <string name="camp_night_blackout">Pantalla negra</string>
     <string name="camp_night_wake">Toca para activar</string>
     <string name="camp_remote_title">Control desde teléfono</string>
-    <string name="camp_remote_hint">Escanea con tu teléfono en el mismo Wi-Fi o punto de acceso, o abre Goodmiles Companion para ver Camp y el nivelador.</string>
+    <string name="camp_remote_hint">Escanea con tu teléfono en el mismo Wi-Fi o punto de acceso, o abre Goodmiles Roam para ver Camp y el nivelador.</string>
     <string name="camp_remote_no_wifi">Conéctate primero a una red Wi-Fi o punto de acceso para compartir Camp con tu teléfono.</string>
     <string name="camp_remote_active">Teléfono conectado</string>
     <string name="settings_subheader_cockpit_themes">Temas de cabina camper</string>

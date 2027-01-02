@@ -979,7 +979,7 @@
     <string name="camp_night_blackout">Чёрный экран</string>
     <string name="camp_night_wake">Нажмите, чтобы пробудить</string>
     <string name="camp_remote_title">Связь с телефоном</string>
-    <string name="camp_remote_hint">Отсканируйте телефоном в той же сети Wi-Fi или точке доступа либо откройте Goodmiles Companion для контроля лагеря и уровня.</string>
+    <string name="camp_remote_hint">Отсканируйте телефоном в той же сети Wi-Fi или точке доступа либо откройте Goodmiles Roam для контроля лагеря и уровня.</string>
     <string name="camp_remote_no_wifi">Сначала подключитесь к Wi-Fi или точке доступа, чтобы подключить телефон.</string>
     <string name="camp_remote_active">Телефон подключён</string>
     <string name="settings_subheader_cockpit_themes">Темы кокпита кемпера</string>

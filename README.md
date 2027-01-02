@@ -33,7 +33,7 @@ Most car launchers only think about the commute. **Goodmiles Cabin** replaces yo
 - **Tonight weather & PM2.5 — here or at your destination.** Check tonight's low temperature, rain start time, peak wind, sunset, sunrise, and **PM2.5 air quality** for your current location or **any saved camp spot** before you drive there.
 - **Offline camp spots & maps.** Save campsites, water, dump points, cooking gas, and laundry spots; bulk-import **GPX or KML** waypoint files; or link a public **Google My Maps** map for automatic offline sync.
 - **Van leveler, departure checklist & Night Clock.** Calibrate the pitch-and-roll **van leveler** once on flat ground; tick off your **Before leaving** checklist (ticks survive head-unit restarts and auto-clear at the next camp); use the completion count and **Return to drive** action to leave Camp when your checks are done; and switch to the dim red **Night Clock** with live device readings and one-tap pure-black **Blackout** mode so alarms stay awake with zero cabin glare.
-- **Local JSON backup & Phone Remote.** Export and restore your camp links, checklist, devices, spots, and leveler calibration to a USB stick or local storage (also imports legacy Femto camp backups), or tap the **Phone Remote** icon in the Camp header to monitor live power, fridge, sensors, Tonight weather + PM2.5, and the **Van Leveler** from your phone browser or [**Goodmiles Companion**](https://github.com/thawee/goodmiles-companion) over your van's Wi-Fi/hotspot. Phone Remote stays available when you close Camp, open another dashboard panel, or use Night Clock, until you stop it. Missing sensor readings are marked unavailable rather than healthy.
+- **Local JSON backup & Phone Remote.** Export and restore your camp links, checklist, devices, spots, and leveler calibration to a USB stick or local storage (also imports legacy Femto camp backups), or tap the **Phone Remote** icon in the Camp header to monitor live power, fridge, sensors, Tonight weather + PM2.5, and the **Van Leveler** from your phone browser or [**Goodmiles Roam**](https://github.com/thawee/goodmiles-roam) over your van's Wi-Fi/hotspot. Phone Remote stays available when you close Camp, open another dashboard panel, or use Night Clock, until you stop it. Missing sensor readings are marked unavailable rather than healthy.
 
 ---
 
@@ -102,7 +102,7 @@ Open **Settings → System → Diagnostics**, tap **Refresh**, then use the copy
 
 Cabin measures activity creation until the splash screen is ready to clear. On Android 11 or later it also checks the last eight recorded exits for crashes, hangs and low-memory kills. MusicMate counts playback errors and buffering after playback starts, excluding initial loading and seeks. Save a copy before restarting Cabin because playback counters reset with the process.
 
-Goodmiles adds connection status and available recovery measurements. Companion can send pending, save failure and crash counts on its existing paired status request. Refresh to see the latest sample. A report older than one minute, a disconnected phone or an older app can leave measurements unavailable.
+Goodmiles adds connection status and available recovery measurements. Roam can send pending, save failure and crash counts on its existing paired status request. Refresh to see the latest sample. A report older than one minute, a disconnected phone or an older app can leave measurements unavailable.
 
 ## Switch music players
 

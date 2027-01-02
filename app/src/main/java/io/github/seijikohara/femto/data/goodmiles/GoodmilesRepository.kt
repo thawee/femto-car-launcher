@@ -208,7 +208,7 @@ private fun callGoodmilesMethod(
     }
 }
 
-/** Forwards phone-logged fill-ups and service records from Companion to Goodmiles over ContentProvider. */
+/** Forwards phone-logged fill-ups and service records from Roam to Goodmiles over ContentProvider. */
 internal fun applyGoodmilesCompanionEntries(
     resolver: ContentResolver,
     entriesJson: String,

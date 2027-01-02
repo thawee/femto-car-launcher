@@ -946,7 +946,7 @@
     <string name="camp_night_blackout">Karartma</string>
     <string name="camp_night_wake">Uyandırmak için dokunun</string>
     <string name="camp_remote_title">Telefon bağlantısı</string>
-    <string name="camp_remote_hint">Aynı Wi-Fi veya erişim noktasındaki telefonla tarayın ya da Kamp ve terazi için Goodmiles Companion uygulamasını açın.</string>
+    <string name="camp_remote_hint">Aynı Wi-Fi veya erişim noktasındaki telefonla tarayın ya da Kamp ve terazi için Goodmiles Roam uygulamasını açın.</string>
     <string name="camp_remote_no_wifi">Kamp ekranını telefonla paylaşmak için önce bir Wi-Fi ağına veya erişim noktasına bağlanın.</string>
     <string name="camp_remote_active">Telefon bağlandı</string>
     <string name="settings_subheader_cockpit_themes">Karavan kokpit temaları</string>

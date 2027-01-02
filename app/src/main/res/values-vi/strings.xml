@@ -940,7 +940,7 @@
     <string name="camp_night_blackout">Màn hình đen</string>
     <string name="camp_night_wake">Chạm để đánh thức</string>
     <string name="camp_remote_title">Kết nối điện thoại</string>
-    <string name="camp_remote_hint">Quét bằng điện thoại trên cùng Wi-Fi hoặc điểm phát sóng, hoặc mở Goodmiles Companion để theo dõi Cắm trại và cân bằng xe.</string>
+    <string name="camp_remote_hint">Quét bằng điện thoại trên cùng Wi-Fi hoặc điểm phát sóng, hoặc mở Goodmiles Roam để theo dõi Cắm trại và cân bằng xe.</string>
     <string name="camp_remote_no_wifi">Hãy kết nối Wi-Fi hoặc điểm phát sóng trước khi chia sẻ Cắm trại sang điện thoại.</string>
     <string name="camp_remote_active">Đã kết nối điện thoại</string>
     <string name="settings_subheader_cockpit_themes">Chủ đề khoang lái xe cắm trại</string>

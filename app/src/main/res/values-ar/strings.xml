@@ -970,7 +970,7 @@
     <string name="camp_night_blackout">تعتيم كامل</string>
     <string name="camp_night_wake">انقر للإيقاظ</string>
     <string name="camp_remote_title">التحكم من الهاتف</string>
-    <string name="camp_remote_hint">امسح الرمز بهاتفك على نفس شبكة Wi-Fi أو نقطة الاتصال، أو افتح Goodmiles Companion لمراقبة المخيم وميزان الشاحنة.</string>
+    <string name="camp_remote_hint">امسح الرمز بهاتفك على نفس شبكة Wi-Fi أو نقطة الاتصال، أو افتح Goodmiles Roam لمراقبة المخيم وميزان الشاحنة.</string>
     <string name="camp_remote_no_wifi">اتصل بشبكة Wi-Fi أو نقطة اتصال أولاً لمشاركة المخيم مع هاتفك.</string>
     <string name="camp_remote_active">الهاتف متصل</string>
     <string name="settings_subheader_cockpit_themes">سمات قمرة التخييم</string>

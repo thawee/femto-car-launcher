@@ -74,11 +74,11 @@ internal suspend fun suiteHealth(
             drive.reconnects?.let { row("OBD reconnects (session)", it.toString()) }
             drive.lastReconnectMs?.let { row("OBD last recovery", "$it ms") }
         }
-        row("Companion report at refresh", phone?.let { "${(now - it.receivedMs) / 1000} s ago" } ?: "no recent report")
+        row("Roam report at refresh", phone?.let { "${(now - it.receivedMs) / 1000} s ago" } ?: "no recent report")
         if (phone != null) {
-            row("Companion pending", phone.pending.toString())
-            failures("Companion save failures", phone.saveFailures)
-            failures("Companion crashes (7 days)", phone.crashes)
+            row("Roam pending", phone.pending.toString())
+            failures("Roam save failures", phone.saveFailures)
+            failures("Roam crashes (7 days)", phone.crashes)
         }
         SectionPayload.Facts(facts)
     }
