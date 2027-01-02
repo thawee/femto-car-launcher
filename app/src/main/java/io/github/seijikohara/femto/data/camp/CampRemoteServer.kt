@@ -5,6 +5,7 @@ import io.github.seijikohara.femto.data.copilot.RemoteTripStopUpdate
 import io.github.seijikohara.femto.data.copilot.TripPlan
 import io.github.seijikohara.femto.data.location.isRealCoordinate
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import java.io.ByteArrayInputStream
 import java.io.Closeable
 import java.io.IOException
@@ -18,6 +19,9 @@ import java.security.SecureRandom
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import kotlin.concurrent.thread
+
+// Fresh and cleared trips must include the revision and an explicit empty stop list.
+private val tripWireJson = Json(LenientJson) { encodeDefaults = true }
 
 private const val MAX_REQUEST_HEAD_BYTES = 16 * 1024
 private const val MAX_POST_BODY_BYTES = 2 * 1024 * 1024
@@ -142,6 +146,20 @@ internal interface CampRemoteBridge {
 
     fun saveTripPlan(plan: TripPlan) = Unit
 
+    fun compareAndSaveTripPlan(
+        plan: TripPlan,
+        expectedRevision: Long,
+    ): TripPlan? =
+        synchronized(this) {
+            val current = tripPlan() ?: TripPlan()
+            if (current.revision != expectedRevision) {
+                null
+            } else {
+                saveTripPlan(plan.copy(revision = Math.addExact(current.revision, 1L)))
+                tripPlan()
+            }
+        }
+
     fun updateTripStop(update: RemoteTripStopUpdate) = Unit
 
     fun toggleChecklist(item: String)
@@ -261,24 +279,49 @@ internal class CampRemoteServer(
             method == "GET" && route == "/api/status" -> {
                 phoneHealth.receive(lines)
                 val body = LenientJson.encodeToString(bridge.status()).toByteArray(Charsets.UTF_8)
-                client.send("200 OK", APP_JSON, body)
+                client.send("200 OK", APP_JSON, body, "X-Goodmiles-Trip-Sync: 2\r\n")
             }
 
             method == "GET" && route == "/api/trip" -> {
                 val plan = bridge.tripPlan() ?: TripPlan()
-                val body = LenientJson.encodeToString(plan).toByteArray(Charsets.UTF_8)
-                client.send("200 OK", APP_JSON, body)
+                val body = tripWireJson.encodeToString(plan).toByteArray(Charsets.UTF_8)
+                client.send("200 OK", APP_JSON, body, "X-Goodmiles-Trip-Sync: 2\r\nETag: \"${plan.revision}\"\r\n")
             }
 
             method == "POST" && route == "/api/trip" -> {
-                handleJsonPost(client, input, contentLength) { body ->
-                    val plan = LenientJson.decodeFromString<TripPlan>(body)
-                    bridge.saveTripPlan(plan)
-                    RemoteActionReply(
-                        ok = true,
-                        message = "Synced ${plan.stops.size} trip stop(s)",
-                        count = plan.stops.size,
-                    )
+                val syncV2 = lines.any {
+                    it.substringBefore(':').equals("X-Goodmiles-Trip-Sync", ignoreCase = true) &&
+                        it.substringAfter(':').trim() == "2"
+                }
+                if (syncV2) {
+                    val match = lines
+                        .firstOrNull { it.startsWith("If-Match:", ignoreCase = true) }
+                        ?.substringAfter(':')
+                        ?.trim()
+                    val expected = match
+                        ?.takeIf { it.startsWith('"') && it.endsWith('"') }
+                        ?.removeSurrounding("\"")
+                        ?.toLongOrNull()
+                        ?.takeIf { it >= 0 }
+                    if (expected == null) {
+                        sendJson(
+                            client,
+                            "412 Precondition Failed",
+                            RemoteActionReply(false, "Read the current trip before syncing"),
+                        )
+                    } else {
+                        handleTripSync(client, input, contentLength, expected)
+                    }
+                } else {
+                    handleJsonPost(client, input, contentLength) { body ->
+                        val plan = LenientJson.decodeFromString<TripPlan>(body)
+                        bridge.saveTripPlan(plan)
+                        RemoteActionReply(
+                            ok = true,
+                            message = "Synced ${plan.stops.size} trip stop(s)",
+                            count = plan.stops.size,
+                        )
+                    }
                 }
             }
 
@@ -380,6 +423,43 @@ internal class CampRemoteServer(
             else -> {
                 client.send("404 Not Found", TEXT_PLAIN, "Not found".toByteArray())
             }
+        }
+    }
+
+    private fun handleTripSync(
+        client: Socket,
+        input: InputStream,
+        length: Int,
+        expected: Long,
+    ) {
+        if (length <= 0 || length > MAX_POST_BODY_BYTES) {
+            sendJson(client, "400 Bad Request", RemoteActionReply(false, "Invalid request size"))
+            return
+        }
+        val incoming = runCatching {
+            val bytes = requireNotNull(readExact(input, length)) { "Incomplete body" }
+            LenientJson.decodeFromString<TripPlan>(bytes.toString(Charsets.UTF_8))
+        }.getOrElse {
+            sendJson(client, "400 Bad Request", RemoteActionReply(false, "Invalid trip"))
+            return
+        }
+        val saved = runCatching { bridge.compareAndSaveTripPlan(incoming, expected) }.getOrElse {
+            sendJson(client, "500 Internal Server Error", RemoteActionReply(false, "Could not save trip"))
+            return
+        }
+        if (saved == null) {
+            sendJson(
+                client,
+                "412 Precondition Failed",
+                RemoteActionReply(false, "Trip changed; read it again before syncing"),
+            )
+        } else {
+            client.send(
+                "200 OK",
+                APP_JSON,
+                tripWireJson.encodeToString(saved).toByteArray(Charsets.UTF_8),
+                "X-Goodmiles-Trip-Sync: 2\r\nETag: \"${saved.revision}\"\r\n",
+            )
         }
     }
 

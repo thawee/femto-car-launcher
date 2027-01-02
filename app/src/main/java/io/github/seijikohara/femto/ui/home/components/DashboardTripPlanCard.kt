@@ -1,7 +1,5 @@
 package io.github.seijikohara.femto.ui.home.components
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,7 +16,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -33,6 +30,7 @@ import io.github.seijikohara.femto.data.places.PlaceTarget
 import io.github.seijikohara.femto.ui.camp.components.TripPlanDialog
 import io.github.seijikohara.femto.ui.camp.components.formatStopDistance
 import io.github.seijikohara.femto.ui.camp.components.navigateToTripStop
+import io.github.seijikohara.femto.ui.common.DialogButton
 import io.github.seijikohara.femto.ui.common.GlassConfig
 import io.github.seijikohara.femto.ui.common.GlassSurface
 import io.github.seijikohara.femto.ui.common.expandOnClick
@@ -56,6 +54,7 @@ internal fun DashboardTripPlanCard(
     hazeState: HazeState,
     glassConfig: GlassConfig,
     modifier: Modifier = Modifier,
+    onCamp: (() -> Unit)? = null,
 ) {
     if (plan.stops.isEmpty()) return
     val context = LocalContext.current
@@ -72,6 +71,12 @@ internal fun DashboardTripPlanCard(
             is24Hour = is24Hour,
             onNavigate = onNavigate,
             onDismiss = { showDialog = false },
+            onCamp = onCamp?.let { action ->
+                {
+                    showDialog = false
+                    action()
+                }
+            },
         )
     }
 
@@ -129,6 +134,7 @@ internal fun DashboardTripPlanCard(
                     val subtitle =
                         listOfNotNull(
                             stringResource(R.string.trip_plan_next_stop, next.name),
+                            next.dayLabel,
                             dist,
                         ).joinToString(" · ")
                     Text(
@@ -139,18 +145,10 @@ internal fun DashboardTripPlanCard(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    Text(
-                        text = stringResource(R.string.trip_plan_navigate),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        modifier =
-                            Modifier
-                                .padding(start = 8.dp)
-                                .clip(MaterialTheme.shapes.small)
-                                .background(MaterialTheme.colorScheme.primary)
-                                .clickable { navigateToTripStop(context, next, onNavigate) }
-                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                    DialogButton(
+                        label = stringResource(R.string.trip_plan_navigate),
+                        onClick = { navigateToTripStop(context, next, onNavigate) },
+                        modifier = Modifier.heightIn(min = FemtoDimens.MinTouchTarget),
                     )
                 } else {
                     Text(
@@ -159,6 +157,14 @@ internal fun DashboardTripPlanCard(
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
+            }
+            plan.tonightCamp?.let { camp ->
+                Text(
+                    text = "${stringResource(R.string.camp_tonight)} · ${camp.name}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

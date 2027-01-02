@@ -145,6 +145,7 @@ internal fun FloatingCardColumn(
         if (panels.tripPlan && tripPlan != null && tripPlan.stops.isNotEmpty()) {
             DashboardTripPlanCard(
                 plan = tripPlan,
+                onCamp = { onAction(HomeAction.OpenCamp) },
                 hereLat = uiState.location?.latitude,
                 hereLon = uiState.location?.longitude,
                 speedUnit = speedUnit,

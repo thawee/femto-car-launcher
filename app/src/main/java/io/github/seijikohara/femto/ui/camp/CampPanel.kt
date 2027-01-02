@@ -209,6 +209,7 @@ internal fun CampPanel(
             is24Hour = formats.is24Hour,
             onNavigate = links.onNavigate,
             onDismiss = { showTripDialog = false },
+            onCamp = { showTripDialog = false },
         )
     }
     MaximizePanel(

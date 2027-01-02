@@ -103,6 +103,7 @@ internal fun TripPlanDialog(
     is24Hour: Boolean,
     onNavigate: (PlaceTarget, String) -> Unit,
     onDismiss: () -> Unit,
+    onCamp: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val indexById = plan.stops.mapIndexed { index, stop -> stop.id to (index + 1) }.toMap()
@@ -203,12 +204,10 @@ internal fun TripPlanDialog(
                                 label = stringResource(R.string.trip_plan_mark_visited),
                                 onClick = { TripPlanStore.updateStop(nextStop.id, visited = true) },
                             )
-                            if (upcoming.isNotEmpty()) {
-                                DialogButton(
-                                    label = stringResource(R.string.trip_plan_skip),
-                                    onClick = { TripPlanStore.updateStop(nextStop.id, skipped = true) },
-                                )
-                            }
+                            DialogButton(
+                                label = stringResource(R.string.trip_plan_skip),
+                                onClick = { TripPlanStore.updateStop(nextStop.id, skipped = true) },
+                            )
                         }
                     }
                 } else if (totalCount > 0) {
@@ -219,6 +218,36 @@ internal fun TripPlanDialog(
                     )
                 }
 
+                plan.tonightCamp?.let { camp ->
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.camp_tonight), style = MaterialTheme.typography.titleMedium)
+                        Text(camp.name, style = MaterialTheme.typography.titleLarge)
+                        val details = listOfNotNull(camp.dayLabel, camp.arrival, camp.campInfo, camp.note)
+                            .filter { it.isNotBlank() }
+                            .distinct()
+                            .joinToString(" · ")
+                        if (details.isNotBlank()) Text(details, style = MaterialTheme.typography.bodyLarge)
+                        camp.feeBaht?.let { fee ->
+                            Text(
+                                java.text.NumberFormat
+                                    .getCurrencyInstance(Locale.US)
+                                    .apply {
+                                        currency = java.util.Currency.getInstance("THB")
+                                    }.format(fee),
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                        }
+                        if (onCamp != null) {
+                            DialogButton(
+                                onClick = {
+                                    TripPlanStore.updateStop(camp.id, visited = true)
+                                    onCamp()
+                                },
+                                label = stringResource(R.string.nav_camp),
+                            )
+                        }
+                    }
+                }
                 if (upcoming.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.trip_plan_upcoming),
@@ -274,6 +303,21 @@ internal fun TripPlanDialog(
                     }
                 }
 
+                if (plan.packing.isNotEmpty()) {
+                    Text(stringResource(R.string.camp_checklist), style = MaterialTheme.typography.titleMedium)
+                    plan.packing.distinct().forEach { item ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = FemtoDimens.MinTouchTarget)
+                                .clickable { TripPlanStore.togglePacked(item) },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Checkbox(checked = item in plan.packed, onCheckedChange = null)
+                            Text(item, style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
                 if (visited.isNotEmpty()) {
                     Text(
                         text = stringResource(R.string.trip_plan_visited_section),

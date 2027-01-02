@@ -131,6 +131,10 @@ class CampRemoteServerTest {
             assertEquals(200, gmBackupResp.first)
             assertTrue(gmBackupResp.second.contains("Hyundai H-1"))
 
+            val emptyTrip = get("${server.url}api/trip").second
+            assertTrue(emptyTrip.contains("\"revision\":0"))
+            assertTrue(emptyTrip.contains("\"stops\":[]"))
+
             val tripJson =
                 LenientJson.encodeToString(
                     TripPlan(
@@ -146,6 +150,15 @@ class CampRemoteServerTest {
             val fetchedTrip = LenientJson.decodeFromString<TripPlan>(tripResp.second)
             assertEquals("North Loop", fetchedTrip.title)
             assertTrue(fetchedTrip.stops.first().isVisited)
+            val capability = URI("${server.url}api/trip").toURL().openConnection() as HttpURLConnection
+            assertEquals("2", capability.getHeaderField("X-Goodmiles-Trip-Sync"))
+            capability.disconnect()
+            assertEquals(412, post("${server.url}api/trip", tripJson, mapOf("X-Goodmiles-Trip-Sync" to "2")).first)
+            val headers = mapOf("X-Goodmiles-Trip-Sync" to "2", "If-Match" to "\"${fetchedTrip.revision}\"")
+            val synced = post("${server.url}api/trip", tripJson, headers)
+            assertEquals(200, synced.first)
+            assertEquals(fetchedTrip.revision + 1, LenientJson.decodeFromString<TripPlan>(synced.second).revision)
+            assertEquals(412, post("${server.url}api/trip", tripJson, headers).first)
         }
     }
 
@@ -216,9 +229,11 @@ class CampRemoteServerTest {
     private fun post(
         url: String,
         body: String,
+        headers: Map<String, String> = emptyMap(),
     ): Pair<Int, String> {
         val conn = (URI(url).toURL().openConnection() as HttpURLConnection)
         conn.requestMethod = "POST"
+        headers.forEach { (name, value) -> conn.setRequestProperty(name, value) }
         conn.doOutput = true
         conn.connectTimeout = 3_000
         conn.readTimeout = 3_000

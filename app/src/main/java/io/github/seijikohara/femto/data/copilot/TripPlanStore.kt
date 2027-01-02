@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
+import java.io.IOException
+import java.util.UUID
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.sin
@@ -25,6 +27,10 @@ internal data class TripStop(
     val visitedAtMs: Long? = null,
     val visitedByGps: Boolean = false,
     val skipped: Boolean = false,
+    val kind: String? = null,
+    val campInfo: String? = null,
+    val arrival: String? = null,
+    val feeBaht: Double? = null,
 ) {
     val isVisited: Boolean get() = visitedAtMs != null
     val hasCoordinates: Boolean
@@ -36,10 +42,18 @@ internal data class TripPlan(
     val title: String = "Road Trip",
     val updatedAtMs: Long = 0L,
     val stops: List<TripStop> = emptyList(),
+    val tripId: String = "",
+    val revision: Long = 0,
+    val packing: List<String> = emptyList(),
+    val packed: List<String> = emptyList(),
 ) {
     val visitedStops: List<TripStop> get() = stops.filter { it.isVisited }
     val pendingStops: List<TripStop> get() = stops.filter { !it.isVisited && !it.skipped }
     val nextStop: TripStop? get() = pendingStops.firstOrNull()
+    val tonightCamp: TripStop?
+        get() = stops.firstOrNull { it.kind == "camp" && !it.skipped && it.dayLabel == nextStop?.dayLabel }
+            ?: pendingStops.firstOrNull { it.kind == "camp" }
+            ?: visitedStops.lastOrNull { it.kind == "camp" }
     val upcomingAfterNext: List<TripStop> get() = pendingStops.drop(1)
     val activeTotalCount: Int get() = stops.count { !it.skipped || it.isVisited }
 }
@@ -117,10 +131,24 @@ internal object TripProgressTracker {
         remote: TripPlan,
         nowMs: Long = System.currentTimeMillis(),
     ): TripPlan {
-        val localById = local?.stops?.associateBy { it.id }.orEmpty()
+        val sameTrip = local != null && (
+            (remote.tripId.isNotBlank() && local.tripId == remote.tripId) ||
+                (remote.tripId.isBlank() && local.title == remote.title)
+        )
+        val localById = local
+            ?.takeIf { sameTrip }
+            ?.stops
+            ?.associateBy { it.id }
+            .orEmpty()
         val mergedStops =
             remote.stops.map { incoming ->
-                val prev = localById[incoming.id]
+                val prev = localById[incoming.id]?.takeIf {
+                    remote.tripId.isNotBlank() ||
+                        (
+                            it.name == incoming.name && it.latitude == incoming.latitude &&
+                                it.longitude == incoming.longitude
+                        )
+                }
                 if (incoming.visitedAtMs == null && prev?.visitedAtMs != null &&
                     prev.visitedAtMs > remote.updatedAtMs
                 ) {
@@ -129,10 +157,11 @@ internal object TripProgressTracker {
                     incoming
                 }
             }
-        return TripPlan(
+        return remote.copy(
             title = remote.title.trim().ifEmpty { "Road Trip" },
             updatedAtMs = maxOf(remote.updatedAtMs, nowMs),
             stops = mergedStops,
+            tripId = remote.tripId.ifBlank { if (sameTrip) local.tripId else "" },
         )
     }
 }
@@ -145,32 +174,73 @@ internal object TripPlanStore {
     @Volatile
     private var prefs: SharedPreferences? = null
 
+    private var revision = 0L
+
     private val _plan = MutableStateFlow<TripPlan?>(null)
     val plan: StateFlow<TripPlan?> = _plan.asStateFlow()
 
+    @Synchronized
     fun init(context: Context) {
         if (prefs != null) return
         val sp = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = sp
+        revision = sp.getLong("revision", 0L)
         val raw = sp.getString(KEY_TRIP_JSON, null)
         if (!raw.isNullOrBlank()) {
             _plan.value = runCatching { LenientJson.decodeFromString<TripPlan>(raw) }.getOrNull()
+            revision = maxOf(revision, _plan.value?.revision ?: 0L)
         }
     }
 
-    fun save(plan: TripPlan?) {
-        val cleaned = plan?.takeIf { it.stops.isNotEmpty() || it.title.isNotBlank() }
-        _plan.value = cleaned
-        prefs?.edit()?.apply {
-            if (cleaned == null) {
-                remove(KEY_TRIP_JSON)
+    /** Empty plans retain the revision so a cleared trip cannot accept an old upload. */
+    @Synchronized
+    fun snapshot(): TripPlan = _plan.value ?: TripPlan(revision = revision)
+
+    @Synchronized
+    fun receive(
+        remote: TripPlan,
+        expectedRevision: Long? = null,
+    ): TripPlan? {
+        if (expectedRevision != null && expectedRevision != revision) return null
+        val next =
+            if (expectedRevision == null) {
+                TripProgressTracker.mergeIncomingPlan(_plan.value, remote)
             } else {
-                putString(KEY_TRIP_JSON, LenientJson.encodeToString(cleaned))
+                remote.copy(updatedAtMs = System.currentTimeMillis())
             }
-            apply()
-        }
+        save(next)
+        return snapshot()
     }
 
+    @Synchronized
+    fun save(plan: TripPlan?) {
+        val nextRevision = Math.addExact(revision, 1L)
+        val cleaned = plan?.copy(
+            tripId = plan.tripId.ifBlank { UUID.randomUUID().toString() },
+            revision = nextRevision,
+        )
+        val editor = checkNotNull(prefs) { "Trip plan store is not initialized" }
+            .edit()
+            .putLong("revision", nextRevision)
+        if (cleaned == null) {
+            editor.remove(KEY_TRIP_JSON)
+        } else {
+            editor.putString(KEY_TRIP_JSON, LenientJson.encodeToString(cleaned))
+        }
+        if (!editor.commit()) throw IOException("Could not save trip plan")
+        revision = nextRevision
+        _plan.value = cleaned
+    }
+
+    @Synchronized
+    fun togglePacked(item: String) {
+        val current = _plan.value ?: return
+        if (item !in current.packing) return
+        val packed = if (item in current.packed) current.packed - item else current.packed + item
+        save(current.copy(packed = packed, updatedAtMs = System.currentTimeMillis()))
+    }
+
+    @Synchronized
     fun onGpsFix(
         latitude: Double,
         longitude: Double,
@@ -183,6 +253,7 @@ internal object TripPlanStore {
         return true
     }
 
+    @Synchronized
     fun updateStop(
         stopId: Long,
         visited: Boolean? = null,
@@ -216,6 +287,7 @@ internal object TripPlanStore {
         }
     }
 
+    @Synchronized
     fun addStop(
         name: String,
         latitude: Double? = null,
@@ -241,6 +313,7 @@ internal object TripPlanStore {
         save(current.copy(updatedAtMs = nowMs, stops = current.stops + stop))
     }
 
+    @Synchronized
     fun removeStop(
         stopId: Long,
         nowMs: Long = System.currentTimeMillis(),
@@ -254,6 +327,7 @@ internal object TripPlanStore {
         }
     }
 
+    @Synchronized
     fun resetProgress(nowMs: Long = System.currentTimeMillis()) {
         val current = _plan.value ?: return
         val reset = current.stops.map { it.copy(visitedAtMs = null, visitedByGps = false, skipped = false) }

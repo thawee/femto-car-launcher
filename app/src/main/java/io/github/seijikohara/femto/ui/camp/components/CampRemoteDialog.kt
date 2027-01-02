@@ -67,7 +67,6 @@ import io.github.seijikohara.femto.data.copilot.CoPilotStore
 import io.github.seijikohara.femto.data.copilot.RemoteTripStopUpdate
 import io.github.seijikohara.femto.data.copilot.TripPlan
 import io.github.seijikohara.femto.data.copilot.TripPlanStore
-import io.github.seijikohara.femto.data.copilot.TripProgressTracker
 import io.github.seijikohara.femto.data.devices.CampBattery
 import io.github.seijikohara.femto.data.devices.CampDeviceState
 import io.github.seijikohara.femto.data.devices.CampDeviceView
@@ -231,23 +230,19 @@ internal fun CampRemoteDialog(
                 override fun applyGoodmilesEntries(entriesJson: String): String? =
                     applyGoodmilesCompanionEntries(context.contentResolver, entriesJson)
 
-                override fun tripPlan(): TripPlan? = TripPlanStore.plan.value
+                override fun tripPlan(): TripPlan = TripPlanStore.snapshot()
 
                 override fun saveTripPlan(plan: TripPlan) {
-                    val merged = TripProgressTracker.mergeIncomingPlan(TripPlanStore.plan.value, plan)
-                    mainHandler.post {
-                        if (merged.stops.isEmpty()) TripPlanStore.save(null) else TripPlanStore.save(merged)
-                    }
+                    TripPlanStore.receive(plan)
                 }
 
+                override fun compareAndSaveTripPlan(
+                    plan: TripPlan,
+                    expectedRevision: Long,
+                ): TripPlan? = TripPlanStore.receive(plan, expectedRevision)
+
                 override fun updateTripStop(update: RemoteTripStopUpdate) {
-                    mainHandler.post {
-                        TripPlanStore.updateStop(
-                            stopId = update.id,
-                            visited = update.visited,
-                            skipped = update.skipped,
-                        )
-                    }
+                    TripPlanStore.updateStop(stopId = update.id, visited = update.visited, skipped = update.skipped)
                 }
 
                 override fun toggleChecklist(item: String) {
